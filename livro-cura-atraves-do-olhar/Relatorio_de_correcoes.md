@@ -21,6 +21,24 @@ Base: arquivo "22072026 às 17h15 – versão final revisão científica" + marc
 | 52 | … deixa uma marca ou uma cicatriz**.** | … deixa uma marca ou uma cicatriz**?** |
 | 52 | A consciência planetária nos ensina também que | A consciência planetária nos ensina**,** também**,** que |
 
+## 1b. Segunda leva de marcações
+
+| Pág. | Antes | Depois |
+|---|---|---|
+| 42 | um exercício radical de **dessobediência** | … radical de **desobediência** |
+| 42 | ajudar você a respirar e se regular | ajudar você a respirar e **a** se regular |
+| 46 | Aquela caminhada que antes era um convite para a aventura transforma-se | Aquela caminhada**,** que antes era um convite para a aventura**,** transforma-se |
+| 50 | Quando **“**olhamos através de outros olhos**”**, o conflito | Quando olhamos através de outros olhos, o conflito (sem aspas) |
+| 52/53 | ensina internamente: **de** que a vida é sagrada | ensina internamente: que a vida é sagrada |
+| 53 | E a cada passo consciente | E**,** a cada passo consciente |
+| 54 | identificar-se então como um “dono” | identificar-se**,** então**,** como um “dono” |
+| 54 | Elevado não porque adquiriu | Elevado**,** não porque adquiriu |
+| 54 | como você agora interpreta | como você**,** agora**,** interpreta |
+| 54 | mas que os **“**sente**”**. | mas que os sente. (sem aspas) |
+| 54 | conexão silenciosa ou toda vez | conexão silenciosa**,** ou toda vez |
+| 55 | Olhe para o seu novo **“**eu**”**. | Olhe para o seu novo eu. (sem aspas) |
+| 44 | médico-veterinário quebrava no hífen no fim da linha | no arquivo novo, nenhuma palavra com hífen quebra no fim da linha (mesma regra do “nomeá-los”) |
+
 ## 2. Revisão do “onde” no livro todo
 
 A revisora pediu que o “onde” fique só quando se refere a um lugar, inclusive nos trechos que não circulou. Revisei todas as 28 ocorrências do livro. Além das quatro marcadas, mudei estas:
@@ -44,5 +62,6 @@ Ficaram como estavam (o “onde” se refere a lugar ou espaço): casa, universi
 1. **Citações circuladas (pág. 21, 25, 37 e a página com “idem”):** os parênteses de autor e data foram circulados, mas sem nenhuma instrução escrita. **Não mudei nada nelas.** Hipóteses:
    - (a) pôr o sobrenome em maiúsculas, como na regra antiga da ABNT: (HUBER et al., 2024). A NBR 10520:2023 aceita o formato atual, com maiúsculas e minúsculas.
    - (b) passar as citações para nota de rodapé, para deixar a leitura mais leve.
-2. **Pág. 37:** a marca ✓ entre “e” e “expressar” não diz o que deve entrar. Usei “e **a** expressar” para manter o paralelismo com “a reconhecer”.
-3. **Pág. 29:** “Concordo plenamente. Foi assim com minha Amy.” e “Exatamente” são comentários pessoais da leitora. Não pedem mudança no texto.
+2. **Pág. 37:** a marca ✓ entre “e” e “expressar” não diz o que deve entrar. Usei “e **a** expressar”, que é a mesma solução que a revisora escreveu na pág. 42 (“a respirar e **a** se regular”).
+3. **Pág. 50, “terror ante um barulho”:** tem uma marca ✓ entre “ante” e “um”, sem indicar o que entra ali. Deixei como estava. Se for para trocar, sugiro “terror **diante de** um barulho”.
+4. **Pág. 29 e 46:** “Concordo plenamente. Foi assim com minha Amy.”, “Exatamente” e “Que lindo isso!” são comentários pessoais da leitora. Não pedem mudança no texto.
