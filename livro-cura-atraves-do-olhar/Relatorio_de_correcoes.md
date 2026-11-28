@@ -64,4 +64,12 @@ Ficaram como estavam (o “onde” se refere a lugar ou espaço): casa, universi
    - (b) passar as citações para nota de rodapé, para deixar a leitura mais leve.
 2. **Pág. 37:** a marca ✓ entre “e” e “expressar” não diz o que deve entrar. Usei “e **a** expressar”, que é a mesma solução que a revisora escreveu na pág. 42 (“a respirar e **a** se regular”).
 3. **Pág. 50, “terror ante um barulho”:** tem uma marca ✓ entre “ante” e “um”, sem indicar o que entra ali. Deixei como estava. Se for para trocar, sugiro “terror **diante de** um barulho”.
-4. **Pág. 29 e 46:** “Concordo plenamente. Foi assim com minha Amy.”, “Exatamente” e “Que lindo isso!” são comentários pessoais da leitora. Não pedem mudança no texto.
+4. **Pág. 29 e 46:** “Concordo plenamente. Foi assim com minha Emi.”, “Exatamente” e “Que lindo isso!” são comentários pessoais da leitora. Não pedem mudança no texto.
+
+## 5. Considerações da revisora nos áudios
+
+- **Citações:** a revisora pede que o trecho atribuído a cada referência fique claro. Na leitura dela, o texto que veio da fonte deveria estar entre aspas. **Recomendação técnica:** as citações do livro são *indiretas* (paráfrases em português de estudos em inglês). Pela ABNT NBR 10520, aspas indicam citação direta, ou seja, a reprodução literal das palavras do autor. Colocar aspas nesses trechos daria a entender que são frases dos estudos, o que não é verdade. A forma correta de resolver o que ela aponta é deixar claro, na própria frase, de onde vem a informação. Por exemplo: “Segundo a revisão de Brooks et al. (2018), estudos sobre saúde mental descrevem benefícios possíveis…”. *Ainda não aplicado: aguarda aprovação das autoras.*
+- **Público-alvo:** misturar o relato pessoal (função emotiva) com a informação técnica (função referencial) não é problema. Depende do público e do objetivo do livro.
+- **Linguagem:** ela elogia a escolha e a combinação das palavras, o “texto imagético” e o monólogo de abertura (A Sabedoria do Silêncio). A dúvida dela é se o vocabulário alcança leitores com menos familiaridade com leitura. É uma decisão editorial, não uma correção.
+- **Capa e imagem interna:** elogiadas.
+- **Fotos das páginas 9 e 10:** ela diz que mandou fotos dessas páginas, mas elas não estavam entre as imagens recebidas. *Pendente.*
