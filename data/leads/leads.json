@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-11-28T14:53:44.055653+00:00",
-  "count": 143,
+  "generated_at": "2026-11-29T14:53:45.822281+00:00",
+  "count": 145,
   "leads": [
     {
       "empresa": "Limber",
@@ -80,7 +80,7 @@
       "email_assunto": "marca clara para o novo CEO",
       "email_corpo": "Carlos, bem-vindo à Vicky Foods. Quando chega liderança nova, a marca é o primeiro lugar para alinhar. A gente desvenda quem a Vicky é de verdade e transforma isso em posicionamento que funciona. Marcar 20 minutos pra conversar sobre isso?",
       "encaixe": 6,
-      "score": 145,
+      "score": 144,
       "confirmado": true,
       "sinais": [
         {
@@ -137,7 +137,7 @@
       "email_assunto": "marca Viemar: sucessão e posicionamento global",
       "email_corpo": "Peguei a notícia sobre a sucessão na Viemar. É exatamente o momento em que a marca precisa falar por si — a nova geração traz visão, mas o posicionamento tem que estar claro para o mercado inteiro, não só pra quem conhece a história. 15 minutos para ouvir e um diagnóstico gratuito? A gente pode conversar sobre como a marca fica no meio dessa transição.\n\nKelly Albert · KA | Inteligência para Marcas",
       "encaixe": 8,
-      "score": 129,
+      "score": 128,
       "confirmado": true,
       "sinais": [
         {
@@ -217,42 +217,6 @@
       "id": "eeac591c9c9b"
     },
     {
-      "empresa": "Rahra",
-      "setor": "Semijoias / Moda",
-      "local": "Pouso Alegre/MG",
-      "porte": "média",
-      "gatilho": "sucessao",
-      "gatilho_nome": "Sucessão / nova liderança",
-      "por_que_agora": "Novo CEO mantendo estratégia — sinal de continuidade que é o melhor momento para validar se a marca está comunicando a estratégia de verdade ou se precisa de clareza.",
-      "decisor": "CEO / Sócio",
-      "pessoa_citada": "",
-      "msg_linkedin": "Rahra mantém estratégia com novo CEO — isso é bom sinal. Mas marca que não fala claro sobre a estratégia nunca consegue que o mercado a veja. Podemos fazer uma leitura rápida da percepção de vocês?",
-      "email_assunto": "marca rahra: validar se comunica a estratégia",
-      "email_corpo": "Rahra, vi que o novo CEO de vocês mantém a estratégia da empresa — isso é saudável. Mas muitas vezes a marca (nome, posicionamento, identidade) fica pra trás da estratégia real. Não quer fazer uma leitura rápida de como vocês estão sendo percebidos? Pode abrir portas.\n\nKelly Albert · KA | Inteligência para Marcas",
-      "encaixe": 8,
-      "score": 124,
-      "confirmado": true,
-      "sinais": [
-        {
-          "gatilho": "sucessao",
-          "titulo": "Rahra, rede de semijoias de Pouso Alegre, tem novo CEO e mantém estratégia - Estado de Minas",
-          "link": "https://www.em.com.br/networking-e-negocios/2026/11/amp/7542802-rahra-rede-de-semijoias-de-pouso-alegre-tem-novo-ceo-e-mantem-estrategia.html",
-          "fonte": "Estado de Minas",
-          "data": "2026-11-23"
-        },
-        {
-          "gatilho": "sucessao",
-          "titulo": "Rahra nasceu na venda porta a porta e mantém revendedoras com novo CEO - Portal UAI",
-          "link": "https://aqui.uai.com.br/networking-e-negocios/rahra-nasceu-na-venda-porta-a-porta-e-mantem-revendedoras-com-novo-ceo/amp/",
-          "fonte": "Portal UAI",
-          "data": "2026-11-23"
-        }
-      ],
-      "primeiro_sinal": "2026-11-23",
-      "ultimo_sinal": "2026-11-23",
-      "id": "84c45956b02a"
-    },
-    {
       "empresa": "Kepler Weber",
       "setor": "Agronegócio / máquinas agrícolas",
       "local": "Sapucaia do Sul/RS",
@@ -289,6 +253,42 @@
       "id": "efd0f55f5d1a"
     },
     {
+      "empresa": "Rahra",
+      "setor": "Semijoias / Moda",
+      "local": "Pouso Alegre/MG",
+      "porte": "média",
+      "gatilho": "sucessao",
+      "gatilho_nome": "Sucessão / nova liderança",
+      "por_que_agora": "Novo CEO mantendo estratégia — sinal de continuidade que é o melhor momento para validar se a marca está comunicando a estratégia de verdade ou se precisa de clareza.",
+      "decisor": "CEO / Sócio",
+      "pessoa_citada": "",
+      "msg_linkedin": "Rahra mantém estratégia com novo CEO — isso é bom sinal. Mas marca que não fala claro sobre a estratégia nunca consegue que o mercado a veja. Podemos fazer uma leitura rápida da percepção de vocês?",
+      "email_assunto": "marca rahra: validar se comunica a estratégia",
+      "email_corpo": "Rahra, vi que o novo CEO de vocês mantém a estratégia da empresa — isso é saudável. Mas muitas vezes a marca (nome, posicionamento, identidade) fica pra trás da estratégia real. Não quer fazer uma leitura rápida de como vocês estão sendo percebidos? Pode abrir portas.\n\nKelly Albert · KA | Inteligência para Marcas",
+      "encaixe": 8,
+      "score": 123,
+      "confirmado": true,
+      "sinais": [
+        {
+          "gatilho": "sucessao",
+          "titulo": "Rahra, rede de semijoias de Pouso Alegre, tem novo CEO e mantém estratégia - Estado de Minas",
+          "link": "https://www.em.com.br/networking-e-negocios/2026/11/amp/7542802-rahra-rede-de-semijoias-de-pouso-alegre-tem-novo-ceo-e-mantem-estrategia.html",
+          "fonte": "Estado de Minas",
+          "data": "2026-11-23"
+        },
+        {
+          "gatilho": "sucessao",
+          "titulo": "Rahra nasceu na venda porta a porta e mantém revendedoras com novo CEO - Portal UAI",
+          "link": "https://aqui.uai.com.br/networking-e-negocios/rahra-nasceu-na-venda-porta-a-porta-e-mantem-revendedoras-com-novo-ceo/amp/",
+          "fonte": "Portal UAI",
+          "data": "2026-11-23"
+        }
+      ],
+      "primeiro_sinal": "2026-11-23",
+      "ultimo_sinal": "2026-11-23",
+      "id": "84c45956b02a"
+    },
+    {
       "empresa": "Index",
       "setor": "Comunicação, marketing e publicidade",
       "local": "",
@@ -302,7 +302,7 @@
       "email_assunto": "30 anos da Index: hora de revisar o posicionamento?",
       "email_corpo": "Vi que a Index completa 30 anos navegando moda, luxo, lifestyle e tecnologia — trajetória bem interessante. Nesse ponto, muitas agências descobrem que a marca interna não acompanha a evolução do trabalho. A gente faz exatamente isso: revela o que já existe em você e transforma em posicionamento claro para o mercado. Quer uma conversa rápida sobre como a Index é percebida hoje?\n\nKelly Albert · KA | Inteligência para Marcas",
       "encaixe": 7,
-      "score": 119,
+      "score": 118,
       "confirmado": true,
       "sinais": [
         {
@@ -330,35 +330,6 @@
       "primeiro_sinal": "2026-11-16",
       "ultimo_sinal": "2026-11-26",
       "id": "e540cdd1328b"
-    },
-    {
-      "empresa": "Laser Som",
-      "setor": "Áudio, som e iluminação",
-      "local": "Frederico Westphalen/RS",
-      "porte": "média",
-      "gatilho": "sucessao",
-      "gatilho_nome": "Sucessão / nova liderança",
-      "por_que_agora": "40 anos de atuação é o momento clássico para renovar a marca sem perder a herança; a nova geração pode usar a data redonda para redefinir o posicionamento.",
-      "decisor": "Fundador(a) / Proprietário(a)",
-      "pessoa_citada": "",
-      "msg_linkedin": "Parabéns aos 40 anos de Laser Som em Frederico Westphalen! Marcas consolidadas que atravessam gerações têm aí o melhor pretexto para se renovar sem perder a história. Vale conversar sobre como transformar tradição em força no mercado de hoje.",
-      "email_assunto": "40 anos de laser som: o momento de renovar a marca",
-      "email_corpo": "Oi! Vi que a Laser Som completa 40 anos — que marco! Empresas nessa fase vivem uma encruzilhada: como provar que são sólidas, tradicionais, sem parecer ultrapassadas? A data redonda é exatamente o pretexto para redefinir o posicionamento. Muitas vezes a marca cresceu com o tamanho da empresa lá atrás e não acompanhou. Vale a gente conversar em 15 minutos sobre como sua marca está sendo percebida hoje no mercado?\n\nKelly Albert · KA | Inteligência para Marcas",
-      "encaixe": 7,
-      "score": 112,
-      "confirmado": true,
-      "sinais": [
-        {
-          "gatilho": "sucessao",
-          "titulo": "Laser Som recebe homenagem pelos 40 anos de atuação em Frederico Westphalen - O Alto Uruguai",
-          "link": "https://www.oaltouruguai.com.br/noticia/laser-som-recebe-homenagem-pelos-40-anos-de-atuacao-em-frederico-westphalen/",
-          "fonte": "O Alto Uruguai",
-          "data": "2026-11-23"
-        }
-      ],
-      "primeiro_sinal": "2026-11-23",
-      "ultimo_sinal": "2026-11-23",
-      "id": "93ccf3d60869"
     },
     {
       "empresa": "Grupo Dimas",
@@ -397,6 +368,35 @@
       "id": "b11d0a950e8a"
     },
     {
+      "empresa": "Laser Som",
+      "setor": "Áudio, som e iluminação",
+      "local": "Frederico Westphalen/RS",
+      "porte": "média",
+      "gatilho": "sucessao",
+      "gatilho_nome": "Sucessão / nova liderança",
+      "por_que_agora": "40 anos de atuação é o momento clássico para renovar a marca sem perder a herança; a nova geração pode usar a data redonda para redefinir o posicionamento.",
+      "decisor": "Fundador(a) / Proprietário(a)",
+      "pessoa_citada": "",
+      "msg_linkedin": "Parabéns aos 40 anos de Laser Som em Frederico Westphalen! Marcas consolidadas que atravessam gerações têm aí o melhor pretexto para se renovar sem perder a história. Vale conversar sobre como transformar tradição em força no mercado de hoje.",
+      "email_assunto": "40 anos de laser som: o momento de renovar a marca",
+      "email_corpo": "Oi! Vi que a Laser Som completa 40 anos — que marco! Empresas nessa fase vivem uma encruzilhada: como provar que são sólidas, tradicionais, sem parecer ultrapassadas? A data redonda é exatamente o pretexto para redefinir o posicionamento. Muitas vezes a marca cresceu com o tamanho da empresa lá atrás e não acompanhou. Vale a gente conversar em 15 minutos sobre como sua marca está sendo percebida hoje no mercado?\n\nKelly Albert · KA | Inteligência para Marcas",
+      "encaixe": 7,
+      "score": 111,
+      "confirmado": true,
+      "sinais": [
+        {
+          "gatilho": "sucessao",
+          "titulo": "Laser Som recebe homenagem pelos 40 anos de atuação em Frederico Westphalen - O Alto Uruguai",
+          "link": "https://www.oaltouruguai.com.br/noticia/laser-som-recebe-homenagem-pelos-40-anos-de-atuacao-em-frederico-westphalen/",
+          "fonte": "O Alto Uruguai",
+          "data": "2026-11-23"
+        }
+      ],
+      "primeiro_sinal": "2026-11-23",
+      "ultimo_sinal": "2026-11-23",
+      "id": "93ccf3d60869"
+    },
+    {
       "empresa": "Grupo Soares",
       "setor": "Não especificado (presumível comércio/indústria)",
       "local": "",
@@ -410,7 +410,7 @@
       "email_assunto": "60 anos do Grupo Soares: posicionamento para a próxima geração",
       "email_corpo": "Oi! Vi que o Grupo Soares chega aos 60 anos em 2027 com um novo modelo de sucessão e governança. Esse é exatamente o momento em que a marca precisa falar: o que a empresa é agora, mantendo raiz, mas abrindo espaço para a visão de quem chega. A gente ajuda a tornar essa transição clara no mercado. Quer uma conversa rápida?\n\nKelly Albert · KA | Inteligência para Marcas",
       "encaixe": 8,
-      "score": 110,
+      "score": 109,
       "confirmado": true,
       "sinais": [
         {
@@ -439,7 +439,7 @@
       "email_assunto": "reposicionamento rahra: novo ceo, novo momento",
       "email_corpo": "Thomas, acompanhei a notícia da sua posse na Rahra. Quando chega liderança nova numa empresa consolidada, a tentação é sair comunicando rápido. Mas marca confusa custa caro em mídia. Você tem 20 minutos pra gente entender como a Rahra é percebida agora e o que você quer mudar de verdade?\n\nKelly Albert · KA | Inteligência para Marcas",
       "encaixe": 8,
-      "score": 109,
+      "score": 108,
       "confirmado": true,
       "sinais": [
         {
@@ -497,7 +497,7 @@
       "email_assunto": "50 anos do Juba: momento de renovar sem perder a essência",
       "email_corpo": "Vi que o Grupo Juba completa 50 anos e abre nova unidade em Pontes e Lacerda. Que movimento! Nessa fase, muita gente quer manter a tradição, mas o mercado precisa entender quem você é hoje. Se a marca está pronta para contar essa história para quem ainda não conhece o Juba, a gente marca um café de 15 minutos? Kelly Albert · KA | Inteligência para Marcas",
       "encaixe": 7,
-      "score": 107,
+      "score": 106,
       "confirmado": true,
       "sinais": [
         {
@@ -518,42 +518,6 @@
       "primeiro_sinal": "2026-11-25",
       "ultimo_sinal": "2026-11-26",
       "id": "af8a1b8a6e81"
-    },
-    {
-      "empresa": "Chocolate Lugano",
-      "setor": "Alimentos / Confeitaria",
-      "local": "Gramado/RS",
-      "porte": "pequena",
-      "gatilho": "aniversario",
-      "gatilho_nome": "Aniversário de marca",
-      "por_que_agora": "50 anos é marco para reposicionar marca consolidada; chocolate artesanal gaúcho com tradição é candidato a revigorar identidade sem perder autenticidade.",
-      "decisor": "Fundador(a) / CEO",
-      "pessoa_citada": "",
-      "msg_linkedin": "Chocolate Lugano chega aos 50 anos em Gramado. Marca de verdade, histórica. Esse é o momento de contar quem vocês são para o Brasil todo, não só pra quem já conhece.",
-      "email_assunto": "50 anos de Lugano: o momento de ampliar sua presença",
-      "email_corpo": "Vi a moção de aplausos para os 50 anos do Chocolate Lugano — marca que trabalha com tradição de verdade. Nesse patamar de vida, vocês podem se comunicar de um jeito que atrai novos clientes sem perder quem já confia em vocês. Bora conversar sobre isso? Kelly Albert · KA | Inteligência para Marcas",
-      "encaixe": 6,
-      "score": 106,
-      "confirmado": true,
-      "sinais": [
-        {
-          "gatilho": "aniversario",
-          "titulo": "Câmara de Gramado celebra os 50 anos do Chocolate Lugano com entrega de Moção de Aplausos - Hortênsias News",
-          "link": "https://hortensiasnews.com.br/camara-de-gramado-celebra-os-50-anos-do-chocolate-lugano-com-entrega-de-mocao-de-aplausos/48927",
-          "fonte": "Hortênsias News",
-          "data": "2026-11-26"
-        },
-        {
-          "gatilho": "aniversario",
-          "titulo": "Câmara de Gramado celebra os 50 anos do Chocolate Lugano com entrega de Moção de Aplausos - Portal Gramado News",
-          "link": "https://www.portalgramadonews.com.br/camara-de-gramado-celebra-os-50-anos-do-chocolate-lugano-com-entrega-de-mocao-de-aplausos/",
-          "fonte": "Portal Gramado News",
-          "data": "2026-11-24"
-        }
-      ],
-      "primeiro_sinal": "2026-11-24",
-      "ultimo_sinal": "2026-11-26",
-      "id": "1fb75f9f0899"
     },
     {
       "empresa": "ISH Tecnologia",
@@ -592,33 +556,69 @@
       "id": "c422e640a534"
     },
     {
-      "empresa": "SVD",
-      "setor": "Autopeças / Serviços para caminhões",
-      "local": "",
+      "empresa": "Grupo São Vicente",
+      "setor": "Varejo / Alimentos",
+      "local": "Americana/SP",
       "porte": "média",
       "gatilho": "sucessao",
       "gatilho_nome": "Sucessão / nova liderança",
-      "por_que_agora": "SVD completa 25 anos e cresce em mercado retraído: é o momento clássico de renovar a marca mantendo a tradição, e deixar claro por que resiste quando concorrentes caem.",
-      "decisor": "Fundador(a) / CEO",
-      "pessoa_citada": "",
-      "msg_linkedin": "SVD faz 25 anos crescendo contra a maré. Que tal transformar essa resiliência em posicionamento que atrai novos clientes? Vamos conversar.",
-      "email_assunto": "25 anos de SVD: a hora de posicionar a resistência",
-      "email_corpo": "Oi! Viemos aqui pelo marco dos 25 anos da SVD e pelo crescimento mesmo com o mercado retraído. Isso não é acaso—é força real. O problema é que o mercado ainda não sabe por que deve escolher você em vez de rodar com o resto. Marca clara viraliza boca a boca. Quer conversar 15 minutos sobre como sua história virou posicionamento?",
+      "por_que_agora": "Fundador-gestor com trajetória clara e grupo em expansão; momento de profissionalizar a marca à altura do crescimento.",
+      "decisor": "Marcos Cavicchioli ou sucessor / CEO",
+      "pessoa_citada": "Marcos Cavicchioli",
+      "msg_linkedin": "Marcos, acompanhei a trajetória do Grupo São Vicente — de secos e molhados até aqui é história de quem sabe crescer. Agora é hora de deixar isso claro no mercado. Conversa rápida?",
+      "email_assunto": "o grupo são vicente merecia uma marca que explica quem ele é",
+      "email_corpo": "Oi Marcos,\n\nLi sobre a trajetória do Grupo São Vicente. Uma empresa que sai de uma loja e chega até aqui tem essência — mas a marca talvez não esteja contando essa história. Quando um grupo cresce assim, a percepção do mercado não acompanha se a marca fica do tamanho de antes.\n\nA gente trabalha exatamente nisso: revelar o que já existe na marca e transformar em posicionamento claro.\n\nToparia uma conversa de 15 minutos?\n\nKelly Albert · KA | Inteligência para Marcas",
       "encaixe": 7,
       "score": 105,
       "confirmado": true,
       "sinais": [
         {
           "gatilho": "sucessao",
-          "titulo": "SVD completa 25 anos e cresce mesmo com o mercado de caminhões em retração - Blog do Caminhoneiro",
-          "link": "https://blogdocaminhoneiro.com/2026/11/svd-completa-25-anos-e-cresce-mesmo-com-o-mercado-de-caminhoes-em-retracao/",
-          "fonte": "Blog do Caminhoneiro",
-          "data": "2026-11-26"
+          "titulo": "Da loja de secos e molhados ao Grupo São Vicente: a trajetória de Marcos Cavicchioli em Americana - ACidade ON",
+          "link": "https://www.acidadeon.com/historias-da-cidade/gente-daqui/da-loja-de-secos-e-molhados-ao-grupo-sao-vicente-a-trajetoria-de-marcos-cavicchioli-em-americana/amp/",
+          "fonte": "ACidade ON",
+          "data": "2026-11-27"
         }
       ],
-      "primeiro_sinal": "2026-11-26",
+      "primeiro_sinal": "2026-11-27",
+      "ultimo_sinal": "2026-11-27",
+      "id": "4dbb4e78b1ca"
+    },
+    {
+      "empresa": "Chocolate Lugano",
+      "setor": "Alimentos / Confeitaria",
+      "local": "Gramado/RS",
+      "porte": "pequena",
+      "gatilho": "aniversario",
+      "gatilho_nome": "Aniversário de marca",
+      "por_que_agora": "50 anos é marco para reposicionar marca consolidada; chocolate artesanal gaúcho com tradição é candidato a revigorar identidade sem perder autenticidade.",
+      "decisor": "Fundador(a) / CEO",
+      "pessoa_citada": "",
+      "msg_linkedin": "Chocolate Lugano chega aos 50 anos em Gramado. Marca de verdade, histórica. Esse é o momento de contar quem vocês são para o Brasil todo, não só pra quem já conhece.",
+      "email_assunto": "50 anos de Lugano: o momento de ampliar sua presença",
+      "email_corpo": "Vi a moção de aplausos para os 50 anos do Chocolate Lugano — marca que trabalha com tradição de verdade. Nesse patamar de vida, vocês podem se comunicar de um jeito que atrai novos clientes sem perder quem já confia em vocês. Bora conversar sobre isso? Kelly Albert · KA | Inteligência para Marcas",
+      "encaixe": 6,
+      "score": 105,
+      "confirmado": true,
+      "sinais": [
+        {
+          "gatilho": "aniversario",
+          "titulo": "Câmara de Gramado celebra os 50 anos do Chocolate Lugano com entrega de Moção de Aplausos - Hortênsias News",
+          "link": "https://hortensiasnews.com.br/camara-de-gramado-celebra-os-50-anos-do-chocolate-lugano-com-entrega-de-mocao-de-aplausos/48927",
+          "fonte": "Hortênsias News",
+          "data": "2026-11-26"
+        },
+        {
+          "gatilho": "aniversario",
+          "titulo": "Câmara de Gramado celebra os 50 anos do Chocolate Lugano com entrega de Moção de Aplausos - Portal Gramado News",
+          "link": "https://www.portalgramadonews.com.br/camara-de-gramado-celebra-os-50-anos-do-chocolate-lugano-com-entrega-de-mocao-de-aplausos/",
+          "fonte": "Portal Gramado News",
+          "data": "2026-11-24"
+        }
+      ],
+      "primeiro_sinal": "2026-11-24",
       "ultimo_sinal": "2026-11-26",
-      "id": "3024f5452870"
+      "id": "1fb75f9f0899"
     },
     {
       "empresa": "La Ville Express",
@@ -650,33 +650,33 @@
       "id": "f53a53913e96"
     },
     {
-      "empresa": "Scheffer",
-      "setor": "Agronegócio / Biofertilizantes",
+      "empresa": "SVD",
+      "setor": "Autopeças / Serviços para caminhões",
       "local": "",
       "porte": "média",
       "gatilho": "sucessao",
       "gatilho_nome": "Sucessão / nova liderança",
-      "por_que_agora": "Parceria estratégica milionária com a Mosaic marca virada de negócio; marca precisa contar essa nova identidade ao mercado de forma clara e diferenciada.",
+      "por_que_agora": "SVD completa 25 anos e cresce em mercado retraído: é o momento clássico de renovar a marca mantendo a tradição, e deixar claro por que resiste quando concorrentes caem.",
       "decisor": "Fundador(a) / CEO",
       "pessoa_citada": "",
-      "msg_linkedin": "Parceria milionária com a Mosaic é oportunidade de ouro. Mas o mercado precisa entender quem você é agora. Vale uma conversa sobre posicionamento?",
-      "email_assunto": "parceria mosaic: hora de reposicionar",
-      "email_corpo": "Parabéns pela parceria milionária com a Mosaic. Momento decisivo para a marca: o mercado precisa entender que você não é mais só isso — é isso + biofertilizantes de ponta. A gente conversa 15 minutos sobre como sua marca pode contar essa evolução? Abraço, Kelly Albert · KA | Inteligência para Marcas",
+      "msg_linkedin": "SVD faz 25 anos crescendo contra a maré. Que tal transformar essa resiliência em posicionamento que atrai novos clientes? Vamos conversar.",
+      "email_assunto": "25 anos de SVD: a hora de posicionar a resistência",
+      "email_corpo": "Oi! Viemos aqui pelo marco dos 25 anos da SVD e pelo crescimento mesmo com o mercado retraído. Isso não é acaso—é força real. O problema é que o mercado ainda não sabe por que deve escolher você em vez de rodar com o resto. Marca clara viraliza boca a boca. Quer conversar 15 minutos sobre como sua história virou posicionamento?",
       "encaixe": 7,
       "score": 104,
       "confirmado": true,
       "sinais": [
         {
           "gatilho": "sucessao",
-          "titulo": "Scheffer e Mosaic fecham parceria milionária para criar biofertilizantes no Brasil - bra1.com.br",
-          "link": "https://www.bra1.com.br/agronegocio/id-731438/scheffer_e_mosaic_fecham_parceria_milionaria_para_criar_biofertilizantes_no_brasil",
-          "fonte": "bra1.com.br",
-          "data": "2026-11-23"
+          "titulo": "SVD completa 25 anos e cresce mesmo com o mercado de caminhões em retração - Blog do Caminhoneiro",
+          "link": "https://blogdocaminhoneiro.com/2026/11/svd-completa-25-anos-e-cresce-mesmo-com-o-mercado-de-caminhoes-em-retracao/",
+          "fonte": "Blog do Caminhoneiro",
+          "data": "2026-11-26"
         }
       ],
-      "primeiro_sinal": "2026-11-23",
-      "ultimo_sinal": "2026-11-23",
-      "id": "9600d1e2e0fa"
+      "primeiro_sinal": "2026-11-26",
+      "ultimo_sinal": "2026-11-26",
+      "id": "3024f5452870"
     },
     {
       "empresa": "Lutepel",
@@ -742,6 +742,35 @@
       "primeiro_sinal": "2026-11-24",
       "ultimo_sinal": "2026-11-24",
       "id": "35d5f4d774cd"
+    },
+    {
+      "empresa": "Scheffer",
+      "setor": "Agronegócio / Biofertilizantes",
+      "local": "",
+      "porte": "média",
+      "gatilho": "sucessao",
+      "gatilho_nome": "Sucessão / nova liderança",
+      "por_que_agora": "Parceria estratégica milionária com a Mosaic marca virada de negócio; marca precisa contar essa nova identidade ao mercado de forma clara e diferenciada.",
+      "decisor": "Fundador(a) / CEO",
+      "pessoa_citada": "",
+      "msg_linkedin": "Parceria milionária com a Mosaic é oportunidade de ouro. Mas o mercado precisa entender quem você é agora. Vale uma conversa sobre posicionamento?",
+      "email_assunto": "parceria mosaic: hora de reposicionar",
+      "email_corpo": "Parabéns pela parceria milionária com a Mosaic. Momento decisivo para a marca: o mercado precisa entender que você não é mais só isso — é isso + biofertilizantes de ponta. A gente conversa 15 minutos sobre como sua marca pode contar essa evolução? Abraço, Kelly Albert · KA | Inteligência para Marcas",
+      "encaixe": 7,
+      "score": 103,
+      "confirmado": true,
+      "sinais": [
+        {
+          "gatilho": "sucessao",
+          "titulo": "Scheffer e Mosaic fecham parceria milionária para criar biofertilizantes no Brasil - bra1.com.br",
+          "link": "https://www.bra1.com.br/agronegocio/id-731438/scheffer_e_mosaic_fecham_parceria_milionaria_para_criar_biofertilizantes_no_brasil",
+          "fonte": "bra1.com.br",
+          "data": "2026-11-23"
+        }
+      ],
+      "primeiro_sinal": "2026-11-23",
+      "ultimo_sinal": "2026-11-23",
+      "id": "9600d1e2e0fa"
     },
     {
       "empresa": "Capelinha",
@@ -909,7 +938,7 @@
       "email_assunto": "reposicionamento: de marca para grupo",
       "email_corpo": "Que movimento, Massai. Virar Grupo e unificar operações é decisão estratégica forte. Agora: o mercado entende por que tudo virou um? Ou vira bagunça? A gente ajuda a definir posicionamento que faz essa mudança fazer sentido — para dentro e para fora. Podemos bater um papo de 15 minutos?\n\nKelly Albert · KA | Inteligência para Marcas",
       "encaixe": 8,
-      "score": 100,
+      "score": 99,
       "confirmado": true,
       "sinais": [
         {
@@ -990,35 +1019,6 @@
       "id": "6f0f8689dd7e"
     },
     {
-      "empresa": "Cooabriel",
-      "setor": "Agronegócio / Cooperativa",
-      "local": "",
-      "porte": "média",
-      "gatilho": "sucessao",
-      "gatilho_nome": "Sucessão / nova liderança",
-      "por_que_agora": "Nova geração entra na cooperativa; marca precisa falar claro para manter força junto aos cooperados e ao mercado sem perder tradição.",
-      "decisor": "Presidente / Conselho administrativo",
-      "pessoa_citada": "",
-      "msg_linkedin": "Vi que a Cooabriel está formando a terceira geração em sucessão familiar. Momento perfeito para revisar como a marca conversa com esses novos líderes e com quem compra de vocês.",
-      "email_assunto": "marca clara para a próxima geração da cooabriel",
-      "email_corpo": "A Cooabriel está num momento clássico: a nova geração entra pronta para liderar, mas a marca ainda fala como a de 10 anos atrás. Quando sucessão acontece sem clareza de posicionamento, cada novo gestor puxa para um lado e a força da cooperativa se dilui. A gente trabalha exatamente isso: revelar a essência que já existe (dos fundadores aos novos líderes) e transformar em posicionamento que todo mundo entende. Seria útil uma conversa de 15 minutos? Kelly Albert · KA | Inteligência para Marcas",
-      "encaixe": 6,
-      "score": 98,
-      "confirmado": true,
-      "sinais": [
-        {
-          "gatilho": "sucessao",
-          "titulo": "Herdeiros do Campo: famílias cooperadas da Cooabriel concluem formação em sucessão familiar - portal jornal do norte",
-          "link": "https://portaljornaldonorte.com.br/herdeiros-do-campo-familias-cooperadas-da-cooabriel-concluem-formacao-em-sucessao-familiar/",
-          "fonte": "portal jornal do norte",
-          "data": "2026-11-20"
-        }
-      ],
-      "primeiro_sinal": "2026-11-20",
-      "ultimo_sinal": "2026-11-20",
-      "id": "9211d20fb5dc"
-    },
-    {
       "empresa": "Brick de Desapegos",
       "setor": "Varejo / Móveis e Desapegos",
       "local": "Porto Alegre/RS",
@@ -1053,6 +1053,35 @@
       "primeiro_sinal": "2026-11-14",
       "ultimo_sinal": "2026-11-19",
       "id": "7ae66747dd73"
+    },
+    {
+      "empresa": "Cooabriel",
+      "setor": "Agronegócio / Cooperativa",
+      "local": "",
+      "porte": "média",
+      "gatilho": "sucessao",
+      "gatilho_nome": "Sucessão / nova liderança",
+      "por_que_agora": "Nova geração entra na cooperativa; marca precisa falar claro para manter força junto aos cooperados e ao mercado sem perder tradição.",
+      "decisor": "Presidente / Conselho administrativo",
+      "pessoa_citada": "",
+      "msg_linkedin": "Vi que a Cooabriel está formando a terceira geração em sucessão familiar. Momento perfeito para revisar como a marca conversa com esses novos líderes e com quem compra de vocês.",
+      "email_assunto": "marca clara para a próxima geração da cooabriel",
+      "email_corpo": "A Cooabriel está num momento clássico: a nova geração entra pronta para liderar, mas a marca ainda fala como a de 10 anos atrás. Quando sucessão acontece sem clareza de posicionamento, cada novo gestor puxa para um lado e a força da cooperativa se dilui. A gente trabalha exatamente isso: revelar a essência que já existe (dos fundadores aos novos líderes) e transformar em posicionamento que todo mundo entende. Seria útil uma conversa de 15 minutos? Kelly Albert · KA | Inteligência para Marcas",
+      "encaixe": 6,
+      "score": 97,
+      "confirmado": true,
+      "sinais": [
+        {
+          "gatilho": "sucessao",
+          "titulo": "Herdeiros do Campo: famílias cooperadas da Cooabriel concluem formação em sucessão familiar - portal jornal do norte",
+          "link": "https://portaljornaldonorte.com.br/herdeiros-do-campo-familias-cooperadas-da-cooabriel-concluem-formacao-em-sucessao-familiar/",
+          "fonte": "portal jornal do norte",
+          "data": "2026-11-20"
+        }
+      ],
+      "primeiro_sinal": "2026-11-20",
+      "ultimo_sinal": "2026-11-20",
+      "id": "9211d20fb5dc"
     },
     {
       "empresa": "Macromix Atacado",
@@ -1200,62 +1229,33 @@
       "id": "ed0302206b9e"
     },
     {
-      "empresa": "CV Nelore Mocho",
-      "setor": "Agronegócio / genética bovina",
-      "local": "",
+      "empresa": "Prodiet",
+      "setor": "alimentos / nutrição",
+      "local": "Curitiba/PR",
       "porte": "média",
-      "gatilho": "aniversario",
-      "gatilho_nome": "Aniversário de marca",
-      "por_que_agora": "40 anos é o momento clássico para renovar a marca sem perder o legado de quatro décadas disseminando genética de qualidade.",
+      "gatilho": "expansao",
+      "gatilho_nome": "Expansão (nova unidade, fábrica, estado)",
+      "por_que_agora": "Expansão para novo estado (Curitiba) exige que a marca fale clara e forte para um mercado que não a conhece; investimento pesado cobra retorno rápido em percepção.",
       "decisor": "Fundador(a) / CEO",
       "pessoa_citada": "",
-      "msg_linkedin": "CV Nelore Mocho faz 40 anos levando genética de qualidade para mais de 10 milhões de bovinos. É hora de contar essa história com clareza no mercado.",
-      "email_assunto": "40 anos de genética: é hora de o mercado conhecer melhor a CV Nelore Mocho",
-      "email_corpo": "Vi que a CV Nelore Mocho completa 40 anos com uma trajetória impressionante. Marca tradicional que vira sinônimo de qualidade às vezes fica invisível porque ninguém sabe contar por que ela é diferente. Você já parou para pensar como a marca é percebida por quem toma decisão de compra? A data redonda é o pretexto perfeito. Podíamos fazer uma leitura gratuita disso em 15 minutos.\n\nKelly Albert · KA | Inteligência para Marcas",
+      "msg_linkedin": "Prodiet investe pesado em Curitiba. Momento perfeito: quem chega em mercado novo precisa que a marca fale sozinha, sem boca a boca. Vale conversar?",
+      "email_assunto": "prodiet em curitiba: posicionamento antes de acelerar",
+      "email_corpo": "Vi que a Prodiet está investindo R$ 50 milhões em Curitiba. Momento importante: em mercado novo, ninguém conhece a história de vocês. A marca precisa contar quem é em poucos segundos. A gente ajuda a deixar isso cristalino antes de acelerar a comunicação — economiza muito em mídia e multiplica resultado. Bora uma conversa de 15 minutos? Kelly Albert · KA | Inteligência para Marcas",
       "encaixe": 7,
       "score": 95,
       "confirmado": true,
       "sinais": [
         {
-          "gatilho": "aniversario",
-          "titulo": "CV Nelore Mocho completa 40 anos com genética disseminada em mais de 10 milhões de bovinos - jornaltribuna.com.br",
-          "link": "https://www.jornaltribuna.com.br/2026/11/cv-nelore-mocho-completa-40-anos-com-genetica-disseminada-em-mais-de-10-milhoes-de-bovinos",
-          "fonte": "jornaltribuna.com.br",
-          "data": "2026-11-26"
+          "gatilho": "expansao",
+          "titulo": "Prodiet investe R$ 50 milhões em nova fábrica em Curitiba - Gazeta do Povo",
+          "link": "https://www.gazetadopovo.com.br/vozes/parana-sa/fabrica-curitiba-prodiet-nutricao-clinica/",
+          "fonte": "Gazeta do Povo",
+          "data": "2026-11-27"
         }
       ],
-      "primeiro_sinal": "2026-11-26",
-      "ultimo_sinal": "2026-11-26",
-      "id": "e8263d637313"
-    },
-    {
-      "empresa": "Varixx",
-      "setor": "Engenharia e serviços industriais",
-      "local": "",
-      "porte": "média",
-      "gatilho": "aniversario",
-      "gatilho_nome": "Aniversário de marca",
-      "por_que_agora": "50 anos é o momento clássico para provar que é tradicional sem parecer ultrapassada; a marca precisa renovar a percepção no mercado industrial.",
-      "decisor": "Fundador(a) / CEO / Diretor(a) Administrativo",
-      "pessoa_citada": "",
-      "msg_linkedin": "Vi que a Varixx completa 50 anos. Marca com história é ouro puro — mas só se o mercado perceber que você evoluiu junto. Vale uma conversa sobre como posicionar esses 50 anos sem perder a força.",
-      "email_assunto": "50 anos da Varixx: renovar a percepção sem perder a história",
-      "email_corpo": "A notícia dos 50 anos da Varixx é excelente. Marca que completa meio século na engenharia industrial tem credibilidade de sobra — mas só a história não basta mais.\n\nO desafio é provar que você evoluiu junto com o mercado. Muitas vezes a percepção fica lá atrás, enquanto a empresa avança. Podemos conversar em 15 minutos sobre como sua essência (esses 50 anos) vira posicionamento que fala com as gerações de hoje.\n\nKelly Albert · KA | Inteligência para Marcas",
-      "encaixe": 7,
-      "score": 95,
-      "confirmado": true,
-      "sinais": [
-        {
-          "gatilho": "aniversario",
-          "titulo": "Varixx completa 50 anos de engenharia brasileira a serviço da indústria - 33 Giga",
-          "link": "https://33giga.com.br/varixx",
-          "fonte": "33 Giga",
-          "data": "2026-11-26"
-        }
-      ],
-      "primeiro_sinal": "2026-11-26",
-      "ultimo_sinal": "2026-11-26",
-      "id": "d4204c0d9c77"
+      "primeiro_sinal": "2026-11-27",
+      "ultimo_sinal": "2026-11-27",
+      "id": "d1d4fe2b48ce"
     },
     {
       "empresa": "Usina Sonora",
@@ -1287,62 +1287,62 @@
       "id": "11405570c483"
     },
     {
-      "empresa": "Schaf Bier",
-      "setor": "Bebidas / Cerveja Artesanal",
-      "local": "Francisco Beltrão/PR",
-      "porte": "pequena",
+      "empresa": "CV Nelore Mocho",
+      "setor": "Agronegócio / genética bovina",
+      "local": "",
+      "porte": "média",
       "gatilho": "aniversario",
       "gatilho_nome": "Aniversário de marca",
-      "por_que_agora": "Marca que completa 15 anos tem a oportunidade perfeita de provar que é sólida sem parecer parada no tempo — e usar a data para se renovar e crescer além da região.",
+      "por_que_agora": "40 anos é o momento clássico para renovar a marca sem perder o legado de quatro décadas disseminando genética de qualidade.",
       "decisor": "Fundador(a) / CEO",
       "pessoa_citada": "",
-      "msg_linkedin": "Schaf Bier faz 15 anos. Parabéns! Momento clássico para revisar quem você é, clarear a mensagem e preparar a marca para crescer além de Francisco Beltrão. Posicionamento é o alicerce. Quer conversar?",
-      "email_assunto": "marca com 15 anos de história merece clareza",
-      "email_corpo": "Celebrar 15 anos é mais do que data redonda — é o momento de provar que você é sólido sem parecer ultrapassado. Vi que a Schaf Bier está fazendo festa. Legal. Agora, enquanto o mercado local te conhece, como você quer que quem está fora de Francisco Beltrão te veja? Posicionamento claro é o que faz a marca viajar. Quer 20 minutos pra conversar sobre isso?\n\nKelly Albert · KA | Inteligência para Marcas",
+      "msg_linkedin": "CV Nelore Mocho faz 40 anos levando genética de qualidade para mais de 10 milhões de bovinos. É hora de contar essa história com clareza no mercado.",
+      "email_assunto": "40 anos de genética: é hora de o mercado conhecer melhor a CV Nelore Mocho",
+      "email_corpo": "Vi que a CV Nelore Mocho completa 40 anos com uma trajetória impressionante. Marca tradicional que vira sinônimo de qualidade às vezes fica invisível porque ninguém sabe contar por que ela é diferente. Você já parou para pensar como a marca é percebida por quem toma decisão de compra? A data redonda é o pretexto perfeito. Podíamos fazer uma leitura gratuita disso em 15 minutos.\n\nKelly Albert · KA | Inteligência para Marcas",
       "encaixe": 7,
-      "score": 95,
+      "score": 94,
       "confirmado": true,
       "sinais": [
         {
           "gatilho": "aniversario",
-          "titulo": "Schaf Bier celebra 15 anos com festa especial em Francisco Beltrão - Grupo RBJ de Comunicação",
-          "link": "https://rbj.com.br/schaf-bier-celebra-15-anos-com-festa-especial-em-francisco-beltrao/",
-          "fonte": "Grupo RBJ de Comunicação",
-          "data": "2026-11-14"
+          "titulo": "CV Nelore Mocho completa 40 anos com genética disseminada em mais de 10 milhões de bovinos - jornaltribuna.com.br",
+          "link": "https://www.jornaltribuna.com.br/2026/11/cv-nelore-mocho-completa-40-anos-com-genetica-disseminada-em-mais-de-10-milhoes-de-bovinos",
+          "fonte": "jornaltribuna.com.br",
+          "data": "2026-11-26"
         }
       ],
-      "primeiro_sinal": "2026-11-14",
-      "ultimo_sinal": "2026-11-14",
-      "id": "0284692ab73e"
+      "primeiro_sinal": "2026-11-26",
+      "ultimo_sinal": "2026-11-26",
+      "id": "e8263d637313"
     },
     {
-      "empresa": "Aracaju Parque Shopping",
-      "setor": "Varejo / Shopping Center",
-      "local": "Aracaju/SE",
+      "empresa": "Varixx",
+      "setor": "Engenharia e serviços industriais",
+      "local": "",
       "porte": "média",
-      "gatilho": "fusao",
-      "gatilho_nome": "Fusão ou aquisição",
-      "por_que_agora": "Leilão judicial e novos investimentos marcam uma virada na gestão; é o momento de definir claramente o posicionamento do shopping na região e junto aos novos parceiros.",
-      "decisor": "Gestor(a) / CEO do shopping",
+      "gatilho": "aniversario",
+      "gatilho_nome": "Aniversário de marca",
+      "por_que_agora": "50 anos é o momento clássico para provar que é tradicional sem parecer ultrapassada; a marca precisa renovar a percepção no mercado industrial.",
+      "decisor": "Fundador(a) / CEO / Diretor(a) Administrativo",
       "pessoa_citada": "",
-      "msg_linkedin": "Vi que o Aracaju Parque Shopping está em novo ciclo de crescimento. Fusões, leilões e novos investimentos pedem clareza de marca. Chama pra conversar sobre posicionamento?",
-      "email_assunto": "posicionamento estratégico para o novo ciclo do aracaju parque shopping",
-      "email_corpo": "Vimos a notícia sobre o leilão e os novos investimentos no Aracaju Parque Shopping. É um momento raro de recomeço. Quando duas ou mais forças se unem assim, a marca fica no meio do caminho se ninguém define quem vocês são agora. A gente trabalha exatamente isso: revelar a essência que já existe e transformar em posicionamento claro. Quer uma conversa curta (15 minutos) pra explorar?\n\nKelly Albert · KA | Inteligência para Marcas",
-      "encaixe": 6,
-      "score": 95,
+      "msg_linkedin": "Vi que a Varixx completa 50 anos. Marca com história é ouro puro — mas só se o mercado perceber que você evoluiu junto. Vale uma conversa sobre como posicionar esses 50 anos sem perder a força.",
+      "email_assunto": "50 anos da Varixx: renovar a percepção sem perder a história",
+      "email_corpo": "A notícia dos 50 anos da Varixx é excelente. Marca que completa meio século na engenharia industrial tem credibilidade de sobra — mas só a história não basta mais.\n\nO desafio é provar que você evoluiu junto com o mercado. Muitas vezes a percepção fica lá atrás, enquanto a empresa avança. Podemos conversar em 15 minutos sobre como sua essência (esses 50 anos) vira posicionamento que fala com as gerações de hoje.\n\nKelly Albert · KA | Inteligência para Marcas",
+      "encaixe": 7,
+      "score": 94,
       "confirmado": true,
       "sinais": [
         {
-          "gatilho": "fusao",
-          "titulo": "Aracaju Parque Shopping avança para novo ciclo de crescimento por meio de leilão judicial e atração de novos investimentos - Click Sergipe",
-          "link": "https://www.clicksergipe.com.br/pais/18/112073/aracaju-parque-shopping-avanca-para-novo-ciclo-de-crescimento-por-meio-de-leilao-judicial-e-atracao-de-novos-investimentos.html",
-          "fonte": "Click Sergipe",
-          "data": "2026-11-11"
+          "gatilho": "aniversario",
+          "titulo": "Varixx completa 50 anos de engenharia brasileira a serviço da indústria - 33 Giga",
+          "link": "https://33giga.com.br/varixx",
+          "fonte": "33 Giga",
+          "data": "2026-11-26"
         }
       ],
-      "primeiro_sinal": "2026-11-11",
-      "ultimo_sinal": "2026-11-11",
-      "id": "8d1f1619d30c"
+      "primeiro_sinal": "2026-11-26",
+      "ultimo_sinal": "2026-11-26",
+      "id": "d4204c0d9c77"
     },
     {
       "empresa": "Kappel Imóveis",
@@ -1403,33 +1403,62 @@
       "id": "586670760e37"
     },
     {
-      "empresa": "Fael",
-      "setor": "Moda / Confecção",
-      "local": "Mato Grosso do Sul/MS",
-      "porte": "média",
+      "empresa": "Schaf Bier",
+      "setor": "Bebidas / Cerveja Artesanal",
+      "local": "Francisco Beltrão/PR",
+      "porte": "pequena",
       "gatilho": "aniversario",
       "gatilho_nome": "Aniversário de marca",
-      "por_que_agora": "Marca que completa 40 anos precisa renovar sem perder as raízes; é o momento clássico de provar tradição sem parecer ultrapassada.",
+      "por_que_agora": "Marca que completa 15 anos tem a oportunidade perfeita de provar que é sólida sem parecer parada no tempo — e usar a data para se renovar e crescer além da região.",
       "decisor": "Fundador(a) / CEO",
       "pessoa_citada": "",
-      "msg_linkedin": "Vi que a Fael chega aos 40 anos! Data redonda é o pretexto perfeito pra deixar claro quem você é hoje — sem desconectar do que construiu lá trás. A gente ajuda nessa conversa.",
-      "email_assunto": "40 anos da Fael: hora de falar quem você é agora",
-      "email_corpo": "Parabéns pelos 40 anos! Marca que completa quatro décadas tem um privilégio: pode ser tradicional e contemporânea ao mesmo tempo. Mas isso só acontece se o posicionamento estiver afiado. A gente ajuda a revelar a essência que já existe na Fael e a transformar em clareza pra mercado. Quer uma conversa curta (15 minutos) pra explorar?",
+      "msg_linkedin": "Schaf Bier faz 15 anos. Parabéns! Momento clássico para revisar quem você é, clarear a mensagem e preparar a marca para crescer além de Francisco Beltrão. Posicionamento é o alicerce. Quer conversar?",
+      "email_assunto": "marca com 15 anos de história merece clareza",
+      "email_corpo": "Celebrar 15 anos é mais do que data redonda — é o momento de provar que você é sólido sem parecer ultrapassado. Vi que a Schaf Bier está fazendo festa. Legal. Agora, enquanto o mercado local te conhece, como você quer que quem está fora de Francisco Beltrão te veja? Posicionamento claro é o que faz a marca viajar. Quer 20 minutos pra conversar sobre isso?\n\nKelly Albert · KA | Inteligência para Marcas",
       "encaixe": 7,
       "score": 94,
       "confirmado": true,
       "sinais": [
         {
           "gatilho": "aniversario",
-          "titulo": "Chique no úrtimo? Sem perder as raízes, Fael faz aniversário de 40 anos e assopra velinhas em MS - Midiamax",
-          "link": "https://midiamax.com.br/midiamais/2026/chique-urtimo-sem-perder-raizes-fael-faz-aniversario-40-anos-assopra-velinhas-ms/",
-          "fonte": "Midiamax",
-          "data": "2026-11-23"
+          "titulo": "Schaf Bier celebra 15 anos com festa especial em Francisco Beltrão - Grupo RBJ de Comunicação",
+          "link": "https://rbj.com.br/schaf-bier-celebra-15-anos-com-festa-especial-em-francisco-beltrao/",
+          "fonte": "Grupo RBJ de Comunicação",
+          "data": "2026-11-14"
         }
       ],
-      "primeiro_sinal": "2026-11-23",
-      "ultimo_sinal": "2026-11-23",
-      "id": "f71e2fc9dfb0"
+      "primeiro_sinal": "2026-11-14",
+      "ultimo_sinal": "2026-11-14",
+      "id": "0284692ab73e"
+    },
+    {
+      "empresa": "Aracaju Parque Shopping",
+      "setor": "Varejo / Shopping Center",
+      "local": "Aracaju/SE",
+      "porte": "média",
+      "gatilho": "fusao",
+      "gatilho_nome": "Fusão ou aquisição",
+      "por_que_agora": "Leilão judicial e novos investimentos marcam uma virada na gestão; é o momento de definir claramente o posicionamento do shopping na região e junto aos novos parceiros.",
+      "decisor": "Gestor(a) / CEO do shopping",
+      "pessoa_citada": "",
+      "msg_linkedin": "Vi que o Aracaju Parque Shopping está em novo ciclo de crescimento. Fusões, leilões e novos investimentos pedem clareza de marca. Chama pra conversar sobre posicionamento?",
+      "email_assunto": "posicionamento estratégico para o novo ciclo do aracaju parque shopping",
+      "email_corpo": "Vimos a notícia sobre o leilão e os novos investimentos no Aracaju Parque Shopping. É um momento raro de recomeço. Quando duas ou mais forças se unem assim, a marca fica no meio do caminho se ninguém define quem vocês são agora. A gente trabalha exatamente isso: revelar a essência que já existe e transformar em posicionamento claro. Quer uma conversa curta (15 minutos) pra explorar?\n\nKelly Albert · KA | Inteligência para Marcas",
+      "encaixe": 6,
+      "score": 94,
+      "confirmado": true,
+      "sinais": [
+        {
+          "gatilho": "fusao",
+          "titulo": "Aracaju Parque Shopping avança para novo ciclo de crescimento por meio de leilão judicial e atração de novos investimentos - Click Sergipe",
+          "link": "https://www.clicksergipe.com.br/pais/18/112073/aracaju-parque-shopping-avanca-para-novo-ciclo-de-crescimento-por-meio-de-leilao-judicial-e-atracao-de-novos-investimentos.html",
+          "fonte": "Click Sergipe",
+          "data": "2026-11-11"
+        }
+      ],
+      "primeiro_sinal": "2026-11-11",
+      "ultimo_sinal": "2026-11-11",
+      "id": "8d1f1619d30c"
     },
     {
       "empresa": "GBarbosa",
@@ -1490,6 +1519,35 @@
       "id": "c05e0292ccf5"
     },
     {
+      "empresa": "Fael",
+      "setor": "Moda / Confecção",
+      "local": "Mato Grosso do Sul/MS",
+      "porte": "média",
+      "gatilho": "aniversario",
+      "gatilho_nome": "Aniversário de marca",
+      "por_que_agora": "Marca que completa 40 anos precisa renovar sem perder as raízes; é o momento clássico de provar tradição sem parecer ultrapassada.",
+      "decisor": "Fundador(a) / CEO",
+      "pessoa_citada": "",
+      "msg_linkedin": "Vi que a Fael chega aos 40 anos! Data redonda é o pretexto perfeito pra deixar claro quem você é hoje — sem desconectar do que construiu lá trás. A gente ajuda nessa conversa.",
+      "email_assunto": "40 anos da Fael: hora de falar quem você é agora",
+      "email_corpo": "Parabéns pelos 40 anos! Marca que completa quatro décadas tem um privilégio: pode ser tradicional e contemporânea ao mesmo tempo. Mas isso só acontece se o posicionamento estiver afiado. A gente ajuda a revelar a essência que já existe na Fael e a transformar em clareza pra mercado. Quer uma conversa curta (15 minutos) pra explorar?",
+      "encaixe": 7,
+      "score": 93,
+      "confirmado": true,
+      "sinais": [
+        {
+          "gatilho": "aniversario",
+          "titulo": "Chique no úrtimo? Sem perder as raízes, Fael faz aniversário de 40 anos e assopra velinhas em MS - Midiamax",
+          "link": "https://midiamax.com.br/midiamais/2026/chique-urtimo-sem-perder-raizes-fael-faz-aniversario-40-anos-assopra-velinhas-ms/",
+          "fonte": "Midiamax",
+          "data": "2026-11-23"
+        }
+      ],
+      "primeiro_sinal": "2026-11-23",
+      "ultimo_sinal": "2026-11-23",
+      "id": "f71e2fc9dfb0"
+    },
+    {
       "empresa": "Drogaria Santa Lúcia",
       "setor": "Varejo / Farmácia",
       "local": "Nova Venécia/ES",
@@ -1532,7 +1590,7 @@
       "email_assunto": "parangolé aos 30 anos: hora de renovar sem perder a essência",
       "email_corpo": "Vi que a Parangolé está curtindo o momentum dos 30 anos — e que adiantou a festa na Micareta. Momento perfeito. Marca com essa trajetória tem ouro na essência, mas precisa contar essa história de um jeito que atrai quem tá nascendo agora, não só quem cresceu com você. A gente conversa 15 minutos? Posso mostrar como a Parangolé está sendo percebida hoje.\n\nKelly Albert · KA | Inteligência para Marcas",
       "encaixe": 7,
-      "score": 93,
+      "score": 92,
       "confirmado": true,
       "sinais": [
         {
@@ -1546,35 +1604,6 @@
       "primeiro_sinal": "2026-11-20",
       "ultimo_sinal": "2026-11-20",
       "id": "796415f0344e"
-    },
-    {
-      "empresa": "Leonardo Corrêa",
-      "setor": "Criação e genética equina",
-      "local": "",
-      "porte": "pequena",
-      "gatilho": "sucessao",
-      "gatilho_nome": "Sucessão / nova liderança",
-      "por_que_agora": "Sucessão familiar em empresa com tradição pecuária precisa clarear a marca pessoal do fundador com a identidade do negócio antes de passar para a próxima geração.",
-      "decisor": "Fundador(a) / Herdeiros",
-      "pessoa_citada": "Leonardo Corrêa",
-      "msg_linkedin": "Vi que você está unindo tradição pecuária com sucessão familiar. Esse é exatamente o momento em que a marca precisa estar clara — para os herdeiros e para o mercado. Conversa rápida?",
-      "email_assunto": "marca clara na sucessão familiar",
-      "email_corpo": "Leonardo, parabéns por essa trajetória na criação equina. Sucessão familiar é o momento certo para deixar claro quem a empresa é — além do seu nome. Muitas famílias perdem força de marca justamente aí. A gente tem um método que revela a essência que já existe e transforma em posicionamento. Vale uma conversa de 15 minutos?\n\nKelly Albert · KA | Inteligência para Marcas",
-      "encaixe": 6,
-      "score": 93,
-      "confirmado": true,
-      "sinais": [
-        {
-          "gatilho": "sucessao",
-          "titulo": "Leonardo Corrêa une tradição pecuária, sucessão familiar e genética de excelência na criação de cavalos - Globo Rural",
-          "link": "https://globorural.globo.com/conteudo-de-marca/pulse-brand/noticia/2026/11/leonardo-correa-une-tradicao-pecuaria-sucessao-familiar-e-genetica-de-excelencia-na-criacao-de-cavalos-1.ghtml",
-          "fonte": "Globo Rural",
-          "data": "2026-11-17"
-        }
-      ],
-      "primeiro_sinal": "2026-11-17",
-      "ultimo_sinal": "2026-11-17",
-      "id": "ad242a4c4a28"
     },
     {
       "empresa": "Mercatto CP",
@@ -1633,6 +1662,35 @@
       "primeiro_sinal": "2026-11-18",
       "ultimo_sinal": "2026-11-18",
       "id": "ae1bcf9778f5"
+    },
+    {
+      "empresa": "Leonardo Corrêa",
+      "setor": "Criação e genética equina",
+      "local": "",
+      "porte": "pequena",
+      "gatilho": "sucessao",
+      "gatilho_nome": "Sucessão / nova liderança",
+      "por_que_agora": "Sucessão familiar em empresa com tradição pecuária precisa clarear a marca pessoal do fundador com a identidade do negócio antes de passar para a próxima geração.",
+      "decisor": "Fundador(a) / Herdeiros",
+      "pessoa_citada": "Leonardo Corrêa",
+      "msg_linkedin": "Vi que você está unindo tradição pecuária com sucessão familiar. Esse é exatamente o momento em que a marca precisa estar clara — para os herdeiros e para o mercado. Conversa rápida?",
+      "email_assunto": "marca clara na sucessão familiar",
+      "email_corpo": "Leonardo, parabéns por essa trajetória na criação equina. Sucessão familiar é o momento certo para deixar claro quem a empresa é — além do seu nome. Muitas famílias perdem força de marca justamente aí. A gente tem um método que revela a essência que já existe e transforma em posicionamento. Vale uma conversa de 15 minutos?\n\nKelly Albert · KA | Inteligência para Marcas",
+      "encaixe": 6,
+      "score": 92,
+      "confirmado": true,
+      "sinais": [
+        {
+          "gatilho": "sucessao",
+          "titulo": "Leonardo Corrêa une tradição pecuária, sucessão familiar e genética de excelência na criação de cavalos - Globo Rural",
+          "link": "https://globorural.globo.com/conteudo-de-marca/pulse-brand/noticia/2026/11/leonardo-correa-une-tradicao-pecuaria-sucessao-familiar-e-genetica-de-excelencia-na-criacao-de-cavalos-1.ghtml",
+          "fonte": "Globo Rural",
+          "data": "2026-11-17"
+        }
+      ],
+      "primeiro_sinal": "2026-11-17",
+      "ultimo_sinal": "2026-11-17",
+      "id": "ad242a4c4a28"
     },
     {
       "empresa": "Racco",
@@ -1780,42 +1838,6 @@
       "id": "abdc25915fd8"
     },
     {
-      "empresa": "Grupo Mirassol",
-      "setor": "Portuária / Logística",
-      "local": "",
-      "porte": "?",
-      "gatilho": "sucessao",
-      "gatilho_nome": "Sucessão / nova liderança",
-      "por_que_agora": "Nova liderança com Douglas Tacla como CEO é o momento certo para a marca estar alinhada com a nova visão e direção estratégica.",
-      "decisor": "CEO / Conselho",
-      "pessoa_citada": "Douglas Tacla, CEO",
-      "msg_linkedin": "Vi que o Grupo Mirassol tem novo CEO. Nesse tipo de transição, clareza de posicionamento evita que cada área comunique de um jeito. Vale uma conversa? 15 minutos.",
-      "email_assunto": "nova liderança no grupo mirassol: o momento de clareza de marca",
-      "email_corpo": "Douglas, bem-vindo como CEO do Grupo Mirassol. Transição de liderança é sempre o ponto de virada perfeito para a marca estar clara e alinhada com sua visão. Muitas vezes, o mercado ainda tem a percepção da gestão anterior. A gente pode fazer uma leitura rápida de como o Mirassol está sendo visto agora e onde a marca pode ganhar força com você no comando. Leva 15 minutos e é gratuito.\n\nKelly Albert · KA | Inteligência para Marcas",
-      "encaixe": 3,
-      "score": 90,
-      "confirmado": true,
-      "sinais": [
-        {
-          "gatilho": "sucessao",
-          "titulo": "Grupo Mirassol nomeia Douglas Tacla como novo CEO da companhia - Data Portuaria",
-          "link": "https://dataportuaria.com/pt/destacadas/grupo-mirassol-nomeia-douglas-tacla-como-novo-ceo-da-companhia-a8e192",
-          "fonte": "Data Portuaria",
-          "data": "2026-11-26"
-        },
-        {
-          "gatilho": "sucessao",
-          "titulo": "Grupo Mirassol nomeia Douglas Tacla como CEO e projeta crescimento de 20% em 2027 - Tecnologística",
-          "link": "https://www.tecnologistica.com.br/noticias/cross-docking/22157/grupo-mirassol-nomeia-douglas-tacla-como-ceo-e-projeta-crescimento-de-20-em-2027/",
-          "fonte": "Tecnologística",
-          "data": "2026-11-26"
-        }
-      ],
-      "primeiro_sinal": "2026-11-26",
-      "ultimo_sinal": "2026-11-26",
-      "id": "983626f5239c"
-    },
-    {
       "empresa": "Confraria Mineira do Queijo Artesanal",
       "setor": "Alimentos / Queijo artesanal",
       "local": "Minas Gerais/MG",
@@ -1843,6 +1865,42 @@
       "primeiro_sinal": "2026-11-09",
       "ultimo_sinal": "2026-11-09",
       "id": "fc7daa5e2ebc"
+    },
+    {
+      "empresa": "Grupo Mirassol",
+      "setor": "Portuária / Logística",
+      "local": "",
+      "porte": "?",
+      "gatilho": "sucessao",
+      "gatilho_nome": "Sucessão / nova liderança",
+      "por_que_agora": "Nova liderança com Douglas Tacla como CEO é o momento certo para a marca estar alinhada com a nova visão e direção estratégica.",
+      "decisor": "CEO / Conselho",
+      "pessoa_citada": "Douglas Tacla, CEO",
+      "msg_linkedin": "Vi que o Grupo Mirassol tem novo CEO. Nesse tipo de transição, clareza de posicionamento evita que cada área comunique de um jeito. Vale uma conversa? 15 minutos.",
+      "email_assunto": "nova liderança no grupo mirassol: o momento de clareza de marca",
+      "email_corpo": "Douglas, bem-vindo como CEO do Grupo Mirassol. Transição de liderança é sempre o ponto de virada perfeito para a marca estar clara e alinhada com sua visão. Muitas vezes, o mercado ainda tem a percepção da gestão anterior. A gente pode fazer uma leitura rápida de como o Mirassol está sendo visto agora e onde a marca pode ganhar força com você no comando. Leva 15 minutos e é gratuito.\n\nKelly Albert · KA | Inteligência para Marcas",
+      "encaixe": 3,
+      "score": 89,
+      "confirmado": true,
+      "sinais": [
+        {
+          "gatilho": "sucessao",
+          "titulo": "Grupo Mirassol nomeia Douglas Tacla como novo CEO da companhia - Data Portuaria",
+          "link": "https://dataportuaria.com/pt/destacadas/grupo-mirassol-nomeia-douglas-tacla-como-novo-ceo-da-companhia-a8e192",
+          "fonte": "Data Portuaria",
+          "data": "2026-11-26"
+        },
+        {
+          "gatilho": "sucessao",
+          "titulo": "Grupo Mirassol nomeia Douglas Tacla como CEO e projeta crescimento de 20% em 2027 - Tecnologística",
+          "link": "https://www.tecnologistica.com.br/noticias/cross-docking/22157/grupo-mirassol-nomeia-douglas-tacla-como-ceo-e-projeta-crescimento-de-20-em-2027/",
+          "fonte": "Tecnologística",
+          "data": "2026-11-26"
+        }
+      ],
+      "primeiro_sinal": "2026-11-26",
+      "ultimo_sinal": "2026-11-26",
+      "id": "983626f5239c"
     },
     {
       "empresa": "it.kitchen",
@@ -1961,35 +2019,6 @@
       "id": "fc23a7f66793"
     },
     {
-      "empresa": "Biosul",
-      "setor": "Agronegócio / cooperativa",
-      "local": "Rio Grande do Sul",
-      "porte": "média",
-      "gatilho": "sucessao",
-      "gatilho_nome": "Sucessão / nova liderança",
-      "por_que_agora": "Novo presidente-executivo assume e pode querer deixar sua marca, mas Biosul é cooperativa sem fins lucrativos, fora do escopo ideal de cliente.",
-      "decisor": "Presidente-executivo / Conselho de Administração",
-      "pessoa_citada": "Régis Borges, presidente-executivo",
-      "msg_linkedin": "",
-      "email_assunto": "",
-      "email_corpo": "",
-      "encaixe": 2,
-      "score": 86,
-      "confirmado": true,
-      "sinais": [
-        {
-          "gatilho": "sucessao",
-          "titulo": "Régis Borges é o novo presidente-executivo da Biosul - diariodigital.com.br",
-          "link": "https://www.diariodigital.com.br/geral/regis-borges-e-o-novo-presidente-executivo-da-biosul",
-          "fonte": "diariodigital.com.br",
-          "data": "2026-11-20"
-        }
-      ],
-      "primeiro_sinal": "2026-11-20",
-      "ultimo_sinal": "2026-11-20",
-      "id": "f4778c8272f3"
-    },
-    {
       "empresa": "Farmácia de Santa Catarina",
       "setor": "Farmácia / Varejo",
       "local": "Santa Catarina/SC",
@@ -2048,33 +2077,33 @@
       "id": "4f91044d63b5"
     },
     {
-      "empresa": "Mig-Plus",
-      "setor": "Nutrição Animal / Agronegócio",
-      "local": "",
-      "porte": "?",
-      "gatilho": "fusao",
-      "gatilho_nome": "Fusão ou aquisição",
-      "por_que_agora": "Empresa destaque em nutrição animal pode estar em momento de expansão ou consolidação de marca no setor.",
-      "decisor": "Fundador(a) / CEO",
-      "pessoa_citada": "",
-      "msg_linkedin": "Vi a Mig-Plus reconhecida como referência em nutrição animal. Muitas vezes crescimento rápido deixa a marca atrás do negócio. Vale uma conversa sobre posicionamento?",
-      "email_assunto": "marca mig-plus: crescimento que merece clareza",
-      "email_corpo": "Oi! Vi a Mig-Plus reconhecida como destaque em nutrição animal. Empresas que crescem forte costumam ter a marca do tamanho que tinham lá atrás — o negócio sobe de patamar, mas a percepção fica para trás. Uma conversa curta pode revelar se a marca está pronta para o próximo passo. Bora trocar uma ideia? Kelly Albert · KA | Inteligência para Marcas",
-      "encaixe": 5,
+      "empresa": "Biosul",
+      "setor": "Agronegócio / cooperativa",
+      "local": "Rio Grande do Sul",
+      "porte": "média",
+      "gatilho": "sucessao",
+      "gatilho_nome": "Sucessão / nova liderança",
+      "por_que_agora": "Novo presidente-executivo assume e pode querer deixar sua marca, mas Biosul é cooperativa sem fins lucrativos, fora do escopo ideal de cliente.",
+      "decisor": "Presidente-executivo / Conselho de Administração",
+      "pessoa_citada": "Régis Borges, presidente-executivo",
+      "msg_linkedin": "",
+      "email_assunto": "",
+      "email_corpo": "",
+      "encaixe": 2,
       "score": 85,
       "confirmado": true,
       "sinais": [
         {
-          "gatilho": "fusao",
-          "titulo": "A melhor do agronegócio em Nutrição Animal: Mig-Plus - Globo Rural",
-          "link": "https://globorural.globo.com/google/amp/especiais/melhores-do-agronegocio/noticia/2026/11/a-melhor-do-agronegocio-em-nutricao-animal-mig-plus.ghtml",
-          "fonte": "Globo Rural",
-          "data": "2026-11-26"
+          "gatilho": "sucessao",
+          "titulo": "Régis Borges é o novo presidente-executivo da Biosul - diariodigital.com.br",
+          "link": "https://www.diariodigital.com.br/geral/regis-borges-e-o-novo-presidente-executivo-da-biosul",
+          "fonte": "diariodigital.com.br",
+          "data": "2026-11-20"
         }
       ],
-      "primeiro_sinal": "2026-11-26",
-      "ultimo_sinal": "2026-11-26",
-      "id": "97eb7c9670d8"
+      "primeiro_sinal": "2026-11-20",
+      "ultimo_sinal": "2026-11-20",
+      "id": "f4778c8272f3"
     },
     {
       "empresa": "Alpestre",
@@ -2104,6 +2133,35 @@
       "primeiro_sinal": "2026-11-13",
       "ultimo_sinal": "2026-11-13",
       "id": "a1cc8e2303b9"
+    },
+    {
+      "empresa": "Mig-Plus",
+      "setor": "Nutrição Animal / Agronegócio",
+      "local": "",
+      "porte": "?",
+      "gatilho": "fusao",
+      "gatilho_nome": "Fusão ou aquisição",
+      "por_que_agora": "Empresa destaque em nutrição animal pode estar em momento de expansão ou consolidação de marca no setor.",
+      "decisor": "Fundador(a) / CEO",
+      "pessoa_citada": "",
+      "msg_linkedin": "Vi a Mig-Plus reconhecida como referência em nutrição animal. Muitas vezes crescimento rápido deixa a marca atrás do negócio. Vale uma conversa sobre posicionamento?",
+      "email_assunto": "marca mig-plus: crescimento que merece clareza",
+      "email_corpo": "Oi! Vi a Mig-Plus reconhecida como destaque em nutrição animal. Empresas que crescem forte costumam ter a marca do tamanho que tinham lá atrás — o negócio sobe de patamar, mas a percepção fica para trás. Uma conversa curta pode revelar se a marca está pronta para o próximo passo. Bora trocar uma ideia? Kelly Albert · KA | Inteligência para Marcas",
+      "encaixe": 5,
+      "score": 84,
+      "confirmado": true,
+      "sinais": [
+        {
+          "gatilho": "fusao",
+          "titulo": "A melhor do agronegócio em Nutrição Animal: Mig-Plus - Globo Rural",
+          "link": "https://globorural.globo.com/google/amp/especiais/melhores-do-agronegocio/noticia/2026/11/a-melhor-do-agronegocio-em-nutricao-animal-mig-plus.ghtml",
+          "fonte": "Globo Rural",
+          "data": "2026-11-26"
+        }
+      ],
+      "primeiro_sinal": "2026-11-26",
+      "ultimo_sinal": "2026-11-26",
+      "id": "97eb7c9670d8"
     },
     {
       "empresa": "JBDI Holdings",
@@ -2264,7 +2322,7 @@
       "email_assunto": "marca em movimento: posicionamento claro antes de crescer",
       "email_corpo": "Vi a minissérie dos Chás Real bombar. Criatividade é ótima, mas quando há mudança de liderança, o posicionamento (quem vocês são para o mercado) costuma ficar no improviso. Se há transição em curso, a gente pode fazer uma leitura rápida de como a marca está sendo percebida agora. Interessa conversar?",
       "encaixe": 5,
-      "score": 83,
+      "score": 82,
       "confirmado": true,
       "sinais": [
         {
@@ -2336,93 +2394,6 @@
       "primeiro_sinal": "2026-11-19",
       "ultimo_sinal": "2026-11-19",
       "id": "1f27c53d4757"
-    },
-    {
-      "empresa": "Grupo Integrado",
-      "setor": "Educação",
-      "local": "Curitiba/PR",
-      "porte": "média",
-      "gatilho": "aniversario",
-      "gatilho_nome": "Aniversário de marca",
-      "por_que_agora": "Aniversário de 40 anos + expansão em nova categoria (faculdade de tecnologia em São Paulo) é o gatilho para revisar se a marca única consegue falar clara para públicos distintos ou se precisa de submarca.",
-      "decisor": "CEO / Fundador(a)",
-      "pessoa_citada": "",
-      "msg_linkedin": "40 anos do Grupo Integrado é data forte. Aniversário + expansão em categoria nova é o momento exato para revisar se a marca fala igual para educação tradicional e tecnologia. Vamos conversar?",
-      "email_assunto": "40 anos do Grupo Integrado: marca pronta para o próximo capítulo?",
-      "email_corpo": "Oi! Vi que o Grupo Integrado completa 40 anos e abre faculdade de tecnologia em São Paulo. Momento importante. Quando a empresa entra em categoria nova, a marca antiga pode não caber mais — ou precisa se reinventar mantendo o que já é forte. A gente ajuda a clarear essa decisão. Quer conversar por 15 minutos sobre como sua marca está sendo percebida nessa expansão?\n\nKelly Albert · KA | Inteligência para Marcas",
-      "encaixe": 5,
-      "score": 82,
-      "confirmado": true,
-      "sinais": [
-        {
-          "gatilho": "aniversario",
-          "titulo": "Grupo Integrado completa 40 anos e anuncia expansão com nova faculdade de tecnologia em São Paulo - Tásabendo",
-          "link": "https://tasabendo.com.br/educacao/integrado/grupo-integrado-completa-40-anos-e-anuncia-expansao-com-nova-faculdade-de-tecnologia-em-sao-paulo/",
-          "fonte": "Tásabendo",
-          "data": "2026-11-17"
-        }
-      ],
-      "primeiro_sinal": "2026-11-17",
-      "ultimo_sinal": "2026-11-17",
-      "id": "f814e318cc06"
-    },
-    {
-      "empresa": "Thalita Salles",
-      "setor": "",
-      "local": "",
-      "porte": "?",
-      "gatilho": "sucessao",
-      "gatilho_nome": "Sucessão / nova liderança",
-      "por_que_agora": "A nova geração assume e quer deixar a sua marca, sem perder o que o fundador construiu. É o momento clássico de reposicionamento.",
-      "decisor": "Fundador(a) / CEO",
-      "pessoa_citada": "",
-      "msg_linkedin": "Oi! Vi a notícia sobre Thalita Salles (sucessão / nova liderança). Parabéns! Eu trabalho com posicionamento de marca e adoraria trocar uma ideia com você sobre esse momento da empresa.",
-      "email_assunto": "Thalita Salles: o momento novo e a marca",
-      "email_corpo": "Olá! Vi a notícia \"Thalita Salles é eleita a primeira mulher presidente da Liga de Desportos de Lafaiete - Fato Real\". Parabéns pelo momento.\n\nA nova geração assume e quer deixar a sua marca, sem perder o que o fundador construiu. É o momento clássico de reposicionamento.\n\nEu sou a Kelly Albert, estrategista de posicionamento de marca. Topa uma conversa de 20 minutos? Eu te mostro, sem compromisso, como a marca está sendo percebida hoje.\n\nKelly Albert · KA | Inteligência para Marcas",
-      "encaixe": 5,
-      "score": 82,
-      "confirmado": true,
-      "sinais": [
-        {
-          "gatilho": "sucessao",
-          "titulo": "Thalita Salles é eleita a primeira mulher presidente da Liga de Desportos de Lafaiete - Fato Real",
-          "link": "https://fatoreal.com.br/2026/11/17/thalita-salles-e-eleita-a-primeira-mulher-presidente-da-liga-de-desportos-de-lafaiete/",
-          "fonte": "Fato Real",
-          "data": "2026-11-17"
-        }
-      ],
-      "primeiro_sinal": "2026-11-17",
-      "ultimo_sinal": "2026-11-17",
-      "id": "cab033d8e437"
-    },
-    {
-      "empresa": "Danone Brasil",
-      "setor": "",
-      "local": "",
-      "porte": "?",
-      "gatilho": "sucessao",
-      "gatilho_nome": "Sucessão / nova liderança",
-      "por_que_agora": "A nova geração assume e quer deixar a sua marca, sem perder o que o fundador construiu. É o momento clássico de reposicionamento.",
-      "decisor": "Fundador(a) / CEO",
-      "pessoa_citada": "",
-      "msg_linkedin": "Oi! Vi a notícia sobre Danone Brasil (sucessão / nova liderança). Parabéns! Eu trabalho com posicionamento de marca e adoraria trocar uma ideia com você sobre esse momento da empresa.",
-      "email_assunto": "Danone Brasil: o momento novo e a marca",
-      "email_corpo": "Olá! Vi a notícia \"Danone Brasil anuncia Marco Brazzoduro como novo VP de Marketing - SuperVarejo\". Parabéns pelo momento.\n\nA nova geração assume e quer deixar a sua marca, sem perder o que o fundador construiu. É o momento clássico de reposicionamento.\n\nEu sou a Kelly Albert, estrategista de posicionamento de marca. Topa uma conversa de 20 minutos? Eu te mostro, sem compromisso, como a marca está sendo percebida hoje.\n\nKelly Albert · KA | Inteligência para Marcas",
-      "encaixe": 5,
-      "score": 82,
-      "confirmado": true,
-      "sinais": [
-        {
-          "gatilho": "sucessao",
-          "titulo": "Danone Brasil anuncia Marco Brazzoduro como novo VP de Marketing - SuperVarejo",
-          "link": "https://www.supervarejo.com.br/gestao/danone-brasil-anuncia-marco-brazzoduro-como-novo-vp-de-marketing",
-          "fonte": "SuperVarejo",
-          "data": "2026-11-17"
-        }
-      ],
-      "primeiro_sinal": "2026-11-17",
-      "ultimo_sinal": "2026-11-17",
-      "id": "97682cdc3901"
     },
     {
       "empresa": "XCEARÁ",
@@ -2541,6 +2512,93 @@
       "id": "099de6f690d9"
     },
     {
+      "empresa": "Grupo Integrado",
+      "setor": "Educação",
+      "local": "Curitiba/PR",
+      "porte": "média",
+      "gatilho": "aniversario",
+      "gatilho_nome": "Aniversário de marca",
+      "por_que_agora": "Aniversário de 40 anos + expansão em nova categoria (faculdade de tecnologia em São Paulo) é o gatilho para revisar se a marca única consegue falar clara para públicos distintos ou se precisa de submarca.",
+      "decisor": "CEO / Fundador(a)",
+      "pessoa_citada": "",
+      "msg_linkedin": "40 anos do Grupo Integrado é data forte. Aniversário + expansão em categoria nova é o momento exato para revisar se a marca fala igual para educação tradicional e tecnologia. Vamos conversar?",
+      "email_assunto": "40 anos do Grupo Integrado: marca pronta para o próximo capítulo?",
+      "email_corpo": "Oi! Vi que o Grupo Integrado completa 40 anos e abre faculdade de tecnologia em São Paulo. Momento importante. Quando a empresa entra em categoria nova, a marca antiga pode não caber mais — ou precisa se reinventar mantendo o que já é forte. A gente ajuda a clarear essa decisão. Quer conversar por 15 minutos sobre como sua marca está sendo percebida nessa expansão?\n\nKelly Albert · KA | Inteligência para Marcas",
+      "encaixe": 5,
+      "score": 81,
+      "confirmado": true,
+      "sinais": [
+        {
+          "gatilho": "aniversario",
+          "titulo": "Grupo Integrado completa 40 anos e anuncia expansão com nova faculdade de tecnologia em São Paulo - Tásabendo",
+          "link": "https://tasabendo.com.br/educacao/integrado/grupo-integrado-completa-40-anos-e-anuncia-expansao-com-nova-faculdade-de-tecnologia-em-sao-paulo/",
+          "fonte": "Tásabendo",
+          "data": "2026-11-17"
+        }
+      ],
+      "primeiro_sinal": "2026-11-17",
+      "ultimo_sinal": "2026-11-17",
+      "id": "f814e318cc06"
+    },
+    {
+      "empresa": "Thalita Salles",
+      "setor": "",
+      "local": "",
+      "porte": "?",
+      "gatilho": "sucessao",
+      "gatilho_nome": "Sucessão / nova liderança",
+      "por_que_agora": "A nova geração assume e quer deixar a sua marca, sem perder o que o fundador construiu. É o momento clássico de reposicionamento.",
+      "decisor": "Fundador(a) / CEO",
+      "pessoa_citada": "",
+      "msg_linkedin": "Oi! Vi a notícia sobre Thalita Salles (sucessão / nova liderança). Parabéns! Eu trabalho com posicionamento de marca e adoraria trocar uma ideia com você sobre esse momento da empresa.",
+      "email_assunto": "Thalita Salles: o momento novo e a marca",
+      "email_corpo": "Olá! Vi a notícia \"Thalita Salles é eleita a primeira mulher presidente da Liga de Desportos de Lafaiete - Fato Real\". Parabéns pelo momento.\n\nA nova geração assume e quer deixar a sua marca, sem perder o que o fundador construiu. É o momento clássico de reposicionamento.\n\nEu sou a Kelly Albert, estrategista de posicionamento de marca. Topa uma conversa de 20 minutos? Eu te mostro, sem compromisso, como a marca está sendo percebida hoje.\n\nKelly Albert · KA | Inteligência para Marcas",
+      "encaixe": 5,
+      "score": 81,
+      "confirmado": true,
+      "sinais": [
+        {
+          "gatilho": "sucessao",
+          "titulo": "Thalita Salles é eleita a primeira mulher presidente da Liga de Desportos de Lafaiete - Fato Real",
+          "link": "https://fatoreal.com.br/2026/11/17/thalita-salles-e-eleita-a-primeira-mulher-presidente-da-liga-de-desportos-de-lafaiete/",
+          "fonte": "Fato Real",
+          "data": "2026-11-17"
+        }
+      ],
+      "primeiro_sinal": "2026-11-17",
+      "ultimo_sinal": "2026-11-17",
+      "id": "cab033d8e437"
+    },
+    {
+      "empresa": "Danone Brasil",
+      "setor": "",
+      "local": "",
+      "porte": "?",
+      "gatilho": "sucessao",
+      "gatilho_nome": "Sucessão / nova liderança",
+      "por_que_agora": "A nova geração assume e quer deixar a sua marca, sem perder o que o fundador construiu. É o momento clássico de reposicionamento.",
+      "decisor": "Fundador(a) / CEO",
+      "pessoa_citada": "",
+      "msg_linkedin": "Oi! Vi a notícia sobre Danone Brasil (sucessão / nova liderança). Parabéns! Eu trabalho com posicionamento de marca e adoraria trocar uma ideia com você sobre esse momento da empresa.",
+      "email_assunto": "Danone Brasil: o momento novo e a marca",
+      "email_corpo": "Olá! Vi a notícia \"Danone Brasil anuncia Marco Brazzoduro como novo VP de Marketing - SuperVarejo\". Parabéns pelo momento.\n\nA nova geração assume e quer deixar a sua marca, sem perder o que o fundador construiu. É o momento clássico de reposicionamento.\n\nEu sou a Kelly Albert, estrategista de posicionamento de marca. Topa uma conversa de 20 minutos? Eu te mostro, sem compromisso, como a marca está sendo percebida hoje.\n\nKelly Albert · KA | Inteligência para Marcas",
+      "encaixe": 5,
+      "score": 81,
+      "confirmado": true,
+      "sinais": [
+        {
+          "gatilho": "sucessao",
+          "titulo": "Danone Brasil anuncia Marco Brazzoduro como novo VP de Marketing - SuperVarejo",
+          "link": "https://www.supervarejo.com.br/gestao/danone-brasil-anuncia-marco-brazzoduro-como-novo-vp-de-marketing",
+          "fonte": "SuperVarejo",
+          "data": "2026-11-17"
+        }
+      ],
+      "primeiro_sinal": "2026-11-17",
+      "ultimo_sinal": "2026-11-17",
+      "id": "97682cdc3901"
+    },
+    {
       "empresa": "Kraft Heinz",
       "setor": "",
       "local": "",
@@ -2583,7 +2641,7 @@
       "email_assunto": "reposicionar iskinão nos próximos 32 anos",
       "email_corpo": "Vi que a Iskinão celebrou 32 anos — tradição, três lojas, e comunidade fiel. Data redonda assim é a chance perfeita para renovar sem perder raiz. Muitas vezes a marca que cresce nesses anos acaba maior que a percepção dela lá fora. Vale a gente conversar 15 minutos? Posso ler como sua marca está sendo vista hoje. Kelly Albert · KA | Inteligência para Marcas",
       "encaixe": 5,
-      "score": 80,
+      "score": 79,
       "confirmado": true,
       "sinais": [
         {
@@ -2612,7 +2670,7 @@
       "email_assunto": "Clube de Engenharia, Arquitetura: o momento novo e a marca",
       "email_corpo": "Olá! Vi a notícia \"Clube de Engenharia, Arquitetura e Agronomia de Brusque (CEAB) elege nova diretoria - Noticenter\". Parabéns pelo momento.\n\nA nova geração assume e quer deixar a sua marca, sem perder o que o fundador construiu. É o momento clássico de reposicionamento.\n\nEu sou a Kelly Albert, estrategista de posicionamento de marca. Topa uma conversa de 20 minutos? Eu te mostro, sem compromisso, como a marca está sendo percebida hoje.\n\nKelly Albert · KA | Inteligência para Marcas",
       "encaixe": 5,
-      "score": 80,
+      "score": 79,
       "confirmado": true,
       "sinais": [
         {
@@ -2641,7 +2699,7 @@
       "email_assunto": "Erica Migales: o momento novo e a marca",
       "email_corpo": "Olá! Vi a notícia \"Erica Migales é a nova diretora de marketing de Amstel - Meio e Mensagem\". Parabéns pelo momento.\n\nA nova geração assume e quer deixar a sua marca, sem perder o que o fundador construiu. É o momento clássico de reposicionamento.\n\nEu sou a Kelly Albert, estrategista de posicionamento de marca. Topa uma conversa de 20 minutos? Eu te mostro, sem compromisso, como a marca está sendo percebida hoje.\n\nKelly Albert · KA | Inteligência para Marcas",
       "encaixe": 5,
-      "score": 80,
+      "score": 79,
       "confirmado": true,
       "sinais": [
         {
@@ -2699,7 +2757,7 @@
       "email_assunto": "marca que virou referência merece pensar no amanhã",
       "email_corpo": "Vi que o Parque do Pedroso está celebrando 50 anos. Marca que dura cinco décadas tem algo especial — mas muitas vezes não consegue comunicar o que realmente é, além de \"aquele lugar antigo\". É exatamente nesse momento que um posicionamento claro ajuda a renovar a percepção sem apagar a história. A gente faz isso. Se quiser conversar 15 minutos, topo.\n\nKelly Albert · KA | Inteligência para Marcas",
       "encaixe": 5,
-      "score": 79,
+      "score": 78,
       "confirmado": true,
       "sinais": [
         {
@@ -2728,7 +2786,7 @@
       "email_assunto": "",
       "email_corpo": "",
       "encaixe": 2,
-      "score": 78,
+      "score": 77,
       "confirmado": true,
       "sinais": [
         {
@@ -2807,64 +2865,6 @@
       "primeiro_sinal": "2026-11-27",
       "ultimo_sinal": "2026-11-27",
       "id": "5dbdd6c20d98"
-    },
-    {
-      "empresa": "G4",
-      "setor": "Grupo empresarial (diverso)",
-      "local": "",
-      "porte": "?",
-      "gatilho": "sucessao",
-      "gatilho_nome": "Sucessão / nova liderança",
-      "por_que_agora": "Daniella Marques entra como sócia; mudança de composição societária pode exigir reposicionamento, mas faltam dados sobre porte e setor específico.",
-      "decisor": "Fundador(a) / Sócio(a)",
-      "pessoa_citada": "Daniella Marques (sócia); Tallis Gomes (líder anterior)",
-      "msg_linkedin": "Vi que você integrou o G4 como sócia — parabéns pelo momento! Quando chega gente nova no comando, a marca pode precisar respirar diferente. Podemos conversar sobre isso?",
-      "email_assunto": "nova sócia, nova marca?",
-      "email_corpo": "Oi Daniella,\n\nVi que você passou a fazer parte do G4 como sócia. Mudanças na liderança são o momento clássico para a marca se reinventar — sem perder o que já funciona.\n\nA gente trabalha com empresas médias nesse tipo de virada. Se a marca do G4 está pronta para evoluir junto com você, podemos conversar em 15 minutos.\n\nTe manda um tempo?\n\nKelly Albert · KA | Inteligência para Marcas",
-      "encaixe": 3,
-      "score": 75,
-      "confirmado": true,
-      "sinais": [
-        {
-          "gatilho": "sucessao",
-          "titulo": "Daniella Marques vira sócia do G4, grupo empresarial de Tallis Gomes - Notícias ao Minuto Brasil",
-          "link": "https://www.noticiasaominuto.com.br/economia/2432111/daniella-marques-vira-socia-do-g4-grupo-empresarial-de-tallis-gomes",
-          "fonte": "Notícias ao Minuto Brasil",
-          "data": "2026-11-26"
-        }
-      ],
-      "primeiro_sinal": "2026-11-26",
-      "ultimo_sinal": "2026-11-26",
-      "id": "9865e9d9fefa"
-    },
-    {
-      "empresa": "Kappel",
-      "setor": "Não identificado",
-      "local": "",
-      "porte": "?",
-      "gatilho": "aniversario",
-      "gatilho_nome": "Aniversário de marca",
-      "por_que_agora": "Aniversário (aproximadamente 50 anos) é o momento clássico para renovar posicionamento; a empresa fala em 'projetar próximos 50 anos', sinalizando reflexão estratégica.",
-      "decisor": "Fundador(a) / CEO",
-      "pessoa_citada": "",
-      "msg_linkedin": "Kappel pensando nos próximos 50 anos — boa hora para revisar o posicionamento. Marca com história precisa provar que evolui sem perder a essência. Conversa rápida sobre isso?",
-      "email_assunto": "Kappel: renovar o posicionamento para os próximos 50 anos",
-      "email_corpo": "Vi que a Kappel reforça relacionamento para projetar os próximos 50 anos. É exatamente o momento que faz diferença.\n\nMarca tradicional tem credibilidade — mas só a história não garante o futuro. Precisamos conectar o que você é de verdade (essência dos fundadores) com o que o mercado precisa ouvir agora. Toparia uma conversa de 15 minutos para explorar isso?\n\nKelly Albert · KA | Inteligência para Marcas",
-      "encaixe": 5,
-      "score": 75,
-      "confirmado": true,
-      "sinais": [
-        {
-          "gatilho": "aniversario",
-          "titulo": "Kappel fortalece relacionamento para projetar próximos 50 anos - Grupo A Hora",
-          "link": "https://grupoahora.net.br/conteudos/2026/11/26/kappel-aposta-em-consultoria-e-relacionamento-para-projetar-proximos-50-anos/",
-          "fonte": "Grupo A Hora",
-          "data": "2026-11-26"
-        }
-      ],
-      "primeiro_sinal": "2026-11-26",
-      "ultimo_sinal": "2026-11-26",
-      "id": "f989d48f1aac"
     },
     {
       "empresa": "VIP Cosméticos",
@@ -2990,6 +2990,64 @@
       "id": "a4c0e9634aa1"
     },
     {
+      "empresa": "G4",
+      "setor": "Grupo empresarial (diverso)",
+      "local": "",
+      "porte": "?",
+      "gatilho": "sucessao",
+      "gatilho_nome": "Sucessão / nova liderança",
+      "por_que_agora": "Daniella Marques entra como sócia; mudança de composição societária pode exigir reposicionamento, mas faltam dados sobre porte e setor específico.",
+      "decisor": "Fundador(a) / Sócio(a)",
+      "pessoa_citada": "Daniella Marques (sócia); Tallis Gomes (líder anterior)",
+      "msg_linkedin": "Vi que você integrou o G4 como sócia — parabéns pelo momento! Quando chega gente nova no comando, a marca pode precisar respirar diferente. Podemos conversar sobre isso?",
+      "email_assunto": "nova sócia, nova marca?",
+      "email_corpo": "Oi Daniella,\n\nVi que você passou a fazer parte do G4 como sócia. Mudanças na liderança são o momento clássico para a marca se reinventar — sem perder o que já funciona.\n\nA gente trabalha com empresas médias nesse tipo de virada. Se a marca do G4 está pronta para evoluir junto com você, podemos conversar em 15 minutos.\n\nTe manda um tempo?\n\nKelly Albert · KA | Inteligência para Marcas",
+      "encaixe": 3,
+      "score": 74,
+      "confirmado": true,
+      "sinais": [
+        {
+          "gatilho": "sucessao",
+          "titulo": "Daniella Marques vira sócia do G4, grupo empresarial de Tallis Gomes - Notícias ao Minuto Brasil",
+          "link": "https://www.noticiasaominuto.com.br/economia/2432111/daniella-marques-vira-socia-do-g4-grupo-empresarial-de-tallis-gomes",
+          "fonte": "Notícias ao Minuto Brasil",
+          "data": "2026-11-26"
+        }
+      ],
+      "primeiro_sinal": "2026-11-26",
+      "ultimo_sinal": "2026-11-26",
+      "id": "9865e9d9fefa"
+    },
+    {
+      "empresa": "Kappel",
+      "setor": "Não identificado",
+      "local": "",
+      "porte": "?",
+      "gatilho": "aniversario",
+      "gatilho_nome": "Aniversário de marca",
+      "por_que_agora": "Aniversário (aproximadamente 50 anos) é o momento clássico para renovar posicionamento; a empresa fala em 'projetar próximos 50 anos', sinalizando reflexão estratégica.",
+      "decisor": "Fundador(a) / CEO",
+      "pessoa_citada": "",
+      "msg_linkedin": "Kappel pensando nos próximos 50 anos — boa hora para revisar o posicionamento. Marca com história precisa provar que evolui sem perder a essência. Conversa rápida sobre isso?",
+      "email_assunto": "Kappel: renovar o posicionamento para os próximos 50 anos",
+      "email_corpo": "Vi que a Kappel reforça relacionamento para projetar os próximos 50 anos. É exatamente o momento que faz diferença.\n\nMarca tradicional tem credibilidade — mas só a história não garante o futuro. Precisamos conectar o que você é de verdade (essência dos fundadores) com o que o mercado precisa ouvir agora. Toparia uma conversa de 15 minutos para explorar isso?\n\nKelly Albert · KA | Inteligência para Marcas",
+      "encaixe": 5,
+      "score": 74,
+      "confirmado": true,
+      "sinais": [
+        {
+          "gatilho": "aniversario",
+          "titulo": "Kappel fortalece relacionamento para projetar próximos 50 anos - Grupo A Hora",
+          "link": "https://grupoahora.net.br/conteudos/2026/11/26/kappel-aposta-em-consultoria-e-relacionamento-para-projetar-proximos-50-anos/",
+          "fonte": "Grupo A Hora",
+          "data": "2026-11-26"
+        }
+      ],
+      "primeiro_sinal": "2026-11-26",
+      "ultimo_sinal": "2026-11-26",
+      "id": "f989d48f1aac"
+    },
+    {
       "empresa": "IBBX",
       "setor": "Tecnologia / Investimentos",
       "local": "",
@@ -3077,35 +3135,6 @@
       "id": "3f1738c9a8a0"
     },
     {
-      "empresa": "Sigma Components",
-      "setor": "Defesa / componentes",
-      "local": "",
-      "porte": "?",
-      "gatilho": "sucessao",
-      "gatilho_nome": "Sucessão / nova liderança",
-      "por_que_agora": "Aquisição por fundo de investimento (Tikehau) costuma trazer pressão por crescimento e clareza de marca, especialmente em setor B2B como defesa.",
-      "decisor": "CEO / Diretor de Estratégia",
-      "pessoa_citada": "",
-      "msg_linkedin": "Vi que a Sigma Components entrou numa nova fase com a Tikehau. Nesse tipo de transição, a marca interna e externa precisam falar a mesma língua. Se quiser conversar sobre isso, fico à disposição.",
-      "email_assunto": "marca e crescimento pós-aquisição na defesa",
-      "email_corpo": "A Tikehau assumir o controle da Sigma Components é sinal de que há apetite de crescimento no horizonte. Quando um fundo entra, a pressão por expansão e por clareza de posicionamento cresce junto. Muitas vezes a marca fica invisível nessa transição. Vale a pena a gente conversar 15 minutos sobre como sua marca está sendo percebida antes de acelerar. Sem compromisso.\n\nKelly Albert · KA | Inteligência para Marcas",
-      "encaixe": 3,
-      "score": 74,
-      "confirmado": true,
-      "sinais": [
-        {
-          "gatilho": "sucessao",
-          "titulo": "A Tikehau assume o controle da Sigma Components para impulsionar sua expansão na defesa - Demócrata",
-          "link": "https://www.democrata.es/pt/economia/a-tikehau-assume-o-controle-da-sigma-components-para-impulsionar-sua-expansao-na-defesa/",
-          "fonte": "Demócrata",
-          "data": "2026-11-23"
-        }
-      ],
-      "primeiro_sinal": "2026-11-23",
-      "ultimo_sinal": "2026-11-23",
-      "id": "0902d59e727e"
-    },
-    {
       "empresa": "Rádio Pop Rock Bagé",
       "setor": "Mídia / Radiodifusão",
       "local": "Bagé/RS",
@@ -3135,6 +3164,35 @@
       "id": "484983a7f90b"
     },
     {
+      "empresa": "Sigma Components",
+      "setor": "Defesa / componentes",
+      "local": "",
+      "porte": "?",
+      "gatilho": "sucessao",
+      "gatilho_nome": "Sucessão / nova liderança",
+      "por_que_agora": "Aquisição por fundo de investimento (Tikehau) costuma trazer pressão por crescimento e clareza de marca, especialmente em setor B2B como defesa.",
+      "decisor": "CEO / Diretor de Estratégia",
+      "pessoa_citada": "",
+      "msg_linkedin": "Vi que a Sigma Components entrou numa nova fase com a Tikehau. Nesse tipo de transição, a marca interna e externa precisam falar a mesma língua. Se quiser conversar sobre isso, fico à disposição.",
+      "email_assunto": "marca e crescimento pós-aquisição na defesa",
+      "email_corpo": "A Tikehau assumir o controle da Sigma Components é sinal de que há apetite de crescimento no horizonte. Quando um fundo entra, a pressão por expansão e por clareza de posicionamento cresce junto. Muitas vezes a marca fica invisível nessa transição. Vale a pena a gente conversar 15 minutos sobre como sua marca está sendo percebida antes de acelerar. Sem compromisso.\n\nKelly Albert · KA | Inteligência para Marcas",
+      "encaixe": 3,
+      "score": 73,
+      "confirmado": true,
+      "sinais": [
+        {
+          "gatilho": "sucessao",
+          "titulo": "A Tikehau assume o controle da Sigma Components para impulsionar sua expansão na defesa - Demócrata",
+          "link": "https://www.democrata.es/pt/economia/a-tikehau-assume-o-controle-da-sigma-components-para-impulsionar-sua-expansao-na-defesa/",
+          "fonte": "Demócrata",
+          "data": "2026-11-23"
+        }
+      ],
+      "primeiro_sinal": "2026-11-23",
+      "ultimo_sinal": "2026-11-23",
+      "id": "0902d59e727e"
+    },
+    {
       "empresa": "Pensal",
       "setor": "Cerâmica / Louça",
       "local": "Avanca/PT",
@@ -3148,7 +3206,7 @@
       "email_assunto": "Pensal com 50 anos: renovar a marca, guardar a essência",
       "email_corpo": "Oi, vi que a Pensal celebra 5 décadas de história. Momento perfeito para revisar como a marca é percebida: continua falando como marca tradicional ou já comunica como marca moderna? A gente ajuda a revelar a essência que já existe em você e deixar clara no mercado. Quer 15 minutos para conversar?\n\nKelly Albert · KA | Inteligência para Marcas",
       "encaixe": 3,
-      "score": 73,
+      "score": 72,
       "confirmado": true,
       "sinais": [
         {
@@ -3191,64 +3249,6 @@
       "primeiro_sinal": "2026-11-28",
       "ultimo_sinal": "2026-11-28",
       "id": "4da69519e0c3"
-    },
-    {
-      "empresa": "Casa Guido",
-      "setor": "Varejo / Hospedagem",
-      "local": "",
-      "porte": "?",
-      "gatilho": "sucessao",
-      "gatilho_nome": "Sucessão / nova liderança",
-      "por_que_agora": "Nova diretoria é o momento natural para avaliar se a marca expressa a identidade e os valores que a nova gestão quer carregar.",
-      "decisor": "Diretor(a) / CEO",
-      "pessoa_citada": "",
-      "msg_linkedin": "Vi que Casa Guido tem nova diretoria para 2026–2029. Momento clássico: a marca que vocês herdam reflete o que vocês querem ser nos próximos três anos? Vale conversar sobre isso.",
-      "email_assunto": "nova diretoria: hora de revisar o posicionamento",
-      "email_corpo": "Parabéns à nova diretoria da Casa Guido. Triênios são ciclos perfeitos para alinhar marca, identidade e estratégia. Muitas vezes a marca fica com a cara da gestão anterior. Vale a pena revisar isso agora, enquanto você ancora a visão nova. Gostaria de uma conversa de 15–20 minutos para entender como vocês estão vendo a marca?\n\nKelly Albert · KA | Inteligência para Marcas",
-      "encaixe": 3,
-      "score": 70,
-      "confirmado": true,
-      "sinais": [
-        {
-          "gatilho": "sucessao",
-          "titulo": "Casa Guido empossa nova diretoria para o triênio 2026–2029 - Rádio Fundação Marconi",
-          "link": "https://radiomarconi.net/casa-guido-empossa-nova-diretoria-para-o-trienio-2026-2029/",
-          "fonte": "Rádio Fundação Marconi",
-          "data": "2026-11-11"
-        }
-      ],
-      "primeiro_sinal": "2026-11-11",
-      "ultimo_sinal": "2026-11-11",
-      "id": "ba7adc05d6a7"
-    },
-    {
-      "empresa": "Cursinho Popular de São José de Piranhas",
-      "setor": "Educação",
-      "local": "São José de Piranhas, PB",
-      "porte": "pequena",
-      "gatilho": "aniversario",
-      "gatilho_nome": "Aniversário de marca",
-      "por_que_agora": "Cursinho completa 13 anos e projeta crescimento (recorde de aprovação), mas modelo de negócio local/sem fins lucrativos limita potencial de projeto de posicionamento comercial.",
-      "decisor": "Diretor(a) / coordenador(a)",
-      "pessoa_citada": "",
-      "msg_linkedin": "",
-      "email_assunto": "",
-      "email_corpo": "",
-      "encaixe": 4,
-      "score": 70,
-      "confirmado": true,
-      "sinais": [
-        {
-          "gatilho": "aniversario",
-          "titulo": "Cursinho Popular de São José de Piranhas celebra 13 anos de história e projeta recorde de aprovação no Enem 2026 - Radar Sertanejo",
-          "link": "https://www.radarsertanejo.com/2026/11/08/cursinho-popular-de-sao-jose-de-piranhas-celebra-13-anos-de-historia-e-projeta-recorde-de-aprovacao-no-enem-2026/",
-          "fonte": "Radar Sertanejo",
-          "data": "2026-11-08"
-        }
-      ],
-      "primeiro_sinal": "2026-11-08",
-      "ultimo_sinal": "2026-11-08",
-      "id": "8bc4fa6dbaee"
     },
     {
       "empresa": "GPX Investimentos",
@@ -3316,6 +3316,35 @@
       "id": "62eb9430e0f5"
     },
     {
+      "empresa": "Casa Guido",
+      "setor": "Varejo / Hospedagem",
+      "local": "",
+      "porte": "?",
+      "gatilho": "sucessao",
+      "gatilho_nome": "Sucessão / nova liderança",
+      "por_que_agora": "Nova diretoria é o momento natural para avaliar se a marca expressa a identidade e os valores que a nova gestão quer carregar.",
+      "decisor": "Diretor(a) / CEO",
+      "pessoa_citada": "",
+      "msg_linkedin": "Vi que Casa Guido tem nova diretoria para 2026–2029. Momento clássico: a marca que vocês herdam reflete o que vocês querem ser nos próximos três anos? Vale conversar sobre isso.",
+      "email_assunto": "nova diretoria: hora de revisar o posicionamento",
+      "email_corpo": "Parabéns à nova diretoria da Casa Guido. Triênios são ciclos perfeitos para alinhar marca, identidade e estratégia. Muitas vezes a marca fica com a cara da gestão anterior. Vale a pena revisar isso agora, enquanto você ancora a visão nova. Gostaria de uma conversa de 15–20 minutos para entender como vocês estão vendo a marca?\n\nKelly Albert · KA | Inteligência para Marcas",
+      "encaixe": 3,
+      "score": 69,
+      "confirmado": true,
+      "sinais": [
+        {
+          "gatilho": "sucessao",
+          "titulo": "Casa Guido empossa nova diretoria para o triênio 2026–2029 - Rádio Fundação Marconi",
+          "link": "https://radiomarconi.net/casa-guido-empossa-nova-diretoria-para-o-trienio-2026-2029/",
+          "fonte": "Rádio Fundação Marconi",
+          "data": "2026-11-11"
+        }
+      ],
+      "primeiro_sinal": "2026-11-11",
+      "ultimo_sinal": "2026-11-11",
+      "id": "ba7adc05d6a7"
+    },
+    {
       "empresa": "Brasil Terrenos",
       "setor": "Incorporação imobiliária",
       "local": "",
@@ -3350,6 +3379,35 @@
       "primeiro_sinal": "2026-11-10",
       "ultimo_sinal": "2026-11-10",
       "id": "8900c950394c"
+    },
+    {
+      "empresa": "Cursinho Popular de São José de Piranhas",
+      "setor": "Educação",
+      "local": "São José de Piranhas, PB",
+      "porte": "pequena",
+      "gatilho": "aniversario",
+      "gatilho_nome": "Aniversário de marca",
+      "por_que_agora": "Cursinho completa 13 anos e projeta crescimento (recorde de aprovação), mas modelo de negócio local/sem fins lucrativos limita potencial de projeto de posicionamento comercial.",
+      "decisor": "Diretor(a) / coordenador(a)",
+      "pessoa_citada": "",
+      "msg_linkedin": "",
+      "email_assunto": "",
+      "email_corpo": "",
+      "encaixe": 4,
+      "score": 69,
+      "confirmado": true,
+      "sinais": [
+        {
+          "gatilho": "aniversario",
+          "titulo": "Cursinho Popular de São José de Piranhas celebra 13 anos de história e projeta recorde de aprovação no Enem 2026 - Radar Sertanejo",
+          "link": "https://www.radarsertanejo.com/2026/11/08/cursinho-popular-de-sao-jose-de-piranhas-celebra-13-anos-de-historia-e-projeta-recorde-de-aprovacao-no-enem-2026/",
+          "fonte": "Radar Sertanejo",
+          "data": "2026-11-08"
+        }
+      ],
+      "primeiro_sinal": "2026-11-08",
+      "ultimo_sinal": "2026-11-08",
+      "id": "8bc4fa6dbaee"
     },
     {
       "empresa": "Casa Dez",
@@ -3488,7 +3546,7 @@
       "email_assunto": "momento de liderança no SALC Group",
       "email_corpo": "João, parabéns pela posse no SALC Group. Nova liderança é momento perfeito para revisar se o posicionamento do grupo conversa com a estratégia que você quer implementar. Muitas vezes a marca fica para trás da visão do novo líder. Gostaria de uma conversa rápida (15–20 min) para entender como você está vendo a marca do grupo agora?\n\nKelly Albert · KA | Inteligência para Marcas",
       "encaixe": 2,
-      "score": 65,
+      "score": 64,
       "confirmado": true,
       "sinais": [
         {
@@ -3531,35 +3589,6 @@
       "primeiro_sinal": "2026-11-10",
       "ultimo_sinal": "2026-11-10",
       "id": "03e299e10c70"
-    },
-    {
-      "empresa": "Orange",
-      "setor": "Manufatura / Instrumentos musicais",
-      "local": "China",
-      "porte": "?",
-      "gatilho": "expansao",
-      "gatilho_nome": "Expansão (nova unidade, fábrica, estado)",
-      "por_que_agora": "Expansão internacional é momento de posicionamento, mas sem dados sobre porte, origem e foco do negócio no Brasil, não dá para avaliar se é PME média ou empresa grande.",
-      "decisor": "",
-      "pessoa_citada": "",
-      "msg_linkedin": "",
-      "email_assunto": "",
-      "email_corpo": "",
-      "encaixe": 3,
-      "score": 63,
-      "confirmado": true,
-      "sinais": [
-        {
-          "gatilho": "expansao",
-          "titulo": "Orange inaugura nova fábrica na China com estrutura de produção, distribuição e pesquisa - Guitarload",
-          "link": "https://guitarload.com.br/mercado/orange-inaugura-nova-fabrica-na-china-com-estrutura-de-producao-distribuicao-e-pesquisa/",
-          "fonte": "Guitarload",
-          "data": "2026-11-20"
-        }
-      ],
-      "primeiro_sinal": "2026-11-20",
-      "ultimo_sinal": "2026-11-20",
-      "id": "ef0ebbb77298"
     },
     {
       "empresa": "Vida Luz",
@@ -3663,6 +3692,35 @@
       "id": "b3f96c693fbf"
     },
     {
+      "empresa": "Orange",
+      "setor": "Manufatura / Instrumentos musicais",
+      "local": "China",
+      "porte": "?",
+      "gatilho": "expansao",
+      "gatilho_nome": "Expansão (nova unidade, fábrica, estado)",
+      "por_que_agora": "Expansão internacional é momento de posicionamento, mas sem dados sobre porte, origem e foco do negócio no Brasil, não dá para avaliar se é PME média ou empresa grande.",
+      "decisor": "",
+      "pessoa_citada": "",
+      "msg_linkedin": "",
+      "email_assunto": "",
+      "email_corpo": "",
+      "encaixe": 3,
+      "score": 62,
+      "confirmado": true,
+      "sinais": [
+        {
+          "gatilho": "expansao",
+          "titulo": "Orange inaugura nova fábrica na China com estrutura de produção, distribuição e pesquisa - Guitarload",
+          "link": "https://guitarload.com.br/mercado/orange-inaugura-nova-fabrica-na-china-com-estrutura-de-producao-distribuicao-e-pesquisa/",
+          "fonte": "Guitarload",
+          "data": "2026-11-20"
+        }
+      ],
+      "primeiro_sinal": "2026-11-20",
+      "ultimo_sinal": "2026-11-20",
+      "id": "ef0ebbb77298"
+    },
+    {
       "empresa": "Avionics Services",
       "setor": "Engenharia aeronáutica e defesa",
       "local": "",
@@ -3750,35 +3808,6 @@
       "id": "2788fc047a2e"
     },
     {
-      "empresa": "Secullum",
-      "setor": "Software / Recursos Humanos",
-      "local": "",
-      "porte": "?",
-      "gatilho": "aniversario",
-      "gatilho_nome": "Aniversário de marca",
-      "por_que_agora": "Lançamento de nova integração é momento de produto, não de aniversário ou virada de marca; software B2B que cresce por feature, não por posicionamento.",
-      "decisor": "Diretor(a) de Produto / CEO",
-      "pessoa_citada": "",
-      "msg_linkedin": "",
-      "email_assunto": "",
-      "email_corpo": "",
-      "encaixe": 2,
-      "score": 58,
-      "confirmado": true,
-      "sinais": [
-        {
-          "gatilho": "aniversario",
-          "titulo": "Nova integração do Secullum RH com Domínio reduz etapas manuais no fechamento da folha - Noticenter",
-          "link": "https://www.noticenter.com.br/noticia/42446/nova-integracao-do-secullum-rh-com-dominio-reduz-etapas-manuais-no-fechamento-da-folha",
-          "fonte": "Noticenter",
-          "data": "2026-11-20"
-        }
-      ],
-      "primeiro_sinal": "2026-11-20",
-      "ultimo_sinal": "2026-11-20",
-      "id": "e271d3d136db"
-    },
-    {
       "empresa": "MS Todo Dia",
       "setor": "Mídia e comunicação",
       "local": "Mato Grosso do Sul",
@@ -3844,6 +3873,35 @@
       "id": "ba20856fbca0"
     },
     {
+      "empresa": "Secullum",
+      "setor": "Software / Recursos Humanos",
+      "local": "",
+      "porte": "?",
+      "gatilho": "aniversario",
+      "gatilho_nome": "Aniversário de marca",
+      "por_que_agora": "Lançamento de nova integração é momento de produto, não de aniversário ou virada de marca; software B2B que cresce por feature, não por posicionamento.",
+      "decisor": "Diretor(a) de Produto / CEO",
+      "pessoa_citada": "",
+      "msg_linkedin": "",
+      "email_assunto": "",
+      "email_corpo": "",
+      "encaixe": 2,
+      "score": 57,
+      "confirmado": true,
+      "sinais": [
+        {
+          "gatilho": "aniversario",
+          "titulo": "Nova integração do Secullum RH com Domínio reduz etapas manuais no fechamento da folha - Noticenter",
+          "link": "https://www.noticenter.com.br/noticia/42446/nova-integracao-do-secullum-rh-com-dominio-reduz-etapas-manuais-no-fechamento-da-folha",
+          "fonte": "Noticenter",
+          "data": "2026-11-20"
+        }
+      ],
+      "primeiro_sinal": "2026-11-20",
+      "ultimo_sinal": "2026-11-20",
+      "id": "e271d3d136db"
+    },
+    {
       "empresa": "Canal Rural",
       "setor": "Mídia / Comunicação",
       "local": "",
@@ -3857,7 +3915,7 @@
       "email_assunto": "30 anos do Canal Rural: marca e posicionamento",
       "email_corpo": "Oi,\n\n30 anos é data que merece mais que um novo site — é hora de a marca contar quem você é hoje e para onde vai. A gente revela a essência do Canal Rural e transforma isso em posicionamento claro, que funciona em toda plataforma.\n\nVocê topa uma conversa de 15 minutos para a gente entender melhor seu momento?\n\nKelly Albert · KA | Inteligência para Marcas",
       "encaixe": 2,
-      "score": 57,
+      "score": 56,
       "confirmado": true,
       "sinais": [
         {
@@ -4009,7 +4067,7 @@
       "email_assunto": "",
       "email_corpo": "",
       "encaixe": 1,
-      "score": 53,
+      "score": 52,
       "confirmado": true,
       "sinais": [
         {
@@ -4067,7 +4125,7 @@
       "email_assunto": "",
       "email_corpo": "",
       "encaixe": 1,
-      "score": 52,
+      "score": 51,
       "confirmado": true,
       "sinais": [
         {
@@ -4212,7 +4270,7 @@
       "email_assunto": "",
       "email_corpo": "",
       "encaixe": 0,
-      "score": 47,
+      "score": 46,
       "confirmado": true,
       "sinais": [
         {
@@ -4270,7 +4328,7 @@
       "email_assunto": "",
       "email_corpo": "",
       "encaixe": 1,
-      "score": 45,
+      "score": 44,
       "confirmado": true,
       "sinais": [
         {
@@ -4386,7 +4444,7 @@
       "email_assunto": "",
       "email_corpo": "",
       "encaixe": 1,
-      "score": 40,
+      "score": 39,
       "confirmado": true,
       "sinais": [
         {
