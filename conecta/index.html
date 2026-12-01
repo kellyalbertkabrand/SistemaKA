@@ -113,6 +113,22 @@ body{font-family:'Sora',sans-serif;background:var(--warm);color:var(--ink);-webk
  .ev-date .d{font-size:16px;} .ev-date.tbd .d{font-size:12px;}
  .ev-tag{display:none;}
 }
+/* agenda: meses + selo recomendado */
+.mes{display:flex;align-items:center;gap:15px;margin:44px 2px 18px;}
+.mes .mm{font-size:34px;font-weight:800;color:transparent;-webkit-text-stroke:1.4px var(--turq);letter-spacing:-.5px;line-height:1;text-transform:uppercase;flex:none;}
+.mes h3{font-size:21px;font-weight:300;color:var(--navy);letter-spacing:-.3px;flex:none;}
+.mes h3 b{font-weight:800;}
+.mes h3 em{font-style:normal;font-size:12px;font-weight:600;color:var(--muted);letter-spacing:.04em;}
+.mes .line{flex:1;height:1px;background:var(--line);}
+.ev.rec{border-color:var(--turq);box-shadow:0 0 0 1.5px var(--turq);}
+.ev-badges{display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex:none;}
+.seal{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#07564f;background:linear-gradient(135deg,#d7f7f4,#b7efea);border:1px solid #8ce1db;border-radius:20px;padding:5px 11px;white-space:nowrap;}
+@media(max-width:560px){
+ .mes{gap:11px;margin:36px 2px 16px;}
+ .mes .mm{font-size:26px;}
+ .mes h3{font-size:17px;}
+ .mes h3 em{display:none;}
+}
 </style>
 </head>
 <body>
@@ -401,87 +417,165 @@ body{font-family:'Sora',sans-serif;background:var(--warm);color:var(--ink);-webk
     <div class="agenda-intro">
       <span class="kick">Agenda 2027</span>
       <h2>Eventos de negócios <b>da região</b></h2>
-      <p>Encontros que valem a pena para os nucleados — oportunidades de conexão, aprendizado, novos clientes e visibilidade em Gravataí, Porto Alegre e na Serra/Gramado. As datas são dos organizadores e podem sofrer ajustes.</p>
+      <p>O mapa dos eventos que valem a pena para os nucleados — conexão, aprendizado, novos clientes e visibilidade em Gravataí, Porto Alegre e na Serra/Gramado. A temporada forte vai de <b>março a novembro</b>. O selo <b>★ Recomendado</b> marca o evento do mês que mais rende para a rede. Datas são dos organizadores e podem mudar.</p>
     </div>
 
-    <div class="ev-group">Confirmados</div>
+    <div class="mes"><span class="mm">Mar</span><h3>Março <em>· 2027</em></h3><span class="line"></span></div>
     <div class="ev-list">
+      <article class="ev rec">
+        <div class="ev-date"><span class="d">08–12</span><span class="m">MAR</span></div>
+        <div class="ev-info">
+          <div class="ev-top"><h3>Expodireto Cotrijal — 27ª edição</h3><div class="ev-badges"><span class="seal">★ Recomendado</span><span class="ev-tag">Não-Me-Toque</span></div></div>
+          <div class="d2">Não-Me-Toque · Agronegócio</div>
+          <p>Uma das maiores feiras de agronegócio do mundo. Volume gigantesco de público e negócios — vale pelo networking e pela leitura do mercado.</p>
+          <div class="lnks"><a class="lnk" href="https://www.expodireto.coop.br" target="_blank" rel="noopener">Site oficial</a></div>
+        </div>
+      </article>
+      <article class="ev">
+        <div class="ev-date"><span class="d">09–11</span><span class="m">MAR</span></div>
+        <div class="ev-info">
+          <div class="ev-top"><h3>Fimec — 50ª Feira de Couro e Calçados</h3><div class="ev-badges"><span class="ev-tag">Novo Hamburgo</span></div></div>
+          <div class="d2">Novo Hamburgo · Couro, calçados e moda</div>
+          <p>Maior feira de insumos e máquinas para couro e calçados das Américas. Referência para quem atua com moda, varejo e indústria.</p>
+          <div class="lnks"><a class="lnk" href="https://www.fimec.com.br" target="_blank" rel="noopener">Site oficial</a></div>
+        </div>
+      </article>
+    </div>
 
+    <div class="mes"><span class="mm">Abr</span><h3>Abril <em>· 2027</em></h3><span class="line"></span></div>
+    <div class="ev-list">
       <article class="ev">
         <div class="ev-date"><span class="d">01–02</span><span class="m">ABR</span></div>
         <div class="ev-info">
-          <div class="ev-top"><h3>Fórum da Liberdade — 40ª edição</h3><span class="ev-tag">Porto Alegre</span></div>
-          <div class="d2">Porto Alegre · IEE</div>
-          <p>Um dos maiores encontros de economia, liderança e livre iniciativa do país. Ótimo para repertório, inspiração e networking de alto nível.</p>
+          <div class="ev-top"><h3>Fórum da Liberdade — 40ª edição</h3><div class="ev-badges"><span class="ev-tag">Porto Alegre</span></div></div>
+          <div class="d2">Porto Alegre · Economia e liderança</div>
+          <p>Um dos maiores encontros de economia, liderança e livre iniciativa do país (IEE). Ótimo para repertório e networking de alto nível.</p>
           <div class="lnks"><a class="lnk" href="https://forumdaliberdade.com.br" target="_blank" rel="noopener">Site oficial</a></div>
         </div>
       </article>
-
-      <article class="ev">
+      <article class="ev rec">
         <div class="ev-date"><span class="d">14–16</span><span class="m">ABR</span></div>
         <div class="ev-info">
-          <div class="ev-top"><h3>South Summit Brazil — “AI Convergence”</h3><span class="ev-tag">Porto Alegre</span></div>
-          <div class="d2">Porto Alegre · Cais Mauá</div>
+          <div class="ev-top"><h3>South Summit Brazil — “AI Convergence”</h3><div class="ev-badges"><span class="seal">★ Recomendado</span><span class="ev-tag">Porto Alegre</span></div></div>
+          <div class="d2">Porto Alegre · Cais Mauá · Inovação</div>
           <p>O maior summit de inovação e startups da América Latina. Palcos, rodadas e conexões com investidores, grandes marcas e tecnologia.</p>
           <div class="lnks"><a class="lnk" href="https://www.southsummit.io/brazil" target="_blank" rel="noopener">Site oficial</a></div>
         </div>
       </article>
+    </div>
 
-      <article class="ev">
+    <div class="mes"><span class="mm">Mai</span><h3>Maio <em>· 2027</em></h3><span class="line"></span></div>
+    <div class="ev-list">
+      <article class="ev rec">
         <div class="ev-date"><span class="d">05–07</span><span class="m">MAI</span></div>
         <div class="ev-info">
-          <div class="ev-top"><h3>Gramado Summit — 10ª edição “Made in Brasil”</h3><span class="ev-tag">Gramado · Serra</span></div>
-          <div class="d2">Gramado · Serra Park</div>
+          <div class="ev-top"><h3>Gramado Summit — 10ª ed. “Made in Brasil”</h3><div class="ev-badges"><span class="seal">★ Recomendado</span><span class="ev-tag">Gramado · Serra</span></div></div>
+          <div class="d2">Gramado · Serra Park · Empreendedorismo</div>
           <p>Referência em empreendedorismo, varejo, marketing e inovação. Três dias de palestras, feira e muito networking na Serra Gaúcha.</p>
           <div class="lnks"><a class="lnk" href="https://gramadosummit.com" target="_blank" rel="noopener">Site oficial</a></div>
         </div>
       </article>
-
       <article class="ev">
+        <div class="ev-date"><span class="d">12–16</span><span class="m">MAI</span></div>
+        <div class="ev-info">
+          <div class="ev-top"><h3>Fenasul Expoleite</h3><div class="ev-badges"><span class="ev-tag">Esteio</span></div></div>
+          <div class="d2">Esteio · Parque Assis Brasil · Agro e pet</div>
+          <p>Feira do leite e do agronegócio com forte presença de público. Boas rodadas para quem atua com agro, alimentação e pet.</p>
+          <div class="lnks"><a class="lnk" href="https://fenasulexpoleite.com.br" target="_blank" rel="noopener">Site oficial</a></div>
+        </div>
+      </article>
+    </div>
+
+    <div class="mes"><span class="mm">Ago</span><h3>Agosto <em>· 2027</em></h3><span class="line"></span></div>
+    <div class="ev-list">
+      <article class="ev rec">
+        <div class="ev-date"><span class="d">28–05</span><span class="m">AGO·SET</span></div>
+        <div class="ev-info">
+          <div class="ev-top"><h3>Expointer — 50ª edição (histórica)</h3><div class="ev-badges"><span class="seal">★ Recomendado</span><span class="ev-tag">Esteio</span></div></div>
+          <div class="d2">Esteio · 28 ago a 5 set · Agronegócio e exposição</div>
+          <p>Uma das maiores feiras agropecuárias da América Latina, pertinho da região. Marca os 50 anos — negócios, exposição e visitação em massa.</p>
+          <div class="lnks"><a class="lnk" href="https://www.expointer.rs.gov.br" target="_blank" rel="noopener">Site oficial</a></div>
+        </div>
+      </article>
+      <article class="ev">
+        <div class="ev-date tbd"><span class="d">AGO</span><span class="m">prev.</span></div>
+        <div class="ev-info">
+          <div class="ev-top"><h3>Expoagas — Convenção Gaúcha de Supermercados</h3><div class="ev-badges"><span class="ev-tag">Porto Alegre</span></div></div>
+          <div class="d2">Porto Alegre · FIERGS · previsão ~19–21 ago · a confirmar</div>
+          <p>Maior evento do varejo supermercadista do Sul. Vitrine para alimentação, bens de consumo e serviços para o comércio.</p>
+          <div class="lnks"><a class="lnk" href="https://www.agas.com.br" target="_blank" rel="noopener">AGAS</a></div>
+        </div>
+      </article>
+      <article class="ev">
+        <div class="ev-date tbd"><span class="d">JUL</span><span class="m">/AGO</span></div>
+        <div class="ev-info">
+          <div class="ev-top"><h3>Construsul — Feira da Construção</h3><div class="ev-badges"><span class="ev-tag">Porto Alegre</span></div></div>
+          <div class="d2">Porto Alegre · FIERGS · previsão jul/ago · a confirmar</div>
+          <p>Maior feira de construção do Sul. Interessante para arquitetura, casa, reforma e serviços ligados à obra.</p>
+          <div class="lnks"><a class="lnk" href="https://www.feiraconstrusul.com.br" target="_blank" rel="noopener">Site oficial</a></div>
+        </div>
+      </article>
+    </div>
+
+    <div class="mes"><span class="mm">Set</span><h3>Setembro <em>· 2027</em></h3><span class="line"></span></div>
+    <div class="ev-list">
+      <article class="ev rec">
+        <div class="ev-date tbd"><span class="d">SET</span><span class="m">prev.</span></div>
+        <div class="ev-info">
+          <div class="ev-top"><h3>Semana Caldeira</h3><div class="ev-badges"><span class="seal">★ Recomendado</span><span class="ev-tag">Porto Alegre</span></div></div>
+          <div class="d2">Porto Alegre · previsão ~21–25 set · gratuito · a confirmar</div>
+          <p>Semana de inovação e conexões no maior hub de inovação do Sul (Instituto Caldeira). Palcos, feira e networking — e costuma ser gratuito.</p>
+          <div class="lnks"><a class="lnk" href="https://semanacaldeira.com.br" target="_blank" rel="noopener">Site oficial</a></div>
+        </div>
+      </article>
+    </div>
+
+    <div class="mes"><span class="mm">Out</span><h3>Outubro <em>· 2027</em></h3><span class="line"></span></div>
+    <div class="ev-list">
+      <article class="ev rec">
         <div class="ev-date"><span class="d">19–22</span><span class="m">OUT</span></div>
         <div class="ev-info">
-          <div class="ev-top"><h3>Mercopar — 36ª Feira de Inovação Industrial</h3><span class="ev-tag">Caxias do Sul</span></div>
-          <div class="d2">Caxias do Sul · Centro de Eventos da Festa da Uva</div>
-          <p>A maior feira de inovação industrial e negócios do Sul (SEBRAE/FIERGS). A ACIGRA costuma levar um estande de Gravataí — vale acompanhar.</p>
+          <div class="ev-top"><h3>Mercopar — 36ª Feira de Inovação Industrial</h3><div class="ev-badges"><span class="seal">★ Recomendado</span><span class="ev-tag">Caxias do Sul</span></div></div>
+          <div class="d2">Caxias do Sul · Festa da Uva · Indústria e negócios</div>
+          <p>Maior feira de inovação industrial e negócios do Sul (SEBRAE/FIERGS). A ACIGRA costuma levar um estande de Gravataí — vale acompanhar.</p>
           <div class="lnks"><a class="lnk" href="https://mercopar.com.br" target="_blank" rel="noopener">Site oficial</a></div>
         </div>
       </article>
-
       <article class="ev">
+        <div class="ev-date tbd"><span class="d">2ºS</span><span class="m">prev.</span></div>
+        <div class="ev-info">
+          <div class="ev-top"><h3>Feira do Empreendedor — SEBRAE RS</h3><div class="ev-badges"><span class="ev-tag">Porto Alegre</span></div></div>
+          <div class="d2">Porto Alegre · 2º semestre · a confirmar</div>
+          <p>A maior feira de quem empreende no RS: capacitações, expositores e rodadas de negócios. Acompanhe o anúncio da edição 2027.</p>
+          <div class="lnks"><a class="lnk" href="https://sebraers.com.br" target="_blank" rel="noopener">SEBRAE RS</a></div>
+        </div>
+      </article>
+    </div>
+
+    <div class="mes"><span class="mm">Nov</span><h3>Novembro <em>· 2027</em></h3><span class="line"></span></div>
+    <div class="ev-list">
+      <article class="ev rec">
         <div class="ev-date"><span class="d">11–14</span><span class="m">NOV</span></div>
         <div class="ev-info">
-          <div class="ev-top"><h3>Festuris — “Movimento que Transforma”</h3><span class="ev-tag">Gramado · Serra</span></div>
-          <div class="d2">Gramado · Serra Park</div>
+          <div class="ev-top"><h3>Festuris — “Movimento que Transforma”</h3><div class="ev-badges"><span class="seal">★ Recomendado</span><span class="ev-tag">Gramado · Serra</span></div></div>
+          <div class="d2">Gramado · Serra Park · Turismo e negócios</div>
           <p>Feira internacional de turismo e negócios, com rodadas comerciais. Vitrine para quem atua com experiências, eventos, hospitalidade e serviços.</p>
           <div class="lnks"><a class="lnk" href="https://www.festurisgramado.com" target="_blank" rel="noopener">Site oficial</a></div>
         </div>
       </article>
-
     </div>
 
-    <div class="ev-group">Fique de olho · datas a confirmar</div>
+    <div class="mes"><span class="mm">Ano</span><h3>O ano todo <em>· Gravataí</em></h3><span class="line"></span></div>
     <div class="ev-list">
-
-      <article class="ev">
-        <div class="ev-date tbd"><span class="d">2º</span><span class="m">SEM.</span></div>
-        <div class="ev-info">
-          <div class="ev-top"><h3>Feira do Empreendedor — SEBRAE RS</h3><span class="ev-tag">Porto Alegre</span></div>
-          <div class="d2">Porto Alegre · datas 2027 a confirmar</div>
-          <p>A maior feira de quem empreende volta ao RS: capacitações, expositores e rodadas de negócios. Acompanhe o anúncio da edição 2027.</p>
-          <div class="lnks"><a class="lnk" href="https://sebraers.com.br" target="_blank" rel="noopener">SEBRAE RS</a></div>
-        </div>
-      </article>
-
       <article class="ev">
         <div class="ev-date tbd"><span class="d">ANO</span><span class="m">TODO</span></div>
         <div class="ev-info">
-          <div class="ev-top"><h3>Agenda ACIGRA · Conecta</h3><span class="ev-tag">Gravataí</span></div>
+          <div class="ev-top"><h3>Agenda ACIGRA · Conecta</h3><div class="ev-badges"><span class="ev-tag">Gravataí</span></div></div>
           <div class="d2">Gravataí · ao longo do ano</div>
           <p>Café com Negócios, rodadas, Painel da Mulher, visitas técnicas e os encontros do Conecta. Fique por dentro pelos canais oficiais.</p>
           <div class="lnks"><a class="lnk" href="https://acigra.com.br" target="_blank" rel="noopener">ACIGRA</a><a class="lnk" href="https://instagram.com/conecta.acigra" target="_blank" rel="noopener">@conecta.acigra</a></div>
         </div>
       </article>
-
     </div>
   </section>
 
