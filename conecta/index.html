@@ -129,6 +129,10 @@ body{font-family:'Sora',sans-serif;background:var(--warm);color:var(--ink);-webk
 .ev-badges{display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex:none;}
 .seal{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#07564f;background:linear-gradient(135deg,#d7f7f4,#b7efea);border:1px solid #8ce1db;border-radius:20px;padding:6px 13px;white-space:nowrap;}
 .rec-badge{margin-top:14px;}
+.ev .lnks{flex-direction:column;align-items:stretch;gap:10px;margin-top:16px;}
+.ev .lnks .lnk{width:100%;text-align:center;padding:13px 16px;}
+.recbtn{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;box-sizing:border-box;font-size:12px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#07564f;background:linear-gradient(135deg,#d7f7f4,#b7efea);border:1px solid #8ce1db;border-radius:12px;padding:13px 16px;}
+.recbtn .rstar{font-size:13px;}
 @media(max-width:560px){
  .mes{gap:11px;margin:36px 2px 16px;}
  .mes .mm{font-size:26px;}
@@ -423,7 +427,7 @@ body{font-family:'Sora',sans-serif;background:var(--warm);color:var(--ink);-webk
     <div class="agenda-intro">
       <span class="kick">Agenda 2027</span>
       <h2>Eventos de negócios <b>da região</b></h2>
-      <p>O mapa dos eventos que valem a pena para os nucleados — conexão, aprendizado, novos clientes e visibilidade em Gravataí, Porto Alegre e na Serra/Gramado. A temporada forte vai de <b>março a novembro</b>. O selo <b>★ Recomendado</b> marca o evento do mês que mais rende para a rede. Toque em <b>Compartilhar no WhatsApp</b> para enviar o evento pronto. Datas são dos organizadores e podem mudar.</p>
+      <p>O mapa dos eventos que valem a pena para os nucleados — conexão, aprendizado, novos clientes e visibilidade em Gravataí, Porto Alegre e na Serra/Gramado. A temporada forte vai de <b>março a novembro</b>. O selo <b>★ Recomendado</b> marca o evento do mês que mais rende para a rede. Toque em <b>Compartilhar no WhatsApp</b> para enviar o card do evento pronto. Datas são dos organizadores e podem mudar.</p>
       <a class="lnk wpp" id="shareAgenda" href="https://instagram.com/conecta.acigra" target="_blank" rel="noopener" style="margin-top:16px;display:inline-block;">Compartilhar agenda no WhatsApp</a>
     </div>
 
@@ -435,8 +439,7 @@ body{font-family:'Sora',sans-serif;background:var(--warm);color:var(--ink);-webk
           <h3>Expodireto Cotrijal 2027</h3>
           <div class="d2">Não-Me-Toque · Agronegócio</div>
           <p>Uma das maiores feiras de agronegócio do mundo. Volume gigantesco de público e negócios — vale pelo networking e pela leitura do mercado.</p>
-          <div class="lnks"><a class="lnk" href="https://www.expodireto.coop.br" target="_blank" rel="noopener">Site oficial</a><a class="lnk wpp" href="https://wa.me/?text=%F0%9F%93%85%20%2AExpodireto%20Cotrijal%202027%2A%0A%F0%9F%97%93%EF%B8%8F%208%20a%2012%20de%20mar%C3%A7o%20de%202027%0A%F0%9F%93%8D%20N%C3%A3o-Me-Toque/RS%0A%F0%9F%94%97%20https%3A//www.expodireto.coop.br%0A%0AIndica%C3%A7%C3%A3o%20da%20agenda%20do%20Conecta%20%C2%B7%20N%C3%BAcleo%20de%20Neg%C3%B3cios%20ACIGRA%20%28%40conecta.acigra%29" target="_blank" rel="noopener">Compartilhar no WhatsApp</a></div>
-          <div class="rec-badge"><span class="seal">★ Recomendado do mês</span></div>
+          <div class="lnks"><div class="recbtn"><span class="rstar">★</span> Recomendado do mês</div><a class="lnk wpp" href="https://wa.me/?text=%F0%9F%93%85%20Expodireto%20Cotrijal%202027%20%C2%B7%208%20a%2012%20de%20mar%C3%A7o%20de%202027%0Ahttps%3A//guiaconecta.netlify.app/eventos/expodireto-cotrijal.html" target="_blank" rel="noopener">Compartilhar no WhatsApp</a><a class="lnk" href="https://www.expodireto.coop.br" target="_blank" rel="noopener">Site oficial</a></div>
         </div>
       </article>
       <article class="ev">
@@ -445,7 +448,7 @@ body{font-family:'Sora',sans-serif;background:var(--warm);color:var(--ink);-webk
           <h3>FIMEC 2027 — 50ª Feira Internacional de Couro e Calçados</h3>
           <div class="d2">Novo Hamburgo · Couro, calçados e moda</div>
           <p>Maior feira de insumos e máquinas para couro e calçados das Américas. Referência para quem atua com moda, varejo e indústria.</p>
-          <div class="lnks"><a class="lnk" href="https://www.fimec.com.br" target="_blank" rel="noopener">Site oficial</a><a class="lnk wpp" href="https://wa.me/?text=%F0%9F%93%85%20%2AFIMEC%202027%20%E2%80%94%2050%C2%AA%20Feira%20Internacional%20de%20Couro%20e%20Cal%C3%A7ados%2A%0A%F0%9F%97%93%EF%B8%8F%209%20a%2011%20de%20mar%C3%A7o%20de%202027%0A%F0%9F%93%8D%20Novo%20Hamburgo/RS%0A%F0%9F%94%97%20https%3A//www.fimec.com.br%0A%0AIndica%C3%A7%C3%A3o%20da%20agenda%20do%20Conecta%20%C2%B7%20N%C3%BAcleo%20de%20Neg%C3%B3cios%20ACIGRA%20%28%40conecta.acigra%29" target="_blank" rel="noopener">Compartilhar no WhatsApp</a></div>
+          <div class="lnks"><a class="lnk wpp" href="https://wa.me/?text=%F0%9F%93%85%20FIMEC%202027%20%C2%B7%209%20a%2011%20de%20mar%C3%A7o%20de%202027%0Ahttps%3A//guiaconecta.netlify.app/eventos/fimec.html" target="_blank" rel="noopener">Compartilhar no WhatsApp</a><a class="lnk" href="https://www.fimec.com.br" target="_blank" rel="noopener">Site oficial</a></div>
         </div>
       </article>
     </div>
@@ -458,7 +461,7 @@ body{font-family:'Sora',sans-serif;background:var(--warm);color:var(--ink);-webk
           <h3>Fórum da Liberdade 2027 — 40ª edição</h3>
           <div class="d2">Porto Alegre · Economia e liderança</div>
           <p>Um dos maiores encontros de economia, liderança e livre iniciativa do país (IEE). Ótimo para repertório e networking de alto nível.</p>
-          <div class="lnks"><a class="lnk" href="https://forumdaliberdade.com.br" target="_blank" rel="noopener">Site oficial</a><a class="lnk wpp" href="https://wa.me/?text=%F0%9F%93%85%20%2AF%C3%B3rum%20da%20Liberdade%202027%20%E2%80%94%2040%C2%AA%20edi%C3%A7%C3%A3o%2A%0A%F0%9F%97%93%EF%B8%8F%201%20e%202%20de%20abril%20de%202027%0A%F0%9F%93%8D%20Porto%20Alegre/RS%0A%F0%9F%94%97%20https%3A//forumdaliberdade.com.br%0A%0AIndica%C3%A7%C3%A3o%20da%20agenda%20do%20Conecta%20%C2%B7%20N%C3%BAcleo%20de%20Neg%C3%B3cios%20ACIGRA%20%28%40conecta.acigra%29" target="_blank" rel="noopener">Compartilhar no WhatsApp</a></div>
+          <div class="lnks"><a class="lnk wpp" href="https://wa.me/?text=%F0%9F%93%85%20F%C3%B3rum%20da%20Liberdade%202027%20%C2%B7%201%20e%202%20de%20abril%20de%202027%0Ahttps%3A//guiaconecta.netlify.app/eventos/forum-da-liberdade.html" target="_blank" rel="noopener">Compartilhar no WhatsApp</a><a class="lnk" href="https://forumdaliberdade.com.br" target="_blank" rel="noopener">Site oficial</a></div>
         </div>
       </article>
       <article class="ev rec">
@@ -467,8 +470,7 @@ body{font-family:'Sora',sans-serif;background:var(--warm);color:var(--ink);-webk
           <h3>South Summit Brazil 2027 — AI Convergence</h3>
           <div class="d2">Porto Alegre · Cais Mauá · Inovação</div>
           <p>O maior summit de inovação e startups da América Latina. Palcos, rodadas e conexões com investidores, grandes marcas e tecnologia.</p>
-          <div class="lnks"><a class="lnk" href="https://www.southsummit.io/brazil" target="_blank" rel="noopener">Site oficial</a><a class="lnk wpp" href="https://wa.me/?text=%F0%9F%93%85%20%2ASouth%20Summit%20Brazil%202027%20%E2%80%94%20AI%20Convergence%2A%0A%F0%9F%97%93%EF%B8%8F%2014%20a%2016%20de%20abril%20de%202027%0A%F0%9F%93%8D%20Porto%20Alegre%20%C2%B7%20Cais%20Mau%C3%A1%0A%F0%9F%94%97%20https%3A//www.southsummit.io/brazil%0A%0AIndica%C3%A7%C3%A3o%20da%20agenda%20do%20Conecta%20%C2%B7%20N%C3%BAcleo%20de%20Neg%C3%B3cios%20ACIGRA%20%28%40conecta.acigra%29" target="_blank" rel="noopener">Compartilhar no WhatsApp</a></div>
-          <div class="rec-badge"><span class="seal">★ Recomendado do mês</span></div>
+          <div class="lnks"><div class="recbtn"><span class="rstar">★</span> Recomendado do mês</div><a class="lnk wpp" href="https://wa.me/?text=%F0%9F%93%85%20South%20Summit%20Brazil%202027%20%C2%B7%2014%20a%2016%20de%20abril%20de%202027%0Ahttps%3A//guiaconecta.netlify.app/eventos/south-summit-brazil.html" target="_blank" rel="noopener">Compartilhar no WhatsApp</a><a class="lnk" href="https://www.southsummit.io/brazil" target="_blank" rel="noopener">Site oficial</a></div>
         </div>
       </article>
     </div>
@@ -481,8 +483,7 @@ body{font-family:'Sora',sans-serif;background:var(--warm);color:var(--ink);-webk
           <h3>Gramado Summit 2027 — 10ª edição · Made in Brasil</h3>
           <div class="d2">Gramado · Serra Park · Empreendedorismo</div>
           <p>Referência em empreendedorismo, varejo, marketing e inovação. Três dias de palestras, feira e muito networking na Serra Gaúcha.</p>
-          <div class="lnks"><a class="lnk" href="https://gramadosummit.com" target="_blank" rel="noopener">Site oficial</a><a class="lnk wpp" href="https://wa.me/?text=%F0%9F%93%85%20%2AGramado%20Summit%202027%20%E2%80%94%2010%C2%AA%20edi%C3%A7%C3%A3o%20%C2%B7%20Made%20in%20Brasil%2A%0A%F0%9F%97%93%EF%B8%8F%205%20a%207%20de%20maio%20de%202027%0A%F0%9F%93%8D%20Gramado%20%C2%B7%20Serra%20Park%0A%F0%9F%94%97%20https%3A//gramadosummit.com%0A%0AIndica%C3%A7%C3%A3o%20da%20agenda%20do%20Conecta%20%C2%B7%20N%C3%BAcleo%20de%20Neg%C3%B3cios%20ACIGRA%20%28%40conecta.acigra%29" target="_blank" rel="noopener">Compartilhar no WhatsApp</a></div>
-          <div class="rec-badge"><span class="seal">★ Recomendado do mês</span></div>
+          <div class="lnks"><div class="recbtn"><span class="rstar">★</span> Recomendado do mês</div><a class="lnk wpp" href="https://wa.me/?text=%F0%9F%93%85%20Gramado%20Summit%202027%20%C2%B7%205%20a%207%20de%20maio%20de%202027%0Ahttps%3A//guiaconecta.netlify.app/eventos/gramado-summit.html" target="_blank" rel="noopener">Compartilhar no WhatsApp</a><a class="lnk" href="https://gramadosummit.com" target="_blank" rel="noopener">Site oficial</a></div>
         </div>
       </article>
       <article class="ev">
@@ -491,7 +492,7 @@ body{font-family:'Sora',sans-serif;background:var(--warm);color:var(--ink);-webk
           <h3>Fenasul Expoleite 2027</h3>
           <div class="d2">Esteio · Parque Assis Brasil · Agro e pet</div>
           <p>Feira do leite e do agronegócio com forte presença de público. Boas rodadas para quem atua com agro, alimentação e pet.</p>
-          <div class="lnks"><a class="lnk" href="https://fenasulexpoleite.com.br" target="_blank" rel="noopener">Site oficial</a><a class="lnk wpp" href="https://wa.me/?text=%F0%9F%93%85%20%2AFenasul%20Expoleite%202027%2A%0A%F0%9F%97%93%EF%B8%8F%2012%20a%2016%20de%20maio%20de%202027%0A%F0%9F%93%8D%20Esteio/RS%0A%F0%9F%94%97%20https%3A//fenasulexpoleite.com.br%0A%0AIndica%C3%A7%C3%A3o%20da%20agenda%20do%20Conecta%20%C2%B7%20N%C3%BAcleo%20de%20Neg%C3%B3cios%20ACIGRA%20%28%40conecta.acigra%29" target="_blank" rel="noopener">Compartilhar no WhatsApp</a></div>
+          <div class="lnks"><a class="lnk wpp" href="https://wa.me/?text=%F0%9F%93%85%20Fenasul%20Expoleite%202027%20%C2%B7%2012%20a%2016%20de%20maio%20de%202027%0Ahttps%3A//guiaconecta.netlify.app/eventos/fenasul-expoleite.html" target="_blank" rel="noopener">Compartilhar no WhatsApp</a><a class="lnk" href="https://fenasulexpoleite.com.br" target="_blank" rel="noopener">Site oficial</a></div>
         </div>
       </article>
     </div>
@@ -504,8 +505,7 @@ body{font-family:'Sora',sans-serif;background:var(--warm);color:var(--ink);-webk
           <h3>Expointer 2027 — 50ª Exposição Internacional de Animais e Produtos Agropecuários</h3>
           <div class="d2">Esteio · 28 ago a 5 set · Agronegócio e exposição</div>
           <p>Uma das maiores feiras agropecuárias da América Latina, pertinho da região. Marca os 50 anos — negócios, exposição e visitação em massa.</p>
-          <div class="lnks"><a class="lnk" href="https://www.expointer.rs.gov.br" target="_blank" rel="noopener">Site oficial</a><a class="lnk wpp" href="https://wa.me/?text=%F0%9F%93%85%20%2AExpointer%202027%20%E2%80%94%2050%C2%AA%20Exposi%C3%A7%C3%A3o%20Internacional%20de%20Animais%20e%20Produtos%20Agropecu%C3%A1rios%2A%0A%F0%9F%97%93%EF%B8%8F%2028%20de%20agosto%20a%205%20de%20setembro%20de%202027%0A%F0%9F%93%8D%20Esteio/RS%0A%F0%9F%94%97%20https%3A//www.expointer.rs.gov.br%0A%0AIndica%C3%A7%C3%A3o%20da%20agenda%20do%20Conecta%20%C2%B7%20N%C3%BAcleo%20de%20Neg%C3%B3cios%20ACIGRA%20%28%40conecta.acigra%29" target="_blank" rel="noopener">Compartilhar no WhatsApp</a></div>
-          <div class="rec-badge"><span class="seal">★ Recomendado do mês</span></div>
+          <div class="lnks"><div class="recbtn"><span class="rstar">★</span> Recomendado do mês</div><a class="lnk wpp" href="https://wa.me/?text=%F0%9F%93%85%20Expointer%202027%20%C2%B7%2028%20de%20agosto%20a%205%20de%20setembro%20de%202027%0Ahttps%3A//guiaconecta.netlify.app/eventos/expointer.html" target="_blank" rel="noopener">Compartilhar no WhatsApp</a><a class="lnk" href="https://www.expointer.rs.gov.br" target="_blank" rel="noopener">Site oficial</a></div>
         </div>
       </article>
       <article class="ev">
@@ -514,7 +514,7 @@ body{font-family:'Sora',sans-serif;background:var(--warm);color:var(--ink);-webk
           <h3>Expoagas 2027 — Convenção Gaúcha de Supermercados</h3>
           <div class="d2">Porto Alegre · FIERGS · previsão ~19–21 ago · a confirmar</div>
           <p>Maior evento do varejo supermercadista do Sul. Vitrine para alimentação, bens de consumo e serviços para o comércio.</p>
-          <div class="lnks"><a class="lnk" href="https://www.agas.com.br" target="_blank" rel="noopener">AGAS</a><a class="lnk wpp" href="https://wa.me/?text=%F0%9F%93%85%20%2AExpoagas%202027%20%E2%80%94%20Conven%C3%A7%C3%A3o%20Ga%C3%BAcha%20de%20Supermercados%2A%0A%F0%9F%97%93%EF%B8%8F%20previs%C3%A3o%20para%20agosto%20de%202027%20%28a%20confirmar%29%0A%F0%9F%93%8D%20Porto%20Alegre/RS%0A%F0%9F%94%97%20https%3A//www.agas.com.br%0A%0AIndica%C3%A7%C3%A3o%20da%20agenda%20do%20Conecta%20%C2%B7%20N%C3%BAcleo%20de%20Neg%C3%B3cios%20ACIGRA%20%28%40conecta.acigra%29" target="_blank" rel="noopener">Compartilhar no WhatsApp</a></div>
+          <div class="lnks"><a class="lnk wpp" href="https://wa.me/?text=%F0%9F%93%85%20Expoagas%202027%20%C2%B7%20previs%C3%A3o%20para%20agosto%20de%202027%20%28a%20confirmar%29%0Ahttps%3A//guiaconecta.netlify.app/eventos/expoagas.html" target="_blank" rel="noopener">Compartilhar no WhatsApp</a><a class="lnk" href="https://www.agas.com.br" target="_blank" rel="noopener">AGAS</a></div>
         </div>
       </article>
       <article class="ev">
@@ -523,7 +523,7 @@ body{font-family:'Sora',sans-serif;background:var(--warm);color:var(--ink);-webk
           <h3>Construsul 2027 — Feira Internacional da Construção</h3>
           <div class="d2">Porto Alegre · FIERGS · previsão jul/ago · a confirmar</div>
           <p>Maior feira de construção do Sul. Interessante para arquitetura, casa, reforma e serviços ligados à obra.</p>
-          <div class="lnks"><a class="lnk" href="https://www.feiraconstrusul.com.br" target="_blank" rel="noopener">Site oficial</a><a class="lnk wpp" href="https://wa.me/?text=%F0%9F%93%85%20%2AConstrusul%202027%20%E2%80%94%20Feira%20Internacional%20da%20Constru%C3%A7%C3%A3o%2A%0A%F0%9F%97%93%EF%B8%8F%20previs%C3%A3o%20para%20julho/agosto%20de%202027%20%28a%20confirmar%29%0A%F0%9F%93%8D%20Porto%20Alegre/RS%0A%F0%9F%94%97%20https%3A//www.feiraconstrusul.com.br%0A%0AIndica%C3%A7%C3%A3o%20da%20agenda%20do%20Conecta%20%C2%B7%20N%C3%BAcleo%20de%20Neg%C3%B3cios%20ACIGRA%20%28%40conecta.acigra%29" target="_blank" rel="noopener">Compartilhar no WhatsApp</a></div>
+          <div class="lnks"><a class="lnk wpp" href="https://wa.me/?text=%F0%9F%93%85%20Construsul%202027%20%C2%B7%20previs%C3%A3o%20para%20julho/agosto%20de%202027%20%28a%20confirmar%29%0Ahttps%3A//guiaconecta.netlify.app/eventos/construsul.html" target="_blank" rel="noopener">Compartilhar no WhatsApp</a><a class="lnk" href="https://www.feiraconstrusul.com.br" target="_blank" rel="noopener">Site oficial</a></div>
         </div>
       </article>
     </div>
@@ -536,8 +536,7 @@ body{font-family:'Sora',sans-serif;background:var(--warm);color:var(--ink);-webk
           <h3>Semana Caldeira 2027</h3>
           <div class="d2">Porto Alegre · previsão ~21–25 set · gratuito · a confirmar</div>
           <p>Semana de inovação e conexões no maior hub de inovação do Sul (Instituto Caldeira). Palcos, feira e networking — e costuma ser gratuito.</p>
-          <div class="lnks"><a class="lnk" href="https://semanacaldeira.com.br" target="_blank" rel="noopener">Site oficial</a><a class="lnk wpp" href="https://wa.me/?text=%F0%9F%93%85%20%2ASemana%20Caldeira%202027%2A%0A%F0%9F%97%93%EF%B8%8F%20previs%C3%A3o%20para%20setembro%20de%202027%20%28a%20confirmar%29%0A%F0%9F%93%8D%20Porto%20Alegre/RS%0A%F0%9F%94%97%20https%3A//semanacaldeira.com.br%0A%0AIndica%C3%A7%C3%A3o%20da%20agenda%20do%20Conecta%20%C2%B7%20N%C3%BAcleo%20de%20Neg%C3%B3cios%20ACIGRA%20%28%40conecta.acigra%29" target="_blank" rel="noopener">Compartilhar no WhatsApp</a></div>
-          <div class="rec-badge"><span class="seal">★ Recomendado do mês</span></div>
+          <div class="lnks"><div class="recbtn"><span class="rstar">★</span> Recomendado do mês</div><a class="lnk wpp" href="https://wa.me/?text=%F0%9F%93%85%20Semana%20Caldeira%202027%20%C2%B7%20previs%C3%A3o%20para%20setembro%20de%202027%20%28a%20confirmar%29%0Ahttps%3A//guiaconecta.netlify.app/eventos/semana-caldeira.html" target="_blank" rel="noopener">Compartilhar no WhatsApp</a><a class="lnk" href="https://semanacaldeira.com.br" target="_blank" rel="noopener">Site oficial</a></div>
         </div>
       </article>
     </div>
@@ -550,8 +549,7 @@ body{font-family:'Sora',sans-serif;background:var(--warm);color:var(--ink);-webk
           <h3>Mercopar 2027 — 36ª Feira de Inovação Industrial</h3>
           <div class="d2">Caxias do Sul · Festa da Uva · Indústria e negócios</div>
           <p>Maior feira de inovação industrial e negócios do Sul (SEBRAE/FIERGS). A ACIGRA costuma levar um estande de Gravataí — vale acompanhar.</p>
-          <div class="lnks"><a class="lnk" href="https://mercopar.com.br" target="_blank" rel="noopener">Site oficial</a><a class="lnk wpp" href="https://wa.me/?text=%F0%9F%93%85%20%2AMercopar%202027%20%E2%80%94%2036%C2%AA%20Feira%20de%20Inova%C3%A7%C3%A3o%20Industrial%2A%0A%F0%9F%97%93%EF%B8%8F%2019%20a%2022%20de%20outubro%20de%202027%0A%F0%9F%93%8D%20Caxias%20do%20Sul/RS%0A%F0%9F%94%97%20https%3A//mercopar.com.br%0A%0AIndica%C3%A7%C3%A3o%20da%20agenda%20do%20Conecta%20%C2%B7%20N%C3%BAcleo%20de%20Neg%C3%B3cios%20ACIGRA%20%28%40conecta.acigra%29" target="_blank" rel="noopener">Compartilhar no WhatsApp</a></div>
-          <div class="rec-badge"><span class="seal">★ Recomendado do mês</span></div>
+          <div class="lnks"><div class="recbtn"><span class="rstar">★</span> Recomendado do mês</div><a class="lnk wpp" href="https://wa.me/?text=%F0%9F%93%85%20Mercopar%202027%20%C2%B7%2019%20a%2022%20de%20outubro%20de%202027%0Ahttps%3A//guiaconecta.netlify.app/eventos/mercopar.html" target="_blank" rel="noopener">Compartilhar no WhatsApp</a><a class="lnk" href="https://mercopar.com.br" target="_blank" rel="noopener">Site oficial</a></div>
         </div>
       </article>
       <article class="ev">
@@ -560,7 +558,7 @@ body{font-family:'Sora',sans-serif;background:var(--warm);color:var(--ink);-webk
           <h3>Feira do Empreendedor Sebrae RS 2027</h3>
           <div class="d2">Porto Alegre · 2º semestre · a confirmar</div>
           <p>A maior feira de quem empreende no RS: capacitações, expositores e rodadas de negócios. Acompanhe o anúncio da edição 2027.</p>
-          <div class="lnks"><a class="lnk" href="https://sebraers.com.br" target="_blank" rel="noopener">SEBRAE RS</a><a class="lnk wpp" href="https://wa.me/?text=%F0%9F%93%85%20%2AFeira%20do%20Empreendedor%20Sebrae%20RS%202027%2A%0A%F0%9F%97%93%EF%B8%8F%202%C2%BA%20semestre%20de%202027%20%28a%20confirmar%29%0A%F0%9F%93%8D%20Porto%20Alegre/RS%0A%F0%9F%94%97%20https%3A//sebraers.com.br%0A%0AIndica%C3%A7%C3%A3o%20da%20agenda%20do%20Conecta%20%C2%B7%20N%C3%BAcleo%20de%20Neg%C3%B3cios%20ACIGRA%20%28%40conecta.acigra%29" target="_blank" rel="noopener">Compartilhar no WhatsApp</a></div>
+          <div class="lnks"><a class="lnk wpp" href="https://wa.me/?text=%F0%9F%93%85%20Feira%20do%20Empreendedor%202027%20%C2%B7%202%C2%BA%20semestre%20de%202027%20%28a%20confirmar%29%0Ahttps%3A//guiaconecta.netlify.app/eventos/feira-do-empreendedor.html" target="_blank" rel="noopener">Compartilhar no WhatsApp</a><a class="lnk" href="https://sebraers.com.br" target="_blank" rel="noopener">SEBRAE RS</a></div>
         </div>
       </article>
     </div>
@@ -572,9 +570,8 @@ body{font-family:'Sora',sans-serif;background:var(--warm);color:var(--ink);-webk
         <div class="ev-info">
           <h3>Festuris Gramado 2027 — Feira Internacional de Turismo</h3>
           <div class="d2">Gramado · Serra Park · Turismo e negócios</div>
-          <p>Feira internacional de turismo e negócios, com rodadas comerciais. Vitrine para quem atua com experiências, eventos, hospitalidade e serviços. Tema: “Movimento que Transforma”.</p>
-          <div class="lnks"><a class="lnk" href="https://www.festurisgramado.com" target="_blank" rel="noopener">Site oficial</a><a class="lnk wpp" href="https://wa.me/?text=%F0%9F%93%85%20%2AFesturis%20Gramado%202027%20%E2%80%94%20Feira%20Internacional%20de%20Turismo%2A%0A%F0%9F%97%93%EF%B8%8F%2011%20a%2014%20de%20novembro%20de%202027%0A%F0%9F%93%8D%20Gramado%20%C2%B7%20Serra%20Park%0A%F0%9F%94%97%20https%3A//www.festurisgramado.com%0A%0AIndica%C3%A7%C3%A3o%20da%20agenda%20do%20Conecta%20%C2%B7%20N%C3%BAcleo%20de%20Neg%C3%B3cios%20ACIGRA%20%28%40conecta.acigra%29" target="_blank" rel="noopener">Compartilhar no WhatsApp</a></div>
-          <div class="rec-badge"><span class="seal">★ Recomendado do mês</span></div>
+          <p>Feira internacional de turismo e negócios, com rodadas comerciais. Vitrine para experiências, eventos, hospitalidade e serviços. Tema: “Movimento que Transforma”.</p>
+          <div class="lnks"><div class="recbtn"><span class="rstar">★</span> Recomendado do mês</div><a class="lnk wpp" href="https://wa.me/?text=%F0%9F%93%85%20Festuris%20Gramado%202027%20%C2%B7%2011%20a%2014%20de%20novembro%20de%202027%0Ahttps%3A//guiaconecta.netlify.app/eventos/festuris.html" target="_blank" rel="noopener">Compartilhar no WhatsApp</a><a class="lnk" href="https://www.festurisgramado.com" target="_blank" rel="noopener">Site oficial</a></div>
         </div>
       </article>
     </div>
@@ -587,7 +584,7 @@ body{font-family:'Sora',sans-serif;background:var(--warm);color:var(--ink);-webk
           <h3>Agenda ACIGRA · Conecta</h3>
           <div class="d2">Gravataí · ao longo do ano</div>
           <p>Café com Negócios, rodadas, Painel da Mulher, visitas técnicas e os encontros do Conecta. Fique por dentro pelos canais oficiais.</p>
-          <div class="lnks"><a class="lnk" href="https://acigra.com.br" target="_blank" rel="noopener">ACIGRA</a><a class="lnk" href="https://instagram.com/conecta.acigra" target="_blank" rel="noopener">@conecta.acigra</a><a class="lnk wpp" href="https://wa.me/?text=%F0%9F%93%85%20%2AAgenda%20ACIGRA%20%C2%B7%20Conecta%2A%0A%F0%9F%97%93%EF%B8%8F%20ao%20longo%20do%20ano%0A%F0%9F%93%8D%20Gravata%C3%AD/RS%0A%F0%9F%94%97%20https%3A//acigra.com.br%0A%0AIndica%C3%A7%C3%A3o%20da%20agenda%20do%20Conecta%20%C2%B7%20N%C3%BAcleo%20de%20Neg%C3%B3cios%20ACIGRA%20%28%40conecta.acigra%29" target="_blank" rel="noopener">Compartilhar no WhatsApp</a></div>
+          <div class="lnks"><a class="lnk wpp" href="https://wa.me/?text=%F0%9F%93%85%20Conecta%20%C2%B7%20Agenda%202027%20%C2%B7%20ao%20longo%20do%20ano%0Ahttps%3A//guiaconecta.netlify.app/eventos/agenda-acigra.html" target="_blank" rel="noopener">Compartilhar no WhatsApp</a><a class="lnk" href="https://instagram.com/conecta.acigra" target="_blank" rel="noopener">@conecta.acigra</a><a class="lnk" href="https://acigra.com.br" target="_blank" rel="noopener">ACIGRA</a></div>
         </div>
       </article>
     </div>
