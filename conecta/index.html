@@ -119,13 +119,10 @@ body{font-family:'Sora',sans-serif;background:var(--warm);color:var(--ink);-webk
  .ev-tag{display:none;}
 }
 /* agenda: meses + selo recomendado */
-.mes{display:flex;align-items:center;gap:17px;margin:62px 2px 14px;padding-top:36px;border-top:2px solid var(--line);}
-.agenda .mes:first-of-type{border-top:none;padding-top:4px;margin-top:22px;}
-.mes .mm{font-size:46px;font-weight:800;color:transparent;-webkit-text-stroke:1.5px var(--turq);letter-spacing:-1px;line-height:1;text-transform:uppercase;flex:none;}
-.mes-t{display:flex;flex-direction:column;gap:4px;}
-.mes-kick{font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--teal);}
-.mes-t h3{font-size:30px;font-weight:800;color:var(--navy);letter-spacing:-.4px;line-height:1;}
-.mes-t h3 em{font-style:normal;font-size:14px;font-weight:600;color:var(--muted);letter-spacing:.02em;}
+.mes{margin:60px 2px 16px;padding-top:34px;border-top:2px solid var(--line);}
+.agenda .mes:first-of-type{border-top:none;padding-top:4px;margin-top:20px;}
+.mes h3{font-size:46px;font-weight:800;color:var(--navy);letter-spacing:-1.2px;line-height:1;text-transform:uppercase;}
+.mes h3 span{color:var(--turq);}
 .mes-share{display:inline-flex;margin:2px 2px 20px;}
 .ev.rec{border-color:var(--turq);box-shadow:0 0 0 1.5px var(--turq);}
 .ev-badges{display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex:none;}
@@ -141,9 +138,8 @@ body{font-family:'Sora',sans-serif;background:var(--warm);color:var(--ink);-webk
 .rec-seal .t{font-size:9.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--teal);text-align:center;line-height:1.1;}
 @media(max-width:560px){ .rec-seal{width:68px;} .rec-seal .t{font-size:9px;} .rec-seal .s{width:30px;height:30px;font-size:15px;} }
 @media(max-width:560px){
- .mes{gap:12px;margin:48px 2px 12px;padding-top:28px;}
- .mes .mm{font-size:36px;}
- .mes-t h3{font-size:23px;}
+ .mes{margin:46px 2px 12px;padding-top:26px;}
+ .mes h3{font-size:34px;letter-spacing:-.8px;}
 }
 </style>
 </head>
@@ -437,7 +433,7 @@ body{font-family:'Sora',sans-serif;background:var(--warm);color:var(--ink);-webk
       <a class="lnk wpp" id="shareAgenda" href="https://instagram.com/conecta.acigra" target="_blank" rel="noopener" style="margin-top:16px;display:inline-block;">Compartilhar agenda no WhatsApp</a>
     </div>
 
-    <div class="mes"><span class="mm">Mar</span><div class="mes-t"><span class="mes-kick">EVENTOS DO MÊS DE</span><h3>Março <em>· 2027</em></h3></div></div>
+    <div class="mes"><h3>MARÇO<span>/2027</span></h3></div>
     <a class="lnk wpp mes-share" href="https://wa.me/?text=%F0%9F%93%85%20%2AEVENTOS%20DO%20M%C3%8AS%20DE%20MAR%C3%87O%20%C2%B7%202027%2A%0AConecta%20%C2%B7%20N%C3%BAcleo%20de%20Neg%C3%B3cios%20ACIGRA%0A%0A%E2%AD%90%20Expodireto%20Cotrijal%202027%20%E2%80%94%208%20a%2012%20de%20mar%C3%A7o%20de%202027%0A%E2%80%A2%20FIMEC%202027%20%E2%80%94%209%20a%2011%20de%20mar%C3%A7o%20de%202027%0A%0AAgenda%20completa%3A%20https%3A//guiaconecta.netlify.app/agenda/" target="_blank" rel="noopener">Compartilhar eventos de março</a>
     <div class="ev-list">
       <article class="ev rec">
@@ -464,7 +460,7 @@ body{font-family:'Sora',sans-serif;background:var(--warm);color:var(--ink);-webk
       </article>
     </div>
 
-    <div class="mes"><span class="mm">Abr</span><div class="mes-t"><span class="mes-kick">EVENTOS DO MÊS DE</span><h3>Abril <em>· 2027</em></h3></div></div>
+    <div class="mes"><h3>ABRIL<span>/2027</span></h3></div>
     <a class="lnk wpp mes-share" href="https://wa.me/?text=%F0%9F%93%85%20%2AEVENTOS%20DO%20M%C3%8AS%20DE%20ABRIL%20%C2%B7%202027%2A%0AConecta%20%C2%B7%20N%C3%BAcleo%20de%20Neg%C3%B3cios%20ACIGRA%0A%0A%E2%80%A2%20F%C3%B3rum%20da%20Liberdade%202027%20%E2%80%94%201%20e%202%20de%20abril%20de%202027%0A%E2%AD%90%20South%20Summit%20Brazil%202027%20%E2%80%94%2014%20a%2016%20de%20abril%20de%202027%0A%E2%80%A2%20Feira%20da%20Franquia%202027%20%E2%80%94%2024%20a%2026%20de%20abril%20de%202027%0A%0AAgenda%20completa%3A%20https%3A//guiaconecta.netlify.app/agenda/" target="_blank" rel="noopener">Compartilhar eventos de abril</a>
     <div class="ev-list">
       <article class="ev">
@@ -502,7 +498,7 @@ body{font-family:'Sora',sans-serif;background:var(--warm);color:var(--ink);-webk
       </article>
     </div>
 
-    <div class="mes"><span class="mm">Mai</span><div class="mes-t"><span class="mes-kick">EVENTOS DO MÊS DE</span><h3>Maio <em>· 2027</em></h3></div></div>
+    <div class="mes"><h3>MAIO<span>/2027</span></h3></div>
     <a class="lnk wpp mes-share" href="https://wa.me/?text=%F0%9F%93%85%20%2AEVENTOS%20DO%20M%C3%8AS%20DE%20MAIO%20%C2%B7%202027%2A%0AConecta%20%C2%B7%20N%C3%BAcleo%20de%20Neg%C3%B3cios%20ACIGRA%0A%0A%E2%80%A2%20Wine%20South%20America%202027%20%E2%80%94%204%20a%206%20de%20maio%20de%202027%0A%E2%AD%90%20Gramado%20Summit%202027%20%E2%80%94%205%20a%207%20de%20maio%20de%202027%0A%E2%80%A2%20Fenasul%20Expoleite%202027%20%E2%80%94%2012%20a%2016%20de%20maio%20de%202027%0A%E2%80%A2%20Fiema%20Brasil%202027%20%E2%80%94%2018%20a%2020%20de%20maio%20de%202027%0A%0AAgenda%20completa%3A%20https%3A//guiaconecta.netlify.app/agenda/" target="_blank" rel="noopener">Compartilhar eventos de maio</a>
     <div class="ev-list">
       <article class="ev">
@@ -551,7 +547,7 @@ body{font-family:'Sora',sans-serif;background:var(--warm);color:var(--ink);-webk
       </article>
     </div>
 
-    <div class="mes"><span class="mm">Jun</span><div class="mes-t"><span class="mes-kick">EVENTOS DO MÊS DE</span><h3>Junho <em>· 2027</em></h3></div></div>
+    <div class="mes"><h3>JUNHO<span>/2027</span></h3></div>
     <a class="lnk wpp mes-share" href="https://wa.me/?text=%F0%9F%93%85%20%2AEVENTOS%20DO%20M%C3%8AS%20DE%20JUNHO%20%C2%B7%202027%2A%0AConecta%20%C2%B7%20N%C3%BAcleo%20de%20Neg%C3%B3cios%20ACIGRA%0A%0A%E2%AD%90%20ExpoBento%20%2B%20Fenavinho%202027%20%E2%80%94%2027%20de%20maio%20a%206%20de%20junho%20de%202027%0A%E2%80%A2%20Sal%C3%A3o%20de%20Gramado%202027%20%E2%80%94%207%20a%2010%20de%20junho%20de%202027%0A%0AAgenda%20completa%3A%20https%3A//guiaconecta.netlify.app/agenda/" target="_blank" rel="noopener">Compartilhar eventos de junho</a>
     <div class="ev-list">
       <article class="ev rec">
@@ -578,7 +574,7 @@ body{font-family:'Sora',sans-serif;background:var(--warm);color:var(--ink);-webk
       </article>
     </div>
 
-    <div class="mes"><span class="mm">Ago</span><div class="mes-t"><span class="mes-kick">EVENTOS DO MÊS DE</span><h3>Agosto <em>· 2027</em></h3></div></div>
+    <div class="mes"><h3>AGOSTO<span>/2027</span></h3></div>
     <a class="lnk wpp mes-share" href="https://wa.me/?text=%F0%9F%93%85%20%2AEVENTOS%20DO%20M%C3%8AS%20DE%20AGOSTO%20%C2%B7%202027%2A%0AConecta%20%C2%B7%20N%C3%BAcleo%20de%20Neg%C3%B3cios%20ACIGRA%0A%0A%E2%80%A2%20FIMMA%20Brasil%202027%20%E2%80%94%209%20a%2012%20de%20agosto%20de%202027%0A%E2%AD%90%20Expointer%202027%20%E2%80%94%2028%20de%20agosto%20a%205%20de%20setembro%20de%202027%0A%E2%80%A2%20Expoagas%202027%20%E2%80%94%20previs%C3%A3o%20para%20agosto%20de%202027%20%28a%20confirmar%29%0A%E2%80%A2%20Construsul%202027%20%E2%80%94%20previs%C3%A3o%20para%20julho/agosto%20de%202027%20%28a%20confirmar%29%0A%0AAgenda%20completa%3A%20https%3A//guiaconecta.netlify.app/agenda/" target="_blank" rel="noopener">Compartilhar eventos de agosto</a>
     <div class="ev-list">
       <article class="ev">
@@ -627,7 +623,7 @@ body{font-family:'Sora',sans-serif;background:var(--warm);color:var(--ink);-webk
       </article>
     </div>
 
-    <div class="mes"><span class="mm">Set</span><div class="mes-t"><span class="mes-kick">EVENTOS DO MÊS DE</span><h3>Setembro <em>· 2027</em></h3></div></div>
+    <div class="mes"><h3>SETEMBRO<span>/2027</span></h3></div>
     <a class="lnk wpp mes-share" href="https://wa.me/?text=%F0%9F%93%85%20%2AEVENTOS%20DO%20M%C3%8AS%20DE%20SETEMBRO%20%C2%B7%202027%2A%0AConecta%20%C2%B7%20N%C3%BAcleo%20de%20Neg%C3%B3cios%20ACIGRA%0A%0A%E2%AD%90%20Semana%20Caldeira%202027%20%E2%80%94%20previs%C3%A3o%20para%20setembro%20de%202027%20%28a%20confirmar%29%0A%0AAgenda%20completa%3A%20https%3A//guiaconecta.netlify.app/agenda/" target="_blank" rel="noopener">Compartilhar eventos de setembro</a>
     <div class="ev-list">
       <article class="ev rec">
@@ -643,7 +639,7 @@ body{font-family:'Sora',sans-serif;background:var(--warm);color:var(--ink);-webk
       </article>
     </div>
 
-    <div class="mes"><span class="mm">Out</span><div class="mes-t"><span class="mes-kick">EVENTOS DO MÊS DE</span><h3>Outubro <em>· 2027</em></h3></div></div>
+    <div class="mes"><h3>OUTUBRO<span>/2027</span></h3></div>
     <a class="lnk wpp mes-share" href="https://wa.me/?text=%F0%9F%93%85%20%2AEVENTOS%20DO%20M%C3%8AS%20DE%20OUTUBRO%20%C2%B7%202027%2A%0AConecta%20%C2%B7%20N%C3%BAcleo%20de%20Neg%C3%B3cios%20ACIGRA%0A%0A%E2%AD%90%20Mercopar%202027%20%E2%80%94%2019%20a%2022%20de%20outubro%20de%202027%0A%E2%80%A2%20Feira%20do%20Empreendedor%202027%20%E2%80%94%202%C2%BA%20semestre%20de%202027%20%28a%20confirmar%29%0A%0AAgenda%20completa%3A%20https%3A//guiaconecta.netlify.app/agenda/" target="_blank" rel="noopener">Compartilhar eventos de outubro</a>
     <div class="ev-list">
       <article class="ev rec">
@@ -670,7 +666,7 @@ body{font-family:'Sora',sans-serif;background:var(--warm);color:var(--ink);-webk
       </article>
     </div>
 
-    <div class="mes"><span class="mm">Nov</span><div class="mes-t"><span class="mes-kick">EVENTOS DO MÊS DE</span><h3>Novembro <em>· 2027</em></h3></div></div>
+    <div class="mes"><h3>NOVEMBRO<span>/2027</span></h3></div>
     <a class="lnk wpp mes-share" href="https://wa.me/?text=%F0%9F%93%85%20%2AEVENTOS%20DO%20M%C3%8AS%20DE%20NOVEMBRO%20%C2%B7%202027%2A%0AConecta%20%C2%B7%20N%C3%BAcleo%20de%20Neg%C3%B3cios%20ACIGRA%0A%0A%E2%AD%90%20Festuris%20Gramado%202027%20%E2%80%94%2011%20a%2014%20de%20novembro%20de%202027%0A%0AAgenda%20completa%3A%20https%3A//guiaconecta.netlify.app/agenda/" target="_blank" rel="noopener">Compartilhar eventos de novembro</a>
     <div class="ev-list">
       <article class="ev rec">
@@ -686,7 +682,7 @@ body{font-family:'Sora',sans-serif;background:var(--warm);color:var(--ink);-webk
       </article>
     </div>
 
-    <div class="mes"><span class="mm">Ano</span><div class="mes-t"><span class="mes-kick">AGENDA DO CONECTA</span><h3>O ano todo <em>· Gravataí</em></h3></div></div>
+    <div class="mes"><h3>O ANO TODO</h3></div>
     <div class="ev-list">
       <article class="ev">
         <div class="ev-left">
