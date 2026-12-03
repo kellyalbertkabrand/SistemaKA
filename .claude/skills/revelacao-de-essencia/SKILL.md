@@ -41,8 +41,8 @@ precisar encurtar para caber, mostre antes o que sai e por quê.
 A Kelly quer a Revelação **o mais visual possível**. Por isso:
 
 - **Slide de conteúdo** leva só o lead (frase-tese 44 px), a intro curta e os cartões. Nada de faixa de conclusão embaixo.
-- **A conclusão vira slide próprio** (`destaque`): ilustração do segmento do cliente em cima, fio, rótulo ("| O QUE ISSO REVELA") e a frase em 64 px centralizada, com o trecho forte em negrito.
-- **Toda citação da entrevista vira slide próprio** (`citacao`): aspas caramelo grandes, a frase em 60 px e "| NA VOZ DE <NOME>".
+- **A conclusão vira slide próprio** (`destaque`): ilustração do segmento do cliente em cima, fio, rótulo sem barra ("O QUE ISSO REVELA") e a frase em 64 px centralizada, com o trecho forte em negrito.
+- **Toda citação da entrevista vira slide próprio** (`citacao`): aspas caramelo grandes, a frase em 60 px e "NA VOZ DE <NOME>" (sem barra, porque há fio).
 - **Essências** (individual e da marca) são sempre `destaque`. Se o apoio passar de duas linhas, ele vai para um segundo slide.
 - **Diagramas no lugar de lista** quando der: complementaridade em dois círculos, a origem da marca em três círculos, mandala do Ikigai.
 - Slide ainda pesado (mais de ~60 palavras fora dos cartões)? Divide.
@@ -97,7 +97,7 @@ Idênticas ao Plano de Comunicação e Conteúdo. Tela **1920 × 1080**, margem
 | Nome no cartão da fórmula | 40 | 300 |
 | Corpo, intro, cartões e faixa | **30** (um tamanho só) | 300 |
 | Itens da mandala | 28 | 300 |
-| Rótulo | 26 | 600, caixa alta, `letter-spacing:5px`, **com a barra \|** |
+| Rótulo | 26 | 600, caixa alta, `letter-spacing:5px`, **com a barra \|**, exceto quando há fio curto (ver regra abaixo) |
 | Rodapé | 24 | 500, `letter-spacing:3px` |
 
 ```css
@@ -111,6 +111,20 @@ fio, operador. Nunca caramelo forte sobre marinho (lá vai o claro).
 
 A barra `|` dentro de um título fica em caramelo:
 `IKIGAI EMPRESARIAL <span class="barra">|</span> <b>MICHAEL</b>`.
+
+**Regra da barra × fio curto (obrigatória, pedido da Kelly).** Um rótulo
+nunca leva os dois marcadores caramelo ao mesmo tempo. Ou o rótulo começa
+com a barra `|`, ou ele vem junto do fio curto 96 × 3 (`.mfio`), ou de uma
+linha caramelo que chega até ele (como a linha que desce do centro da
+mandala). Nunca as duas coisas. Na prática:
+
+- slide de destaque, citação ou frase com `.mfio`: o `.d-rot` / `.rot`
+  vem **sem** a barra (`<p class="d-rot">O QUE ISSO REVELA</p>`);
+- rótulo sem fio curto por perto (cartões, tabelas, mandala, faixas):
+  mantém a barra (`| 01 PAIXÃO`);
+- legenda ligada por linha a um desenho (centro da mandala): sem barra.
+
+Antes de publicar, confira slide a slide: `.mfio` + rótulo com `|` = erro.
 
 ---
 
@@ -132,8 +146,8 @@ estão em `references/deck-extra.css`.
 | `tabela` | Quando os rótulos são longos demais para cartões (O QUE SABE FAZER, O QUE DESEJA CONSTRUIR): linhas com rótulo 480 px + texto 30. |
 | `mandala` | Intro 28 azul 2; linha com coluna (itens 01 e 03), mandala 400 × 400 e coluna (02 e 04); faixa "\| A MANDALA REVELA". Mandala: quatro círculos de traço marinho 2,5 px, círculo pontilhado fino a 45%, ponto caramelo no centro e os numerais 01 a 04 em `<p>` sobre o desenho (SVG sem `<text>`). |
 | `processo` | Lead + 3 cartões numerados (01, 02, 03) com **›** caramelo entre eles + faixa. Em "Da essência à clareza", o cartão ESSÊNCIA é o escuro (é onde o cliente está). |
-| `destaque` | `section.destaque` (centralizado, sem título de página): ilustração 620 × 240, fio 96 × 3, rótulo, frase 64 px (`text-wrap:balance`), apoio 36 px opcional. |
-| `citacao` | `section.destaque`: aspas “ caramelo 220 px 200, citação 60 px com o trecho forte em negrito, fio, "\| NA VOZ DE <NOME>". |
+| `destaque` | `section.destaque` (centralizado, sem título de página): ilustração 620 × 240, fio 96 × 3, rótulo **sem barra**, frase 64 px (`text-wrap:balance`), apoio 36 px opcional. |
+| `citacao` | `section.destaque`: aspas “ caramelo 220 px 200, citação 60 px com o trecho forte em negrito, fio, "NA VOZ DE <NOME>" (sem barra). |
 | `fecho` | `section.limpa`: "MUITO / OBRIGADA!" 120 px 600, "MARCA \| **Fundadores**" 38 px, logo KA 390 × 124 \| fio \| Método Marca com Essência©. Sem rodapé. |
 
 ### A faixa (a frase que fecha o slide)
@@ -142,8 +156,8 @@ Toda frase de conclusão vai **dentro de uma faixa** papel 2 de cantos 24
 (nunca solta embaixo dos cartões): rótulo à esquerda (380 px) e o texto 30
 à direita. Rótulos usados:
 
-- `| O QUE ISSO REVELA`: a conclusão do slide, em 600;
-- `| NA VOZ DE <NOME>`: citação da entrevista, entre aspas curvas, 300 com o trecho forte em `<b>`;
+- `O QUE ISSO REVELA` (sem barra, vem com fio curto): a conclusão do slide, em 600;
+- `NA VOZ DE <NOME>` (sem barra, vem com fio curto): citação da entrevista, entre aspas curvas, 300 com o trecho forte em `<b>`;
 - `| A MANDALA REVELA`, `| O DESAFIO`, `| PRÓXIMO PASSO`: quando o conteúdo pede.
 
 ### O rodapé

@@ -90,7 +90,7 @@ def virada(id_, num, titulo, apoio, sugestao, tam=120):
 def essencia(id_, titulo, rot, frase, apoio):
     corpo = cab(titulo) + "\n" + (
         '<div class="miolo" style="align-items:flex-start;gap:36px">\n'
-        f'<p class="rot">| {rot}</p>\n<div class="mfio"></div>\n'
+        f'<p class="rot">{rot}</p>\n<div class="mfio"></div>\n'
         f'<p class="frase-esq" style="width:1500px">{frase}</p>\n'
         f'<p class="frase-esq-apoio" style="width:1420px">{apoio}</p>\n</div>')
     return section(id_, corpo)
@@ -149,7 +149,7 @@ def destaque(id_, ilus, rot, frase, apoio=None, notas=None):
         partes.append(f'<div class="d-ilus">{ilus}</div>')
     partes.append('<div class="mfio"></div>')
     if rot:
-        partes.append(f'<p class="d-rot">| {rot}</p>')
+        partes.append(f'<p class="d-rot">{rot}</p>')
     partes.append(f'<p class="d-frase">{frase}</p>')
     if apoio:
         partes.append(f'<p class="d-apoio">{apoio}</p>')
@@ -157,7 +157,7 @@ def destaque(id_, ilus, rot, frase, apoio=None, notas=None):
 
 def citacao(id_, quem, texto):
     corpo = (f'<p class="d-aspa">“</p>\n<p class="d-cit">{texto}</p>\n'
-             f'<div class="mfio"></div>\n<p class="d-rot">| NA VOZ DE {quem}</p>')
+             f'<div class="mfio"></div>\n<p class="d-rot">NA VOZ DE {quem}</p>')
     return section(id_, corpo, "destaque")
 
 def bloco(id_, titulo, lead_txt, itens, intro_txt=None, escuro_ultimo=False, gap=28):
@@ -339,7 +339,7 @@ add("origem", bloco("origem", "A ORIGEM <b>DA SOCIEDADE</b>", "Antes de existir 
 add("origem-q", section("origem-q", (
     f'<div class="d-ilus">{BALDES}</div>\n<div class="mfio"></div>\n'
     '<p class="d-cit"><span class="barra">“</span>Ele colava <b>e eu segurava.</b><span class="barra">”</span></p>\n'
-    '<p class="d-rot">| NA VOZ DE SIMONE, SOBRE A PRIMEIRA BANCADA</p>'), "destaque"))
+    '<p class="d-rot">NA VOZ DE SIMONE, SOBRE A PRIMEIRA BANCADA</p>'), "destaque"))
 
 # Complementaridade em diagrama: dois círculos
 DOIS = ('<svg viewBox="0 0 760 440" aria-label="Dois círculos que se cruzam: Simone, Michael e o que compartilham">'
@@ -390,7 +390,7 @@ add("pratica-f", destaque("pratica-f", COZINHA, "O QUE ISSO REVELA",
 
 # Essência da MS Noble: frase sozinha, depois o encontro em três círculos
 add("essencia", section("essencia", (
-    '<div class="mfio"></div>\n<p class="d-rot">| ESSÊNCIA DA MS NOBLE</p>\n'
+    '<div class="mfio"></div>\n<p class="d-rot">ESSÊNCIA DA MS NOBLE</p>\n'
     '<p class="d-frase" style="font-size:76px;line-height:1.22">'
     '<b>Materializar possibilidades</b> com responsabilidade por aquilo que as pessoas vão viver.</p>'), "destaque"))
 
