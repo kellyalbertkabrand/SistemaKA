@@ -42,7 +42,7 @@ A Kelly quer a Revelação **o mais visual possível**. Por isso:
 
 - **Slide de conteúdo** leva só o lead (frase-tese 44 px), a intro curta e os cartões. Nada de faixa de conclusão embaixo.
 - **A conclusão vira slide próprio** (`destaque`): ilustração do segmento do cliente em cima, fio, rótulo sem barra ("O QUE ISSO REVELA") e a frase em 64 px centralizada, com o trecho forte em negrito.
-- **Toda citação da entrevista vira slide próprio** (`citacao`): aspas caramelo grandes, a frase em 60 px e "NA VOZ DE <NOME>" (sem barra, porque há fio).
+- **Toda citação da entrevista vira slide próprio** (`citacao`): aspas grandes na cor do texto, a frase em 60 px e "NA VOZ DE <NOME>" (sem barra, porque há fio).
 - **Essências** (individual e da marca) são sempre `destaque`. Se o apoio passar de duas linhas, ele vai para um segundo slide.
 - **Diagramas no lugar de lista** quando der: complementaridade em dois círculos, a origem da marca em três círculos, mandala do Ikigai.
 - Slide ainda pesado (mais de ~60 palavras fora dos cartões)? Divide.
@@ -124,6 +124,13 @@ mandala). Nunca as duas coisas. Na prática:
   mantém a barra (`| 01 PAIXÃO`);
 - legenda ligada por linha a um desenho (centro da mandala): sem barra.
 
+**Regra das aspas (obrigatória, pedido da Kelly).** Aspas nunca são
+caramelo. Elas seguem sempre a cor do texto em que estão: marinho no fundo
+papel, papel no fundo marinho. Vale para a aspa grande de abertura
+(`.d-aspa`, com `color:inherit`) e para as aspas dentro da frase: nunca
+envolver “ ou ” em `<span class="barra">` nem em qualquer elemento com cor
+caramelo. Escreva `“Ele colava <b>e eu segurava.”</b>`, sem span.
+
 Antes de publicar, confira slide a slide: `.mfio` + rótulo com `|` = erro.
 
 ---
@@ -147,7 +154,7 @@ estão em `references/deck-extra.css`.
 | `mandala` | Intro 28 azul 2; linha com coluna (itens 01 e 03), mandala 400 × 400 e coluna (02 e 04); faixa "\| A MANDALA REVELA". Mandala: quatro círculos de traço marinho 2,5 px, círculo pontilhado fino a 45%, ponto caramelo no centro e os numerais 01 a 04 em `<p>` sobre o desenho (SVG sem `<text>`). |
 | `processo` | Lead + 3 cartões numerados (01, 02, 03) com **›** caramelo entre eles + faixa. Em "Da essência à clareza", o cartão ESSÊNCIA é o escuro (é onde o cliente está). |
 | `destaque` | `section.destaque` (centralizado, sem título de página): ilustração 620 × 240, fio 96 × 3, rótulo **sem barra**, frase 64 px (`text-wrap:balance`), apoio 36 px opcional. |
-| `citacao` | `section.destaque`: aspas “ caramelo 220 px 200, citação 60 px com o trecho forte em negrito, fio, "NA VOZ DE <NOME>" (sem barra). |
+| `citacao` | `section.destaque`: aspas “ 220 px 200 na cor do texto (`color:inherit`), citação 60 px com o trecho forte em negrito, fio, "NA VOZ DE <NOME>" (sem barra). |
 | `fecho` | `section.limpa`: "MUITO / OBRIGADA!" 120 px 600, "MARCA \| **Fundadores**" 38 px, logo KA 390 × 124 \| fio \| Método Marca com Essência©. Sem rodapé. |
 
 ### A faixa (a frase que fecha o slide)

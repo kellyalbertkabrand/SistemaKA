@@ -134,7 +134,7 @@ section.destaque { justify-content:center; align-items:center; gap:30px; }
 .d-rot { font-size:26px; font-weight:600; letter-spacing:5px; color:#d86f2a; line-height:1.3; text-align:center; width:1400px; }
 .d-frase { font-size:64px; font-weight:300; line-height:1.28; text-align:center; width:1500px; text-wrap:balance; }
 .d-apoio { font-size:36px; font-weight:300; line-height:1.4; text-align:center; width:1400px; color:#223a52; text-wrap:balance; }
-.d-aspa { font-size:220px; font-weight:200; color:#d86f2a; line-height:1; height:120px; text-align:center; width:300px; }
+.d-aspa { font-size:220px; font-weight:200; color:inherit; line-height:1; height:120px; text-align:center; width:300px; }
 .d-cit { font-size:60px; font-weight:300; line-height:1.3; text-align:center; width:1500px; text-wrap:balance; }
 .etapa-ilus { width:240px; height:120px; }
 .etapa-ilus svg { width:240px; height:120px; }
@@ -338,7 +338,7 @@ add("origem", bloco("origem", "A ORIGEM <b>DA SOCIEDADE</b>", "Antes de existir 
     escuro_ultimo=True))
 add("origem-q", section("origem-q", (
     f'<div class="d-ilus">{BALDES}</div>\n<div class="mfio"></div>\n'
-    '<p class="d-cit"><span class="barra">“</span>Ele colava <b>e eu segurava.</b><span class="barra">”</span></p>\n'
+    '<p class="d-cit">“Ele colava <b>e eu segurava.”</b></p>\n'
     '<p class="d-rot">NA VOZ DE SIMONE, SOBRE A PRIMEIRA BANCADA</p>'), "destaque"))
 
 # Complementaridade em diagrama: dois círculos
