@@ -36,41 +36,51 @@ precisar encurtar para caber, mostre antes o que sai e por quê.
 
 ---
 
-## 2. O roteiro (2 fundadores = 29 slides)
+## 2. A regra de ouro: visual, um conceito por slide
 
-| # | Slide | Arquétipo |
-|---|---|---|
-| 01 | Capa: REVELAÇÃO / **DE ESSÊNCIA**, fundadores \| marca, logo KA, Método, mês | `capa` |
-| 02 | O que esta etapa é | `frase` |
-| 03 | Como chegamos à essência: História + Tensões + Padrões + IKIGAI = essência | `formula` |
-| 04 | Sumário: um item por fundador, a sociedade, a essência da marca | `sumario` |
-| **05** | **Virada · 01 FUNDADOR 1** | `virada` |
-| 06 | A história de … | `bloco` (3 cartões) |
-| 07 | As tensões de … | `bloco` (2 cartões, o 2º escuro) |
-| 08 | Os padrões de … | `bloco` (3 ou 4 cartões) |
-| 09 | IKIGAI Empresarial \| … | `tabela` ou `bloco` (4 cartões) + citação |
-| 10 | Mandala do Ikigai \| … | `mandala` |
-| 11 | Essência individual de … | `frase` |
-| 12 | O reflexo na marca \| … | `bloco` (3 cartões) |
-| **13** | **Virada · 02 FUNDADOR 2** e os slides 14 a 20 na mesma ordem | |
-| **21** | **Virada · 03 A SOCIEDADE** | `virada` |
-| 22 | A origem da sociedade | `bloco` + citação |
-| 23 | A complementaridade | `bloco` (3 cartões, o 3º escuro) |
-| 24 | O desafio da continuidade | `bloco` |
-| **25** | **Virada · 04 A ESSÊNCIA DA MARCA** | `virada` |
-| 26 | A essência na prática: 01 › 02 › 03 | `processo` |
-| 27 | Essência da marca | `frase` |
-| 28 | Da essência à clareza: ESSÊNCIA › CLAREZA › DIREÇÃO + próximo passo | `processo` |
-| 29 | Muito obrigada! | `fecho` |
+A Kelly quer a Revelação **o mais visual possível**. Por isso:
 
-**Adaptar:** um fundador só tira o segundo bloco e o capítulo da
-sociedade (o sumário encolhe para 2 itens). Três fundadores somam um bloco
-de 8 slides. **Tirar etapa do meio de um bloco, não**: história, tensões,
-padrões, Ikigai, mandala, essência e reflexo é a ordem do argumento.
+- **Slide de conteúdo** leva só o lead (frase-tese 44 px), a intro curta e os cartões. Nada de faixa de conclusão embaixo.
+- **A conclusão vira slide próprio** (`destaque`): ilustração do segmento do cliente em cima, fio, rótulo ("| O QUE ISSO REVELA") e a frase em 64 px centralizada, com o trecho forte em negrito.
+- **Toda citação da entrevista vira slide próprio** (`citacao`): aspas caramelo grandes, a frase em 60 px e "| NA VOZ DE <NOME>".
+- **Essências** (individual e da marca) são sempre `destaque`. Se o apoio passar de duas linhas, ele vai para um segundo slide.
+- **Diagramas no lugar de lista** quando der: complementaridade em dois círculos, a origem da marca em três círculos, mandala do Ikigai.
+- Slide ainda pesado (mais de ~60 palavras fora dos cartões)? Divide.
 
----
+## 3. O roteiro (2 fundadores = 49 slides no modelo MS Noble)
 
-## 3. Grade, escala e paleta
+| Bloco | Slides |
+|---|---|
+| Abertura | capa · o que esta etapa é (`destaque`) · a fórmula (`formula`) · notas do perfume (`destaque`) · sumário |
+| Por fundador (×2) | virada · história + revela · tensões + revela · padrões + revela · Ikigai + citação · mandala + "a mandala revela" · essência individual (1 ou 2 `destaque`) · reflexo na marca + citação ou revela |
+| A sociedade | virada · origem + citação com ilustração · complementaridade (dois círculos) + "o que compartilham" · continuidade + o desafio |
+| A essência da marca | virada · essência na prática (cartões ilustrados 01 › 02 › 03) + revela · essência da marca (frase sozinha, 76 px) · de onde ela nasce (três círculos) · da essência à clareza + próximo passo · muito obrigada (com ilustração) |
+
+Um fundador só tira o segundo bloco e o capítulo da sociedade. **A ordem
+dentro do bloco não muda**: história, tensões, padrões, Ikigai, mandala,
+essência e reflexo é a ordem do argumento.
+
+### Ilustrações (`scripts/ilustracoes.py`)
+
+Traço técnico adulto (seção 7b da skill apresentacao-ka): marinho 2,5 px,
+linhas finas a 45%, cotas e destaques em caramelo, SVG sem `<text>`, cerca
+de 620 × 240 no `destaque`. **Do universo do cliente.** Na MS Noble
+(marmoraria e porcelanato): bancada com cotas, corte do adesivo com
+detalhe ampliado, degraus com cotas iguais, nível de bolha, esquadro,
+bloco bruto virando placa, amostras em leque, placas espelhadas, a
+primeira bancada sobre baldes, peças em série, cozinha em elevação,
+estratos da pedra, frasco de perfume. Para outro segmento, desenhe o
+equivalente (marcenaria: armário com cotas; odontologia: instrumentos).
+Nem todo `destaque` precisa de desenho: alterne para não cansar.
+
+### Fotos
+
+Fotos do cliente (Instagram, site, envio da Kelly) entram nas viradas e,
+se houver, em slides de foto. O ambiente não acessa o Instagram: peça
+à Kelly que salve as fotos e envie no chat. Sem foto, a virada fica com
+o quadro "| SUGESTÃO DE IMAGEM".
+
+## 4. Grade, escala e paleta
 
 Idênticas ao Plano de Comunicação e Conteúdo. Tela **1920 × 1080**, margem
 **108**, título de página em y 108 com fio caramelo, miolo entre y 228 e
@@ -104,7 +114,7 @@ A barra `|` dentro de um título fica em caramelo:
 
 ---
 
-## 4. Os arquétipos
+## 5. Os arquétipos
 
 O `deck.css` é o do Plano de Comunicação (classes `.cab`, `.tit`, `.fio`,
 `.miolo`, `.cartoes`, `.cartao`, `.cartao-escuro`, `.tabela`, `.v-*`,
@@ -122,6 +132,8 @@ estão em `references/deck-extra.css`.
 | `tabela` | Quando os rótulos são longos demais para cartões (O QUE SABE FAZER, O QUE DESEJA CONSTRUIR): linhas com rótulo 480 px + texto 30. |
 | `mandala` | Intro 28 azul 2; linha com coluna (itens 01 e 03), mandala 400 × 400 e coluna (02 e 04); faixa "\| A MANDALA REVELA". Mandala: quatro círculos de traço marinho 2,5 px, círculo pontilhado fino a 45%, ponto caramelo no centro e os numerais 01 a 04 em `<p>` sobre o desenho (SVG sem `<text>`). |
 | `processo` | Lead + 3 cartões numerados (01, 02, 03) com **›** caramelo entre eles + faixa. Em "Da essência à clareza", o cartão ESSÊNCIA é o escuro (é onde o cliente está). |
+| `destaque` | `section.destaque` (centralizado, sem título de página): ilustração 620 × 240, fio 96 × 3, rótulo, frase 64 px (`text-wrap:balance`), apoio 36 px opcional. |
+| `citacao` | `section.destaque`: aspas “ caramelo 220 px 200, citação 60 px com o trecho forte em negrito, fio, "\| NA VOZ DE <NOME>". |
 | `fecho` | `section.limpa`: "MUITO / OBRIGADA!" 120 px 600, "MARCA \| **Fundadores**" 38 px, logo KA 390 × 124 \| fio \| Método Marca com Essência©. Sem rodapé. |
 
 ### A faixa (a frase que fecha o slide)
@@ -144,7 +156,7 @@ assina **antes** de montar (abertura com os dois logos, como no Plano).
 
 ---
 
-## 5. Como montar
+## 6. Como montar
 
 1. `guide` com `intent: "slides"` e `create_from_type` com o tipo Slides,
    título `Revelação de Essência · <MARCA>`.
@@ -160,7 +172,7 @@ assina **antes** de montar (abertura com os dois logos, como no Plano).
    recortadas no formato exato do quadro (852 × 812 nas viradas), com cantos
    raio 24 no arquivo.
 
-## 6. Conferir antes de entregar
+## 7. Conferir antes de entregar
 
 1. Renderizar no Chromium com Outfit (`scripts/render.js`) e olhar a folha
    de contato. **Nada abaixo de y 920**, fora o rodapé.
@@ -171,15 +183,16 @@ assina **antes** de montar (abertura com os dois logos, como no Plano).
 4. Sem travessão. "Inteligência Artificial" por extenso, se aparecer.
 5. Rodapé idêntico em todos os slides.
 
-## 7. O que já custou rodada (herdado do Plano e da Flávia)
+## 8. O que já custou rodada (herdado do Plano e da Flávia)
 
 - **Texto empilhado** (título, títulozinho, frase, linha). Um lead e um bloco.
 - **Frase solta embaixo de cartões.** Vai na faixa.
 - **Caramelo em área grande.** É gota.
 - **Rótulo longo quebrando dentro de cartão estreito.** Vira tabela.
 - **Logo trocado depois.** Confirmar quem assina antes.
+- **Slide com texto demais** (versão 1 da MS Noble, 29 slides). A Kelly pediu mais visual: conclusões e citações viram slides de destaque.
 
-## 8. A entrega
+## 9. A entrega
 
 Em poucas linhas: o que foi feito, o que a Kelly precisa conferir
 (mês da capa, fotos das viradas, quem assina) e as correções de texto, se

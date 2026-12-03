@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Gera o deck Revelação de Essência · MS Noble no padrão KA."""
 import json, os, datetime
+from ilustracoes import *
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 # Saída: <pasta do script>/project. Troque LOGO e LOGO_CLARO pelas urls do asset copiado no deck novo.
@@ -121,27 +122,68 @@ def mandala(id_, nome, intro_txt, itens, revela):
     linha = ('<div style="display:flex;gap:62px;align-items:center;width:1704px">\n'
              + col([0, 2]) + "\n" + "\n".join(m) + "\n" + col([1, 3]) + "\n</div>")
     corpo = cab(f"MANDALA DO IKIGAI <span class='barra'>|</span> <b>{nome}</b>") + "\n" + miolo(
-        f'<p class="c28 apoio" style="width:1704px">{intro_txt}</p>', linha,
-        faixa("A MANDALA REVELA", revela), gap=24)
+        f'<p class="c30 apoio" style="width:1704px">{intro_txt}</p>', linha, gap=48)
     return section(id_, corpo)
 
-slides = []
 
-# 01 Capa
-slides.append(("cover", section("cover", (
+CSS_EXTRA += """
+/* Slides de destaque: uma frase grande por slide */
+section.destaque { justify-content:center; align-items:center; gap:30px; }
+.d-ilus { width:620px; height:240px; flex:none; }
+.d-ilus svg { width:620px; height:240px; }
+.d-rot { font-size:26px; font-weight:600; letter-spacing:5px; color:#d86f2a; line-height:1.3; text-align:center; width:1400px; }
+.d-frase { font-size:64px; font-weight:300; line-height:1.28; text-align:center; width:1500px; text-wrap:balance; }
+.d-apoio { font-size:36px; font-weight:300; line-height:1.4; text-align:center; width:1400px; color:#223a52; text-wrap:balance; }
+.d-aspa { font-size:220px; font-weight:200; color:#d86f2a; line-height:1; height:120px; text-align:center; width:300px; }
+.d-cit { font-size:60px; font-weight:300; line-height:1.3; text-align:center; width:1500px; text-wrap:balance; }
+.etapa-ilus { width:240px; height:120px; }
+.etapa-ilus svg { width:240px; height:120px; }
+.dois { position:relative; width:760px; height:440px; flex:none; }
+.dois svg { position:absolute; left:0px; top:0px; width:760px; height:440px; }
+.dois-rot { position:absolute; font-size:26px; font-weight:600; letter-spacing:5px; line-height:1.3; text-align:center; }
+"""
+
+def destaque(id_, ilus, rot, frase, apoio=None, notas=None):
+    partes = []
+    if ilus:
+        partes.append(f'<div class="d-ilus">{ilus}</div>')
+    partes.append('<div class="mfio"></div>')
+    if rot:
+        partes.append(f'<p class="d-rot">| {rot}</p>')
+    partes.append(f'<p class="d-frase">{frase}</p>')
+    if apoio:
+        partes.append(f'<p class="d-apoio">{apoio}</p>')
+    return section(id_, "\n".join(partes), "destaque", notas=notas)
+
+def citacao(id_, quem, texto):
+    corpo = (f'<p class="d-aspa">“</p>\n<p class="d-cit">{texto}</p>\n'
+             f'<div class="mfio"></div>\n<p class="d-rot">| NA VOZ DE {quem}</p>')
+    return section(id_, corpo, "destaque")
+
+def bloco(id_, titulo, lead_txt, itens, intro_txt=None, escuro_ultimo=False, gap=28):
+    partes = [lead(lead_txt)]
+    if intro_txt:
+        partes.append(intro(intro_txt))
+    partes.append(cartoes(itens, escuro_ultimo=escuro_ultimo, gap=gap))
+    return section(id_, cab(titulo) + "\n" + miolo(*partes, gap=40))
+
+def B(t):  # barra caramelo no título
+    return f'<span class="barra">|</span> <b>{t}</b>'
+
+S = []
+add = lambda id_, html: S.append((id_, html))
+
+# ---------- Abertura ----------
+add("cover", section("cover", (
     '<h1 style="font-size:110px;font-weight:300;line-height:1.02;letter-spacing:3px;width:1704px">REVELAÇÃO<br><b>DE ESSÊNCIA</b></h1>\n'
     '<p style="font-size:60px;font-weight:300;line-height:1.2;width:1704px;padding:40px 0px 0px"><b>Michael e Simone</b> <span class="barra">|</span> MS Noble</p>\n'
     f'<div style="display:flex;align-items:center;gap:40px;padding:88px 0px 0px"><img src="{LOGO}" alt="KA Inteligência para Marcas" style="width:340px;height:108px;object-fit:contain"><div style="width:2px;height:96px;background:#d86f2a"></div><p style="font-size:32px;font-weight:300;line-height:1.3;width:224px;white-space:nowrap">Método <b>Marca</b><br><b>com Essência©</b></p><div style="width:2px;height:96px;background:#d86f2a"></div><p style="font-size:24px;font-weight:500;line-height:1.4;width:300px;letter-spacing:6px;white-space:nowrap">DEZEMBRO/2026</p></div>'),
     "limpa", notas="Revelação de Essência de Michael e Simone, fundadores da MS Noble. Método Marca com Essência©. KA | Inteligência para Marcas.",
-    com_rodape=False)))
+    com_rodape=False))
 
-# 02 O que esta etapa é
-slides.append(("etapa", section("etapa", cab("REVELAÇÃO <b>DE ESSÊNCIA</b>") + "\n" + (
-    '<div class="miolo" style="align-items:flex-start;gap:36px">\n'
-    '<p class="rot">| O QUE ESTA ETAPA É</p>\n<div class="mfio"></div>\n'
-    '<p class="frase-esq" style="width:1400px">A investigação da <b>origem identitária da marca</b> a partir de quem a criou.</p>\n</div>'))))
+add("etapa", destaque("etapa", ESTRATOS, "REVELAÇÃO DE ESSÊNCIA · O QUE ESTA ETAPA É",
+    "A investigação da <b>origem identitária da marca</b> a partir de quem a criou."))
 
-# 03 Como chegamos
 eq = ['<div style="display:flex;align-items:center;gap:20px;width:1704px">']
 for i, n in enumerate(["História", "Tensões", "Padrões", "IKIGAI Empresarial"]):
     if i:
@@ -149,203 +191,227 @@ for i, n in enumerate(["História", "Tensões", "Padrões", "IKIGAI Empresarial"
     eq.append(f'<div class="eq-card"><p class="num">0{i+1}</p><p class="eq-nome">{n}</p></div>')
 eq.append("</div>")
 res = ('<div style="display:flex;align-items:center;gap:20px;width:1704px"><p class="op">=</p>'
-       '<div class="cartao-escuro" style="flex-direction:row;align-items:center;gap:56px;padding:40px 48px">'
-       '<p style="font-size:44px;font-weight:600;line-height:1.15;width:440px;flex:none">Essência da marca</p>'
-       '<div style="width:2px;height:96px;background:#df8a53;flex:none"></div>'
-       '<p class="c30" style="color:#eeece4">Como as notas de um perfume: <b style="color:#f8f7f2">é preciso conhecê-las para trabalhar com elas.</b></p></div></div>')
-slides.append(("metodo", section("metodo", cab("COMO CHEGAMOS À <b>ESSÊNCIA DA MARCA?</b>") + "\n" + miolo(
-    '<p class="rot" style="width:1704px">| ATRAVÉS DA</p>', "\n".join(eq), res, gap=36))))
+       '<div class="cartao-escuro" style="align-items:center;padding:44px 48px">'
+       '<p style="font-size:56px;font-weight:600;line-height:1.1;letter-spacing:3px">ESSÊNCIA DA MARCA</p></div></div>')
+add("metodo", section("metodo", cab("COMO CHEGAMOS À <b>ESSÊNCIA DA MARCA?</b>") + "\n" + miolo(
+    '<p class="rot" style="width:1704px">| ATRAVÉS DA</p>', "\n".join(eq), res, gap=40)))
 
-# 04 Sumário
-itens_sum = ["Essência individual <span class=\"barra\">|</span> <b>Michael</b>",
-             "Essência individual <span class=\"barra\">|</span> <b>Simone</b>",
+add("perfume", destaque("perfume", PERFUME, "COMO AS NOTAS DE UM PERFUME",
+    "É preciso conhecê-las <b>para trabalhar com elas</b>."))
+
+itens_sum = [f"Essência individual {B('Michael')}", f"Essência individual {B('Simone')}",
              "<b>A sociedade</b>", "<b>A essência da MS Noble</b>"]
 lin = ['<div class="linhas" style="width:1500px">']
 for i, t in enumerate(itens_sum):
     lin.append(f'<div class="linha" style="padding:26px 0px;gap:40px"><p class="num" style="width:100px;font-size:48px">0{i+1}</p><p style="font-size:48px;font-weight:300;line-height:1.25;width:1300px">{t}</p></div>')
 lin.append("</div>")
-slides.append(("sumario", section("sumario", cab("<b>SUMÁRIO</b>") + "\n" + miolo("\n".join(lin)))))
+add("sumario", section("sumario", cab("<b>SUMÁRIO</b>") + "\n" + miolo("\n".join(lin))))
 
-# 05 Virada Michael
-slides.append(("d1", virada("d1", "01", "MICHAEL", "A trajetória, as inquietações e o sentido que orientam sua forma de trabalhar.",
-    "Michael na fábrica, acompanhando de perto a produção ou o acabamento de uma bancada.")))
+# ---------- 01 Michael ----------
+add("d1", virada("d1", "01", "MICHAEL", "A trajetória, as inquietações e o sentido que orientam sua forma de trabalhar.",
+    "Michael na fábrica, acompanhando de perto a produção ou o acabamento de uma bancada."))
 
-# 06 História de Michael
-slides.append(("m-historia", section("m-historia", cab("A HISTÓRIA <b>DE MICHAEL</b>") + "\n" + miolo(
-    lead("O conhecimento <b>nasceu do fazer</b>."),
-    intro("Michael cresceu acompanhando mudanças e recomeços familiares. Iniciou na construção civil como ajudante de pedreiro e se tornou azulejista."),
-    cartoes([("APRENDER", "Anos de trabalho na construção civil e domínio do revestimento."),
-             ("EVOLUIR", "Em Santa Catarina, aprendeu a transformar porcelanato em bancadas."),
-             ("RECOMEÇAR", "Na pandemia, retornou a Primavera do Leste e retomou o trabalho apoiado na reputação construída.")]),
-    faixa("O QUE ISSO REVELA", "O trabalho das mãos se tornou conhecimento que abriu novas possibilidades.")))))
+add("m-historia", bloco("m-historia", "A HISTÓRIA <b>DE MICHAEL</b>", "O conhecimento <b>nasceu do fazer</b>.",
+    [("APRENDER", "Anos de trabalho na construção civil e domínio do revestimento."),
+     ("EVOLUIR", "Em Santa Catarina, aprendeu a transformar porcelanato em bancadas."),
+     ("RECOMEÇAR", "Na pandemia, retornou a Primavera do Leste e retomou o trabalho apoiado na reputação construída.")],
+    intro_txt="Michael cresceu acompanhando mudanças e recomeços familiares. Iniciou na construção civil como ajudante de pedreiro e se tornou azulejista."))
+add("m-historia-f", destaque("m-historia-f", BANCADA, "O QUE ISSO REVELA",
+    "O trabalho das mãos se tornou <b>conhecimento que abriu novas possibilidades</b>."))
 
-# 07 Tensões de Michael
-slides.append(("m-tensoes", section("m-tensoes", cab("AS TENSÕES <b>DE MICHAEL</b>") + "\n" + miolo(
-    lead("Quando o que existe não resolve, <b>ele procura outra forma</b>."),
-    intro("Ao perceber que o adesivo convencional podia permitir o desprendimento de partes da bancada, Michael buscou uma solução mais resistente."),
-    cartoes([("O INCÔMODO", "Um problema de acabamento também representava risco de acidente."),
-             ("A RESPOSTA", "Estudou, testou e desenvolveu ajustes para uma formulação de adesivo.")], escuro_ultimo=True),
-    faixa("O QUE ISSO REVELA", "Não aceitar um problema como parte inevitável do trabalho.")))))
+add("m-tensoes", bloco("m-tensoes", "AS TENSÕES <b>DE MICHAEL</b>", "Quando o que existe não resolve, <b>ele procura outra forma</b>.",
+    [("O INCÔMODO", "Um problema de acabamento também representava risco de acidente."),
+     ("A RESPOSTA", "Estudou, testou e desenvolveu ajustes para uma formulação de adesivo.")],
+    intro_txt="Ao perceber que o adesivo convencional podia permitir o desprendimento de partes da bancada, Michael buscou uma solução mais resistente.",
+    escuro_ultimo=True))
+add("m-tensoes-f", destaque("m-tensoes-f", ADESIVO, "O QUE ISSO REVELA",
+    "Não aceitar um problema como <b>parte inevitável do trabalho</b>."))
 
-# 08 Padrões de Michael
-slides.append(("m-padroes", section("m-padroes", cab("OS PADRÕES <b>DE MICHAEL</b>") + "\n" + miolo(
-    lead("A entrega <b>vale mais do que a promessa</b>."),
-    intro("A mesma exigência aparece em momentos distintos de sua atuação."),
-    cartoes([("PRECISÃO", "Desenvolveu uma técnica para padronizar degraus e acabamentos em porcelanato."),
-             ("CRITÉRIO", "Interrompeu temporariamente a marmoraria quando não encontrava profissionais com o acabamento desejado."),
-             ("RESPONSABILIDADE", "Relata orientar o cliente mesmo quando a solução mais adequada exige indicar outra empresa.")]),
-    faixa("O QUE ISSO REVELA", "Seu padrão de trabalho não se encerra na produção da peça.")))))
+add("m-padroes", bloco("m-padroes", "OS PADRÕES <b>DE MICHAEL</b>", "A entrega <b>vale mais do que a promessa</b>.",
+    [("PRECISÃO", "Desenvolveu uma técnica para padronizar degraus e acabamentos em porcelanato."),
+     ("CRITÉRIO", "Interrompeu temporariamente a marmoraria quando não encontrava profissionais com o acabamento desejado."),
+     ("RESPONSABILIDADE", "Relata orientar o cliente mesmo quando a solução mais adequada exige indicar outra empresa.")],
+    intro_txt="A mesma exigência aparece em momentos distintos de sua atuação."))
+add("m-padroes-f", destaque("m-padroes-f", DEGRAUS, "O QUE ISSO REVELA",
+    "Seu padrão de trabalho <b>não se encerra na produção da peça</b>."))
 
-# 09 Ikigai Michael (tabela)
 tab = ['<div class="tabela">']
 for r, t in [("O QUE AMA", "Trabalhar, produzir e acompanhar o que acontece na fábrica."),
              ("O QUE SABE FAZER", "Produzir peças e acompanhar cada etapa do processo."),
              ("O QUE GERA VALOR", "Trabalho bem executado, atendimento e soluções adequadas."),
              ("O QUE DESEJA CONSTRUIR", "Crescer, gerar empregos e deixar um legado maior para a empresa.")]:
-    tab.append(f'<div class="tab-lin" style="padding:16px 0px"><p class="rot" style="width:480px;flex:none">| {r}</p><p class="c30" style="width:1184px">{t}</p></div>')
+    tab.append(f'<div class="tab-lin" style="padding:22px 0px"><p class="rot" style="width:480px;flex:none">| {r}</p><p class="c30" style="width:1184px">{t}</p></div>')
 tab.append("</div>")
-slides.append(("m-ikigai", section("m-ikigai", cab("IKIGAI EMPRESARIAL <span class=\"barra\">|</span> <b>MICHAEL</b>") + "\n" + miolo(
+add("m-ikigai", section("m-ikigai", cab(f"IKIGAI EMPRESARIAL {B('MICHAEL')}") + "\n" + miolo(
     lead("O sentido está em <b>ver o trabalho bem realizado</b>."),
     intro("Na entrevista de Ikigai, Michael identifica a produção, os desafios técnicos e o reconhecimento de uma boa entrega como fontes de realização."),
-    "\n".join(tab),
-    faixa("NA VOZ DE MICHAEL", "“Você entregar um trabalho muito difícil [...] <b>isso é muito gratificante.</b>”", citacao=True)))))
+    "\n".join(tab), gap=40)))
+add("m-ikigai-q", citacao("m-ikigai-q", "MICHAEL",
+    "Você entregar um trabalho muito difícil [...] <b>isso é muito gratificante.</b>”"))
 
-# 10 Mandala Michael
-slides.append(("m-mandala", mandala("m-mandala", "MICHAEL",
+add("m-mandala", mandala("m-mandala", "MICHAEL",
     "A mandala mostra que a realização de Michael nasce do encontro entre o fazer, a técnica, a utilidade prática do seu trabalho e o desejo de construir algo maior.",
     [("O QUE AMA", "Produzir, acompanhar o trabalho na fábrica e ver o resultado acontecer na prática."),
      ("O QUE SABE FAZER", "Executar peças, resolver desafios técnicos e acompanhar cada etapa do processo."),
      ("O QUE GERA VALOR", "Entregar trabalho bem executado, atendimento próximo e soluções adequadas para cada cliente."),
-     ("O QUE DESEJA CONSTRUIR", "Crescer, gerar empregos e deixar um legado maior para a empresa.")],
-    "O trabalho ganha sentido quando técnica, responsabilidade e resultado se encontram.")))
+     ("O QUE DESEJA CONSTRUIR", "Crescer, gerar empregos e deixar um legado maior para a empresa.")], None))
+add("m-mandala-f", destaque("m-mandala-f", NIVEL, "A MANDALA REVELA",
+    "O trabalho ganha sentido quando <b>técnica, responsabilidade e resultado</b> se encontram."))
 
-# 11 Essência individual Michael
-slides.append(("m-essencia", essencia("m-essencia", "ESSÊNCIA INDIVIDUAL <b>DE MICHAEL</b>", "O PRINCÍPIO",
+add("m-essencia", destaque("m-essencia", ESQUADRO, "ESSÊNCIA INDIVIDUAL DE MICHAEL",
     "<b>Assumir responsabilidade</b><br>pelo que entrega.",
-    "O princípio que une sua trajetória é fazer o que estiver ao seu alcance para que o resultado corresponda à confiança recebida.")))
+    "O princípio que une sua trajetória é fazer o que estiver ao seu alcance para que o resultado corresponda à confiança recebida."))
 
-# 12 Reflexo na marca Michael
-slides.append(("m-reflexo", section("m-reflexo", cab("O REFLEXO NA MARCA <span class=\"barra\">|</span> <b>MICHAEL</b>") + "\n" + miolo(
-    lead("O cuidado precisa chegar <b>até a última etapa</b>."),
-    intro("Michael descreve uma forma de trabalhar que vai do rigor na fabricação ao respeito dentro da casa do cliente."),
-    cartoes([("NA FÁBRICA", "Acompanhamento dos processos, investimento em tecnologia e atenção ao acabamento."),
-             ("NA INSTALAÇÃO", "Orientação sobre limpeza, organização e respeito pelo espaço do cliente."),
-             ("NA RELAÇÃO", "Atendimento próximo e busca pela solução que faça sentido para cada projeto.")]),
-    faixa("NA VOZ DE MICHAEL", "“<b>Atenda como você queira ser atendido.</b>”", citacao=True)))))
+add("m-reflexo", bloco("m-reflexo", f"O REFLEXO NA MARCA {B('MICHAEL')}", "O cuidado precisa chegar <b>até a última etapa</b>.",
+    [("NA FÁBRICA", "Acompanhamento dos processos, investimento em tecnologia e atenção ao acabamento."),
+     ("NA INSTALAÇÃO", "Orientação sobre limpeza, organização e respeito pelo espaço do cliente."),
+     ("NA RELAÇÃO", "Atendimento próximo e busca pela solução que faça sentido para cada projeto.")],
+    intro_txt="Michael descreve uma forma de trabalhar que vai do rigor na fabricação ao respeito dentro da casa do cliente."))
+add("m-reflexo-q", citacao("m-reflexo-q", "MICHAEL", "<b>Atenda como você queira ser atendido.</b>”"))
 
-# 13 Virada Simone
-slides.append(("d2", virada("d2", "02", "SIMONE", "A história, as escolhas e os princípios que orientam sua forma de criar e cuidar.",
-    "Simone no showroom, escolhendo veios ou analisando amostras de pedra com um cliente.")))
+# ---------- 02 Simone ----------
+add("d2", virada("d2", "02", "SIMONE", "A história, as escolhas e os princípios que orientam sua forma de criar e cuidar.",
+    "Simone no showroom, escolhendo veios ou analisando amostras de pedra com um cliente."))
 
-# 14 História de Simone
-slides.append(("s-historia", section("s-historia", cab("A HISTÓRIA <b>DE SIMONE</b>") + "\n" + miolo(
-    lead("O que <b>ninguém pode tirar de nós</b>."),
-    intro("Simone cresceu em uma família de poucos recursos, mas cercada por exemplos de esforço, cuidado e dedicação."),
-    cartoes([("EDUCAÇÃO", "A mãe investia no conhecimento dos filhos, mesmo com recursos limitados."),
-             ("DIGNIDADE", "Honestidade e caráter eram ensinamentos centrais."),
-             ("CUIDADO", "A proteção da mãe e do irmão marcou sua forma de compreender os vínculos.")]),
-    faixa("O QUE ISSO REVELA", "O valor de uma pessoa não depende daquilo que ela possui.")))))
+add("s-historia", bloco("s-historia", "A HISTÓRIA <b>DE SIMONE</b>", "O que <b>ninguém pode tirar de nós</b>.",
+    [("EDUCAÇÃO", "A mãe investia no conhecimento dos filhos, mesmo com recursos limitados."),
+     ("DIGNIDADE", "Honestidade e caráter eram ensinamentos centrais."),
+     ("CUIDADO", "A proteção da mãe e do irmão marcou sua forma de compreender os vínculos.")],
+    intro_txt="Simone cresceu em uma família de poucos recursos, mas cercada por exemplos de esforço, cuidado e dedicação."))
+add("s-historia-f", destaque("s-historia-f", BLOCO, "O QUE ISSO REVELA",
+    "O valor de uma pessoa <b>não depende daquilo que ela possui</b>."))
 
-# 15 Tensões de Simone
-slides.append(("s-tensoes", section("s-tensoes", cab("AS TENSÕES <b>DE SIMONE</b>") + "\n" + miolo(
-    lead("O sucesso não justifica <b>passar por cima de ninguém</b>."),
-    intro("Em sua trajetória profissional, Simone se deparou com uma maneira de liderar que contrariava seus princípios."),
-    cartoes([("O EPISÓDIO", "Em uma função de supervisão, recusou-se a humilhar funcionários e relata ter sido dispensada."),
-             ("A ESCOLHA", "Preservar a dignidade das pessoas, mesmo quando isso teve um custo profissional.")], escuro_ultimo=True),
-    faixa("O QUE ISSO REVELA", "Autoridade não precisa significar humilhação.")))))
+add("s-tensoes", bloco("s-tensoes", "AS TENSÕES <b>DE SIMONE</b>", "O sucesso não justifica <b>passar por cima de ninguém</b>.",
+    [("O EPISÓDIO", "Em uma função de supervisão, recusou-se a humilhar funcionários e relata ter sido dispensada."),
+     ("A ESCOLHA", "Preservar a dignidade das pessoas, mesmo quando isso teve um custo profissional.")],
+    intro_txt="Em sua trajetória profissional, Simone se deparou com uma maneira de liderar que contrariava seus princípios.",
+    escuro_ultimo=True))
+add("s-tensoes-f", destaque("s-tensoes-f", None, "O QUE ISSO REVELA",
+    "Autoridade <b>não precisa significar humilhação</b>."))
 
-# 16 Padrões de Simone
-slides.append(("s-padroes", section("s-padroes", cab("OS PADRÕES <b>DE SIMONE</b>") + "\n" + miolo(
-    lead("A criação é uma forma de <b>abrir caminhos</b>."),
-    cartoes([("A ARTE", "O teatro abriu espaço para a expressão e despertou a vontade de ajudar outras pessoas."),
-             ("A AUTONOMIA", "O ateliê permitiu conciliar criação, trabalho e presença na família."),
-             ("A PARCERIA", "Apoiou a transição profissional de Michael e sustentou a casa enquanto ele aprendia novas técnicas."),
-             ("A CRIAÇÃO", "Hoje, imagina novas aplicações para os materiais, desenvolve projetos e deseja explorar o design autoral.")], gap=24),
-    faixa("O QUE ISSO REVELA", "Criar, para Simone, é transformar possibilidades em algo que tenha significado.")))))
+add("s-padroes", bloco("s-padroes", "OS PADRÕES <b>DE SIMONE</b>", "A criação é uma forma de <b>abrir caminhos</b>.",
+    [("A ARTE", "O teatro abriu espaço para a expressão e despertou a vontade de ajudar outras pessoas."),
+     ("A AUTONOMIA", "O ateliê permitiu conciliar criação, trabalho e presença na família."),
+     ("A PARCERIA", "Apoiou a transição profissional de Michael e sustentou a casa enquanto ele aprendia novas técnicas."),
+     ("A CRIAÇÃO", "Hoje, imagina novas aplicações para os materiais, desenvolve projetos e deseja explorar o design autoral.")], gap=24))
+add("s-padroes-f", destaque("s-padroes-f", LEQUE, "O QUE ISSO REVELA",
+    "Criar, para Simone, é <b>transformar possibilidades em algo que tenha significado</b>."))
 
-# 17 Ikigai Simone
-slides.append(("s-ikigai", section("s-ikigai", cab("IKIGAI EMPRESARIAL <span class=\"barra\">|</span> <b>SIMONE</b>") + "\n" + miolo(
-    lead("Criar aquilo que <b>tem significado para as pessoas</b>."),
-    cartoes([("PAIXÃO", "Criar, desenhar, imaginar possibilidades e transformar ideias em algo concreto."),
-             ("MISSÃO", "Transformar espaços em lugares que aproximem pessoas e façam parte de suas histórias."),
-             ("VOCAÇÃO", "Compreender desejos, enxergar possibilidades e desenvolver soluções personalizadas."),
-             ("PROFISSÃO", "Unir criatividade, design, curadoria, relacionamento e gestão de negócios.")], gap=24),
-    faixa("NA VOZ DE SIMONE", "“Hoje, acredito que meu Ikigai está justamente nesse encontro: <b>criar, conectar pessoas, transformar espaços e construir algo que tenha significado.</b>”", citacao=True)))))
+add("s-ikigai", bloco("s-ikigai", f"IKIGAI EMPRESARIAL {B('SIMONE')}", "Criar aquilo que <b>tem significado para as pessoas</b>.",
+    [("PAIXÃO", "Criar, desenhar, imaginar possibilidades e transformar ideias em algo concreto."),
+     ("MISSÃO", "Transformar espaços em lugares que aproximem pessoas e façam parte de suas histórias."),
+     ("VOCAÇÃO", "Compreender desejos, enxergar possibilidades e desenvolver soluções personalizadas."),
+     ("PROFISSÃO", "Unir criatividade, design, curadoria, relacionamento e gestão de negócios.")], gap=24))
+add("s-ikigai-q", citacao("s-ikigai-q", "SIMONE",
+    "Hoje, acredito que meu Ikigai está justamente nesse encontro: <b>criar, conectar pessoas, transformar espaços e construir algo que tenha significado.</b>”"))
 
-# 18 Mandala Simone
-slides.append(("s-mandala", mandala("s-mandala", "SIMONE",
+add("s-mandala", mandala("s-mandala", "SIMONE",
     "A mandala mostra que a realização de Simone nasce do encontro entre criação, vínculo humano, personalização e o desejo de transformar espaços em experiências com significado.",
     [("O QUE AMA", "Criar, desenhar, imaginar possibilidades e transformar ideias em algo concreto."),
      ("O QUE SABE FAZER", "Ouvir, compreender desejos, desenvolver soluções e criar projetos personalizados."),
      ("O QUE GERA VALOR", "Oferecer curadoria, criatividade, atendimento próximo e uma experiência diferenciada."),
-     ("O QUE DESEJA CONSTRUIR", "Ambientes que aproximem pessoas, gerem memórias e deixem uma marca positiva na vida dos clientes.")],
-    "Criar só faz sentido quando aquilo que nasce da ideia passa a ter significado para alguém.")))
+     ("O QUE DESEJA CONSTRUIR", "Ambientes que aproximem pessoas, gerem memórias e deixem uma marca positiva na vida dos clientes.")], None))
+add("s-mandala-f", destaque("s-mandala-f", None, "A MANDALA REVELA",
+    "Criar só faz sentido quando aquilo que nasce da ideia <b>passa a ter significado para alguém</b>."))
 
-# 19 Essência individual Simone
-slides.append(("s-essencia", essencia("s-essencia", "ESSÊNCIA INDIVIDUAL <b>DE SIMONE</b>", "O PRINCÍPIO",
-    "<b>Dar forma a possibilidades</b><br>que tenham significado para as pessoas.",
-    "O princípio que une sua trajetória é a capacidade de imaginar, criar e transformar, tendo as pessoas como centro de suas escolhas. A integridade e o cuidado orientam o modo como ela realiza essa transformação.")))
+add("s-essencia", destaque("s-essencia", ESPELHO, "ESSÊNCIA INDIVIDUAL DE SIMONE",
+    "<b>Dar forma a possibilidades</b><br>que tenham significado para as pessoas."))
+add("s-essencia-b", destaque("s-essencia-b", None, "O PRINCÍPIO QUE UNE SUA TRAJETÓRIA",
+    "A capacidade de <b>imaginar, criar e transformar</b>, tendo as pessoas como centro de suas escolhas.",
+    "A integridade e o cuidado orientam o modo como ela realiza essa transformação."))
 
-# 20 Reflexo na marca Simone
-slides.append(("s-reflexo", section("s-reflexo", cab("O REFLEXO NA MARCA <span class=\"barra\">|</span> <b>SIMONE</b>") + "\n" + miolo(
-    lead("Criar começa por compreender <b>quem vai viver o projeto</b>."),
-    cartoes([("RECEBER", "O acolhimento e a escuta para compreender os desejos de cada cliente."),
-             ("ORIENTAR", "A curadoria de pedras, a escolha dos veios e a análise de amostras no ambiente real."),
-             ("CRIAR", "O desenvolvimento do decorado e a exploração de novas possibilidades de aplicação dos materiais.")]),
-    faixa("O QUE ISSO REVELA", "Sua criatividade transforma escolhas de materiais em soluções que fazem sentido para as pessoas.")))))
+add("s-reflexo", bloco("s-reflexo", f"O REFLEXO NA MARCA {B('SIMONE')}", "Criar começa por compreender <b>quem vai viver o projeto</b>.",
+    [("RECEBER", "O acolhimento e a escuta para compreender os desejos de cada cliente."),
+     ("ORIENTAR", "A curadoria de pedras, a escolha dos veios e a análise de amostras no ambiente real."),
+     ("CRIAR", "O desenvolvimento do decorado e a exploração de novas possibilidades de aplicação dos materiais.")]))
+add("s-reflexo-f", destaque("s-reflexo-f", COZINHA, "O QUE ISSO REVELA",
+    "Sua criatividade transforma escolhas de materiais em <b>soluções que fazem sentido para as pessoas</b>."))
 
-# 21 Virada Sociedade
-slides.append(("d3", virada("d3", "03", "A SOCIEDADE", "O que nasce do encontro entre duas essências.",
-    "Michael e Simone juntos, diante de uma bancada instalada ou no espaço da empresa.", tam=104)))
+# ---------- 03 Sociedade ----------
+add("d3", virada("d3", "03", "A SOCIEDADE", "O que nasce do encontro entre duas essências.",
+    "Michael e Simone juntos, diante de uma bancada instalada ou no espaço da empresa.", tam=104))
 
-# 22 Origem da sociedade
-slides.append(("origem", section("origem", cab("A ORIGEM <b>DA SOCIEDADE</b>") + "\n" + miolo(
-    lead("Antes de existir uma estrutura, <b>existia uma parceria</b>."),
-    intro("A primeira bancada foi construída sobre baldes. Michael executava; Simone segurava. Mais tarde, o casal entregou as bancadas do Hotel Figueiras."),
-    cartoes([("O COMEÇO", "Aprender com os recursos que estavam disponíveis."),
-             ("O COMPROMISSO", "Investir em técnicas e equipamentos para atender a um desafio maior.")], escuro_ultimo=True),
-    faixa("NA VOZ DE SIMONE", "“<b>Ele colava e eu segurava.</b>”", citacao=True)))))
+add("origem", bloco("origem", "A ORIGEM <b>DA SOCIEDADE</b>", "Antes de existir uma estrutura, <b>existia uma parceria</b>.",
+    [("O COMEÇO", "Aprender com os recursos que estavam disponíveis."),
+     ("O COMPROMISSO", "Investir em técnicas e equipamentos para atender a um desafio maior.")],
+    intro_txt="A primeira bancada foi construída sobre baldes. Michael executava; Simone segurava. Mais tarde, o casal entregou as bancadas do Hotel Figueiras.",
+    escuro_ultimo=True))
+add("origem-q", section("origem-q", (
+    f'<div class="d-ilus">{BALDES}</div>\n<div class="mfio"></div>\n'
+    '<p class="d-cit"><span class="barra">“</span>Ele colava <b>e eu segurava.</b><span class="barra">”</span></p>\n'
+    '<p class="d-rot">| NA VOZ DE SIMONE, SOBRE A PRIMEIRA BANCADA</p>'), "destaque"))
 
-# 23 Complementaridade
-slides.append(("complementaridade", section("complementaridade", cab("A <b>COMPLEMENTARIDADE</b>") + "\n" + miolo(
+# Complementaridade em diagrama: dois círculos
+DOIS = ('<svg viewBox="0 0 760 440" aria-label="Dois círculos que se cruzam: Simone, Michael e o que compartilham">'
+        '<circle cx="260" cy="220" r="210" fill="#eeece4" stroke="#152535" stroke-width="2.5"/>'
+        '<circle cx="500" cy="220" r="210" fill="none" stroke="#152535" stroke-width="2.5"/>'
+        '<path d="M380 48 A210 210 0 0 1 380 392 A210 210 0 0 1 380 48 Z" fill="#152535"/>'
+        '</svg>')
+dois = ('<div class="dois">' + DOIS +
+        '<p class="dois-rot" style="left:80px;top:202px;width:180px;color:#152535">SIMONE</p>'
+        '<p class="dois-rot" style="left:500px;top:202px;width:190px;color:#152535">MICHAEL</p>'
+        '<p class="dois-rot" style="left:300px;top:186px;width:160px;color:#df8a53">EM<br>COMUM</p>'
+        '</div>')
+col = lambda r, t, extra="": f'<div class="m-item" style="width:420px{extra}"><p class="rot">| {r}</p><p class="c30">{t}</p></div>'
+add("complementaridade", section("complementaridade", cab("A <b>COMPLEMENTARIDADE</b>") + "\n" + miolo(
     lead("Da possibilidade <b>à realização</b>."),
-    cartoes([("SIMONE", "Amplia as possibilidades por meio da criação, da escuta, da curadoria e da visão de negócio."),
-             ("MICHAEL", "Encontra caminhos técnicos para materializá-las, com domínio dos processos e responsabilidade pelo resultado."),
-             ("O QUE COMPARTILHAM", "Criatividade, exigência com a qualidade e compromisso com a confiança de quem os procura.")], escuro_ultimo=True),
-    faixa("O QUE ISSO REVELA", "Duas formas de criar e realizar, conectadas pelo significado da entrega.")))))
+    '<div style="display:flex;align-items:center;gap:62px;width:1704px">'
+    + col("SIMONE", "Amplia as possibilidades por meio da criação, da escuta, da curadoria e da visão de negócio.")
+    + dois
+    + col("MICHAEL", "Encontra caminhos técnicos para materializá-las, com domínio dos processos e responsabilidade pelo resultado.")
+    + '</div>', gap=36)))
+add("compartilham", destaque("compartilham", None, "O QUE COMPARTILHAM",
+    "Criatividade, exigência com a qualidade e <b>compromisso com a confiança de quem os procura</b>.",
+    "Duas formas de criar e realizar, conectadas pelo significado da entrega."))
 
-# 24 Desafio da continuidade
-slides.append(("continuidade", section("continuidade", cab("O DESAFIO <b>DA CONTINUIDADE</b>") + "\n" + miolo(
-    lead("O que os trouxe até aqui <b>precisa existir além dos dois</b>."),
-    intro("A evolução da empresa colocou os fundadores diante de um novo desafio: preservar o padrão de entrega sem depender integralmente da presença de cada um."),
-    cartoes([("MICHAEL", "Relata a dificuldade de sair da operação, delegar e formar pessoas com seu padrão de acabamento."),
-             ("SIMONE", "Após um período afastada e um acidente de Michael, retornou para fortalecer sua participação na gestão.")]),
-    faixa("O DESAFIO", "Transformar princípios pessoais em práticas que tenham continuidade.")))))
+add("continuidade", bloco("continuidade", "O DESAFIO <b>DA CONTINUIDADE</b>", "O que os trouxe até aqui <b>precisa existir além dos dois</b>.",
+    [("MICHAEL", "Relata a dificuldade de sair da operação, delegar e formar pessoas com seu padrão de acabamento."),
+     ("SIMONE", "Após um período afastada e um acidente de Michael, retornou para fortalecer sua participação na gestão.")],
+    intro_txt="A evolução da empresa colocou os fundadores diante de um novo desafio: preservar o padrão de entrega sem depender integralmente da presença de cada um."))
+add("continuidade-f", destaque("continuidade-f", SERIE, "O DESAFIO",
+    "Transformar princípios pessoais em <b>práticas que tenham continuidade</b>."))
 
-# 25 Virada MS Noble
-slides.append(("d4", virada("d4", "04", "A ESSÊNCIA<br>DA MS NOBLE", "Como os princípios dos fundadores se manifestam na marca.",
-    "Detalhe de uma superfície da MS Noble instalada em um ambiente real, com o veio da pedra em evidência.", tam=96)))
+# ---------- 04 MS Noble ----------
+add("d4", virada("d4", "04", "A ESSÊNCIA<br>DA MS NOBLE", "Como os princípios dos fundadores se manifestam na marca.",
+    "Detalhe de uma superfície da MS Noble instalada em um ambiente real, com o veio da pedra em evidência.", tam=96))
 
-# 26 Essência na prática
 pr = ['<div class="cartoes" style="gap:20px;align-items:stretch">']
-for i, (r, t) in enumerate([("IMAGINAR", "Escutar o cliente, explorar alternativas e orientar a escolha das superfícies."),
-                            ("MATERIALIZAR", "Investigar soluções técnicas, aprimorar processos e executar com critério."),
-                            ("CUIDAR", "Respeitar o espaço do cliente na instalação e buscar soluções diante de problemas.")]):
+for i, (r, t, il) in enumerate([("IMAGINAR", "Escutar o cliente, explorar alternativas e orientar a escolha das superfícies.", CROQUI),
+                                ("MATERIALIZAR", "Investigar soluções técnicas, aprimorar processos e executar com critério.", CORTE),
+                                ("CUIDAR", "Respeitar o espaço do cliente na instalação e buscar soluções diante de problemas.", INSTALADA)]):
     if i:
         pr.append('<p class="op" style="align-self:center">›</p>')
-    pr.append(f'<div class="cartao"><p class="num">0{i+1}</p><p class="rot">| {r}</p><p class="c30">{t}</p></div>')
+    pr.append(f'<div class="cartao"><div class="etapa-ilus">{il}</div><p class="rot">| 0{i+1} {r}</p><p class="c30">{t}</p></div>')
 pr.append("</div>")
-slides.append(("pratica", section("pratica", cab("A ESSÊNCIA <b>NA PRÁTICA</b>") + "\n" + miolo(
-    lead("Da ideia <b>ao que as pessoas vão viver</b>."),
-    "\n".join(pr),
-    faixa("O QUE ISSO REVELA", "O resultado do trabalho passa a fazer parte do cotidiano de quem confiou seu projeto à empresa.")))))
+add("pratica", section("pratica", cab("A ESSÊNCIA <b>NA PRÁTICA</b>") + "\n" + miolo(
+    lead("Da ideia <b>ao que as pessoas vão viver</b>."), "\n".join(pr), gap=40)))
+add("pratica-f", destaque("pratica-f", COZINHA, "O QUE ISSO REVELA",
+    "O resultado do trabalho passa a fazer parte <b>do cotidiano de quem confiou seu projeto à empresa</b>."))
 
-# 27 Essência da MS Noble
-slides.append(("essencia", essencia("essencia", "ESSÊNCIA <b>DA MS NOBLE</b>", "A ESSÊNCIA DA MARCA",
-    "<b>Materializar possibilidades</b> com responsabilidade por aquilo que as pessoas vão viver.",
-    "A MS Noble nasce do encontro entre a criação, o domínio técnico e o compromisso com as pessoas. O significado da entrega ultrapassa a superfície produzida: está também naquilo que ela torna possível na vida de quem a recebe.")))
+# Essência da MS Noble: frase sozinha, depois o encontro em três círculos
+add("essencia", section("essencia", (
+    '<div class="mfio"></div>\n<p class="d-rot">| ESSÊNCIA DA MS NOBLE</p>\n'
+    '<p class="d-frase" style="font-size:76px;line-height:1.22">'
+    '<b>Materializar possibilidades</b> com responsabilidade por aquilo que as pessoas vão viver.</p>'), "destaque"))
 
-# 28 Da essência à clareza
+TRES = ('<svg viewBox="0 0 640 600" style="width:640px;height:600px" aria-label="Três círculos que se cruzam: criação, domínio técnico e compromisso com as pessoas">'
+        '<circle cx="320" cy="210" r="150" fill="none" stroke="#152535" stroke-width="2.5"/>'
+        '<circle cx="235" cy="360" r="150" fill="none" stroke="#152535" stroke-width="2.5"/>'
+        '<circle cx="405" cy="360" r="150" fill="none" stroke="#152535" stroke-width="2.5"/>'
+        '<circle cx="320" cy="310" r="16" fill="#d86f2a"/></svg>')
+tres = ('<div class="dois" style="width:640px;height:600px">' + TRES +
+        '<p class="dois-rot" style="left:200px;top:8px;width:240px;color:#d86f2a">CRIAÇÃO</p>'
+        '<p class="dois-rot" style="left:75px;top:526px;width:200px;color:#d86f2a">DOMÍNIO<br>TÉCNICO</p>'
+        '<p class="dois-rot" style="left:290px;top:526px;width:340px;color:#d86f2a">COMPROMISSO<br>COM AS PESSOAS</p>'
+        '</div>')
+add("essencia-b", section("essencia-b", cab("DE ONDE <b>ELA NASCE</b>") + "\n" + miolo(
+    '<div style="display:flex;align-items:center;gap:96px;width:1704px">' + tres +
+    '<div style="display:flex;flex-direction:column;gap:32px;width:968px">'
+    '<p class="f44">A MS Noble nasce do encontro entre <b>a criação, o domínio técnico e o compromisso com as pessoas</b>.</p>'
+    '<div class="mfio"></div>'
+    '<p class="c30 apoio" style="font-size:34px">O significado da entrega ultrapassa a superfície produzida: está também naquilo que ela torna possível na vida de quem a recebe.</p>'
+    '</div></div>')))
+
 cl = ['<div class="cartoes" style="gap:20px;align-items:stretch">']
 for i, (r, t) in enumerate([("ESSÊNCIA", "O que a marca é na sua raiz."),
                             ("CLAREZA", "O que a marca representa e como se posiciona."),
@@ -356,48 +422,46 @@ for i, (r, t) in enumerate([("ESSÊNCIA", "O que a marca é na sua raiz."),
     numc = ' style="color:#df8a53"' if i == 0 else ""
     cl.append(f'<div class="{c}"><p class="num"{numc}>0{i+1}</p><p class="rot">| {r}</p><p class="c30">{t}</p></div>')
 cl.append("</div>")
-slides.append(("proximo", section("proximo", cab("DA ESSÊNCIA <b>À CLAREZA</b>") + "\n" + miolo(
+add("proximo", section("proximo", cab("DA ESSÊNCIA <b>À CLAREZA</b>") + "\n" + miolo(
     lead("A partir daqui, a MS Noble tem uma raiz a reconhecer <b>e uma inteligência a construir</b>."),
-    "\n".join(cl),
-    faixa("PRÓXIMO PASSO", "Transformar essa essência em Base Estratégica da Marca.")))))
+    "\n".join(cl), gap=48)))
+add("proximo-f", destaque("proximo-f", None, "O PRÓXIMO PASSO",
+    "Transformar essa essência em <b>Base Estratégica da Marca</b>."))
 
-# 29 Obrigada
-slides.append(("obrigada", section("obrigada", (
-    '<h1 style="font-size:120px;font-weight:600;line-height:1;letter-spacing:2px;width:1200px">MUITO<br>OBRIGADA!</h1>\n'
-    '<p class="c38" style="width:1200px;padding:56px 0px 0px">MS NOBLE <span class="barra">|</span> <b>Michael e Simone</b></p>\n'
+add("obrigada", section("obrigada", (
+    f'<div style="position:absolute;left:1150px;top:300px;width:662px;height:258px">{COZINHA.replace("<svg ", "<svg style=\'width:662px;height:258px\' ")}</div>\n'
+    '<h1 style="font-size:120px;font-weight:600;line-height:1;letter-spacing:2px;width:1000px">MUITO<br>OBRIGADA!</h1>\n'
+    '<p class="c38" style="width:1000px;padding:56px 0px 0px">MS NOBLE <span class="barra">|</span> <b>Michael e Simone</b></p>\n'
     f'<div style="display:flex;align-items:center;gap:40px;padding:88px 0px 0px"><img src="{LOGO}" alt="KA Inteligência para Marcas" style="width:390px;height:124px;object-fit:contain"><div style="width:2px;height:110px;background:#d86f2a"></div><p style="font-size:32px;font-weight:300;line-height:1.3;width:224px;white-space:nowrap">Método <b>Marca</b><br><b>com Essência©</b></p></div>'),
-    "limpa", com_rodape=False)))
+    "limpa", com_rodape=False))
 
+slides = S
+for f_ in os.listdir(os.path.join(P, "slides")):
+    os.remove(os.path.join(P, "slides", f_))
 for id_, html in slides:
     with open(os.path.join(P, "slides", f"{id_}.html"), "w") as f:
         f.write(html)
-
 with open(os.path.join(ROOT, "..", "references", "deck-base.css")) as f:
     base = f.read()
 with open(os.path.join(P, "deck.css"), "w") as f:
     f.write(base + CSS_EXTRA)
-
 order = [s[0] for s in slides]
 deck = {
-    "v": 5,
-    "createdOnFiles": {"v": 1, "at": "2026-12-03T12:00:00Z"},
-    "lists": "css",
+    "v": 5, "createdOnFiles": {"v": 1, "at": "2026-12-03T12:00:00Z"}, "lists": "css",
     "format": {"v": 1, "shared": ["project/deck.css"]},
-    "title": "Revelação de Essência · MS Noble",
-    "cover": "cover",
-    "order": order,
+    "title": "Revelação de Essência · MS Noble", "cover": "cover", "order": order,
     "sections": {
         "s0": {"description": "Capa, o que é a etapa, o método e o sumário.", "start": "cover"},
-        "s1": {"description": "Essência individual de Michael: história, tensões, padrões, Ikigai e reflexo na marca.", "start": "d1"},
-        "s2": {"description": "Essência individual de Simone: história, tensões, padrões, Ikigai e reflexo na marca.", "start": "d2"},
-        "s3": {"description": "A sociedade: origem, complementaridade e o desafio da continuidade.", "start": "d3"},
+        "s1": {"description": "Essência individual de Michael.", "start": "d1"},
+        "s2": {"description": "Essência individual de Simone.", "start": "d2"},
+        "s3": {"description": "A sociedade: origem, complementaridade e continuidade.", "start": "d3"},
         "s4": {"description": "A essência da MS Noble, o próximo passo e o encerramento.", "start": "d4"},
     },
     "faces": {"outfit": {"family": "Outfit", "href": "https://fonts.googleapis.com/css2?family=Outfit:wght@200..800&display=swap"}},
     "designSystems": [{"title": "KA Inteligência para Marcas", "namespace": "ka",
-                        "artifact": "https://claude.ai/artifact/8HrScjk4MGDDcMycSQLhNN",
-                        "version": None, "copiedAt": "2026-12-03T12:00:00Z"}],
+                       "artifact": "https://claude.ai/artifact/8HrScjk4MGDDcMycSQLhNN",
+                       "version": None, "copiedAt": "2026-12-03T12:00:00Z"}],
 }
 with open(os.path.join(P, "deck.json"), "w") as f:
     json.dump(deck, f, ensure_ascii=False, indent=2)
-print(len(order), "slides:", order)
+print(len(order), "slides")
