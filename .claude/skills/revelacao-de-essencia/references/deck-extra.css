@@ -1,0 +1,21 @@
+/* Revelação de Essência */
+.intro { font-size:30px; font-weight:300; line-height:1.45; color:#223a52; width:1704px; }
+.cartao .c30, .cartao-escuro .c30 { line-height:1.45; }
+.cartao-escuro .rot { color:#df8a53; }
+.faixa { width:1704px; box-sizing:border-box; display:flex; gap:40px; align-items:baseline; background:#eeece4; border-radius:24px; padding:30px 44px; }
+.faixa-rot { width:380px; flex:none; }
+.faixa-txt { font-size:30px; font-weight:600; line-height:1.4; text-wrap:balance; }
+.aspas { font-size:30px; font-weight:300; line-height:1.4; text-wrap:balance; }
+.op { font-size:64px; font-weight:200; color:#d86f2a; line-height:1; width:48px; text-align:center; flex:none; }
+.eq-card { flex:1; display:flex; flex-direction:column; gap:14px; background:#eeece4; padding:40px 40px; border-radius:24px; }
+.eq-nome { font-size:40px; font-weight:300; line-height:1.15; }
+.frase-esq { font-size:64px; font-weight:300; line-height:1.28; }
+.frase-esq-apoio { font-size:36px; font-weight:300; line-height:1.4; color:#223a52; }
+.v-ph { position:absolute; left:960px; top:108px; width:852px; height:812px; box-sizing:border-box; border:2px dashed #df8a53; border-radius:24px; background:#223a52; display:flex; flex-direction:column; justify-content:center; gap:20px; padding:64px; }
+.v-ph .c30 { color:#eeece4; }
+.mandala { position:relative; width:400px; height:400px; flex:none; }
+.mandala svg { position:absolute; left:0px; top:0px; width:400px; height:400px; }
+.m-num { position:absolute; width:60px; font-size:34px; font-weight:700; color:#d86f2a; line-height:1; text-align:center; }
+.m-col { width:590px; display:flex; flex-direction:column; gap:36px; flex:none; }
+.m-item { display:flex; flex-direction:column; gap:10px; }
+.virada .v-tit { width:840px; }
