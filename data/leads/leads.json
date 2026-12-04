@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-03T06:03:32.437033+00:00",
-  "count": 174,
+  "generated_at": "2026-12-04T06:44:28.676661+00:00",
+  "count": 180,
   "leads": [
     {
       "empresa": "Limber",
@@ -67,49 +67,6 @@
       "id": "f1ce50a00d10"
     },
     {
-      "empresa": "Patzlaff",
-      "setor": "Móveis / Indústria",
-      "local": "Chapecó/SC",
-      "porte": "média",
-      "gatilho": "sucessao",
-      "gatilho_nome": "Sucessão / nova liderança",
-      "por_que_agora": "Inauguração de nova unidade aos 26 anos marca momento de expansão; marca precisa falar clara em novo mercado sem depender do boca a boca local.",
-      "decisor": "Fundador(a) / CEO",
-      "pessoa_citada": "",
-      "msg_linkedin": "Parabéns pela chegada em Chapecó! Expansão é o momento certo para revisar se a marca Patzlaff fala sozinha em quem a vê pela primeira vez. Bora conversar?",
-      "email_assunto": "patzlaff em chapecó: hora de a marca falar sozinha",
-      "email_corpo": "Oi, vi que a Patzlaff acaba de abrir em Chapecó. Momento bacana: 26 anos de história, agora em novo mercado onde ninguém conhece a trajetória de vocês. É exatamente quando a marca precisa contar quem é em poucos segundos — sem depender do boca a boca. A gente usa um método que revela a essência que já existe e transforma em posicionamento. Marca que cresce com fundações claras ganha força em qualquer lugar. Toparia uma conversa curta?",
-      "encaixe": 7,
-      "score": 143,
-      "confirmado": true,
-      "sinais": [
-        {
-          "gatilho": "sucessao",
-          "titulo": "Patzlaff inaugura unidade em Chapecó aos 26 anos - Mobilidade Floripa",
-          "link": "https://mobilidadefloripa.com.br/patzlaff-inaugura-unidade-em-chapeco-aos-26-anos/",
-          "fonte": "Mobilidade Floripa",
-          "data": "2026-12-01"
-        },
-        {
-          "gatilho": "sucessao",
-          "titulo": "Patzlaff celebra 26 anos com inauguração de unidade em Chapecó - Sala da Notícia",
-          "link": "https://portal.saladanoticia.com.br/noticia/83784/patzlaff-celebra-26-anos-com-inauguracao-de-unidade-em-chapeco",
-          "fonte": "Sala da Notícia",
-          "data": "2026-12-01"
-        },
-        {
-          "gatilho": "sucessao",
-          "titulo": "Patzlaff inaugura unidade em Chapecó e amplia atuação no Oeste catarinense - JRS Portal",
-          "link": "https://jrsportal.com.br/artigo-jrs/patzlaff-inaugura-unidade-em-chapeco-e-amplia-atuacao-no-oeste-catarinense/",
-          "fonte": "JRS Portal",
-          "data": "2026-12-01"
-        }
-      ],
-      "primeiro_sinal": "2026-12-01",
-      "ultimo_sinal": "2026-12-01",
-      "id": "96a721dc38a7"
-    },
-    {
       "empresa": "Vicky Foods",
       "setor": "Alimentos e Bebidas",
       "local": "Portugal",
@@ -167,54 +124,47 @@
       "id": "d171ef21deb5"
     },
     {
-      "empresa": "CV Nelore Mocho",
-      "setor": "Agronegócio / Genética bovina",
-      "local": "?",
+      "empresa": "Patzlaff",
+      "setor": "Móveis / Indústria",
+      "local": "Chapecó/SC",
       "porte": "média",
-      "gatilho": "aniversario",
-      "gatilho_nome": "Aniversário de marca",
-      "por_que_agora": "40 anos é o momento exato para provar que é tradição sem estar ultrapassada; marca de genética precisa falar com clareza sobre liderança e confiabilidade em um mercado cada vez mais competitivo.",
-      "decisor": "Fundador(a) / CEO / Diretor(a) de Marketing",
+      "gatilho": "sucessao",
+      "gatilho_nome": "Sucessão / nova liderança",
+      "por_que_agora": "Inauguração de nova unidade aos 26 anos marca momento de expansão; marca precisa falar clara em novo mercado sem depender do boca a boca local.",
+      "decisor": "Fundador(a) / CEO",
       "pessoa_citada": "",
-      "msg_linkedin": "40 anos de CV Nelore Mocho é tradição que merece falar clara. Se a marca não estiver tão óbvia quanto deveria ser no mercado, é hora de deixar a genética de verdade aparecer.",
-      "email_assunto": "marca com história: aproveite os 40 anos para esclarecer seu posicionamento",
-      "email_corpo": "Parabéns pelos 40 anos. Marca de genética que chega a esse lugar fez muito certo — mas 40 anos também é o momento em que a percepção do mercado pode estar atrás da realidade. Se a gente conversar 15 minutos, consigo ler como você está sendo visto hoje versus o que você realmente é. Talvez nem precise mudar nada. Talvez precise só deixar isso ficar óbvio.\n\nKelly Albert · KA | Inteligência para Marcas",
+      "msg_linkedin": "Parabéns pela chegada em Chapecó! Expansão é o momento certo para revisar se a marca Patzlaff fala sozinha em quem a vê pela primeira vez. Bora conversar?",
+      "email_assunto": "patzlaff em chapecó: hora de a marca falar sozinha",
+      "email_corpo": "Oi, vi que a Patzlaff acaba de abrir em Chapecó. Momento bacana: 26 anos de história, agora em novo mercado onde ninguém conhece a trajetória de vocês. É exatamente quando a marca precisa contar quem é em poucos segundos — sem depender do boca a boca. A gente usa um método que revela a essência que já existe e transforma em posicionamento. Marca que cresce com fundações claras ganha força em qualquer lugar. Toparia uma conversa curta?",
       "encaixe": 7,
-      "score": 131,
+      "score": 142,
       "confirmado": true,
       "sinais": [
         {
-          "gatilho": "aniversario",
-          "titulo": "CV Nelore Mocho completa 40 anos com 25 mil touros avaliados e alcance genético estimado em mais de 10 milhões de bovinos - Portal do Agronegócio",
-          "link": "https://www.portaldoagronegocio.com.br/pecuaria/bovinos-de-corte/noticias/cv-nelore-mocho-completa-40-anos-com-25-mil-touros-avaliados-e-alcance-genetico-estimado-em-mais-de-10-milhoes-de-bovinos",
-          "fonte": "Portal do Agronegócio",
-          "data": "2026-12-02"
+          "gatilho": "sucessao",
+          "titulo": "Patzlaff inaugura unidade em Chapecó aos 26 anos - Mobilidade Floripa",
+          "link": "https://mobilidadefloripa.com.br/patzlaff-inaugura-unidade-em-chapeco-aos-26-anos/",
+          "fonte": "Mobilidade Floripa",
+          "data": "2026-12-01"
         },
         {
-          "gatilho": "aniversario",
-          "titulo": "CV Nelore Mocho completa 40 anos com genética disseminada em mais de 10 milhões de bovinos - Gazeta da Semana",
-          "link": "https://gazetadasemana.com.br/noticia/311048/cv-nelore-mocho-completa-40-anos-com-genetica-disseminada-em-mais-de-10-milhoes-de-bovinos",
-          "fonte": "Gazeta da Semana",
-          "data": "2026-11-30"
+          "gatilho": "sucessao",
+          "titulo": "Patzlaff celebra 26 anos com inauguração de unidade em Chapecó - Sala da Notícia",
+          "link": "https://portal.saladanoticia.com.br/noticia/83784/patzlaff-celebra-26-anos-com-inauguracao-de-unidade-em-chapeco",
+          "fonte": "Sala da Notícia",
+          "data": "2026-12-01"
         },
         {
-          "gatilho": "aniversario",
-          "titulo": "CV Nelore Mocho completa 40 anos de seleção genética bovina - www.guairanews.com",
-          "link": "https://www.guairanews.com/2026/11/30/cv-nelore-mocho-40-anos-selecao-genetica/",
-          "fonte": "www.guairanews.com",
-          "data": "2026-11-30"
-        },
-        {
-          "gatilho": "aniversario",
-          "titulo": "CV Nelore Mocho completa 40 anos com genética disseminada em mais de 10 milhões de bovinos - jornaltribuna.com.br",
-          "link": "https://www.jornaltribuna.com.br/2026/11/cv-nelore-mocho-completa-40-anos-com-genetica-disseminada-em-mais-de-10-milhoes-de-bovinos",
-          "fonte": "jornaltribuna.com.br",
-          "data": "2026-11-26"
+          "gatilho": "sucessao",
+          "titulo": "Patzlaff inaugura unidade em Chapecó e amplia atuação no Oeste catarinense - JRS Portal",
+          "link": "https://jrsportal.com.br/artigo-jrs/patzlaff-inaugura-unidade-em-chapeco-e-amplia-atuacao-no-oeste-catarinense/",
+          "fonte": "JRS Portal",
+          "data": "2026-12-01"
         }
       ],
-      "primeiro_sinal": "2026-11-26",
-      "ultimo_sinal": "2026-12-02",
-      "id": "e8263d637313"
+      "primeiro_sinal": "2026-12-01",
+      "ultimo_sinal": "2026-12-01",
+      "id": "96a721dc38a7"
     },
     {
       "empresa": "Viemar",
@@ -251,6 +201,63 @@
       "primeiro_sinal": "2026-11-23",
       "ultimo_sinal": "2026-11-23",
       "id": "6817d7885761"
+    },
+    {
+      "empresa": "CV Nelore Mocho",
+      "setor": "Agronegócio / Genética bovina",
+      "local": "?",
+      "porte": "média",
+      "gatilho": "aniversario",
+      "gatilho_nome": "Aniversário de marca",
+      "por_que_agora": "40 anos é o momento clássico para provar tradição sem parecer ultrapassada; marca que trabalha com genética precisa comunicar inovação e confiança.",
+      "decisor": "Fundador(a) / Diretor(a)",
+      "pessoa_citada": "",
+      "msg_linkedin": "CV Nelore Mocho completa 4 décadas disseminando genética bovina. Momento perfeito para revisar como a marca conversa com o mercado sobre tradição + inovação.",
+      "email_assunto": "40 anos é hora de revisar o posicionamento",
+      "email_corpo": "Vi que a CV Nelore Mocho chegou aos 40 anos com números impressionantes em genética disseminada. Data redonda assim é pretexto perfeito para parar e perguntar: como você quer que o mercado a veja daqui pra frente? Marca tradicional não precisa parecer antiga. Vale uma conversa rápida?",
+      "encaixe": 6,
+      "score": 126,
+      "confirmado": true,
+      "sinais": [
+        {
+          "gatilho": "aniversario",
+          "titulo": "CV Nelore Mocho completa 40 anos com genética disseminada em mais de 10 mi de bovinos - Notícias Agrícolas",
+          "link": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxOZVFxR1hSdlNVazFzYjVNNnhOVWkwMWlpU044N1Q4bm8zTHB5ekxLYTdBNmdKc1F5clpmTFRhQ0xTZEI0UGplVmtSMkJWYjFBbmk3aUwwMkl3Zy0wZEJlZkNjWnNFd1o0TnR5WWVzdDE5RFFBYU1LUzFhSXZveE9mVFNqMDhFcnc4cHJ5Vk51RnB0bjhFc2o1blNzdTVOLXQ3d180WUZDRkhSZHVLX2c4WGs3dFpZOWNDQ0h5Q1lLSzJvbUY2QUZNN29SbjRSUlc1R3J2b0pTWTRlSUJybWc?oc=5",
+          "fonte": "Notícias Agrícolas",
+          "data": "2026-12-02"
+        },
+        {
+          "gatilho": "aniversario",
+          "titulo": "CV Nelore Mocho completa 40 anos com 25 mil touros avaliados e alcance genético estimado em mais de 10 milhões de bovinos - Portal do Agronegócio",
+          "link": "https://www.portaldoagronegocio.com.br/pecuaria/bovinos-de-corte/noticias/cv-nelore-mocho-completa-40-anos-com-25-mil-touros-avaliados-e-alcance-genetico-estimado-em-mais-de-10-milhoes-de-bovinos",
+          "fonte": "Portal do Agronegócio",
+          "data": "2026-12-02"
+        },
+        {
+          "gatilho": "aniversario",
+          "titulo": "CV Nelore Mocho completa 40 anos com genética disseminada em mais de 10 milhões de bovinos - Gazeta da Semana",
+          "link": "https://gazetadasemana.com.br/noticia/311048/cv-nelore-mocho-completa-40-anos-com-genetica-disseminada-em-mais-de-10-milhoes-de-bovinos",
+          "fonte": "Gazeta da Semana",
+          "data": "2026-11-30"
+        },
+        {
+          "gatilho": "aniversario",
+          "titulo": "CV Nelore Mocho completa 40 anos de seleção genética bovina - www.guairanews.com",
+          "link": "https://www.guairanews.com/2026/11/30/cv-nelore-mocho-40-anos-selecao-genetica/",
+          "fonte": "www.guairanews.com",
+          "data": "2026-11-30"
+        },
+        {
+          "gatilho": "aniversario",
+          "titulo": "CV Nelore Mocho completa 40 anos com genética disseminada em mais de 10 milhões de bovinos - jornaltribuna.com.br",
+          "link": "https://www.jornaltribuna.com.br/2026/11/cv-nelore-mocho-completa-40-anos-com-genetica-disseminada-em-mais-de-10-milhoes-de-bovinos",
+          "fonte": "jornaltribuna.com.br",
+          "data": "2026-11-26"
+        }
+      ],
+      "primeiro_sinal": "2026-11-26",
+      "ultimo_sinal": "2026-12-02",
+      "id": "e8263d637313"
     },
     {
       "empresa": "Casarão Alpina",
@@ -310,42 +317,6 @@
       "id": "eeac591c9c9b"
     },
     {
-      "empresa": "Kepler Weber",
-      "setor": "Agronegócio / máquinas agrícolas",
-      "local": "Sapucaia do Sul/RS",
-      "porte": "média",
-      "gatilho": "fusao",
-      "gatilho_nome": "Fusão ou aquisição",
-      "por_que_agora": "Entrada de sócio minoritário em empresa familiar exige clareza sobre identidade e posicionamento para não confundir mercado e investidores sobre quem manda a marca.",
-      "decisor": "Fundador(a) / CEO",
-      "pessoa_citada": "",
-      "msg_linkedin": "Kepler Weber com novo sócio na porta: momento clássico para blindar a marca e deixar claro quem você é antes que o mercado especule. 15 min pra conversar?",
-      "email_assunto": "kepler weber: posicionamento antes de mais sócios chegarem",
-      "email_corpo": "Vi que a Kepler Weber recebeu um investidor de peso. Quando uma empresa familiar abre a porta assim, a marca fica exposta a interpretações. Duas lógicas, dois interesses: quem quer que fale primeiro é o posicionamento claro. Podemos fazer uma conversa rápida sobre como você quer que a marca seja percebida agora? Ou deixo um diagnóstico gratuito de como você está sendo visto hoje.\n\nKelly Albert · KA | Inteligência para Marcas",
-      "encaixe": 7,
-      "score": 123,
-      "confirmado": true,
-      "sinais": [
-        {
-          "gatilho": "fusao",
-          "titulo": "Gigante do agronegócio compra 11,6% da Kepler Weber, mas diz que não quer o controle - bra1.com.br",
-          "link": "https://www.bra1.com.br/agronegocio/id-727049/gigante_do_agronegocio_compra_11_6__da_kepler_weber__mas_diz_que_nao_quer_o_controle",
-          "fonte": "bra1.com.br",
-          "data": "2026-11-16"
-        },
-        {
-          "gatilho": "fusao",
-          "titulo": "TMSA compra 11,6% de participação na Kepler Weber, mas diz que não quer o controle - AgFeed",
-          "link": "https://agfeed.com.br/negocios/tmsa-compra-116-de-participacao-na-kepler-weber-mas-diz-que-nao-quer-o-controle/",
-          "fonte": "AgFeed",
-          "data": "2026-11-13"
-        }
-      ],
-      "primeiro_sinal": "2026-11-13",
-      "ultimo_sinal": "2026-11-16",
-      "id": "efd0f55f5d1a"
-    },
-    {
       "empresa": "Rahra",
       "setor": "Semijoias / Moda",
       "local": "Pouso Alegre/MG",
@@ -380,6 +351,85 @@
       "primeiro_sinal": "2026-11-23",
       "ultimo_sinal": "2026-11-23",
       "id": "84c45956b02a"
+    },
+    {
+      "empresa": "Kepler Weber",
+      "setor": "Agronegócio / máquinas agrícolas",
+      "local": "Sapucaia do Sul/RS",
+      "porte": "média",
+      "gatilho": "fusao",
+      "gatilho_nome": "Fusão ou aquisição",
+      "por_que_agora": "Entrada de sócio minoritário em empresa familiar exige clareza sobre identidade e posicionamento para não confundir mercado e investidores sobre quem manda a marca.",
+      "decisor": "Fundador(a) / CEO",
+      "pessoa_citada": "",
+      "msg_linkedin": "Kepler Weber com novo sócio na porta: momento clássico para blindar a marca e deixar claro quem você é antes que o mercado especule. 15 min pra conversar?",
+      "email_assunto": "kepler weber: posicionamento antes de mais sócios chegarem",
+      "email_corpo": "Vi que a Kepler Weber recebeu um investidor de peso. Quando uma empresa familiar abre a porta assim, a marca fica exposta a interpretações. Duas lógicas, dois interesses: quem quer que fale primeiro é o posicionamento claro. Podemos fazer uma conversa rápida sobre como você quer que a marca seja percebida agora? Ou deixo um diagnóstico gratuito de como você está sendo visto hoje.\n\nKelly Albert · KA | Inteligência para Marcas",
+      "encaixe": 7,
+      "score": 122,
+      "confirmado": true,
+      "sinais": [
+        {
+          "gatilho": "fusao",
+          "titulo": "Gigante do agronegócio compra 11,6% da Kepler Weber, mas diz que não quer o controle - bra1.com.br",
+          "link": "https://www.bra1.com.br/agronegocio/id-727049/gigante_do_agronegocio_compra_11_6__da_kepler_weber__mas_diz_que_nao_quer_o_controle",
+          "fonte": "bra1.com.br",
+          "data": "2026-11-16"
+        },
+        {
+          "gatilho": "fusao",
+          "titulo": "TMSA compra 11,6% de participação na Kepler Weber, mas diz que não quer o controle - AgFeed",
+          "link": "https://agfeed.com.br/negocios/tmsa-compra-116-de-participacao-na-kepler-weber-mas-diz-que-nao-quer-o-controle/",
+          "fonte": "AgFeed",
+          "data": "2026-11-13"
+        }
+      ],
+      "primeiro_sinal": "2026-11-13",
+      "ultimo_sinal": "2026-11-16",
+      "id": "efd0f55f5d1a"
+    },
+    {
+      "empresa": "GMEC",
+      "setor": "Agronegócio / Mecanização canavieira",
+      "local": "São Paulo/SP",
+      "porte": "média",
+      "gatilho": "aniversario",
+      "gatilho_nome": "Aniversário de marca",
+      "por_que_agora": "40 anos é o momento clássico para provar que a marca é tradição sem parecer ultrapassada, especialmente com expansão para novas regiões onde ninguém conhece a história.",
+      "decisor": "Fundador(a) / CEO",
+      "pessoa_citada": "Dário Sodré",
+      "msg_linkedin": "GMEC completa 40 anos e expande. Momento de revisar se a marca comunica o que você é agora — não só o que você era. Que tal uma conversa de 15 minutos?",
+      "email_assunto": "marca tradicional, mercado novo: oportunidade GMEC",
+      "email_corpo": "Vi que a GMEC chega aos 40 anos expandindo para novas regiões. Parabéns pelo crescimento. Aqui está o desafio: em mercados onde ninguém conhece sua história, a marca precisa falar sozinha — e precisa estar clara. A gente costuma ajudar empresas como a sua a transformar tradição em posicionamento que atrai gente nova. Topava uma conversa rápida sobre como sua marca está sendo percebida lá fora?\n\nKelly Albert · KA | Inteligência para Marcas",
+      "encaixe": 7,
+      "score": 119,
+      "confirmado": true,
+      "sinais": [
+        {
+          "gatilho": "aniversario",
+          "titulo": "GMEC completa 40 anos e reforça elo entre usinas e fabricantes de máquinas - Cana Online",
+          "link": "https://www.canaonline.com.br/conteudo/gmec-completa-40-anos-e-reforca-elo-entre-usinas-e-fabricantes-de-maquinas.html",
+          "fonte": "Cana Online",
+          "data": "2026-12-03"
+        },
+        {
+          "gatilho": "aniversario",
+          "titulo": "GMEC completa 40 anos com 148 usinas participantes e expansão para novas regiões - Cana Online",
+          "link": "https://www.canaonline.com.br/conteudo/gmec-completa-40-anos-com-148-usinas-participantes-e-expansao-para-novas-regioes.html",
+          "fonte": "Cana Online",
+          "data": "2026-12-02"
+        },
+        {
+          "gatilho": "aniversario",
+          "titulo": "GMEC completa 40 anos e Dário Sodré avalia a evolução da mecanização canavieira - Cana Online",
+          "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQdmRCSk9GQzloQWVER21TMEZfcTc2Q2tKYW1xa3BxVkFaOGVDQ1NsMUp6aC0yN0FDZkxibVRfaHJqSEhvX0VSQnphODdmd29ENmo1a3RSVVhzQm5PMU94eGQwRlptNEtNRzg3cmVzRHpScUtQbXphRU5HV2FWR2FwX3BGb3VzN3VmVm9sTmUxc1ExMnlOcUZma2QtODhLdmM3OEFKNzRfMFJNUWNlOE1GYktaM01kU2F6V19WMlBOOA?oc=5",
+          "fonte": "Cana Online",
+          "data": "2026-12-01"
+        }
+      ],
+      "primeiro_sinal": "2026-12-01",
+      "ultimo_sinal": "2026-12-03",
+      "id": "70bd88305224"
     },
     {
       "empresa": "Index",
@@ -425,42 +475,6 @@
       "id": "e540cdd1328b"
     },
     {
-      "empresa": "Grupo Dimas",
-      "setor": "Holding / Ecossistema de negócios",
-      "local": "Florianópolis/SC",
-      "porte": "média",
-      "gatilho": "aniversario",
-      "gatilho_nome": "Aniversário de marca",
-      "por_que_agora": "50 anos consolidando atuação como ecossistema integrado: se o posicionamento da marca-mãe não estiver claro, cada negócio do grupo comunica sozinho e perde força.",
-      "decisor": "Fundador(a) / CEO / Diretor(a) de Marketing",
-      "pessoa_citada": "",
-      "msg_linkedin": "Grupo Dimas nos 50 anos como ecossistema integrado: parabéns. Agora vem o desafio: se cada negócio fala de um jeito, o grupo inteiro fica confuso. Vale pensar na essência que une tudo?",
-      "email_assunto": "posicionamento do Grupo Dimas como ecossistema",
-      "email_corpo": "Parabéns aos 50 anos do Grupo Dimas como ecossistema integrado. Essa é exatamente a hora de o posicionamento ficar claro: um grupo com vários negócios precisa de uma essência que una tudo, senão cada empresa fala sozinha. Vale a gente conversar 15 minutos sobre isso?\n\nKelly Albert · KA | Inteligência para Marcas",
-      "encaixe": 7,
-      "score": 111,
-      "confirmado": true,
-      "sinais": [
-        {
-          "gatilho": "aniversario",
-          "titulo": "Grupo Dimas completa 50 anos e consolida atuação como ecossistema integrado de negócios - Noticenter",
-          "link": "https://www.noticenter.com.br/noticia/42443/grupo-dimas-completa-50-anos-e-consolida-atuacao-como-ecossistema-integrado-de-negocios",
-          "fonte": "Noticenter",
-          "data": "2026-11-19"
-        },
-        {
-          "gatilho": "aniversario",
-          "titulo": "De uma garagem em Florianópolis a 600 colaboradores: Grupo Dimas completa 50 anos - Economia SC",
-          "link": "https://economiasc.com/2026/11/17/de-uma-garagem-em-florianopolis-a-600-colaboradores-grupo-dimas-completa-50-anos/",
-          "fonte": "Economia SC",
-          "data": "2026-11-17"
-        }
-      ],
-      "primeiro_sinal": "2026-11-17",
-      "ultimo_sinal": "2026-11-19",
-      "id": "b11d0a950e8a"
-    },
-    {
       "empresa": "Laser Som",
       "setor": "Áudio, som e iluminação",
       "local": "Frederico Westphalen/RS",
@@ -488,6 +502,42 @@
       "primeiro_sinal": "2026-11-23",
       "ultimo_sinal": "2026-11-23",
       "id": "93ccf3d60869"
+    },
+    {
+      "empresa": "Grupo Dimas",
+      "setor": "Holding / Ecossistema de negócios",
+      "local": "Florianópolis/SC",
+      "porte": "média",
+      "gatilho": "aniversario",
+      "gatilho_nome": "Aniversário de marca",
+      "por_que_agora": "50 anos consolidando atuação como ecossistema integrado: se o posicionamento da marca-mãe não estiver claro, cada negócio do grupo comunica sozinho e perde força.",
+      "decisor": "Fundador(a) / CEO / Diretor(a) de Marketing",
+      "pessoa_citada": "",
+      "msg_linkedin": "Grupo Dimas nos 50 anos como ecossistema integrado: parabéns. Agora vem o desafio: se cada negócio fala de um jeito, o grupo inteiro fica confuso. Vale pensar na essência que une tudo?",
+      "email_assunto": "posicionamento do Grupo Dimas como ecossistema",
+      "email_corpo": "Parabéns aos 50 anos do Grupo Dimas como ecossistema integrado. Essa é exatamente a hora de o posicionamento ficar claro: um grupo com vários negócios precisa de uma essência que una tudo, senão cada empresa fala sozinha. Vale a gente conversar 15 minutos sobre isso?\n\nKelly Albert · KA | Inteligência para Marcas",
+      "encaixe": 7,
+      "score": 110,
+      "confirmado": true,
+      "sinais": [
+        {
+          "gatilho": "aniversario",
+          "titulo": "Grupo Dimas completa 50 anos e consolida atuação como ecossistema integrado de negócios - Noticenter",
+          "link": "https://www.noticenter.com.br/noticia/42443/grupo-dimas-completa-50-anos-e-consolida-atuacao-como-ecossistema-integrado-de-negocios",
+          "fonte": "Noticenter",
+          "data": "2026-11-19"
+        },
+        {
+          "gatilho": "aniversario",
+          "titulo": "De uma garagem em Florianópolis a 600 colaboradores: Grupo Dimas completa 50 anos - Economia SC",
+          "link": "https://economiasc.com/2026/11/17/de-uma-garagem-em-florianopolis-a-600-colaboradores-grupo-dimas-completa-50-anos/",
+          "fonte": "Economia SC",
+          "data": "2026-11-17"
+        }
+      ],
+      "primeiro_sinal": "2026-11-17",
+      "ultimo_sinal": "2026-11-19",
+      "id": "b11d0a950e8a"
     },
     {
       "empresa": "Grupo Soares",
@@ -577,35 +627,6 @@
       "id": "9a58a25532d9"
     },
     {
-      "empresa": "Crecência",
-      "setor": "Aromas e fragrâncias",
-      "local": "",
-      "porte": "média",
-      "gatilho": "fusao",
-      "gatilho_nome": "Fusão ou aquisição",
-      "por_que_agora": "Aquisição por grupo internacional exige que a marca se reposicione para manter identidade local enquanto se integra a uma operação maior.",
-      "decisor": "Fundador(a) / CEO",
-      "pessoa_citada": "",
-      "msg_linkedin": "Parabéns pela aquisição da Crecência. Momento perfeito para alinhar a identidade da marca com a nova estrutura — sem perder o que a fez ser escolhida.",
-      "email_assunto": "marca na fusão: alinhando identidades",
-      "email_corpo": "Oi,\n\nVi a notícia da aquisição da Crecência pela CPL Aromas. Essa é uma oportunidade rara: duas marcas, duas culturas, uma escolha clara sobre quem vocês querem ser no mercado.\n\nA gente trabalha exatamente nisso — definir o posicionamento quando duas empresas viram uma. Muitas vezes, o mercado acaba decidindo por você se ninguém fala primeiro.\n\nTal conversarmos em 15 minutos? Sem compromisso.\n\nKelly Albert · KA | Inteligência para Marcas",
-      "encaixe": 7,
-      "score": 105,
-      "confirmado": true,
-      "sinais": [
-        {
-          "gatilho": "fusao",
-          "titulo": "CPL Aromas reforça presença no Brasil com aquisição da Crecência - Brazil Beauty News",
-          "link": "https://www.brazilbeautynews.com/cpl-aromas-reforca-presenca-no-brasil-com,6140",
-          "fonte": "Brazil Beauty News",
-          "data": "2026-12-01"
-        }
-      ],
-      "primeiro_sinal": "2026-12-01",
-      "ultimo_sinal": "2026-12-01",
-      "id": "b6b15442cdeb"
-    },
-    {
       "empresa": "Grupo Juba",
       "setor": "Varejo / Comércio",
       "local": "Pontes e Lacerda/MT",
@@ -642,40 +663,33 @@
       "id": "af8a1b8a6e81"
     },
     {
-      "empresa": "ISH Tecnologia",
-      "setor": "Tecnologia da Informação e Cibersegurança",
-      "local": "Brasília/DF",
+      "empresa": "Crecência",
+      "setor": "Aromas e fragrâncias",
+      "local": "",
       "porte": "média",
-      "gatilho": "aniversario",
-      "gatilho_nome": "Aniversário de marca",
-      "por_que_agora": "Aos 30 anos, a empresa inicia novo ciclo estratégico com foco em cibersegurança e IA para setor público — momento clássico de reposicionar a marca para acompanhar a evolução do negócio.",
+      "gatilho": "fusao",
+      "gatilho_nome": "Fusão ou aquisição",
+      "por_que_agora": "Aquisição por grupo internacional exige que a marca se reposicione para manter identidade local enquanto se integra a uma operação maior.",
       "decisor": "Fundador(a) / CEO",
       "pessoa_citada": "",
-      "msg_linkedin": "Vi que a ISH Tecnologia completa 30 anos e entra num novo ciclo focado em cibersegurança e IA. Parabéns! Momento perfeito para a marca conversar essa transformação de forma clara com o mercado.",
-      "email_assunto": "reposicionar a marca em um novo ciclo estratégico",
-      "email_corpo": "Oi! Vi que você está entrando num novo ciclo com foco em cibersegurança e IA para o setor público. Aos 30 anos, é o momento clássico para a marca contar quem você virou — sem perder o que construiu. A gente trabalha exatamente nisso: revelar a essência da empresa e transformar em posicionamento claro. Quer uma conversa rápida sobre como a ISH está sendo percebida agora?\n\nKelly Albert · KA | Inteligência para Marcas",
+      "msg_linkedin": "Parabéns pela aquisição da Crecência. Momento perfeito para alinhar a identidade da marca com a nova estrutura — sem perder o que a fez ser escolhida.",
+      "email_assunto": "marca na fusão: alinhando identidades",
+      "email_corpo": "Oi,\n\nVi a notícia da aquisição da Crecência pela CPL Aromas. Essa é uma oportunidade rara: duas marcas, duas culturas, uma escolha clara sobre quem vocês querem ser no mercado.\n\nA gente trabalha exatamente nisso — definir o posicionamento quando duas empresas viram uma. Muitas vezes, o mercado acaba decidindo por você se ninguém fala primeiro.\n\nTal conversarmos em 15 minutos? Sem compromisso.\n\nKelly Albert · KA | Inteligência para Marcas",
       "encaixe": 7,
-      "score": 105,
+      "score": 104,
       "confirmado": true,
       "sinais": [
         {
-          "gatilho": "aniversario",
-          "titulo": "ISH Tecnologia completa 30 anos e inicia novo ciclo estratégico com foco em cibersegurança e infraestrutura de TI e IA para o setor público - Visite Brasília",
-          "link": "https://visitebrasilia.com.br/noticias/ish-tecnologia-completa-30-anos-e-inicia-novo-ciclo-estrategico-com-foco-em-ciberseguranca-e-infraestrutura-de-ti-e-ia-para-o-setor-publico",
-          "fonte": "Visite Brasília",
-          "data": "2026-11-25"
-        },
-        {
-          "gatilho": "aniversario",
-          "titulo": "ISH Tecnologia completa 30 anos e anuncia foco em setor público - IT Forum - IT Forum",
-          "link": "https://itforum.com.br/noticias/ish-tecnologia-completa-30-anos-setor-publico/",
-          "fonte": "IT Forum",
-          "data": "2026-11-23"
+          "gatilho": "fusao",
+          "titulo": "CPL Aromas reforça presença no Brasil com aquisição da Crecência - Brazil Beauty News",
+          "link": "https://www.brazilbeautynews.com/cpl-aromas-reforca-presenca-no-brasil-com,6140",
+          "fonte": "Brazil Beauty News",
+          "data": "2026-12-01"
         }
       ],
-      "primeiro_sinal": "2026-11-23",
-      "ultimo_sinal": "2026-11-25",
-      "id": "c422e640a534"
+      "primeiro_sinal": "2026-12-01",
+      "ultimo_sinal": "2026-12-01",
+      "id": "b6b15442cdeb"
     },
     {
       "empresa": "Chocolate Lugano",
@@ -712,6 +726,42 @@
       "primeiro_sinal": "2026-11-24",
       "ultimo_sinal": "2026-11-26",
       "id": "1fb75f9f0899"
+    },
+    {
+      "empresa": "ISH Tecnologia",
+      "setor": "Tecnologia da Informação e Cibersegurança",
+      "local": "Brasília/DF",
+      "porte": "média",
+      "gatilho": "aniversario",
+      "gatilho_nome": "Aniversário de marca",
+      "por_que_agora": "Aos 30 anos, a empresa inicia novo ciclo estratégico com foco em cibersegurança e IA para setor público — momento clássico de reposicionar a marca para acompanhar a evolução do negócio.",
+      "decisor": "Fundador(a) / CEO",
+      "pessoa_citada": "",
+      "msg_linkedin": "Vi que a ISH Tecnologia completa 30 anos e entra num novo ciclo focado em cibersegurança e IA. Parabéns! Momento perfeito para a marca conversar essa transformação de forma clara com o mercado.",
+      "email_assunto": "reposicionar a marca em um novo ciclo estratégico",
+      "email_corpo": "Oi! Vi que você está entrando num novo ciclo com foco em cibersegurança e IA para o setor público. Aos 30 anos, é o momento clássico para a marca contar quem você virou — sem perder o que construiu. A gente trabalha exatamente nisso: revelar a essência da empresa e transformar em posicionamento claro. Quer uma conversa rápida sobre como a ISH está sendo percebida agora?\n\nKelly Albert · KA | Inteligência para Marcas",
+      "encaixe": 7,
+      "score": 104,
+      "confirmado": true,
+      "sinais": [
+        {
+          "gatilho": "aniversario",
+          "titulo": "ISH Tecnologia completa 30 anos e inicia novo ciclo estratégico com foco em cibersegurança e infraestrutura de TI e IA para o setor público - Visite Brasília",
+          "link": "https://visitebrasilia.com.br/noticias/ish-tecnologia-completa-30-anos-e-inicia-novo-ciclo-estrategico-com-foco-em-ciberseguranca-e-infraestrutura-de-ti-e-ia-para-o-setor-publico",
+          "fonte": "Visite Brasília",
+          "data": "2026-11-25"
+        },
+        {
+          "gatilho": "aniversario",
+          "titulo": "ISH Tecnologia completa 30 anos e anuncia foco em setor público - IT Forum - IT Forum",
+          "link": "https://itforum.com.br/noticias/ish-tecnologia-completa-30-anos-setor-publico/",
+          "fonte": "IT Forum",
+          "data": "2026-11-23"
+        }
+      ],
+      "primeiro_sinal": "2026-11-23",
+      "ultimo_sinal": "2026-11-25",
+      "id": "c422e640a534"
     },
     {
       "empresa": "Grupo São Vicente",
@@ -924,6 +974,35 @@
       "id": "e1f900cbcb64"
     },
     {
+      "empresa": "Modas Karin",
+      "setor": "Moda / Varejo",
+      "local": "Hauer/PR",
+      "porte": "média",
+      "gatilho": "aniversario",
+      "gatilho_nome": "Aniversário de marca",
+      "por_que_agora": "50 anos é o momento clássico para renovar a percepção sem perder a tradição — a marca precisa provar que é relevante para hoje, não só ontem.",
+      "decisor": "Fundador(a) / Proprietário(a)",
+      "pessoa_citada": "",
+      "msg_linkedin": "Modas Karin, 50 anos de história. Celebrar é bonito; mas essa data redonda é ouro puro para definir quem você é hoje — e atrair um público que ainda não te conhece.",
+      "email_assunto": "50 anos de modas karin: o momento de renovar a marca",
+      "email_corpo": "Parabéns pelos 50 anos, Modas Karin. Marca que completa meio século tem algo raro: histórico de verdade. Mas aqui está o desafio: como comunicar tradição sem parecer coisa de outro tempo? A gente ajuda varejistas como você a transformar essa data em posicionamento claro — o que você é hoje para quem ainda não conhece sua história. Quer uma conversa rápida sobre isso?\n\nKelly Albert · KA | Inteligência para Marcas",
+      "encaixe": 8,
+      "score": 100,
+      "confirmado": true,
+      "sinais": [
+        {
+          "gatilho": "aniversario",
+          "titulo": "Modas Karin completa 50 anos no Hauer e celebra com clientes e parceiros - Paranashop",
+          "link": "https://www.paranashop.com.br/post/modas-karin-completa-50-anos-no-hauer-e-celebra-com-clientes-e-parceiros",
+          "fonte": "Paranashop",
+          "data": "2026-12-03"
+        }
+      ],
+      "primeiro_sinal": "2026-12-03",
+      "ultimo_sinal": "2026-12-03",
+      "id": "28a35743b0ba"
+    },
+    {
       "empresa": "A. Gonçalves Seguros",
       "setor": "Seguros",
       "local": "Lousada/PT",
@@ -951,42 +1030,6 @@
       "primeiro_sinal": "2026-11-29",
       "ultimo_sinal": "2026-11-29",
       "id": "eb3438b70c28"
-    },
-    {
-      "empresa": "Castro's Park Hotel",
-      "setor": "Hotelaria / turismo",
-      "local": "",
-      "porte": "média",
-      "gatilho": "aniversario",
-      "gatilho_nome": "Aniversário de marca",
-      "por_que_agora": "40 anos é oportunidade para reposicionar um hotel que começou como sonho improvável e agora precisa se comunicar com clareza no mercado de turismo.",
-      "decisor": "Fundador(a) / CEO",
-      "pessoa_citada": "",
-      "msg_linkedin": "Castro's Park Hotel marca 40 anos de um sonho que quase ninguém acreditou. Histórias assim merecem ser contadas com posicionamento estratégico, não só recordação.",
-      "email_assunto": "40 anos de história: é hora de posicionar Castro's Park Hotel",
-      "email_corpo": "Que marco os 40 anos do Castro's Park Hotel. Hotéis com história como a sua costumam ter clareza interna sobre quem são, mas essa história nem sempre chega ao hóspede do jeito certo. Podíamos conversar sobre como a marca é percebida hoje e qual posicionamento faz sentido para crescer. Uma leitura gratuita, 15 minutos.\n\nKelly Albert · KA | Inteligência para Marcas",
-      "encaixe": 6,
-      "score": 100,
-      "confirmado": true,
-      "sinais": [
-        {
-          "gatilho": "aniversario",
-          "titulo": "Castro’s Park Hotel: sonho que quase ninguém acreditou completa 40 anos - Metrópoles",
-          "link": "https://www.metropoles.com/conteudo-especial/castros-park-hotel-sonho",
-          "fonte": "Metrópoles",
-          "data": "2026-11-25"
-        },
-        {
-          "gatilho": "aniversario",
-          "titulo": "Castro's Park Hotel completa 40 anos com música boa e bolo para os hóspedes - Metrópoles",
-          "link": "https://www.metropoles.com/conteudo-especial/castros-park-hotel",
-          "fonte": "Metrópoles",
-          "data": "2026-11-09"
-        }
-      ],
-      "primeiro_sinal": "2026-11-09",
-      "ultimo_sinal": "2026-11-25",
-      "id": "378e63685681"
     },
     {
       "empresa": "Zornimat",
@@ -1076,6 +1119,42 @@
       "id": "5805d7deaf47"
     },
     {
+      "empresa": "Castro's Park Hotel",
+      "setor": "Hotelaria / turismo",
+      "local": "",
+      "porte": "média",
+      "gatilho": "aniversario",
+      "gatilho_nome": "Aniversário de marca",
+      "por_que_agora": "40 anos é oportunidade para reposicionar um hotel que começou como sonho improvável e agora precisa se comunicar com clareza no mercado de turismo.",
+      "decisor": "Fundador(a) / CEO",
+      "pessoa_citada": "",
+      "msg_linkedin": "Castro's Park Hotel marca 40 anos de um sonho que quase ninguém acreditou. Histórias assim merecem ser contadas com posicionamento estratégico, não só recordação.",
+      "email_assunto": "40 anos de história: é hora de posicionar Castro's Park Hotel",
+      "email_corpo": "Que marco os 40 anos do Castro's Park Hotel. Hotéis com história como a sua costumam ter clareza interna sobre quem são, mas essa história nem sempre chega ao hóspede do jeito certo. Podíamos conversar sobre como a marca é percebida hoje e qual posicionamento faz sentido para crescer. Uma leitura gratuita, 15 minutos.\n\nKelly Albert · KA | Inteligência para Marcas",
+      "encaixe": 6,
+      "score": 99,
+      "confirmado": true,
+      "sinais": [
+        {
+          "gatilho": "aniversario",
+          "titulo": "Castro’s Park Hotel: sonho que quase ninguém acreditou completa 40 anos - Metrópoles",
+          "link": "https://www.metropoles.com/conteudo-especial/castros-park-hotel-sonho",
+          "fonte": "Metrópoles",
+          "data": "2026-11-25"
+        },
+        {
+          "gatilho": "aniversario",
+          "titulo": "Castro's Park Hotel completa 40 anos com música boa e bolo para os hóspedes - Metrópoles",
+          "link": "https://www.metropoles.com/conteudo-especial/castros-park-hotel",
+          "fonte": "Metrópoles",
+          "data": "2026-11-09"
+        }
+      ],
+      "primeiro_sinal": "2026-11-09",
+      "ultimo_sinal": "2026-11-25",
+      "id": "378e63685681"
+    },
+    {
       "empresa": "Canopus",
       "setor": "Incorporação imobiliária",
       "local": "Fortaleza/CE",
@@ -1163,42 +1242,6 @@
       "id": "b4610eab9269"
     },
     {
-      "empresa": "Brick de Desapegos",
-      "setor": "Varejo / Móveis e Desapegos",
-      "local": "Porto Alegre/RS",
-      "porte": "pequena",
-      "gatilho": "aniversario",
-      "gatilho_nome": "Aniversário de marca",
-      "por_que_agora": "15 anos é um marco que permite renovar a percepção de marca sem perder a história; momento clássico para clareza estratégica antes de novo ciclo.",
-      "decisor": "Fundador(a) / Proprietário(a)",
-      "pessoa_citada": "",
-      "msg_linkedin": "Brick de Desapegos completa 15 anos — um bom sinal de que a marca está consolidada. E se agora ela falasse mais claro sobre quem ela é, sem perder a história que construiu?",
-      "email_assunto": "marca consolidada, pronta para o próximo passo",
-      "email_corpo": "Oi! Vi que o Brick de Desapegos celebra 15 anos — isso é sinal de que você construiu algo real. Nesse ponto, muitas empresas percebem que a marca ficou para trás do crescimento: ainda fala como loja de desapegos, quando já é muito mais. Que tal a gente conversar em 15 minutos sobre como você está sendo percebido hoje e o que poderia mudar? Gratuito, sem compromisso.\n\nKelly Albert · KA | Inteligência para Marcas",
-      "encaixe": 5,
-      "score": 97,
-      "confirmado": true,
-      "sinais": [
-        {
-          "gatilho": "aniversario",
-          "titulo": "Brick de Desapegos celebra 15 anos com evento no Clube do Comércio - Jornal do Comércio",
-          "link": "https://www.jornaldocomercio.com/ge2/noticias/2026/11/1271152-brick-de-desapegos-celebra-15-anos-com-evento-no-clube-do-comercio.html",
-          "fonte": "Jornal do Comércio",
-          "data": "2026-11-19"
-        },
-        {
-          "gatilho": "aniversario",
-          "titulo": "Brick de Desapegos celebra 15 anos com grande festival de moda circular, desfiles, música e baile no Clube do Comércio, em Porto Alegre - Super Transado",
-          "link": "https://www.supertransado.com.br/site/artigos/noticia/brick-de-desapegos-celebra-15-anos-com-grande-festival-de-moda-circular-desfiles-musica-e-baile-no-clube-do-comercio-em-porto-alegre",
-          "fonte": "Super Transado",
-          "data": "2026-11-14"
-        }
-      ],
-      "primeiro_sinal": "2026-11-14",
-      "ultimo_sinal": "2026-11-19",
-      "id": "7ae66747dd73"
-    },
-    {
       "empresa": "CASACOR",
       "setor": "Design, arquitetura e decoração",
       "local": "São Paulo/SP",
@@ -1264,33 +1307,69 @@
       "id": "9211d20fb5dc"
     },
     {
-      "empresa": "Macromix Atacado",
-      "setor": "Varejo / Atacado",
-      "local": "Dois Irmãos, RS",
-      "porte": "média",
-      "gatilho": "expansao",
-      "gatilho_nome": "Expansão (nova unidade, fábrica, estado)",
-      "por_que_agora": "Nova unidade em mercado local; sem posicionamento claro, marca antiga não fala sozinha — é o momento de definir como a rede se comunica.",
-      "decisor": "Fundador(a) / CEO ou Diretor(a) de Marketing",
+      "empresa": "Brick de Desapegos",
+      "setor": "Varejo / Móveis e Desapegos",
+      "local": "Porto Alegre/RS",
+      "porte": "pequena",
+      "gatilho": "aniversario",
+      "gatilho_nome": "Aniversário de marca",
+      "por_que_agora": "15 anos é um marco que permite renovar a percepção de marca sem perder a história; momento clássico para clareza estratégica antes de novo ciclo.",
+      "decisor": "Fundador(a) / Proprietário(a)",
       "pessoa_citada": "",
-      "msg_linkedin": "Macromix Atacado abre em Dois Irmãos com investimento de R$ 15 milhões. Expansão local é o momento certo para deixar a marca claro — sem depender de boca a boca.",
-      "email_assunto": "marca clara para crescer em dois irmãos",
-      "email_corpo": "Parabéns pelo investimento em Dois Irmãos. Quando a empresa abre numa cidade nova, a marca precisa contar quem você é em poucos segundos, sem o boca a boca que você tem em casa. A gente revela a essência que já está na Macromix e transforma em posicionamento que funciona em qualquer lugar. Quer conhecer como?\n\nKelly Albert · KA | Inteligência para Marcas",
-      "encaixe": 7,
+      "msg_linkedin": "Brick de Desapegos completa 15 anos — um bom sinal de que a marca está consolidada. E se agora ela falasse mais claro sobre quem ela é, sem perder a história que construiu?",
+      "email_assunto": "marca consolidada, pronta para o próximo passo",
+      "email_corpo": "Oi! Vi que o Brick de Desapegos celebra 15 anos — isso é sinal de que você construiu algo real. Nesse ponto, muitas empresas percebem que a marca ficou para trás do crescimento: ainda fala como loja de desapegos, quando já é muito mais. Que tal a gente conversar em 15 minutos sobre como você está sendo percebido hoje e o que poderia mudar? Gratuito, sem compromisso.\n\nKelly Albert · KA | Inteligência para Marcas",
+      "encaixe": 5,
       "score": 96,
       "confirmado": true,
       "sinais": [
         {
-          "gatilho": "expansao",
-          "titulo": "Com investimento de R$ 15 milhões, Dois Irmãos ganha seu Macromix Atacado - Portal Martin Behrend",
-          "link": "https://martinbehrend.com.br/investimento/com-investimento-de-r-15-milhoes-dois-irmaos-ganha-seu-macromix-atacado",
-          "fonte": "Portal Martin Behrend",
-          "data": "2026-11-10"
+          "gatilho": "aniversario",
+          "titulo": "Brick de Desapegos celebra 15 anos com evento no Clube do Comércio - Jornal do Comércio",
+          "link": "https://www.jornaldocomercio.com/ge2/noticias/2026/11/1271152-brick-de-desapegos-celebra-15-anos-com-evento-no-clube-do-comercio.html",
+          "fonte": "Jornal do Comércio",
+          "data": "2026-11-19"
+        },
+        {
+          "gatilho": "aniversario",
+          "titulo": "Brick de Desapegos celebra 15 anos com grande festival de moda circular, desfiles, música e baile no Clube do Comércio, em Porto Alegre - Super Transado",
+          "link": "https://www.supertransado.com.br/site/artigos/noticia/brick-de-desapegos-celebra-15-anos-com-grande-festival-de-moda-circular-desfiles-musica-e-baile-no-clube-do-comercio-em-porto-alegre",
+          "fonte": "Super Transado",
+          "data": "2026-11-14"
         }
       ],
-      "primeiro_sinal": "2026-11-10",
-      "ultimo_sinal": "2026-11-10",
-      "id": "0334235fd315"
+      "primeiro_sinal": "2026-11-14",
+      "ultimo_sinal": "2026-11-19",
+      "id": "7ae66747dd73"
+    },
+    {
+      "empresa": "Casa Moá",
+      "setor": "Incorporação / Construção",
+      "local": "Curitiba/PR",
+      "porte": "média",
+      "gatilho": "aniversario",
+      "gatilho_nome": "Aniversário de marca",
+      "por_que_agora": "30 anos é o momento clássico para provar que é tradicional sem parecer ultrapassada; lançamento de novo prédio reforça que é hora de renovar como a marca é percebida.",
+      "decisor": "Fundador(a) / CEO",
+      "pessoa_citada": "Luibi (Casa Moá)",
+      "msg_linkedin": "Casa Moá faz 30 anos e lança novo prédio. Data redonda e expansão combinam — é hora de revisar se a marca fala tanto quanto o crescimento dela. Quer conversar?",
+      "email_assunto": "casa moá aos 30: reposicionar para crescer mais",
+      "email_corpo": "Luibi,\n\nAniversário de 30 anos + novo lançamento é o momento perfeito para revisar o posicionamento. Empresas que crescem rápido costumam ter a marca do tamanho que tinham lá atrás.\n\nA gente trabalha com construtoras e incorporadoras para alinhar a identidade com o novo patamar. Tem interesse em uma conversa de 15 minutos sobre como a Casa Moá está sendo percebida?\n\nKelly Albert · KA | Inteligência para Marcas",
+      "encaixe": 7,
+      "score": 95,
+      "confirmado": true,
+      "sinais": [
+        {
+          "gatilho": "aniversario",
+          "titulo": "Casa Moá: Luibi completa 30 anos e lança prédio para investidores em Curitiba - HojePR",
+          "link": "https://hojepr.com/casa-moa-luibi-completa-30-anos-e-lanca-predio-para-investidores-em-curitiba/",
+          "fonte": "HojePR",
+          "data": "2026-12-03"
+        }
+      ],
+      "primeiro_sinal": "2026-12-03",
+      "ultimo_sinal": "2026-12-03",
+      "id": "0e9e96f091fb"
     },
     {
       "empresa": "Grupo Pleno",
@@ -1322,6 +1401,64 @@
       "id": "ad2c17823371"
     },
     {
+      "empresa": "Grupo Ravilu",
+      "setor": "Varejo / Comércio",
+      "local": "Feira de Santana/BA",
+      "porte": "média",
+      "gatilho": "aniversario",
+      "gatilho_nome": "Aniversário de marca",
+      "por_que_agora": "Nova unidade em cidade diferente; sem posicionamento claro, cada loja comunica de um jeito e o grupo perde força — é hora de definir quem é a marca em qualquer lugar.",
+      "decisor": "Fundador(a) / CEO",
+      "pessoa_citada": "",
+      "msg_linkedin": "Grupo Ravilu chega a Feira de Santana. Oportunidade de revisar se a marca fala a mesma língua em todas as cidades. A gente pode ajudar.",
+      "email_assunto": "expansão Ravilu: como a marca vai soar em Feira de Santana",
+      "email_corpo": "Vi que o Grupo Ravilu inaugura posto em Feira de Santana. Legal demais. Aqui vem a pergunta: cada nova unidade comunica da mesma forma? Ou cada lugar fala um idioma diferente? Quando a marca não está clara, a rede perde força — mesmo crescendo. A gente trabalha com grupos regionais para definir um posicionamento que funciona em qualquer cidade. Quer conhecer como?\n\nKelly Albert · KA | Inteligência para Marcas",
+      "encaixe": 7,
+      "score": 95,
+      "confirmado": true,
+      "sinais": [
+        {
+          "gatilho": "aniversario",
+          "titulo": "Grupo Ravilu inaugura posto em Feira de Santana - Mídia Bahia",
+          "link": "https://midiabahia.com.br/grupo-ravilu-inaugura-posto-em-feira-de-santana/",
+          "fonte": "Mídia Bahia",
+          "data": "2026-12-02"
+        }
+      ],
+      "primeiro_sinal": "2026-12-02",
+      "ultimo_sinal": "2026-12-02",
+      "id": "eb32d41626ce"
+    },
+    {
+      "empresa": "Macromix Atacado",
+      "setor": "Varejo / Atacado",
+      "local": "Dois Irmãos, RS",
+      "porte": "média",
+      "gatilho": "expansao",
+      "gatilho_nome": "Expansão (nova unidade, fábrica, estado)",
+      "por_que_agora": "Nova unidade em mercado local; sem posicionamento claro, marca antiga não fala sozinha — é o momento de definir como a rede se comunica.",
+      "decisor": "Fundador(a) / CEO ou Diretor(a) de Marketing",
+      "pessoa_citada": "",
+      "msg_linkedin": "Macromix Atacado abre em Dois Irmãos com investimento de R$ 15 milhões. Expansão local é o momento certo para deixar a marca claro — sem depender de boca a boca.",
+      "email_assunto": "marca clara para crescer em dois irmãos",
+      "email_corpo": "Parabéns pelo investimento em Dois Irmãos. Quando a empresa abre numa cidade nova, a marca precisa contar quem você é em poucos segundos, sem o boca a boca que você tem em casa. A gente revela a essência que já está na Macromix e transforma em posicionamento que funciona em qualquer lugar. Quer conhecer como?\n\nKelly Albert · KA | Inteligência para Marcas",
+      "encaixe": 7,
+      "score": 95,
+      "confirmado": true,
+      "sinais": [
+        {
+          "gatilho": "expansao",
+          "titulo": "Com investimento de R$ 15 milhões, Dois Irmãos ganha seu Macromix Atacado - Portal Martin Behrend",
+          "link": "https://martinbehrend.com.br/investimento/com-investimento-de-r-15-milhoes-dois-irmaos-ganha-seu-macromix-atacado",
+          "fonte": "Portal Martin Behrend",
+          "data": "2026-11-10"
+        }
+      ],
+      "primeiro_sinal": "2026-11-10",
+      "ultimo_sinal": "2026-11-10",
+      "id": "0334235fd315"
+    },
+    {
       "empresa": "Shopping ABC",
       "setor": "Varejo / Shopping Center",
       "local": "Santo André/SP",
@@ -1335,7 +1472,7 @@
       "email_assunto": "shopping abc aos 30: hora de posicionar, não só reformar",
       "email_corpo": "Vi que você renovou a fachada do Shopping ABC. É um marco importante — 30 anos é tradição. Mas aqui vai a pergunta: o mercado sabe exatamente o que torna o ABC diferente dos outros shoppings da região? Muitas vezes a gente reforma o físico e esquece de comunicar a essência. Se quiser, a gente faz uma leitura rápida de como a marca está sendo percebida por quem entra lá.\n\nKelly Albert · KA | Inteligência para Marcas",
       "encaixe": 7,
-      "score": 95,
+      "score": 94,
       "confirmado": true,
       "sinais": [
         {
@@ -1364,7 +1501,7 @@
       "email_assunto": "25 anos: o momento perfeito para clareza de marca",
       "email_corpo": "Vi que o NANNAI está celebrando 25 anos. Que marco! Nesse tipo de momento, muita gente aproveita só para novo logo. Mas o real é mais profundo: 25 anos é quando a marca precisa provar que é tradição sem parecer antiga demais. A gente faz isso revelando quem você já é e comunicando com clareza. Quer conversar 15 minutos? Pode ser um começo.\n\nKelly Albert · KA | Inteligência para Marcas",
       "encaixe": 7,
-      "score": 95,
+      "score": 94,
       "confirmado": true,
       "sinais": [
         {
@@ -1378,93 +1515,6 @@
       "primeiro_sinal": "2026-12-01",
       "ultimo_sinal": "2026-12-01",
       "id": "23ddb51a04cb"
-    },
-    {
-      "empresa": "Zaxo",
-      "setor": "Tecnologia",
-      "local": "",
-      "porte": "?",
-      "gatilho": "fusao",
-      "gatilho_nome": "Fusão ou aquisição",
-      "por_que_agora": "Fusão de duas empresas de tecnologia que almejam mercado internacional: identidades precisam convergir numa marca única clara, senão cada país vai entender diferente.",
-      "decisor": "CEO / Sócio-fundador(a)",
-      "pessoa_citada": "",
-      "msg_linkedin": "Zaxo + VoxPak: fusão bacana. Agora vem a parte difícil — duas marcas, duas culturas, um mercado internacional. Vale blindar isso antes de comunicar?",
-      "email_assunto": "zaxo e voxpak: posicionar a nova marca antes de sair comunicando",
-      "email_corpo": "Parabéns pela fusão. Momento clássico: duas empresas viram uma, mas se a marca não falar com uma voz só, o mercado (pior ainda lá fora) inventa histórias. Posicionar antes de acelerar a comunicação economiza muito em mídia e em confusão. Podemos conversar sobre como construir essa clareza? Ou vale eu dar uma leitura de como vocês estão sendo percebidos hoje.\n\nKelly Albert · KA | Inteligência para Marcas",
-      "encaixe": 8,
-      "score": 95,
-      "confirmado": true,
-      "sinais": [
-        {
-          "gatilho": "fusao",
-          "titulo": "Zaxo e VoxPak se fundem de olho em negócios de tecnologia e compradores internacionais - Exame",
-          "link": "https://exame.com/insight/ma-do-ma-zaxo-e-voxpak-se-fundem-de-olho-em-negocios-de-tecnologia-e-compradores-internacionais/p",
-          "fonte": "Exame",
-          "data": "2026-11-16"
-        }
-      ],
-      "primeiro_sinal": "2026-11-16",
-      "ultimo_sinal": "2026-11-16",
-      "id": "c94cbfc09af4"
-    },
-    {
-      "empresa": "Empório Quatro Estrelas",
-      "setor": "Alimentos e distribuição",
-      "local": "",
-      "porte": "pequena",
-      "gatilho": "sucessao",
-      "gatilho_nome": "Sucessão / nova liderança",
-      "por_que_agora": "Sucessão familiar + expansão digital: marca precisa comunicar quem é para a nova geração e para clientes online, antes de crescer confuso.",
-      "decisor": "Fundador(a) / novo líder da geração",
-      "pessoa_citada": "",
-      "msg_linkedin": "Vi que o Empório está caminhando para a próxima geração e ampliando no digital — momento exato para a marca falar quem ela é, antes de crescer. 15 min pra conversar?",
-      "email_assunto": "sucessão + vendas online: hora de clarear a marca",
-      "email_corpo": "Vi a notícia do Empório Quatro Estrelas combinando sucessão familiar com vendas digitais — é exatamente o momento em que uma marca precisa estar clara. Quando a nova geração assume e o negócio muda de canal, o mercado fica confuso sobre quem você realmente é. A gente faz isso: revela a essência que já existe na marca (desde os fundadores) e transforma em posicionamento que funciona tanto presencialmente quanto online. 15 minutos para conversar?\n\nKelly Albert · KA | Inteligência para Marcas",
-      "encaixe": 7,
-      "score": 95,
-      "confirmado": true,
-      "sinais": [
-        {
-          "gatilho": "sucessao",
-          "titulo": "Empório Quatro Estrelas combina sucessão familiar e vendas digitais para ampliar atuação em alimentos - CompreRural",
-          "link": "https://www.comprerural.com/emporio-quatro-estrelas-sucessao/",
-          "fonte": "CompreRural",
-          "data": "2026-11-13"
-        }
-      ],
-      "primeiro_sinal": "2026-11-13",
-      "ultimo_sinal": "2026-11-13",
-      "id": "35a176c901ec"
-    },
-    {
-      "empresa": "Empresa familiar (nome não identificado)",
-      "setor": "Serralheria e empreendimentos",
-      "local": "Porto Alegre, RS",
-      "porte": "média",
-      "gatilho": "aniversario",
-      "gatilho_nome": "Aniversário de marca",
-      "por_que_agora": "50 anos é data redonda perfeita para renovar a percepção sem perder tradição; empresa familiar na hora de contar sua história de jeito novo.",
-      "decisor": "Fundador(a) / Sócio(a)",
-      "pessoa_citada": "",
-      "msg_linkedin": "50 anos é mais que história—é o momento certo para a marca contar quem você virou. Quer transformar tradição em posicionamento que conversa com hoje?",
-      "email_assunto": "seu aniversário de 50 anos vale uma conversa sobre posicionamento",
-      "email_corpo": "Vi que a empresa completa 50 anos. Data redonda assim é o pretexto perfeito: você pode provar que é tradicional sem parecer ultrapassada. Muitas vezes, o mercado ainda vê só a serralheria de lá atrás, quando vocês já viraram muito mais. Marca moderna, raízes fortes—isso vende. Quer uma conversa rápida (15 minutos) sobre como a percepção do seu público está hoje?\n\nKelly Albert · KA | Inteligência para Marcas",
-      "encaixe": 7,
-      "score": 95,
-      "confirmado": true,
-      "sinais": [
-        {
-          "gatilho": "aniversario",
-          "titulo": "Da pequena serralheria a grandes empreendimentos: empresa familiar celebra 50 anos de história em Porto Alegre - Jornal O Sul",
-          "link": "https://www.osul.com.br/da-pequena-serralheria-a-grandes-empreendimentos-empresa-familiar-celebra-50-anos-de-historia-em-porto-alegre/amp/",
-          "fonte": "Jornal O Sul",
-          "data": "2026-11-07"
-        }
-      ],
-      "primeiro_sinal": "2026-11-07",
-      "ultimo_sinal": "2026-11-07",
-      "id": "ed0302206b9e"
     },
     {
       "empresa": "Dell Anno",
@@ -1525,6 +1575,35 @@
       "id": "7c32f757f8e7"
     },
     {
+      "empresa": "Zaxo",
+      "setor": "Tecnologia",
+      "local": "",
+      "porte": "?",
+      "gatilho": "fusao",
+      "gatilho_nome": "Fusão ou aquisição",
+      "por_que_agora": "Fusão de duas empresas de tecnologia que almejam mercado internacional: identidades precisam convergir numa marca única clara, senão cada país vai entender diferente.",
+      "decisor": "CEO / Sócio-fundador(a)",
+      "pessoa_citada": "",
+      "msg_linkedin": "Zaxo + VoxPak: fusão bacana. Agora vem a parte difícil — duas marcas, duas culturas, um mercado internacional. Vale blindar isso antes de comunicar?",
+      "email_assunto": "zaxo e voxpak: posicionar a nova marca antes de sair comunicando",
+      "email_corpo": "Parabéns pela fusão. Momento clássico: duas empresas viram uma, mas se a marca não falar com uma voz só, o mercado (pior ainda lá fora) inventa histórias. Posicionar antes de acelerar a comunicação economiza muito em mídia e em confusão. Podemos conversar sobre como construir essa clareza? Ou vale eu dar uma leitura de como vocês estão sendo percebidos hoje.\n\nKelly Albert · KA | Inteligência para Marcas",
+      "encaixe": 8,
+      "score": 94,
+      "confirmado": true,
+      "sinais": [
+        {
+          "gatilho": "fusao",
+          "titulo": "Zaxo e VoxPak se fundem de olho em negócios de tecnologia e compradores internacionais - Exame",
+          "link": "https://exame.com/insight/ma-do-ma-zaxo-e-voxpak-se-fundem-de-olho-em-negocios-de-tecnologia-e-compradores-internacionais/p",
+          "fonte": "Exame",
+          "data": "2026-11-16"
+        }
+      ],
+      "primeiro_sinal": "2026-11-16",
+      "ultimo_sinal": "2026-11-16",
+      "id": "c94cbfc09af4"
+    },
+    {
       "empresa": "Tapetes São Carlos",
       "setor": "Varejo / Móveis e decoração",
       "local": "São Carlos/SP",
@@ -1552,6 +1631,64 @@
       "primeiro_sinal": "2026-11-15",
       "ultimo_sinal": "2026-11-15",
       "id": "761549cf6ec3"
+    },
+    {
+      "empresa": "Empório Quatro Estrelas",
+      "setor": "Alimentos e distribuição",
+      "local": "",
+      "porte": "pequena",
+      "gatilho": "sucessao",
+      "gatilho_nome": "Sucessão / nova liderança",
+      "por_que_agora": "Sucessão familiar + expansão digital: marca precisa comunicar quem é para a nova geração e para clientes online, antes de crescer confuso.",
+      "decisor": "Fundador(a) / novo líder da geração",
+      "pessoa_citada": "",
+      "msg_linkedin": "Vi que o Empório está caminhando para a próxima geração e ampliando no digital — momento exato para a marca falar quem ela é, antes de crescer. 15 min pra conversar?",
+      "email_assunto": "sucessão + vendas online: hora de clarear a marca",
+      "email_corpo": "Vi a notícia do Empório Quatro Estrelas combinando sucessão familiar com vendas digitais — é exatamente o momento em que uma marca precisa estar clara. Quando a nova geração assume e o negócio muda de canal, o mercado fica confuso sobre quem você realmente é. A gente faz isso: revela a essência que já existe na marca (desde os fundadores) e transforma em posicionamento que funciona tanto presencialmente quanto online. 15 minutos para conversar?\n\nKelly Albert · KA | Inteligência para Marcas",
+      "encaixe": 7,
+      "score": 94,
+      "confirmado": true,
+      "sinais": [
+        {
+          "gatilho": "sucessao",
+          "titulo": "Empório Quatro Estrelas combina sucessão familiar e vendas digitais para ampliar atuação em alimentos - CompreRural",
+          "link": "https://www.comprerural.com/emporio-quatro-estrelas-sucessao/",
+          "fonte": "CompreRural",
+          "data": "2026-11-13"
+        }
+      ],
+      "primeiro_sinal": "2026-11-13",
+      "ultimo_sinal": "2026-11-13",
+      "id": "35a176c901ec"
+    },
+    {
+      "empresa": "Empresa familiar (nome não identificado)",
+      "setor": "Serralheria e empreendimentos",
+      "local": "Porto Alegre, RS",
+      "porte": "média",
+      "gatilho": "aniversario",
+      "gatilho_nome": "Aniversário de marca",
+      "por_que_agora": "50 anos é data redonda perfeita para renovar a percepção sem perder tradição; empresa familiar na hora de contar sua história de jeito novo.",
+      "decisor": "Fundador(a) / Sócio(a)",
+      "pessoa_citada": "",
+      "msg_linkedin": "50 anos é mais que história—é o momento certo para a marca contar quem você virou. Quer transformar tradição em posicionamento que conversa com hoje?",
+      "email_assunto": "seu aniversário de 50 anos vale uma conversa sobre posicionamento",
+      "email_corpo": "Vi que a empresa completa 50 anos. Data redonda assim é o pretexto perfeito: você pode provar que é tradicional sem parecer ultrapassada. Muitas vezes, o mercado ainda vê só a serralheria de lá atrás, quando vocês já viraram muito mais. Marca moderna, raízes fortes—isso vende. Quer uma conversa rápida (15 minutos) sobre como a percepção do seu público está hoje?\n\nKelly Albert · KA | Inteligência para Marcas",
+      "encaixe": 7,
+      "score": 94,
+      "confirmado": true,
+      "sinais": [
+        {
+          "gatilho": "aniversario",
+          "titulo": "Da pequena serralheria a grandes empreendimentos: empresa familiar celebra 50 anos de história em Porto Alegre - Jornal O Sul",
+          "link": "https://www.osul.com.br/da-pequena-serralheria-a-grandes-empreendimentos-empresa-familiar-celebra-50-anos-de-historia-em-porto-alegre/amp/",
+          "fonte": "Jornal O Sul",
+          "data": "2026-11-07"
+        }
+      ],
+      "primeiro_sinal": "2026-11-07",
+      "ultimo_sinal": "2026-11-07",
+      "id": "ed0302206b9e"
     },
     {
       "empresa": "Prodiet",
@@ -1610,35 +1747,6 @@
       "primeiro_sinal": "2026-11-26",
       "ultimo_sinal": "2026-11-26",
       "id": "d4204c0d9c77"
-    },
-    {
-      "empresa": "Kappel Imóveis",
-      "setor": "Imobiliário",
-      "local": "",
-      "porte": "média",
-      "gatilho": "aniversario",
-      "gatilho_nome": "Aniversário de marca",
-      "por_que_agora": "Marca que completa 50 anos está num momento clássico de provar que é sólida sem parecer ultrapassada — e de redefinir como quer ser vista nas próximas décadas.",
-      "decisor": "Fundador(a) / CEO / Sócio(a)",
-      "pessoa_citada": "",
-      "msg_linkedin": "Kappel Imóveis completa 50 anos! É o momento perfeito para transformar trajetória em posicionamento claro — e abrir o caminho para o próximo capítulo com marca renovada.",
-      "email_assunto": "50 anos de Kappel: hora de o mercado saber exatamente quem você é",
-      "email_corpo": "Oi! Vi que a Kappel Imóveis completou 50 anos — parabéns pelo trajeto. Marca centenária é credibilidade pura, mas só se o mercado entender isso. A gente vê muito imobiliária boa perder força porque a marca envelhece junto com o fundador. Dá para converter esses 50 anos em posicionamento que fale com a nova geração — sem perder o que você já conquistou. Vamos bater um papo de 15 minutos? Kelly Albert · KA | Inteligência para Marcas",
-      "encaixe": 7,
-      "score": 93,
-      "confirmado": true,
-      "sinais": [
-        {
-          "gatilho": "aniversario",
-          "titulo": "Kappel Imóveis completa 50 anos e projeta os próximos capítulos de sua história - Grupo A Hora",
-          "link": "https://grupoahora.net.br/conteudos/2026/11/25/kappel-imoveis-completa-50-anos-e-projeta-os-proximos-capitulos-de-sua-historia/",
-          "fonte": "Grupo A Hora",
-          "data": "2026-11-25"
-        }
-      ],
-      "primeiro_sinal": "2026-11-25",
-      "ultimo_sinal": "2026-11-25",
-      "id": "aa096cb8edf5"
     },
     {
       "empresa": "Usina Sonora",
@@ -1728,33 +1836,33 @@
       "id": "8d1f1619d30c"
     },
     {
-      "empresa": "GBarbosa",
-      "setor": "Varejo / supermercados",
-      "local": "Aracaju/SE",
+      "empresa": "Kappel Imóveis",
+      "setor": "Imobiliário",
+      "local": "",
       "porte": "média",
-      "gatilho": "fusao",
-      "gatilho_nome": "Fusão ou aquisição",
-      "por_que_agora": "Expansão com novo conceito de experiência de compras: momento de a marca se comunicar clara e coerente na nova unidade e reforçar quem ela é pra quem nunca ouviu falar.",
-      "decisor": "Fundador(a) / CEO ou Diretor(a) de Marketing",
+      "gatilho": "aniversario",
+      "gatilho_nome": "Aniversário de marca",
+      "por_que_agora": "Marca que completa 50 anos está num momento clássico de provar que é sólida sem parecer ultrapassada — e de redefinir como quer ser vista nas próximas décadas.",
+      "decisor": "Fundador(a) / CEO / Sócio(a)",
       "pessoa_citada": "",
-      "msg_linkedin": "Vi que o GBarbosa RioMar acaba de inaugurar com um novo conceito de experiência. Legal demais. Momento perfeito pra marca contar quem ela é de verdade pro mercado.",
-      "email_assunto": "expansão do gbarbosa: e aí, a marca está pronta?",
-      "email_corpo": "Oi, tudo bem? Vi que o GBarbosa RioMar acaba de abrir com novo conceito de experiência de compras. Toda expansão traz uma chance de ouro: a marca precisa falar sozinha pra quem nunca ouviu falar dela. A gente ajuda a deixar clara a essência da marca (o que o fundador construiu) e transformar isso em posicionamento que gruda na cabeça do cliente novo. Quer conversar por 15 minutos pra a gente entender se faz sentido?\n\nKelly Albert · KA | Inteligência para Marcas",
-      "encaixe": 6,
-      "score": 93,
+      "msg_linkedin": "Kappel Imóveis completa 50 anos! É o momento perfeito para transformar trajetória em posicionamento claro — e abrir o caminho para o próximo capítulo com marca renovada.",
+      "email_assunto": "50 anos de Kappel: hora de o mercado saber exatamente quem você é",
+      "email_corpo": "Oi! Vi que a Kappel Imóveis completou 50 anos — parabéns pelo trajeto. Marca centenária é credibilidade pura, mas só se o mercado entender isso. A gente vê muito imobiliária boa perder força porque a marca envelhece junto com o fundador. Dá para converter esses 50 anos em posicionamento que fale com a nova geração — sem perder o que você já conquistou. Vamos bater um papo de 15 minutos? Kelly Albert · KA | Inteligência para Marcas",
+      "encaixe": 7,
+      "score": 92,
       "confirmado": true,
       "sinais": [
         {
-          "gatilho": "fusao",
-          "titulo": "GBarbosa RioMar inaugura expansão com novo conceito de experiência de compras - Click Sergipe",
-          "link": "https://www.clicksergipe.com.br/pais/18/111995/gbarbosa-riomar-inaugura-expansao-com-novo-conceito-de-experiencia-de-compras.html",
-          "fonte": "Click Sergipe",
-          "data": "2026-11-10"
+          "gatilho": "aniversario",
+          "titulo": "Kappel Imóveis completa 50 anos e projeta os próximos capítulos de sua história - Grupo A Hora",
+          "link": "https://grupoahora.net.br/conteudos/2026/11/25/kappel-imoveis-completa-50-anos-e-projeta-os-proximos-capitulos-de-sua-historia/",
+          "fonte": "Grupo A Hora",
+          "data": "2026-11-25"
         }
       ],
-      "primeiro_sinal": "2026-11-10",
-      "ultimo_sinal": "2026-11-10",
-      "id": "3b4e614c6991"
+      "primeiro_sinal": "2026-11-25",
+      "ultimo_sinal": "2026-11-25",
+      "id": "aa096cb8edf5"
     },
     {
       "empresa": "Vilarejo",
@@ -1813,6 +1921,35 @@
       "primeiro_sinal": "2026-11-23",
       "ultimo_sinal": "2026-11-23",
       "id": "f71e2fc9dfb0"
+    },
+    {
+      "empresa": "GBarbosa",
+      "setor": "Varejo / supermercados",
+      "local": "Aracaju/SE",
+      "porte": "média",
+      "gatilho": "fusao",
+      "gatilho_nome": "Fusão ou aquisição",
+      "por_que_agora": "Expansão com novo conceito de experiência de compras: momento de a marca se comunicar clara e coerente na nova unidade e reforçar quem ela é pra quem nunca ouviu falar.",
+      "decisor": "Fundador(a) / CEO ou Diretor(a) de Marketing",
+      "pessoa_citada": "",
+      "msg_linkedin": "Vi que o GBarbosa RioMar acaba de inaugurar com um novo conceito de experiência. Legal demais. Momento perfeito pra marca contar quem ela é de verdade pro mercado.",
+      "email_assunto": "expansão do gbarbosa: e aí, a marca está pronta?",
+      "email_corpo": "Oi, tudo bem? Vi que o GBarbosa RioMar acaba de abrir com novo conceito de experiência de compras. Toda expansão traz uma chance de ouro: a marca precisa falar sozinha pra quem nunca ouviu falar dela. A gente ajuda a deixar clara a essência da marca (o que o fundador construiu) e transformar isso em posicionamento que gruda na cabeça do cliente novo. Quer conversar por 15 minutos pra a gente entender se faz sentido?\n\nKelly Albert · KA | Inteligência para Marcas",
+      "encaixe": 6,
+      "score": 92,
+      "confirmado": true,
+      "sinais": [
+        {
+          "gatilho": "fusao",
+          "titulo": "GBarbosa RioMar inaugura expansão com novo conceito de experiência de compras - Click Sergipe",
+          "link": "https://www.clicksergipe.com.br/pais/18/111995/gbarbosa-riomar-inaugura-expansao-com-novo-conceito-de-experiencia-de-compras.html",
+          "fonte": "Click Sergipe",
+          "data": "2026-11-10"
+        }
+      ],
+      "primeiro_sinal": "2026-11-10",
+      "ultimo_sinal": "2026-11-10",
+      "id": "3b4e614c6991"
     },
     {
       "empresa": "Artefacto",
@@ -1902,35 +2039,6 @@
       "id": "796415f0344e"
     },
     {
-      "empresa": "Mercatto CP",
-      "setor": "Alimentos e varejo",
-      "local": "São Paulo/SP",
-      "porte": "média",
-      "gatilho": "expansao",
-      "gatilho_nome": "Expansão (nova unidade, fábrica, estado)",
-      "por_que_agora": "Mudança de modelo (de buffet para empório) + expansão geográfica: a marca precisa falar clara e diferente em um mercado novo onde ninguém conhece o histórico.",
-      "decisor": "Fundador(a) / CEO ou Diretor(a) de Marketing",
-      "pessoa_citada": "",
-      "msg_linkedin": "Vi que o Mercatto CP está fazendo uma virada estratégica: sai do buffet, entra no empório e chega em SP. Momento perfeito para a marca conversar sozinha com quem não conhece a história. Podemos conversar?",
-      "email_assunto": "o mercatto cp em são paulo: marca que quer falar clara",
-      "email_corpo": "Vi a notícia do Mercatto CP em São Paulo — virada interessante, de buffet para empório. Lá fora ninguém conhece quem você é: a marca precisa contar sozinha, em segundos. Muitas vezes essa transição custa caro em comunicação confusa. A gente consegue ajudar a deixar o posicionamento claro antes de você acelerar por lá. Vale uma conversa de 15 minutos?\n\nKelly Albert · KA | Inteligência para Marcas",
-      "encaixe": 7,
-      "score": 91,
-      "confirmado": true,
-      "sinais": [
-        {
-          "gatilho": "expansao",
-          "titulo": "De buffet a empório: Mercatto CP chega a São Paulo com comida pronta para finalizar em casa - Globo",
-          "link": "https://revistaquem.globo.com/comida/noticia/2026/11/de-buffet-a-emporio-mercatto-cp-chega-a-sao-paulo-com-comida-pronta-para-finalizar-em-casa.ghtml",
-          "fonte": "Globo",
-          "data": "2026-11-19"
-        }
-      ],
-      "primeiro_sinal": "2026-11-19",
-      "ultimo_sinal": "2026-11-19",
-      "id": "485173463a43"
-    },
-    {
       "empresa": "Leonardo Corrêa",
       "setor": "Criação e genética equina",
       "local": "",
@@ -1958,6 +2066,35 @@
       "primeiro_sinal": "2026-11-17",
       "ultimo_sinal": "2026-11-17",
       "id": "ad242a4c4a28"
+    },
+    {
+      "empresa": "Mercatto CP",
+      "setor": "Alimentos e varejo",
+      "local": "São Paulo/SP",
+      "porte": "média",
+      "gatilho": "expansao",
+      "gatilho_nome": "Expansão (nova unidade, fábrica, estado)",
+      "por_que_agora": "Mudança de modelo (de buffet para empório) + expansão geográfica: a marca precisa falar clara e diferente em um mercado novo onde ninguém conhece o histórico.",
+      "decisor": "Fundador(a) / CEO ou Diretor(a) de Marketing",
+      "pessoa_citada": "",
+      "msg_linkedin": "Vi que o Mercatto CP está fazendo uma virada estratégica: sai do buffet, entra no empório e chega em SP. Momento perfeito para a marca conversar sozinha com quem não conhece a história. Podemos conversar?",
+      "email_assunto": "o mercatto cp em são paulo: marca que quer falar clara",
+      "email_corpo": "Vi a notícia do Mercatto CP em São Paulo — virada interessante, de buffet para empório. Lá fora ninguém conhece quem você é: a marca precisa contar sozinha, em segundos. Muitas vezes essa transição custa caro em comunicação confusa. A gente consegue ajudar a deixar o posicionamento claro antes de você acelerar por lá. Vale uma conversa de 15 minutos?\n\nKelly Albert · KA | Inteligência para Marcas",
+      "encaixe": 7,
+      "score": 90,
+      "confirmado": true,
+      "sinais": [
+        {
+          "gatilho": "expansao",
+          "titulo": "De buffet a empório: Mercatto CP chega a São Paulo com comida pronta para finalizar em casa - Globo",
+          "link": "https://revistaquem.globo.com/comida/noticia/2026/11/de-buffet-a-emporio-mercatto-cp-chega-a-sao-paulo-com-comida-pronta-para-finalizar-em-casa.ghtml",
+          "fonte": "Globo",
+          "data": "2026-11-19"
+        }
+      ],
+      "primeiro_sinal": "2026-11-19",
+      "ultimo_sinal": "2026-11-19",
+      "id": "485173463a43"
     },
     {
       "empresa": "RedeMix",
@@ -1989,6 +2126,35 @@
       "id": "ae1bcf9778f5"
     },
     {
+      "empresa": "Memorial Park",
+      "setor": "Varejo / Shopping",
+      "local": "Sorocaba/SP",
+      "porte": "média",
+      "gatilho": "aniversario",
+      "gatilho_nome": "Aniversário de marca",
+      "por_que_agora": "Liderança em Top of Mind é o momento perfeito para transformar reconhecimento em posicionamento claro e duradouro, evitando que a marca seja apenas 'a maior' sem identidade própria.",
+      "decisor": "Diretor(a) de Marketing / Gerente de Comunicação",
+      "pessoa_citada": "",
+      "msg_linkedin": "Memorial Park lidera Top of Mind em Sorocaba. Reconhecimento é só o começo. A pergunta agora é: por que você é a primeira escolha? Vale conversar sobre isso.",
+      "email_assunto": "memorial park: do top of mind ao posicionamento claro",
+      "email_corpo": "Vi que o Memorial Park é Top of Mind pela terceira vez em Sorocaba — parabéns. Reconhecimento desse nível é ouro. O desafio agora é diferente: transformar isso em posicionamento que resista ao tempo e à concorrência. A gente pode conversar em 15 minutos sobre como sua marca está sendo percebida de verdade e onde crescer. Sem compromisso.\n\nKelly Albert · KA | Inteligência para Marcas",
+      "encaixe": 6,
+      "score": 89,
+      "confirmado": true,
+      "sinais": [
+        {
+          "gatilho": "aniversario",
+          "titulo": "Memorial Park lidera pesquisa Top of Mind em Sorocaba pelo terceiro ano consecutivo - Cruzeiro FM",
+          "link": "https://www.cruzeirofm.com.br/2026/11/30/noticias/memorial-park-lidera-pesquisa-top-of-mind-em-sorocaba-pelo-terceiro-ano-consecutivo/",
+          "fonte": "Cruzeiro FM",
+          "data": "2026-11-30"
+        }
+      ],
+      "primeiro_sinal": "2026-11-30",
+      "ultimo_sinal": "2026-11-30",
+      "id": "fcfe6c7694a7"
+    },
+    {
       "empresa": "Racco",
       "setor": "Não identificado",
       "local": "",
@@ -2002,7 +2168,7 @@
       "email_assunto": "marca em transição: racco e a segunda geração",
       "email_corpo": "Vi que Racco está iniciando uma nova fase com a segunda geração. É exatamente o momento em que a marca fica invisível entre o legado e o futuro. A gente ajuda empresas familiares a revelarem quem elas são agora — mantendo o respeito por quem começou. Quer uma conversa rápida sobre como a Racco está sendo percebida no mercado?\n\nKelly Albert · KA | Inteligência para Marcas",
       "encaixe": 7,
-      "score": 90,
+      "score": 89,
       "confirmado": true,
       "sinais": [
         {
@@ -2031,7 +2197,7 @@
       "email_assunto": "40 anos: hora de a Romena se renovar sem perder raízes",
       "email_corpo": "Vi que a Romena completa 40 anos em 2026 — marca que cresceu trazendo tradição à mesa dos brasileiros. É exatamente nessa hora que muita empresa percebe: a identidade dela não acompanhou o crescimento. A gente ajuda a revisar o posicionamento e deixar claro (de verdade) quem você é hoje. Podemos conversar 15 minutos? Kelly Albert · KA | Inteligência para Marcas",
       "encaixe": 7,
-      "score": 90,
+      "score": 89,
       "confirmado": true,
       "sinais": [
         {
@@ -2060,7 +2226,7 @@
       "email_assunto": "marca tradicional que cresce para o futuro",
       "email_corpo": "Vi que o Grupo Raymundo da Fonte está celebrando 80 anos — que trajetória! Nesse momento, muitas marcas centenárias enfrentam o mesmo dilema: como parecer tradicional sem parecer ultrapassada. A data redonda é o pretexto perfeito para alinhar a marca à inovação que vocês já praticam. Quer conversar sobre como transformar essência em posicionamento claro para os próximos 80 anos?\n\nKelly Albert · KA | Inteligência para Marcas",
       "encaixe": 7,
-      "score": 90,
+      "score": 89,
       "confirmado": true,
       "sinais": [
         {
@@ -2074,35 +2240,6 @@
       "primeiro_sinal": "2026-11-16",
       "ultimo_sinal": "2026-11-16",
       "id": "b4828f01e0af"
-    },
-    {
-      "empresa": "Memorial Park",
-      "setor": "Varejo / Shopping",
-      "local": "Sorocaba/SP",
-      "porte": "média",
-      "gatilho": "aniversario",
-      "gatilho_nome": "Aniversário de marca",
-      "por_que_agora": "Liderança em Top of Mind é o momento perfeito para transformar reconhecimento em posicionamento claro e duradouro, evitando que a marca seja apenas 'a maior' sem identidade própria.",
-      "decisor": "Diretor(a) de Marketing / Gerente de Comunicação",
-      "pessoa_citada": "",
-      "msg_linkedin": "Memorial Park lidera Top of Mind em Sorocaba. Reconhecimento é só o começo. A pergunta agora é: por que você é a primeira escolha? Vale conversar sobre isso.",
-      "email_assunto": "memorial park: do top of mind ao posicionamento claro",
-      "email_corpo": "Vi que o Memorial Park é Top of Mind pela terceira vez em Sorocaba — parabéns. Reconhecimento desse nível é ouro. O desafio agora é diferente: transformar isso em posicionamento que resista ao tempo e à concorrência. A gente pode conversar em 15 minutos sobre como sua marca está sendo percebida de verdade e onde crescer. Sem compromisso.\n\nKelly Albert · KA | Inteligência para Marcas",
-      "encaixe": 6,
-      "score": 89,
-      "confirmado": true,
-      "sinais": [
-        {
-          "gatilho": "aniversario",
-          "titulo": "Memorial Park lidera pesquisa Top of Mind em Sorocaba pelo terceiro ano consecutivo - Cruzeiro FM",
-          "link": "https://www.cruzeirofm.com.br/2026/11/30/noticias/memorial-park-lidera-pesquisa-top-of-mind-em-sorocaba-pelo-terceiro-ano-consecutivo/",
-          "fonte": "Cruzeiro FM",
-          "data": "2026-11-30"
-        }
-      ],
-      "primeiro_sinal": "2026-11-30",
-      "ultimo_sinal": "2026-11-30",
-      "id": "fcfe6c7694a7"
     },
     {
       "empresa": "Grupo Estrela",
@@ -2228,35 +2365,6 @@
       "id": "983626f5239c"
     },
     {
-      "empresa": "Estação Estudantes",
-      "setor": "Varejo / Moda",
-      "local": "Mogi das Cruzes/SP",
-      "porte": "média",
-      "gatilho": "aniversario",
-      "gatilho_nome": "Aniversário de marca",
-      "por_que_agora": "50 anos é marco que exige renovação de marca; loja tradicional que precisa provar que é moderna sem perder raiz.",
-      "decisor": "Fundador(a) / CEO",
-      "pessoa_citada": "",
-      "msg_linkedin": "Estação Estudantes em 5 décadas — só quem dura assim merece comunicar o que realmente é. Bora conversar sobre posicionamento?",
-      "email_assunto": "50 anos de Estação Estudantes: marca à altura da história",
-      "email_corpo": "Parabéns pelos 50 anos. Data redonda é momento clássico: a marca precisa provar que é tradicional sem parecer ultrapassada. A gente vê muito isso — empresas que cresceram junto com São Paulo mas a marca ainda fala como lá atrás. Quer conversar 15 minutos sobre como sua marca está sendo percebida?",
-      "encaixe": 7,
-      "score": 88,
-      "confirmado": true,
-      "sinais": [
-        {
-          "gatilho": "aniversario",
-          "titulo": "Estação Estudantes completa 50 anos em Mogi das Cruzes - G1",
-          "link": "https://g1.globo.com/sp/mogi-das-cruzes-suzano/videos-diario-tv-1-edicao/video/estacao-estudantes-completa-50-anos-em-mogi-das-cruzes-15176391.ghtml",
-          "fonte": "G1",
-          "data": "2026-11-10"
-        }
-      ],
-      "primeiro_sinal": "2026-11-10",
-      "ultimo_sinal": "2026-11-10",
-      "id": "ef1eeb5f2781"
-    },
-    {
       "empresa": "Confraria Mineira do Queijo Artesanal",
       "setor": "Alimentos / Queijo artesanal",
       "local": "Minas Gerais/MG",
@@ -2313,6 +2421,35 @@
       "primeiro_sinal": "2026-11-21",
       "ultimo_sinal": "2026-11-21",
       "id": "3775818075a1"
+    },
+    {
+      "empresa": "Estação Estudantes",
+      "setor": "Varejo / Moda",
+      "local": "Mogi das Cruzes/SP",
+      "porte": "média",
+      "gatilho": "aniversario",
+      "gatilho_nome": "Aniversário de marca",
+      "por_que_agora": "50 anos é marco que exige renovação de marca; loja tradicional que precisa provar que é moderna sem perder raiz.",
+      "decisor": "Fundador(a) / CEO",
+      "pessoa_citada": "",
+      "msg_linkedin": "Estação Estudantes em 5 décadas — só quem dura assim merece comunicar o que realmente é. Bora conversar sobre posicionamento?",
+      "email_assunto": "50 anos de Estação Estudantes: marca à altura da história",
+      "email_corpo": "Parabéns pelos 50 anos. Data redonda é momento clássico: a marca precisa provar que é tradicional sem parecer ultrapassada. A gente vê muito isso — empresas que cresceram junto com São Paulo mas a marca ainda fala como lá atrás. Quer conversar 15 minutos sobre como sua marca está sendo percebida?",
+      "encaixe": 7,
+      "score": 87,
+      "confirmado": true,
+      "sinais": [
+        {
+          "gatilho": "aniversario",
+          "titulo": "Estação Estudantes completa 50 anos em Mogi das Cruzes - G1",
+          "link": "https://g1.globo.com/sp/mogi-das-cruzes-suzano/videos-diario-tv-1-edicao/video/estacao-estudantes-completa-50-anos-em-mogi-das-cruzes-15176391.ghtml",
+          "fonte": "G1",
+          "data": "2026-11-10"
+        }
+      ],
+      "primeiro_sinal": "2026-11-10",
+      "ultimo_sinal": "2026-11-10",
+      "id": "ef1eeb5f2781"
     },
     {
       "empresa": "Arcobaleno Resort",
@@ -2373,6 +2510,78 @@
       "id": "fc23a7f66793"
     },
     {
+      "empresa": "Grupo Edson Queiroz",
+      "setor": "Conglomerado diverso",
+      "local": "",
+      "porte": "grande",
+      "gatilho": "sucessao",
+      "gatilho_nome": "Sucessão / nova liderança",
+      "por_que_agora": "Grupo grande demais e multinacional; não se encaixa no perfil de cliente ideal da KA.",
+      "decisor": "Conselho / Presidente",
+      "pessoa_citada": "Andre Inserra",
+      "msg_linkedin": "Parabéns pela chegada do André Inserra no Grupo Edson Queiroz. Momento de ouro para a marca conversar quem realmente é com essa nova liderança — e crescer com clareza.",
+      "email_assunto": "uma conversa sobre o posicionamento do grupo nessa transição",
+      "email_corpo": "Acabei de ver que o André Inserra chega como novo CEO do Grupo Edson Queiroz. Que transição importante. Quando a liderança muda, a marca tem a oportunidade de se renovar sem perder o que foi construído. A gente ajuda grupos como o seu a deixar claro quem vocês são agora — e isso acelera o crescimento com a nova direção. Quer conversar 15 minutos sobre isso?\n\nKelly Albert · KA | Inteligência para Marcas",
+      "encaixe": 1,
+      "score": 85,
+      "confirmado": true,
+      "sinais": [
+        {
+          "gatilho": "sucessao",
+          "titulo": "Andre Inserra, ex-CEO da Zilor, assume o comando do Grupo Edson Queiroz em janeiro - Movimento Econômico",
+          "link": "https://movimentoeconomico.com.br/estados/ceara/2026/12/02/andre-inserra-ex-ceo-da-zilor-assume-o-comando-do-grupo-edson-queiroz/",
+          "fonte": "Movimento Econômico",
+          "data": "2026-12-02"
+        },
+        {
+          "gatilho": "sucessao",
+          "titulo": "André Inserra assume o comando do Grupo Edson Queiroz em 7 de janeiro - Portal IN - Pompeu Vasconcelos",
+          "link": "https://www.portalin.com.br/business/andre-inserra-assume-o-comando-do-grupo-edson-queiroz-em-7-de-janeiro/",
+          "fonte": "Portal IN - Pompeu Vasconcelos",
+          "data": "2026-12-02"
+        },
+        {
+          "gatilho": "sucessao",
+          "titulo": "Dono da Minalba e Esmaltec, Grupo Edson Queiroz anuncia André Inserra como novo CEO - Exame",
+          "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPUFdBMm15Z2praFZ3eFFTVlp3Y0laWUlpcmV4TTU0THpMVG90RzlTWDJDTkhOaWpkQWNOdjFvZkpESVpSWkRLbFptUzR3bnFNWjZJN0owaUMycm1fRHlQTFFWMDFWZE05elp6eEN0R285ZFZ1WmVsM252aUMteU1DTmFVZTgxc1piN3pVSFlmOFZKVjFISjdra0VULUdJYmxialptWDNkWUV5VXdjNEtxQlpsN1k1MnAt?oc=5",
+          "fonte": "Exame",
+          "data": "2026-12-02"
+        }
+      ],
+      "primeiro_sinal": "2026-12-02",
+      "ultimo_sinal": "2026-12-02",
+      "id": "c7b43a507f4b"
+    },
+    {
+      "empresa": "Papapá",
+      "setor": "Alimentos / Alimentação",
+      "local": "",
+      "porte": "?",
+      "gatilho": "sucessao",
+      "gatilho_nome": "Sucessão / nova liderança",
+      "por_que_agora": "Nova liderança de Marketing chega com experiência externa; é o momento para alinhar o posicionamento da marca com a visão renovada do time.",
+      "decisor": "Fundador(a) / CEO",
+      "pessoa_citada": "Rocky Santos, Diretor de Marketing",
+      "msg_linkedin": "Vi que Rocky Santos acaba de assumir a diretoria de Marketing da Papapá. Novo olhar é chance de ouro para revisar como a marca fala — e se ela fala claro. Bora conversar?",
+      "email_assunto": "papapá: posicionamento para aproveitar o novo time",
+      "email_corpo": "Rocky,\n\nVi sua chegada na Papapá. Quando entra um novo diretor de Marketing, a marca ganha chance de se reposicionar sem perder o que funciona. A gente ajuda empresas de alimentos a definirem quem são de verdade — antes de comunicar.\n\nTem interesse em uma conversa rápida (15 min) sobre como a Papapá está sendo percebida no mercado agora?\n\nKelly Albert · KA | Inteligência para Marcas",
+      "encaixe": 5,
+      "score": 85,
+      "confirmado": true,
+      "sinais": [
+        {
+          "gatilho": "sucessao",
+          "titulo": "Rocky Santos, ex Dr. Peanut, assume diretoria de Marketing da Papapá - Business Moment",
+          "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOc1BrZ2FWNHNHWkJtc0VKbl9keTFDUmszcGtIMTV1Q3dhbElwV1dycnNoM2I4dWE1VVRsSXNTMENBY1l1Q01vSHJ1T080UnY0UXlPc1ltcFpkTHRQdGo3cEZRd3phVjZMNGpYSDlEc0pPZi1hWmFGZW9LNldvZkNDaHgyMEdkZFBfSzJsR0FzWDc3WGVobXBUNTVEU0PSAaQBQVVfeXFMT0R1cEVBcXFuNkRXeXpHUHlfS2pldHRkOEFkTkpVZFlYVkJiYXZtbmFncWJIajgyTTRDOXBjUGE1RFUxWXoySWxFVVBFMGhpT29KdnVVZ1VIMDZVTkZIWGFfOHI2YzN0djE2Mk5NaXBISTFIblpvWkhOMEE3SmdVa3NuaXhSMFdUelJaMFdWSlFGTktYZktkZ3RPc2lRQ182VmhIZTc?oc=5",
+          "fonte": "Business Moment",
+          "data": "2026-12-02"
+        }
+      ],
+      "primeiro_sinal": "2026-12-02",
+      "ultimo_sinal": "2026-12-02",
+      "id": "2a35d1b31298"
+    },
+    {
       "empresa": "JuriAcess",
       "setor": "Legal technology / serviços jurídicos",
       "local": "",
@@ -2386,7 +2595,7 @@
       "email_assunto": "nova liderança no juriAcess: hora de clarear a marca",
       "email_corpo": "Oi Samuel, vi que você assume como CEO do JuriAcess. Momento importante: quando a liderança muda, a marca ou evolui junto ou fica para trás. A gente trabalha exatamente nisso — revelar a essência que já existe (aquela que o fundador construiu) e transformar em posicionamento claro. Quer uma conversa rápida para ver se faz sentido? Kelly Albert · KA | Inteligência para Marcas",
       "encaixe": 5,
-      "score": 85,
+      "score": 84,
       "confirmado": true,
       "sinais": [
         {
@@ -2400,35 +2609,6 @@
       "primeiro_sinal": "2026-12-01",
       "ultimo_sinal": "2026-12-01",
       "id": "a28fd8ac203a"
-    },
-    {
-      "empresa": "Farmácia de Santa Catarina",
-      "setor": "Farmácia / Varejo",
-      "local": "Santa Catarina/SC",
-      "porte": "pequena",
-      "gatilho": "aniversario",
-      "gatilho_nome": "Aniversário de marca",
-      "por_que_agora": "Farmácia independente com 50 anos tem tradição, mas provavelmente porte pequeno; aniversário redondo é chance para revisar se a marca comunica experiência sem parecer ultrapassada.",
-      "decisor": "Proprietário(a) / Gestor(a)",
-      "pessoa_citada": "",
-      "msg_linkedin": "Vi que a Farmácia de Santa Catarina completa 50 anos servindo a comunidade. Que marca interessante! 50 anos é credibilidade. Mas será que o mercado sabe disso?",
-      "email_assunto": "50 anos de farmácia: hora de a marca contar essa história",
-      "email_corpo": "Oi! Parabéns pelos 50 anos de Farmácia de Santa Catarina. Meio século servindo a mesma região é força pura. Só que muitas vezes essa história fica guardada na cabeça do dono. A marca não comunica. Resultado: o cliente novo não sabe por que escolher você em vez do concorrente. Gostaria de uma conversa sobre como transformar esses 50 anos em diferencial real? Posso trazer uma leitura gratuita.\n\nKelly Albert · KA | Inteligência para Marcas",
-      "encaixe": 5,
-      "score": 85,
-      "confirmado": true,
-      "sinais": [
-        {
-          "gatilho": "aniversario",
-          "titulo": "Farmácia de Santa Catarina completa 50 anos a servir a freguesia - Gazeta das Caldas",
-          "link": "https://gazetadascaldas.pt/economia/farmacia-de-santa-catarina-completa-50-anos-a-servir-a-freguesia/",
-          "fonte": "Gazeta das Caldas",
-          "data": "2026-11-19"
-        }
-      ],
-      "primeiro_sinal": "2026-11-19",
-      "ultimo_sinal": "2026-11-19",
-      "id": "14b056060aa2"
     },
     {
       "empresa": "Pizza Prime",
@@ -2518,33 +2698,33 @@
       "id": "f4778c8272f3"
     },
     {
-      "empresa": "Alpestre",
-      "setor": "Turismo / Hospedagem",
-      "local": "?",
-      "porte": "média",
+      "empresa": "Farmácia de Santa Catarina",
+      "setor": "Farmácia / Varejo",
+      "local": "Santa Catarina/SC",
+      "porte": "pequena",
       "gatilho": "aniversario",
       "gatilho_nome": "Aniversário de marca",
-      "por_que_agora": "40 anos é marco de tradição; com 20% de hóspedes recorrentes consolidados, é hora de comunicar essa força e atrair nova geração sem perder identidade.",
-      "decisor": "Fundador(a) / CEO / Diretor(a) de Marketing",
+      "por_que_agora": "Farmácia independente com 50 anos tem tradição, mas provavelmente porte pequeno; aniversário redondo é chance para revisar se a marca comunica experiência sem parecer ultrapassada.",
+      "decisor": "Proprietário(a) / Gestor(a)",
       "pessoa_citada": "",
-      "msg_linkedin": "Vi que Alpestre completa 40 anos com foco real em famílias. Aniversário redondo é pretexto perfeito pra provar que é tradicional sem parecer do passado. Posicionar marca nesse momento pode dobrar o alcance.",
-      "email_assunto": "Alpestre em 40 anos: hora de a marca contar sua força",
-      "email_corpo": "Vimos que você chega aos 40 anos com 20% de hóspedes recorrentes — isso é prova de marca que funciona. Aniversário redondo costuma ser o momento certo pra renovar a narrativa: manter a confiança que o fundador construiu, mas falar para quem está chegando agora. A gente faz exatamente isso. Conversa rápida (15 minutos) pra a gente mapear como Alpestre está sendo percebida e onde crescer?\n\nKelly Albert · KA | Inteligência para Marcas",
-      "encaixe": 6,
+      "msg_linkedin": "Vi que a Farmácia de Santa Catarina completa 50 anos servindo a comunidade. Que marca interessante! 50 anos é credibilidade. Mas será que o mercado sabe disso?",
+      "email_assunto": "50 anos de farmácia: hora de a marca contar essa história",
+      "email_corpo": "Oi! Parabéns pelos 50 anos de Farmácia de Santa Catarina. Meio século servindo a mesma região é força pura. Só que muitas vezes essa história fica guardada na cabeça do dono. A marca não comunica. Resultado: o cliente novo não sabe por que escolher você em vez do concorrente. Gostaria de uma conversa sobre como transformar esses 50 anos em diferencial real? Posso trazer uma leitura gratuita.\n\nKelly Albert · KA | Inteligência para Marcas",
+      "encaixe": 5,
       "score": 84,
       "confirmado": true,
       "sinais": [
         {
           "gatilho": "aniversario",
-          "titulo": "Alpestre completa 40 anos com foco em famílias e registra 20% de hóspedes recorrentes - Brasilturis",
-          "link": "https://brasilturis.com.br/2026/11/13/hotel-alpestre-40-anos-turismo-familiar-gramado/",
-          "fonte": "Brasilturis",
-          "data": "2026-11-13"
+          "titulo": "Farmácia de Santa Catarina completa 50 anos a servir a freguesia - Gazeta das Caldas",
+          "link": "https://gazetadascaldas.pt/economia/farmacia-de-santa-catarina-completa-50-anos-a-servir-a-freguesia/",
+          "fonte": "Gazeta das Caldas",
+          "data": "2026-11-19"
         }
       ],
-      "primeiro_sinal": "2026-11-13",
-      "ultimo_sinal": "2026-11-13",
-      "id": "a1cc8e2303b9"
+      "primeiro_sinal": "2026-11-19",
+      "ultimo_sinal": "2026-11-19",
+      "id": "14b056060aa2"
     },
     {
       "empresa": "Master Freios",
@@ -2603,6 +2783,35 @@
       "primeiro_sinal": "2026-11-26",
       "ultimo_sinal": "2026-11-26",
       "id": "97eb7c9670d8"
+    },
+    {
+      "empresa": "Alpestre",
+      "setor": "Turismo / Hospedagem",
+      "local": "?",
+      "porte": "média",
+      "gatilho": "aniversario",
+      "gatilho_nome": "Aniversário de marca",
+      "por_que_agora": "40 anos é marco de tradição; com 20% de hóspedes recorrentes consolidados, é hora de comunicar essa força e atrair nova geração sem perder identidade.",
+      "decisor": "Fundador(a) / CEO / Diretor(a) de Marketing",
+      "pessoa_citada": "",
+      "msg_linkedin": "Vi que Alpestre completa 40 anos com foco real em famílias. Aniversário redondo é pretexto perfeito pra provar que é tradicional sem parecer do passado. Posicionar marca nesse momento pode dobrar o alcance.",
+      "email_assunto": "Alpestre em 40 anos: hora de a marca contar sua força",
+      "email_corpo": "Vimos que você chega aos 40 anos com 20% de hóspedes recorrentes — isso é prova de marca que funciona. Aniversário redondo costuma ser o momento certo pra renovar a narrativa: manter a confiança que o fundador construiu, mas falar para quem está chegando agora. A gente faz exatamente isso. Conversa rápida (15 minutos) pra a gente mapear como Alpestre está sendo percebida e onde crescer?\n\nKelly Albert · KA | Inteligência para Marcas",
+      "encaixe": 6,
+      "score": 83,
+      "confirmado": true,
+      "sinais": [
+        {
+          "gatilho": "aniversario",
+          "titulo": "Alpestre completa 40 anos com foco em famílias e registra 20% de hóspedes recorrentes - Brasilturis",
+          "link": "https://brasilturis.com.br/2026/11/13/hotel-alpestre-40-anos-turismo-familiar-gramado/",
+          "fonte": "Brasilturis",
+          "data": "2026-11-13"
+        }
+      ],
+      "primeiro_sinal": "2026-11-13",
+      "ultimo_sinal": "2026-11-13",
+      "id": "a1cc8e2303b9"
     },
     {
       "empresa": "JBDI Holdings",
@@ -2779,6 +2988,35 @@
       "id": "7d487c0cc395"
     },
     {
+      "empresa": "Grano & Oliva",
+      "setor": "Gastronomia / restaurante",
+      "local": "Brasília/DF",
+      "porte": "pequena",
+      "gatilho": "aniversario",
+      "gatilho_nome": "Aniversário de marca",
+      "por_que_agora": "Aniversário de 7 anos com mudança de liderança (novo chef executivo) é o momento para alinhar a identidade da marca com a nova direção estratégica.",
+      "decisor": "Fundador(a) / Proprietário(a)",
+      "pessoa_citada": "Jaqueson Dichoff, chef executivo",
+      "msg_linkedin": "Parabéns aos 7 anos do Grano & Oliva e boas-vindas ao Jaqueson Dichoff! Quando entra liderança nova, a marca precisa estar clara — para o time, para o mercado. Bora conversar?",
+      "email_assunto": "7 anos do Grano & Oliva: o momento certo para clareza de marca",
+      "email_corpo": "Oi! Vi que o Grano & Oliva completa 7 anos e que o Jaqueson chega como novo chef executivo. Que legal.\n\nAqui na KA a gente sabe que quando entra liderança nova, a marca precisa estar clara — para não virar duas histórias diferentes. Você já tem posicionamento definido ou quer parar 15 minutos pra a gente pensar junto?\n\nAbração,\nKelly Albert · KA | Inteligência para Marcas",
+      "encaixe": 5,
+      "score": 80,
+      "confirmado": true,
+      "sinais": [
+        {
+          "gatilho": "aniversario",
+          "titulo": "Grano & Oliva celebra 7 anos com Jaqueson Dichoff como novo chef executivo - Portal Lago Sul",
+          "link": "https://lagosul.com.br/grano-oliva-celebra-7-anos-com-jaqueson-dichoff-como-novo-chef-executivo/",
+          "fonte": "Portal Lago Sul",
+          "data": "2026-11-29"
+        }
+      ],
+      "primeiro_sinal": "2026-11-29",
+      "ultimo_sinal": "2026-11-29",
+      "id": "a1aabfd38c48"
+    },
+    {
       "empresa": "Sandra Navarro",
       "setor": "",
       "local": "",
@@ -2792,7 +3030,7 @@
       "email_assunto": "Sandra Navarro: o momento novo e a marca",
       "email_corpo": "Olá! Vi a notícia \"Sandra Navarro é a nova diretora de marketing da Beko Europe em Portugal - Imagens de Marca\". Parabéns pelo momento.\n\nA nova geração assume e quer deixar a sua marca, sem perder o que o fundador construiu. É o momento clássico de reposicionamento.\n\nEu sou a Kelly Albert, estrategista de posicionamento de marca. Topa uma conversa de 20 minutos? Eu te mostro, sem compromisso, como a marca está sendo percebida hoje.\n\nKelly Albert · KA | Inteligência para Marcas",
       "encaixe": 5,
-      "score": 81,
+      "score": 80,
       "confirmado": true,
       "sinais": [
         {
@@ -2821,7 +3059,7 @@
       "email_assunto": "marca consolidada precisa de clareza estratégica",
       "email_corpo": "Vi que Rumatari está celebrando trajetória sólida no setor moveleiro. Empresas que chegam a esse patamar costumam ter a marca do tamanho que tiveram anos atrás — e o mercado não consegue ver tudo que vocês evoluíram. Uma conversa rápida sobre como sua essência está sendo percebida pode fazer diferença. Quer bater um papo?\n\nKelly Albert · KA | Inteligência para Marcas",
       "encaixe": 5,
-      "score": 81,
+      "score": 80,
       "confirmado": true,
       "sinais": [
         {
@@ -2835,93 +3073,6 @@
       "primeiro_sinal": "2026-11-19",
       "ultimo_sinal": "2026-11-19",
       "id": "1f27c53d4757"
-    },
-    {
-      "empresa": "XCEARÁ",
-      "setor": "Turismo e esportes de aventura",
-      "local": "Quixadá/CE",
-      "porte": "pequena",
-      "gatilho": "aniversario",
-      "gatilho_nome": "Aniversário de marca",
-      "por_que_agora": "30 anos é o momento de transformar história local em posicionamento que atrai turismo de experiência e competições internacionais.",
-      "decisor": "Fundador(a) / Proprietário(a)",
-      "pessoa_citada": "",
-      "msg_linkedin": "XCEARÁ completa 30 anos consolidando Quixadá como referência mundial em voo livre. Parabéns pela trajetória. Um posicionamento claro pode potencializar esse legado em novos mercados.",
-      "email_assunto": "30 anos da XCEARÁ: transformar história em posicionamento",
-      "email_corpo": "A XCEARÁ chegou aos 30 anos com protagonismo reconhecido. Esse é o momento ideal para transformar a história que você construiu em um posicionamento claro que fale sozinho — seja para atrair turistas, investidores ou novas competições internacionais. Uma conversa de 15 minutos para entender como a marca é percebida pode abrir portas. Toparia conhecer o método?\n\nKelly Albert · KA | Inteligência para Marcas",
-      "encaixe": 6,
-      "score": 81,
-      "confirmado": true,
-      "sinais": [
-        {
-          "gatilho": "aniversario",
-          "titulo": "XCEARÁ celebra 30 anos de história e protagonismo de Quixadá no voo livre mundial - Monólitos Post",
-          "link": "https://www.monolitospost.com/2026/11/16/xceara-celebra-30-anos-de-historia-e-protagonismo-de-quixada-no-voo-livre-mundial/",
-          "fonte": "Monólitos Post",
-          "data": "2026-11-16"
-        }
-      ],
-      "primeiro_sinal": "2026-11-16",
-      "ultimo_sinal": "2026-11-16",
-      "id": "9e29abe9aedd"
-    },
-    {
-      "empresa": "Alumasa",
-      "setor": "Indústria de alumínio / Manufatura",
-      "local": "Urussanga/SC",
-      "porte": "média",
-      "gatilho": "aniversario",
-      "gatilho_nome": "Aniversário de marca",
-      "por_que_agora": "Alumasa recebe homenagem do Legislativo Catarinense; momento de visibilidade que pode servir como pretexto para revisar posicionamento e história da marca.",
-      "decisor": "Fundador(a) / CEO",
-      "pessoa_citada": "",
-      "msg_linkedin": "Parabéns à Alumasa pela Comenda do Legislativo! Reconhecimento assim é chance de a marca contar melhor quem você é — para o mercado inteiro.",
-      "email_assunto": "Alumasa: a homenagem como ponto de partida para posicionar a marca",
-      "email_corpo": "Vi que a Alumasa foi homenageada pelo Legislativo Catarinense — excelente reconhecimento. Esses momentos são ouro para revisitar o posicionamento: é hora de contar quem você é, de verdade, para quem ainda não conhece. A gente faz isso em conversa rápida, sem compromisso. Interessado?\n\nKelly Albert · KA | Inteligência para Marcas",
-      "encaixe": 4,
-      "score": 81,
-      "confirmado": true,
-      "sinais": [
-        {
-          "gatilho": "aniversario",
-          "titulo": "Alumasa, de Urussanga, é homenageada com a Comenda do Legislativo Catarinense 2026 - Reporter Sul",
-          "link": "https://www.reportersul.com.br/alumasa-de-urussanga-e-homenageada-com-a-comenda-do-legislativo-catarinense-2026/",
-          "fonte": "Reporter Sul",
-          "data": "2026-11-10"
-        }
-      ],
-      "primeiro_sinal": "2026-11-10",
-      "ultimo_sinal": "2026-11-10",
-      "id": "6b091bc6f86a"
-    },
-    {
-      "empresa": "Grano & Oliva",
-      "setor": "Gastronomia / restaurante",
-      "local": "Brasília/DF",
-      "porte": "pequena",
-      "gatilho": "aniversario",
-      "gatilho_nome": "Aniversário de marca",
-      "por_que_agora": "Aniversário de 7 anos com mudança de liderança (novo chef executivo) é o momento para alinhar a identidade da marca com a nova direção estratégica.",
-      "decisor": "Fundador(a) / Proprietário(a)",
-      "pessoa_citada": "Jaqueson Dichoff, chef executivo",
-      "msg_linkedin": "Parabéns aos 7 anos do Grano & Oliva e boas-vindas ao Jaqueson Dichoff! Quando entra liderança nova, a marca precisa estar clara — para o time, para o mercado. Bora conversar?",
-      "email_assunto": "7 anos do Grano & Oliva: o momento certo para clareza de marca",
-      "email_corpo": "Oi! Vi que o Grano & Oliva completa 7 anos e que o Jaqueson chega como novo chef executivo. Que legal.\n\nAqui na KA a gente sabe que quando entra liderança nova, a marca precisa estar clara — para não virar duas histórias diferentes. Você já tem posicionamento definido ou quer parar 15 minutos pra a gente pensar junto?\n\nAbração,\nKelly Albert · KA | Inteligência para Marcas",
-      "encaixe": 5,
-      "score": 80,
-      "confirmado": true,
-      "sinais": [
-        {
-          "gatilho": "aniversario",
-          "titulo": "Grano & Oliva celebra 7 anos com Jaqueson Dichoff como novo chef executivo - Portal Lago Sul",
-          "link": "https://lagosul.com.br/grano-oliva-celebra-7-anos-com-jaqueson-dichoff-como-novo-chef-executivo/",
-          "fonte": "Portal Lago Sul",
-          "data": "2026-11-29"
-        }
-      ],
-      "primeiro_sinal": "2026-11-29",
-      "ultimo_sinal": "2026-11-29",
-      "id": "a1aabfd38c48"
     },
     {
       "empresa": "Grupo Integrado",
@@ -3011,33 +3162,62 @@
       "id": "97682cdc3901"
     },
     {
-      "empresa": "Kraft Heinz",
-      "setor": "",
-      "local": "",
-      "porte": "?",
-      "gatilho": "sucessao",
-      "gatilho_nome": "Sucessão / nova liderança",
-      "por_que_agora": "A nova geração assume e quer deixar a sua marca, sem perder o que o fundador construiu. É o momento clássico de reposicionamento.",
-      "decisor": "Fundador(a) / CEO",
+      "empresa": "XCEARÁ",
+      "setor": "Turismo e esportes de aventura",
+      "local": "Quixadá/CE",
+      "porte": "pequena",
+      "gatilho": "aniversario",
+      "gatilho_nome": "Aniversário de marca",
+      "por_que_agora": "30 anos é o momento de transformar história local em posicionamento que atrai turismo de experiência e competições internacionais.",
+      "decisor": "Fundador(a) / Proprietário(a)",
       "pessoa_citada": "",
-      "msg_linkedin": "Oi! Vi a notícia sobre Kraft Heinz (sucessão / nova liderança). Parabéns! Eu trabalho com posicionamento de marca e adoraria trocar uma ideia com você sobre esse momento da empresa.",
-      "email_assunto": "Kraft Heinz: o momento novo e a marca",
-      "email_corpo": "Olá! Vi a notícia \"Kraft Heinz anuncia Raphael Hanoh como General Manager - SuperVarejo\". Parabéns pelo momento.\n\nA nova geração assume e quer deixar a sua marca, sem perder o que o fundador construiu. É o momento clássico de reposicionamento.\n\nEu sou a Kelly Albert, estrategista de posicionamento de marca. Topa uma conversa de 20 minutos? Eu te mostro, sem compromisso, como a marca está sendo percebida hoje.\n\nKelly Albert · KA | Inteligência para Marcas",
-      "encaixe": 5,
+      "msg_linkedin": "XCEARÁ completa 30 anos consolidando Quixadá como referência mundial em voo livre. Parabéns pela trajetória. Um posicionamento claro pode potencializar esse legado em novos mercados.",
+      "email_assunto": "30 anos da XCEARÁ: transformar história em posicionamento",
+      "email_corpo": "A XCEARÁ chegou aos 30 anos com protagonismo reconhecido. Esse é o momento ideal para transformar a história que você construiu em um posicionamento claro que fale sozinho — seja para atrair turistas, investidores ou novas competições internacionais. Uma conversa de 15 minutos para entender como a marca é percebida pode abrir portas. Toparia conhecer o método?\n\nKelly Albert · KA | Inteligência para Marcas",
+      "encaixe": 6,
       "score": 80,
       "confirmado": true,
       "sinais": [
         {
-          "gatilho": "sucessao",
-          "titulo": "Kraft Heinz anuncia Raphael Hanoh como General Manager - SuperVarejo",
-          "link": "https://www.supervarejo.com.br/gestao/kraft-heinz-anuncia-raphael-hanoh-como-general-manager",
-          "fonte": "SuperVarejo",
+          "gatilho": "aniversario",
+          "titulo": "XCEARÁ celebra 30 anos de história e protagonismo de Quixadá no voo livre mundial - Monólitos Post",
+          "link": "https://www.monolitospost.com/2026/11/16/xceara-celebra-30-anos-de-historia-e-protagonismo-de-quixada-no-voo-livre-mundial/",
+          "fonte": "Monólitos Post",
           "data": "2026-11-16"
         }
       ],
       "primeiro_sinal": "2026-11-16",
       "ultimo_sinal": "2026-11-16",
-      "id": "ac37cd079108"
+      "id": "9e29abe9aedd"
+    },
+    {
+      "empresa": "Alumasa",
+      "setor": "Indústria de alumínio / Manufatura",
+      "local": "Urussanga/SC",
+      "porte": "média",
+      "gatilho": "aniversario",
+      "gatilho_nome": "Aniversário de marca",
+      "por_que_agora": "Alumasa recebe homenagem do Legislativo Catarinense; momento de visibilidade que pode servir como pretexto para revisar posicionamento e história da marca.",
+      "decisor": "Fundador(a) / CEO",
+      "pessoa_citada": "",
+      "msg_linkedin": "Parabéns à Alumasa pela Comenda do Legislativo! Reconhecimento assim é chance de a marca contar melhor quem você é — para o mercado inteiro.",
+      "email_assunto": "Alumasa: a homenagem como ponto de partida para posicionar a marca",
+      "email_corpo": "Vi que a Alumasa foi homenageada pelo Legislativo Catarinense — excelente reconhecimento. Esses momentos são ouro para revisitar o posicionamento: é hora de contar quem você é, de verdade, para quem ainda não conhece. A gente faz isso em conversa rápida, sem compromisso. Interessado?\n\nKelly Albert · KA | Inteligência para Marcas",
+      "encaixe": 4,
+      "score": 80,
+      "confirmado": true,
+      "sinais": [
+        {
+          "gatilho": "aniversario",
+          "titulo": "Alumasa, de Urussanga, é homenageada com a Comenda do Legislativo Catarinense 2026 - Reporter Sul",
+          "link": "https://www.reportersul.com.br/alumasa-de-urussanga-e-homenageada-com-a-comenda-do-legislativo-catarinense-2026/",
+          "fonte": "Reporter Sul",
+          "data": "2026-11-10"
+        }
+      ],
+      "primeiro_sinal": "2026-11-10",
+      "ultimo_sinal": "2026-11-10",
+      "id": "6b091bc6f86a"
     },
     {
       "empresa": "Sicoob Crediauc",
@@ -3125,6 +3305,35 @@
       "primeiro_sinal": "2026-11-27",
       "ultimo_sinal": "2026-11-27",
       "id": "099de6f690d9"
+    },
+    {
+      "empresa": "Kraft Heinz",
+      "setor": "",
+      "local": "",
+      "porte": "?",
+      "gatilho": "sucessao",
+      "gatilho_nome": "Sucessão / nova liderança",
+      "por_que_agora": "A nova geração assume e quer deixar a sua marca, sem perder o que o fundador construiu. É o momento clássico de reposicionamento.",
+      "decisor": "Fundador(a) / CEO",
+      "pessoa_citada": "",
+      "msg_linkedin": "Oi! Vi a notícia sobre Kraft Heinz (sucessão / nova liderança). Parabéns! Eu trabalho com posicionamento de marca e adoraria trocar uma ideia com você sobre esse momento da empresa.",
+      "email_assunto": "Kraft Heinz: o momento novo e a marca",
+      "email_corpo": "Olá! Vi a notícia \"Kraft Heinz anuncia Raphael Hanoh como General Manager - SuperVarejo\". Parabéns pelo momento.\n\nA nova geração assume e quer deixar a sua marca, sem perder o que o fundador construiu. É o momento clássico de reposicionamento.\n\nEu sou a Kelly Albert, estrategista de posicionamento de marca. Topa uma conversa de 20 minutos? Eu te mostro, sem compromisso, como a marca está sendo percebida hoje.\n\nKelly Albert · KA | Inteligência para Marcas",
+      "encaixe": 5,
+      "score": 79,
+      "confirmado": true,
+      "sinais": [
+        {
+          "gatilho": "sucessao",
+          "titulo": "Kraft Heinz anuncia Raphael Hanoh como General Manager - SuperVarejo",
+          "link": "https://www.supervarejo.com.br/gestao/kraft-heinz-anuncia-raphael-hanoh-como-general-manager",
+          "fonte": "SuperVarejo",
+          "data": "2026-11-16"
+        }
+      ],
+      "primeiro_sinal": "2026-11-16",
+      "ultimo_sinal": "2026-11-16",
+      "id": "ac37cd079108"
     },
     {
       "empresa": "Iskinão",
@@ -3227,7 +3436,7 @@
       "email_assunto": "novo CEO da BVIX: hora de clarear o posicionamento",
       "email_corpo": "Carlos, parabéns pela chegada como novo CEO da BVIX. Todo CEO novo enfrenta a mesma questão: a marca que herdou comunica quem você é agora? Muitas vezes não. E o mercado sente essa falta de clareza. Se fizer sentido, podemos conversar sobre como alinhar posicionamento à sua visão — em 15 minutos sabemos se é caminho.\n\nKelly Albert · KA | Inteligência para Marcas",
       "encaixe": 5,
-      "score": 78,
+      "score": 77,
       "confirmado": true,
       "sinais": [
         {
@@ -3308,71 +3517,6 @@
       "id": "d388cbbf0976"
     },
     {
-      "empresa": "Biochem",
-      "setor": "Nutrição animal / Aquicultura",
-      "local": "",
-      "porte": "?",
-      "gatilho": "aniversario",
-      "gatilho_nome": "Aniversário de marca",
-      "por_que_agora": "Empresa em evento de aquicultura durante aniversário de marca é momento para revisar se o posicionamento acompanha o crescimento do setor e a evolução dos produtos.",
-      "decisor": "Fundador(a) / CEO ou Diretor(a) de Marketing",
-      "pessoa_citada": "",
-      "msg_linkedin": "Vi que a Biochem está em destaque na Fenacam com probióticos e minerais orgânicos. 50 anos de história merecem uma marca que fale tão clara quanto seus produtos falam ao mercado de aquicultura.",
-      "email_assunto": "marca que cresce junto com a aquicultura",
-      "email_corpo": "Oi! Vi a Biochem em destaque na Fenacam com probióticos e minerais orgânicos para aquicultura. Momento de aniversário é oportunidade rara: revisar se a marca de hoje comunica a evolução que você já viveu. Muitas vezes a empresa cresce, os produtos melhoram, mas a percepção fica para trás. Gostaria de uma conversa rápida sobre como a Biochem é vista no mercado de aquicultura? Posso trazer um diagnóstico gratuito.\n\nKelly Albert · KA | Inteligência para Marcas",
-      "encaixe": 6,
-      "score": 76,
-      "confirmado": true,
-      "sinais": [
-        {
-          "gatilho": "aniversario",
-          "titulo": "Biochem destaca probióticos e minerais orgânicos para aquicultura na Fenacam 2026 - Feed&Food",
-          "link": "https://feedfood.com.br/biochem-destaca-probioticos-e-minerais-organicos-para-aquicultura-na-fenacam-2026/",
-          "fonte": "Feed&Food",
-          "data": "2026-11-19"
-        }
-      ],
-      "primeiro_sinal": "2026-11-19",
-      "ultimo_sinal": "2026-11-19",
-      "id": "2a5ece718138"
-    },
-    {
-      "empresa": "Grupo Edson Queiroz",
-      "setor": "Conglomerado diverso (cimento, energia, varejo, imóveis)",
-      "local": "",
-      "porte": "grande",
-      "gatilho": "sucessao",
-      "gatilho_nome": "Sucessão / nova liderança",
-      "por_que_agora": "Sucessão em conglomerado gigante; multinacional não contrata escritório regional de posicionamento.",
-      "decisor": "Conselho / Presidente",
-      "pessoa_citada": "André Inserra",
-      "msg_linkedin": "Parabéns pela chegada do André Inserra no Grupo Edson Queiroz. Momento de ouro para a marca conversar quem realmente é com essa nova liderança — e crescer com clareza.",
-      "email_assunto": "uma conversa sobre o posicionamento do grupo nessa transição",
-      "email_corpo": "Acabei de ver que o André Inserra chega como novo CEO do Grupo Edson Queiroz. Que transição importante. Quando a liderança muda, a marca tem a oportunidade de se renovar sem perder o que foi construído. A gente ajuda grupos como o seu a deixar claro quem vocês são agora — e isso acelera o crescimento com a nova direção. Quer conversar 15 minutos sobre isso?\n\nKelly Albert · KA | Inteligência para Marcas",
-      "encaixe": 2,
-      "score": 75,
-      "confirmado": true,
-      "sinais": [
-        {
-          "gatilho": "sucessao",
-          "titulo": "André Inserra assume o comando do Grupo Edson Queiroz em 7 de janeiro - Portal IN - Pompeu Vasconcelos",
-          "link": "https://www.portalin.com.br/business/andre-inserra-assume-o-comando-do-grupo-edson-queiroz-em-7-de-janeiro/",
-          "fonte": "Portal IN - Pompeu Vasconcelos",
-          "data": "2026-12-02"
-        },
-        {
-          "gatilho": "sucessao",
-          "titulo": "Dono da Minalba e Esmaltec, Grupo Edson Queiroz anuncia André Inserra como novo CEO - Exame",
-          "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPUFdBMm15Z2praFZ3eFFTVlp3Y0laWUlpcmV4TTU0THpMVG90RzlTWDJDTkhOaWpkQWNOdjFvZkpESVpSWkRLbFptUzR3bnFNWjZJN0owaUMycm1fRHlQTFFWMDFWZE05elp6eEN0R285ZFZ1WmVsM252aUMteU1DTmFVZTgxc1piN3pVSFlmOFZKVjFISjdra0VULUdJYmxialptWDNkWUV5VXdjNEtxQlpsN1k1MnAt?oc=5",
-          "fonte": "Exame",
-          "data": "2026-12-02"
-        }
-      ],
-      "primeiro_sinal": "2026-12-02",
-      "ultimo_sinal": "2026-12-02",
-      "id": "c7b43a507f4b"
-    },
-    {
       "empresa": "Luibi",
       "setor": "Imóvel / construção",
       "local": "Centro Cívico (Curitiba/PR)",
@@ -3402,6 +3546,35 @@
       "id": "657986cf4de0"
     },
     {
+      "empresa": "Biochem",
+      "setor": "Nutrição animal / Aquicultura",
+      "local": "",
+      "porte": "?",
+      "gatilho": "aniversario",
+      "gatilho_nome": "Aniversário de marca",
+      "por_que_agora": "Empresa em evento de aquicultura durante aniversário de marca é momento para revisar se o posicionamento acompanha o crescimento do setor e a evolução dos produtos.",
+      "decisor": "Fundador(a) / CEO ou Diretor(a) de Marketing",
+      "pessoa_citada": "",
+      "msg_linkedin": "Vi que a Biochem está em destaque na Fenacam com probióticos e minerais orgânicos. 50 anos de história merecem uma marca que fale tão clara quanto seus produtos falam ao mercado de aquicultura.",
+      "email_assunto": "marca que cresce junto com a aquicultura",
+      "email_corpo": "Oi! Vi a Biochem em destaque na Fenacam com probióticos e minerais orgânicos para aquicultura. Momento de aniversário é oportunidade rara: revisar se a marca de hoje comunica a evolução que você já viveu. Muitas vezes a empresa cresce, os produtos melhoram, mas a percepção fica para trás. Gostaria de uma conversa rápida sobre como a Biochem é vista no mercado de aquicultura? Posso trazer um diagnóstico gratuito.\n\nKelly Albert · KA | Inteligência para Marcas",
+      "encaixe": 6,
+      "score": 75,
+      "confirmado": true,
+      "sinais": [
+        {
+          "gatilho": "aniversario",
+          "titulo": "Biochem destaca probióticos e minerais orgânicos para aquicultura na Fenacam 2026 - Feed&Food",
+          "link": "https://feedfood.com.br/biochem-destaca-probioticos-e-minerais-organicos-para-aquicultura-na-fenacam-2026/",
+          "fonte": "Feed&Food",
+          "data": "2026-11-19"
+        }
+      ],
+      "primeiro_sinal": "2026-11-19",
+      "ultimo_sinal": "2026-11-19",
+      "id": "2a5ece718138"
+    },
+    {
       "empresa": "Vila Galé",
       "setor": "Hotelaria e turismo",
       "local": "Brasil",
@@ -3429,71 +3602,6 @@
       "primeiro_sinal": "2026-11-30",
       "ultimo_sinal": "2026-11-30",
       "id": "440257d95096"
-    },
-    {
-      "empresa": "VIP Cosméticos",
-      "setor": "Varejo / Cosméticos",
-      "local": "Anápolis/GO",
-      "porte": "pequena",
-      "gatilho": "aniversario",
-      "gatilho_nome": "Aniversário de marca",
-      "por_que_agora": "17 anos é data menor para reposicionamento; foco em promoção de Black Friday, não em estratégia de marca de longo prazo.",
-      "decisor": "Proprietário(a) / Gerente",
-      "pessoa_citada": "",
-      "msg_linkedin": "",
-      "email_assunto": "",
-      "email_corpo": "",
-      "encaixe": 4,
-      "score": 74,
-      "confirmado": true,
-      "sinais": [
-        {
-          "gatilho": "aniversario",
-          "titulo": "IMPERDÍVEL | A Black de Aniversário da VIP Cosméticos promete movimentar o comércio de Anápolis com produtos de marcas famosas por apenas R$ 1,99. A programação começa nesta quinta-feira (26) e celebra os 17 anos de história da loja com três dia - Instagram",
-          "link": "https://www.instagram.com/p/DgLm_REESGr/",
-          "fonte": "Instagram",
-          "data": "2026-11-25"
-        }
-      ],
-      "primeiro_sinal": "2026-11-25",
-      "ultimo_sinal": "2026-11-25",
-      "id": "9abe4d6bbd58"
-    },
-    {
-      "empresa": "Prova de Reis de São Caetano",
-      "setor": "Evento / Entretenimento",
-      "local": "São Caetano do Sul/SP",
-      "porte": "pequena",
-      "gatilho": "aniversario",
-      "gatilho_nome": "Aniversário de marca",
-      "por_que_agora": "Evento tradicional local retomando operações, mas sem indicadores de que seja empresa com estrutura ou faturamento para investir em posicionamento estratégico.",
-      "decisor": "Organizador(a) / Gestor(a) de evento",
-      "pessoa_citada": "",
-      "msg_linkedin": "",
-      "email_assunto": "",
-      "email_corpo": "",
-      "encaixe": 2,
-      "score": 74,
-      "confirmado": true,
-      "sinais": [
-        {
-          "gatilho": "aniversario",
-          "titulo": "Prova de Reis de São Caetano do Sul completa 50 anos em 2027 e retoma horário noturno - ABC Repórter",
-          "link": "https://abcreporter.com.br/2026/11/19/prova-de-reis-sao-caetano-do-sul-2027/",
-          "fonte": "ABC Repórter",
-          "data": "2026-11-19"
-        },
-        {
-          "gatilho": "aniversario",
-          "titulo": "Prova de Reis de São Caetano completa 50 anos em 2027 e volta a ser noturna - Diário do Grande ABC",
-          "link": "https://www.dgabc.com.br/Noticia/4369550/prova-de-reis-de-sao-caetano-completa-50-anos-em-2027-e-volta-a-ser-noturna",
-          "fonte": "Diário do Grande ABC",
-          "data": "2026-11-18"
-        }
-      ],
-      "primeiro_sinal": "2026-11-18",
-      "ultimo_sinal": "2026-11-19",
-      "id": "6027aed695bd"
     },
     {
       "empresa": "TourMed",
@@ -3583,33 +3691,69 @@
       "id": "f989d48f1aac"
     },
     {
-      "empresa": "IBBX",
-      "setor": "Tecnologia / Investimentos",
-      "local": "",
-      "porte": "?",
-      "gatilho": "sucessao",
-      "gatilho_nome": "Sucessão / nova liderança",
-      "por_que_agora": "Nova estrutura e R$ 100 milhões em investimentos exigem que a empresa comunique clara e consistentemente quem ela é agora para o mercado.",
-      "decisor": "CEO / Presidente",
+      "empresa": "VIP Cosméticos",
+      "setor": "Varejo / Cosméticos",
+      "local": "Anápolis/GO",
+      "porte": "pequena",
+      "gatilho": "aniversario",
+      "gatilho_nome": "Aniversário de marca",
+      "por_que_agora": "17 anos é data menor para reposicionamento; foco em promoção de Black Friday, não em estratégia de marca de longo prazo.",
+      "decisor": "Proprietário(a) / Gerente",
       "pessoa_citada": "",
-      "msg_linkedin": "IBBX com investimento novo e nova estrutura: momento clássico para alinhar o posicionamento com a realidade que você está construindo. Vale a conversa.",
-      "email_assunto": "posicionamento para crescimento, IBBX",
-      "email_corpo": "Vi a notícia sobre os R$ 100 milhões em investimentos e a nova estrutura liderada por investidores brasileiros. Momento importante: quando o dinheiro chega e a empresa se reconstrói, a marca precisa estar clara para suportar o crescimento. Muitas vezes a comunicação fica confusa exatamente nessa virada. Podemos conversar 15 minutos sobre como a IBBX está sendo percebida agora?\n\nKelly Albert · KA | Inteligência para Marcas",
-      "encaixe": 3,
+      "msg_linkedin": "",
+      "email_assunto": "",
+      "email_corpo": "",
+      "encaixe": 4,
       "score": 73,
       "confirmado": true,
       "sinais": [
         {
-          "gatilho": "sucessao",
-          "titulo": "IBBX anuncia R 100 milhões em investimentos e nova estrutura liderada por investidores brasileiros - bra1.com.br",
-          "link": "https://www.bra1.com.br/economia/id-732664/ibbx_anuncia_r__100_milhoes_em_investimentos_e_nova_estrutura_liderada_por_investidores_brasileiros",
-          "fonte": "bra1.com.br",
+          "gatilho": "aniversario",
+          "titulo": "IMPERDÍVEL | A Black de Aniversário da VIP Cosméticos promete movimentar o comércio de Anápolis com produtos de marcas famosas por apenas R$ 1,99. A programação começa nesta quinta-feira (26) e celebra os 17 anos de história da loja com três dia - Instagram",
+          "link": "https://www.instagram.com/p/DgLm_REESGr/",
+          "fonte": "Instagram",
           "data": "2026-11-25"
         }
       ],
       "primeiro_sinal": "2026-11-25",
       "ultimo_sinal": "2026-11-25",
-      "id": "da77b6abe2df"
+      "id": "9abe4d6bbd58"
+    },
+    {
+      "empresa": "Prova de Reis de São Caetano",
+      "setor": "Evento / Entretenimento",
+      "local": "São Caetano do Sul/SP",
+      "porte": "pequena",
+      "gatilho": "aniversario",
+      "gatilho_nome": "Aniversário de marca",
+      "por_que_agora": "Evento tradicional local retomando operações, mas sem indicadores de que seja empresa com estrutura ou faturamento para investir em posicionamento estratégico.",
+      "decisor": "Organizador(a) / Gestor(a) de evento",
+      "pessoa_citada": "",
+      "msg_linkedin": "",
+      "email_assunto": "",
+      "email_corpo": "",
+      "encaixe": 2,
+      "score": 73,
+      "confirmado": true,
+      "sinais": [
+        {
+          "gatilho": "aniversario",
+          "titulo": "Prova de Reis de São Caetano do Sul completa 50 anos em 2027 e retoma horário noturno - ABC Repórter",
+          "link": "https://abcreporter.com.br/2026/11/19/prova-de-reis-sao-caetano-do-sul-2027/",
+          "fonte": "ABC Repórter",
+          "data": "2026-11-19"
+        },
+        {
+          "gatilho": "aniversario",
+          "titulo": "Prova de Reis de São Caetano completa 50 anos em 2027 e volta a ser noturna - Diário do Grande ABC",
+          "link": "https://www.dgabc.com.br/Noticia/4369550/prova-de-reis-de-sao-caetano-completa-50-anos-em-2027-e-volta-a-ser-noturna",
+          "fonte": "Diário do Grande ABC",
+          "data": "2026-11-18"
+        }
+      ],
+      "primeiro_sinal": "2026-11-18",
+      "ultimo_sinal": "2026-11-19",
+      "id": "6027aed695bd"
     },
     {
       "empresa": "Piccoli Transportes",
@@ -3668,6 +3812,35 @@
       "primeiro_sinal": "2026-11-09",
       "ultimo_sinal": "2026-11-09",
       "id": "a4c0e9634aa1"
+    },
+    {
+      "empresa": "IBBX",
+      "setor": "Tecnologia / Investimentos",
+      "local": "",
+      "porte": "?",
+      "gatilho": "sucessao",
+      "gatilho_nome": "Sucessão / nova liderança",
+      "por_que_agora": "Nova estrutura e R$ 100 milhões em investimentos exigem que a empresa comunique clara e consistentemente quem ela é agora para o mercado.",
+      "decisor": "CEO / Presidente",
+      "pessoa_citada": "",
+      "msg_linkedin": "IBBX com investimento novo e nova estrutura: momento clássico para alinhar o posicionamento com a realidade que você está construindo. Vale a conversa.",
+      "email_assunto": "posicionamento para crescimento, IBBX",
+      "email_corpo": "Vi a notícia sobre os R$ 100 milhões em investimentos e a nova estrutura liderada por investidores brasileiros. Momento importante: quando o dinheiro chega e a empresa se reconstrói, a marca precisa estar clara para suportar o crescimento. Muitas vezes a comunicação fica confusa exatamente nessa virada. Podemos conversar 15 minutos sobre como a IBBX está sendo percebida agora?\n\nKelly Albert · KA | Inteligência para Marcas",
+      "encaixe": 3,
+      "score": 72,
+      "confirmado": true,
+      "sinais": [
+        {
+          "gatilho": "sucessao",
+          "titulo": "IBBX anuncia R 100 milhões em investimentos e nova estrutura liderada por investidores brasileiros - bra1.com.br",
+          "link": "https://www.bra1.com.br/economia/id-732664/ibbx_anuncia_r__100_milhoes_em_investimentos_e_nova_estrutura_liderada_por_investidores_brasileiros",
+          "fonte": "bra1.com.br",
+          "data": "2026-11-25"
+        }
+      ],
+      "primeiro_sinal": "2026-11-25",
+      "ultimo_sinal": "2026-11-25",
+      "id": "da77b6abe2df"
     },
     {
       "empresa": "Grupo Integrado Campo Mourão",
@@ -3828,7 +4001,7 @@
       "email_assunto": "marca tradicional que cresce: 20 anos da Stop Motos",
       "email_corpo": "Oi! Vi que a Stop Motos completa 20 anos — tempo que merece ser contado de forma clara pro mercado. Muitas vezes o varejo regional guarda a história só na cabeça dos donos e não a comunica. Resultado: deixa a oportunidade de parecer confiável e profissional na mesa. A gente ajuda a transformar esses 20 anos em posicionamento que atrai clientes novos. Quer bater um papo curto sobre como a marca está sendo vista aí em Votuporanga?\n\nKelly Albert · KA | Inteligência para Marcas",
       "encaixe": 3,
-      "score": 70,
+      "score": 69,
       "confirmado": true,
       "sinais": [
         {
@@ -3871,42 +4044,6 @@
       "primeiro_sinal": "2026-11-11",
       "ultimo_sinal": "2026-11-11",
       "id": "ba7adc05d6a7"
-    },
-    {
-      "empresa": "Brasil Terrenos",
-      "setor": "Incorporação imobiliária",
-      "local": "",
-      "porte": "grande",
-      "gatilho": "sucessao",
-      "gatilho_nome": "Sucessão / nova liderança",
-      "por_que_agora": "Entrada na Bolsa exige marca clara e posicionamento robusto para comunicar ao investidor e mercado quem a empresa é e sua estratégia.",
-      "decisor": "CEO / Diretor de Comunicação",
-      "pessoa_citada": "",
-      "msg_linkedin": "Parabéns pela aprovação na CVM! Na hora que a empresa vira pública, a marca precisa falar sozinha ao investidor. Conversamos?",
-      "email_assunto": "posicionamento de marca para a bolsa",
-      "email_corpo": "Oi! Vi que a Brasil Terrenos ganhou aprovação para ir à Bolsa — é um passo grande. Quando a empresa fica pública, o mercado financeiro quer saber exatamente quem você é, como diferencia e para onde vai. Uma marca clara custa menos em roadshow e ganha mais confiança. A gente faz justamente isso: revelar a essência da empresa e transformar em posicionamento. Bora conversar 15 minutos?\n\nKelly Albert · KA | Inteligência para Marcas",
-      "encaixe": 2,
-      "score": 68,
-      "confirmado": true,
-      "sinais": [
-        {
-          "gatilho": "sucessao",
-          "titulo": "Brasil Terrenos prepara entrada na Bolsa após aval da CVM - Plantão Brasil",
-          "link": "https://www.plantaobrasil.net/noticias/162793-brasil-terrenos-prepara-entrada-na-bolsa-apos-aval-da-cvm",
-          "fonte": "Plantão Brasil",
-          "data": "2026-11-10"
-        },
-        {
-          "gatilho": "sucessao",
-          "titulo": "Brasil Terrenos obtém registro de companhia aberta na CVM e avança em listagem na B3 - InfoMoney",
-          "link": "https://www.infomoney.com.br/mercados/brasil-terrenos-obtem-registro-de-companhia-aberta-na-cvm-e-avanca-em-listagem-na-b3/",
-          "fonte": "InfoMoney",
-          "data": "2026-11-10"
-        }
-      ],
-      "primeiro_sinal": "2026-11-10",
-      "ultimo_sinal": "2026-11-10",
-      "id": "8900c950394c"
     },
     {
       "empresa": "Cursinho Popular de São José de Piranhas",
@@ -4003,6 +4140,42 @@
       "id": "62eb9430e0f5"
     },
     {
+      "empresa": "Brasil Terrenos",
+      "setor": "Incorporação imobiliária",
+      "local": "",
+      "porte": "grande",
+      "gatilho": "sucessao",
+      "gatilho_nome": "Sucessão / nova liderança",
+      "por_que_agora": "Entrada na Bolsa exige marca clara e posicionamento robusto para comunicar ao investidor e mercado quem a empresa é e sua estratégia.",
+      "decisor": "CEO / Diretor de Comunicação",
+      "pessoa_citada": "",
+      "msg_linkedin": "Parabéns pela aprovação na CVM! Na hora que a empresa vira pública, a marca precisa falar sozinha ao investidor. Conversamos?",
+      "email_assunto": "posicionamento de marca para a bolsa",
+      "email_corpo": "Oi! Vi que a Brasil Terrenos ganhou aprovação para ir à Bolsa — é um passo grande. Quando a empresa fica pública, o mercado financeiro quer saber exatamente quem você é, como diferencia e para onde vai. Uma marca clara custa menos em roadshow e ganha mais confiança. A gente faz justamente isso: revelar a essência da empresa e transformar em posicionamento. Bora conversar 15 minutos?\n\nKelly Albert · KA | Inteligência para Marcas",
+      "encaixe": 2,
+      "score": 67,
+      "confirmado": true,
+      "sinais": [
+        {
+          "gatilho": "sucessao",
+          "titulo": "Brasil Terrenos prepara entrada na Bolsa após aval da CVM - Plantão Brasil",
+          "link": "https://www.plantaobrasil.net/noticias/162793-brasil-terrenos-prepara-entrada-na-bolsa-apos-aval-da-cvm",
+          "fonte": "Plantão Brasil",
+          "data": "2026-11-10"
+        },
+        {
+          "gatilho": "sucessao",
+          "titulo": "Brasil Terrenos obtém registro de companhia aberta na CVM e avança em listagem na B3 - InfoMoney",
+          "link": "https://www.infomoney.com.br/mercados/brasil-terrenos-obtem-registro-de-companhia-aberta-na-cvm-e-avanca-em-listagem-na-b3/",
+          "fonte": "InfoMoney",
+          "data": "2026-11-10"
+        }
+      ],
+      "primeiro_sinal": "2026-11-10",
+      "ultimo_sinal": "2026-11-10",
+      "id": "8900c950394c"
+    },
+    {
       "empresa": "Cevae Serra Verde",
       "setor": "Agroecologia e agricultura urbana",
       "local": "Belo Horizonte/MG",
@@ -4032,33 +4205,33 @@
       "id": "70d78d536642"
     },
     {
-      "empresa": "Resolv",
-      "setor": "Segurança / Tecnologia",
+      "empresa": "CELTA",
+      "setor": "Incubadora / Ecossistema de negócios",
       "local": "",
       "porte": "?",
       "gatilho": "aniversario",
       "gatilho_nome": "Aniversário de marca",
-      "por_que_agora": "Empresa que triplicou segurança em seis anos e aposta em tecnologia — crescimento forte, mas a marca precisa refletir essa evolução para não ficar presa ao passado.",
-      "decisor": "CEO / Fundador(a)",
+      "por_que_agora": "40 anos e prêmio a empresas incubadas indicam força institucional, mas falta clareza se a marca CELTA é percebida como tal pelo mercado de startups.",
+      "decisor": "Diretor(a) Executivo(a)",
       "pessoa_citada": "",
-      "msg_linkedin": "Vi que a Resolv triplicou segurança em seis anos. Crescimento desse tamanho merece uma marca que fale isso ao mercado. Bora conversar sobre posicionamento?",
-      "email_assunto": "30 anos é o momento certo para a marca crescer junto",
-      "email_corpo": "A Resolv triplicou segurança em seis anos — é crescimento de verdade. Mas marca que cresce rápido costuma ficar do tamanho que tinha lá atrás. Se você quer que o mercado veja a empresa que você virou (não a que era), vale a pena uma conversa curta sobre como sua marca está sendo percebida. Aproveita o aniversário para renovar.\n\nKelly Albert · KA | Inteligência para Marcas",
-      "encaixe": 4,
+      "msg_linkedin": "CELTA completa 40 anos. Incubadora que premia outras empresas merecia repensar sua própria marca — como você se posiciona no mercado de inovação?",
+      "email_assunto": "40 anos de CELTA: revisar posicionamento?",
+      "email_corpo": "CELTA chegou aos 40 anos premiando empresas incubadas — sinal de que você constrói ecossistema, não só oferece serviço. Mas como o mercado de startups vê sua marca? Vale pensar nisso agora, enquanto você celebra. Conversa rápida?",
+      "encaixe": 3,
       "score": 64,
       "confirmado": true,
       "sinais": [
         {
           "gatilho": "aniversario",
-          "titulo": "Resolv triplica segurança em seis anos e aposta em tecnologia e inteligência - G1",
-          "link": "https://g1.globo.com/sp/ribeirao-preto-franca/especial-publicitario/resolv-resolv-30-anos/noticia/2026/11/13/resolv-triplica-seguranca-em-seis-anos-e-aposta-em-tecnologia-e-inteligencia.ghtml",
-          "fonte": "G1",
-          "data": "2026-11-13"
+          "titulo": "CELTA completa 40 anos e premia 3 empresas incubadas - Acontecendo Aqui",
+          "link": "https://acontecendoaqui.com.br/inovacao/celta-completa-40-anos-e-premia-3-empresas-incubadas/",
+          "fonte": "Acontecendo Aqui",
+          "data": "2026-12-01"
         }
       ],
-      "primeiro_sinal": "2026-11-13",
-      "ultimo_sinal": "2026-11-13",
-      "id": "452195ae6563"
+      "primeiro_sinal": "2026-12-01",
+      "ultimo_sinal": "2026-12-01",
+      "id": "99ada7ac285b"
     },
     {
       "empresa": "Casa Dez",
@@ -4124,6 +4297,35 @@
       "primeiro_sinal": "2026-11-17",
       "ultimo_sinal": "2026-11-21",
       "id": "65e336e20c50"
+    },
+    {
+      "empresa": "Resolv",
+      "setor": "Segurança / Tecnologia",
+      "local": "",
+      "porte": "?",
+      "gatilho": "aniversario",
+      "gatilho_nome": "Aniversário de marca",
+      "por_que_agora": "Empresa que triplicou segurança em seis anos e aposta em tecnologia — crescimento forte, mas a marca precisa refletir essa evolução para não ficar presa ao passado.",
+      "decisor": "CEO / Fundador(a)",
+      "pessoa_citada": "",
+      "msg_linkedin": "Vi que a Resolv triplicou segurança em seis anos. Crescimento desse tamanho merece uma marca que fale isso ao mercado. Bora conversar sobre posicionamento?",
+      "email_assunto": "30 anos é o momento certo para a marca crescer junto",
+      "email_corpo": "A Resolv triplicou segurança em seis anos — é crescimento de verdade. Mas marca que cresce rápido costuma ficar do tamanho que tinha lá atrás. Se você quer que o mercado veja a empresa que você virou (não a que era), vale a pena uma conversa curta sobre como sua marca está sendo percebida. Aproveita o aniversário para renovar.\n\nKelly Albert · KA | Inteligência para Marcas",
+      "encaixe": 4,
+      "score": 63,
+      "confirmado": true,
+      "sinais": [
+        {
+          "gatilho": "aniversario",
+          "titulo": "Resolv triplica segurança em seis anos e aposta em tecnologia e inteligência - G1",
+          "link": "https://g1.globo.com/sp/ribeirao-preto-franca/especial-publicitario/resolv-resolv-30-anos/noticia/2026/11/13/resolv-triplica-seguranca-em-seis-anos-e-aposta-em-tecnologia-e-inteligencia.ghtml",
+          "fonte": "G1",
+          "data": "2026-11-13"
+        }
+      ],
+      "primeiro_sinal": "2026-11-13",
+      "ultimo_sinal": "2026-11-13",
+      "id": "452195ae6563"
     },
     {
       "empresa": "Cryopraxis",
@@ -4197,7 +4399,7 @@
       "email_assunto": "",
       "email_corpo": "",
       "encaixe": 4,
-      "score": 63,
+      "score": 62,
       "confirmado": true,
       "sinais": [
         {
@@ -4211,64 +4413,6 @@
       "primeiro_sinal": "2026-11-10",
       "ultimo_sinal": "2026-11-10",
       "id": "03e299e10c70"
-    },
-    {
-      "empresa": "Vida Luz",
-      "setor": "Saúde / Acolhimento familiar",
-      "local": "Irati/PR",
-      "porte": "pequena",
-      "gatilho": "aniversario",
-      "gatilho_nome": "Aniversário de marca",
-      "por_que_agora": "35 anos é marca de consolidação, mas sem sinais de expansão, nova liderança ou crescimento acelerado que justifique posicionamento.",
-      "decisor": "",
-      "pessoa_citada": "",
-      "msg_linkedin": "",
-      "email_assunto": "",
-      "email_corpo": "",
-      "encaixe": 2,
-      "score": 62,
-      "confirmado": true,
-      "sinais": [
-        {
-          "gatilho": "aniversario",
-          "titulo": "Vida Luz celebra 35 anos de história, pioneirismo e acolhimento às famílias de Irati - Folha de Irati",
-          "link": "https://folhadeirati.com.br/vida-luz-celebra-35-anos-de-historia-pioneirismo-e-acolhimento-as-familias-de-irati/",
-          "fonte": "Folha de Irati",
-          "data": "2026-11-19"
-        }
-      ],
-      "primeiro_sinal": "2026-11-19",
-      "ultimo_sinal": "2026-11-19",
-      "id": "9be899160740"
-    },
-    {
-      "empresa": "Jornal Exclusivo",
-      "setor": "Mídia / Jornalismo especializado",
-      "local": "",
-      "porte": "pequena",
-      "gatilho": "aniversario",
-      "gatilho_nome": "Aniversário de marca",
-      "por_que_agora": "Jornal é mídia (concorrente em comunicação); 57 anos é marca consolidada, mas setor não é clientela prioritária da KA e publicação já tem posicionamento claro no mercado coureiro-calçadista.",
-      "decisor": "",
-      "pessoa_citada": "",
-      "msg_linkedin": "",
-      "email_assunto": "",
-      "email_corpo": "",
-      "encaixe": 2,
-      "score": 62,
-      "confirmado": true,
-      "sinais": [
-        {
-          "gatilho": "aniversario",
-          "titulo": "Jornal Exclusivo celebra 57 anos de história como vitrine do setor coureiro-calçadista - Jornal Exclusivo",
-          "link": "https://exclusivo.com.br/negocios/jornal-exclusivo-celebra-57-anos-de-historia-como-vitrine-do-setor-coureiro-calcadista/",
-          "fonte": "Jornal Exclusivo",
-          "data": "2026-11-19"
-        }
-      ],
-      "primeiro_sinal": "2026-11-19",
-      "ultimo_sinal": "2026-11-19",
-      "id": "f4fcb04130c3"
     },
     {
       "empresa": "Orange",
@@ -4300,33 +4444,62 @@
       "id": "ef0ebbb77298"
     },
     {
-      "empresa": "Avionics Services",
-      "setor": "Engenharia aeronáutica e defesa",
-      "local": "",
-      "porte": "?",
+      "empresa": "Vida Luz",
+      "setor": "Saúde / Acolhimento familiar",
+      "local": "Irati/PR",
+      "porte": "pequena",
       "gatilho": "aniversario",
       "gatilho_nome": "Aniversário de marca",
-      "por_que_agora": "Empresa em expansão de visibilidade (aniversário + mostra setorial) precisa de posicionamento claro para diferenciar-se no mercado B2B de defesa e aeronáutica.",
-      "decisor": "Fundador(a) / CEO",
+      "por_que_agora": "35 anos é marca de consolidação, mas sem sinais de expansão, nova liderança ou crescimento acelerado que justifique posicionamento.",
+      "decisor": "",
       "pessoa_citada": "",
-      "msg_linkedin": "Vi que a Avionics Services está em pauta na 9ª Mostra BID Brasil. Momento perfeito para revisar se a marca está falando claro sobre quem você é e por que importa. Conversa rápida?",
-      "email_assunto": "marca na mostra bid — hora de ela falar sozinha",
-      "email_corpo": "Oi! Vi que você apresentou soluções na Mostra BID Brasil — grande vitrine. Lá fora, sem o boca a boca de quem já conhece, a marca precisa contar quem você é em poucos segundos. Vale a gente mapear como o mercado de defesa e aeronáutica te percebe hoje?\n\nKelly Albert · KA | Inteligência para Marcas",
-      "encaixe": 3,
+      "msg_linkedin": "",
+      "email_assunto": "",
+      "email_corpo": "",
+      "encaixe": 2,
       "score": 61,
       "confirmado": true,
       "sinais": [
         {
           "gatilho": "aniversario",
-          "titulo": "Avionics Services apresenta soluções de engenharia aeronáutica e defesa na 9ª Mostra BID Brasil - Defesa Aérea & Naval",
-          "link": "https://www.defesaaereanaval.com.br/defesa/avionics-services-apresenta-solucoes-de-engenharia-aeronautica-e-defesa-na-9a-mostra-bid-brasil/amp",
-          "fonte": "Defesa Aérea & Naval",
+          "titulo": "Vida Luz celebra 35 anos de história, pioneirismo e acolhimento às famílias de Irati - Folha de Irati",
+          "link": "https://folhadeirati.com.br/vida-luz-celebra-35-anos-de-historia-pioneirismo-e-acolhimento-as-familias-de-irati/",
+          "fonte": "Folha de Irati",
           "data": "2026-11-19"
         }
       ],
       "primeiro_sinal": "2026-11-19",
       "ultimo_sinal": "2026-11-19",
-      "id": "686bc4902251"
+      "id": "9be899160740"
+    },
+    {
+      "empresa": "Jornal Exclusivo",
+      "setor": "Mídia / Jornalismo especializado",
+      "local": "",
+      "porte": "pequena",
+      "gatilho": "aniversario",
+      "gatilho_nome": "Aniversário de marca",
+      "por_que_agora": "Jornal é mídia (concorrente em comunicação); 57 anos é marca consolidada, mas setor não é clientela prioritária da KA e publicação já tem posicionamento claro no mercado coureiro-calçadista.",
+      "decisor": "",
+      "pessoa_citada": "",
+      "msg_linkedin": "",
+      "email_assunto": "",
+      "email_corpo": "",
+      "encaixe": 2,
+      "score": 61,
+      "confirmado": true,
+      "sinais": [
+        {
+          "gatilho": "aniversario",
+          "titulo": "Jornal Exclusivo celebra 57 anos de história como vitrine do setor coureiro-calçadista - Jornal Exclusivo",
+          "link": "https://exclusivo.com.br/negocios/jornal-exclusivo-celebra-57-anos-de-historia-como-vitrine-do-setor-coureiro-calcadista/",
+          "fonte": "Jornal Exclusivo",
+          "data": "2026-11-19"
+        }
+      ],
+      "primeiro_sinal": "2026-11-19",
+      "ultimo_sinal": "2026-11-19",
+      "id": "f4fcb04130c3"
     },
     {
       "empresa": "Havan",
@@ -4401,6 +4574,35 @@
       "id": "6dcc966b140a"
     },
     {
+      "empresa": "Avionics Services",
+      "setor": "Engenharia aeronáutica e defesa",
+      "local": "",
+      "porte": "?",
+      "gatilho": "aniversario",
+      "gatilho_nome": "Aniversário de marca",
+      "por_que_agora": "Empresa em expansão de visibilidade (aniversário + mostra setorial) precisa de posicionamento claro para diferenciar-se no mercado B2B de defesa e aeronáutica.",
+      "decisor": "Fundador(a) / CEO",
+      "pessoa_citada": "",
+      "msg_linkedin": "Vi que a Avionics Services está em pauta na 9ª Mostra BID Brasil. Momento perfeito para revisar se a marca está falando claro sobre quem você é e por que importa. Conversa rápida?",
+      "email_assunto": "marca na mostra bid — hora de ela falar sozinha",
+      "email_corpo": "Oi! Vi que você apresentou soluções na Mostra BID Brasil — grande vitrine. Lá fora, sem o boca a boca de quem já conhece, a marca precisa contar quem você é em poucos segundos. Vale a gente mapear como o mercado de defesa e aeronáutica te percebe hoje?\n\nKelly Albert · KA | Inteligência para Marcas",
+      "encaixe": 3,
+      "score": 60,
+      "confirmado": true,
+      "sinais": [
+        {
+          "gatilho": "aniversario",
+          "titulo": "Avionics Services apresenta soluções de engenharia aeronáutica e defesa na 9ª Mostra BID Brasil - Defesa Aérea & Naval",
+          "link": "https://www.defesaaereanaval.com.br/defesa/avionics-services-apresenta-solucoes-de-engenharia-aeronautica-e-defesa-na-9a-mostra-bid-brasil/amp",
+          "fonte": "Defesa Aérea & Naval",
+          "data": "2026-11-19"
+        }
+      ],
+      "primeiro_sinal": "2026-11-19",
+      "ultimo_sinal": "2026-11-19",
+      "id": "686bc4902251"
+    },
+    {
       "empresa": "Alivat",
       "setor": "?",
       "local": "",
@@ -4414,7 +4616,7 @@
       "email_assunto": "",
       "email_corpo": "",
       "encaixe": 0,
-      "score": 60,
+      "score": 59,
       "confirmado": true,
       "sinais": [
         {
@@ -4443,7 +4645,7 @@
       "email_assunto": "",
       "email_corpo": "",
       "encaixe": 0,
-      "score": 60,
+      "score": 59,
       "confirmado": true,
       "sinais": [
         {
@@ -4472,7 +4674,7 @@
       "email_assunto": "",
       "email_corpo": "",
       "encaixe": 0,
-      "score": 60,
+      "score": 59,
       "confirmado": true,
       "sinais": [
         {
@@ -4559,7 +4761,7 @@
       "email_assunto": "",
       "email_corpo": "",
       "encaixe": 0,
-      "score": 58,
+      "score": 57,
       "confirmado": true,
       "sinais": [
         {
@@ -4602,35 +4804,6 @@
       "primeiro_sinal": "2026-11-21",
       "ultimo_sinal": "2026-11-21",
       "id": "2788fc047a2e"
-    },
-    {
-      "empresa": "MS Todo Dia",
-      "setor": "Mídia e comunicação",
-      "local": "Mato Grosso do Sul",
-      "porte": "pequena",
-      "gatilho": "aniversario",
-      "gatilho_nome": "Aniversário de marca",
-      "por_que_agora": "Veículo de comunicação/mídia é concorrente indireto, não cliente ideal — além disso, 16 anos não configura aniversário redondo que desperte necessidade estratégica de reposicionamento.",
-      "decisor": "Diretor ou fundador",
-      "pessoa_citada": "",
-      "msg_linkedin": "",
-      "email_assunto": "",
-      "email_corpo": "",
-      "encaixe": 1,
-      "score": 57,
-      "confirmado": true,
-      "sinais": [
-        {
-          "gatilho": "aniversario",
-          "titulo": "Dos pequenos eventos às grandes notícias: MS Todo Dia recebe hoje mais um Troféu Ipê e celebra 16 anos de história - MS Todo dia",
-          "link": "https://mstododia.com.br/noticias/37020-dos-pequenos-eventos-as-grandes-noticias-ms-todo-dia-recebe-hoje-mais-um-trofeu-ipe-e-celebra-16-anos-de-historia",
-          "fonte": "MS Todo dia",
-          "data": "2026-11-19"
-        }
-      ],
-      "primeiro_sinal": "2026-11-19",
-      "ultimo_sinal": "2026-11-19",
-      "id": "d994b2fdc977"
     },
     {
       "empresa": "Tamagotchi",
@@ -4696,6 +4869,35 @@
       "primeiro_sinal": "2026-11-20",
       "ultimo_sinal": "2026-11-20",
       "id": "e271d3d136db"
+    },
+    {
+      "empresa": "MS Todo Dia",
+      "setor": "Mídia e comunicação",
+      "local": "Mato Grosso do Sul",
+      "porte": "pequena",
+      "gatilho": "aniversario",
+      "gatilho_nome": "Aniversário de marca",
+      "por_que_agora": "Veículo de comunicação/mídia é concorrente indireto, não cliente ideal — além disso, 16 anos não configura aniversário redondo que desperte necessidade estratégica de reposicionamento.",
+      "decisor": "Diretor ou fundador",
+      "pessoa_citada": "",
+      "msg_linkedin": "",
+      "email_assunto": "",
+      "email_corpo": "",
+      "encaixe": 1,
+      "score": 56,
+      "confirmado": true,
+      "sinais": [
+        {
+          "gatilho": "aniversario",
+          "titulo": "Dos pequenos eventos às grandes notícias: MS Todo Dia recebe hoje mais um Troféu Ipê e celebra 16 anos de história - MS Todo dia",
+          "link": "https://mstododia.com.br/noticias/37020-dos-pequenos-eventos-as-grandes-noticias-ms-todo-dia-recebe-hoje-mais-um-trofeu-ipe-e-celebra-16-anos-de-historia",
+          "fonte": "MS Todo dia",
+          "data": "2026-11-19"
+        }
+      ],
+      "primeiro_sinal": "2026-11-19",
+      "ultimo_sinal": "2026-11-19",
+      "id": "d994b2fdc977"
     },
     {
       "empresa": "Vallourec",
@@ -4828,64 +5030,6 @@
       "id": "fd23cd7dbec0"
     },
     {
-      "empresa": "Super Bock Group",
-      "setor": "Bebidas / Cervejaria",
-      "local": "Portugal",
-      "porte": "grande",
-      "gatilho": "sucessao",
-      "gatilho_nome": "Sucessão / nova liderança",
-      "por_que_agora": "Multinacional europeia com novo CEO: escala e estrutura não condizem com o perfil de cliente ideal da KA (PMEs médias brasileiras).",
-      "decisor": "",
-      "pessoa_citada": "",
-      "msg_linkedin": "",
-      "email_assunto": "",
-      "email_corpo": "",
-      "encaixe": 1,
-      "score": 52,
-      "confirmado": true,
-      "sinais": [
-        {
-          "gatilho": "sucessao",
-          "titulo": "Super Bock Group nomeia novo CEO - The Portugal News",
-          "link": "https://www.theportugalnews.com/br/noticias/2026-11-22/super-bock-group-nomeia-novo-ceo/1111634",
-          "fonte": "The Portugal News",
-          "data": "2026-11-22"
-        }
-      ],
-      "primeiro_sinal": "2026-11-22",
-      "ultimo_sinal": "2026-11-22",
-      "id": "327ad3330417"
-    },
-    {
-      "empresa": "THACO AGRI",
-      "setor": "Agronegócio",
-      "local": "Vietnã",
-      "porte": "grande",
-      "gatilho": "sucessao",
-      "gatilho_nome": "Sucessão / nova liderança",
-      "por_que_agora": "Magnata vietnamita assume presidência e levanta capital maciço, mas é multinacional/mercado externo fora do foco da KA.",
-      "decisor": "",
-      "pessoa_citada": "Khoa Khan",
-      "msg_linkedin": "",
-      "email_assunto": "",
-      "email_corpo": "",
-      "encaixe": 1,
-      "score": 52,
-      "confirmado": true,
-      "sinais": [
-        {
-          "gatilho": "sucessao",
-          "titulo": "A THACO AGRI levanta um capital maciço antes de o magnata Khoa Khan assumir a presidência. - Vietnam.vn",
-          "link": "https://www.vietnam.vn/pt/thaco-agri-tang-von-khung-truoc-khi-dai-gia-khoa-khan-lam-chu-tich",
-          "fonte": "Vietnam.vn",
-          "data": "2026-11-22"
-        }
-      ],
-      "primeiro_sinal": "2026-11-22",
-      "ultimo_sinal": "2026-11-22",
-      "id": "071cffb31f79"
-    },
-    {
       "empresa": "Heinz",
       "setor": "Alimentos / Condimentos",
       "local": "Brasil",
@@ -4944,6 +5088,64 @@
       "id": "668668c17864"
     },
     {
+      "empresa": "Super Bock Group",
+      "setor": "Bebidas / Cervejaria",
+      "local": "Portugal",
+      "porte": "grande",
+      "gatilho": "sucessao",
+      "gatilho_nome": "Sucessão / nova liderança",
+      "por_que_agora": "Multinacional europeia com novo CEO: escala e estrutura não condizem com o perfil de cliente ideal da KA (PMEs médias brasileiras).",
+      "decisor": "",
+      "pessoa_citada": "",
+      "msg_linkedin": "",
+      "email_assunto": "",
+      "email_corpo": "",
+      "encaixe": 1,
+      "score": 51,
+      "confirmado": true,
+      "sinais": [
+        {
+          "gatilho": "sucessao",
+          "titulo": "Super Bock Group nomeia novo CEO - The Portugal News",
+          "link": "https://www.theportugalnews.com/br/noticias/2026-11-22/super-bock-group-nomeia-novo-ceo/1111634",
+          "fonte": "The Portugal News",
+          "data": "2026-11-22"
+        }
+      ],
+      "primeiro_sinal": "2026-11-22",
+      "ultimo_sinal": "2026-11-22",
+      "id": "327ad3330417"
+    },
+    {
+      "empresa": "THACO AGRI",
+      "setor": "Agronegócio",
+      "local": "Vietnã",
+      "porte": "grande",
+      "gatilho": "sucessao",
+      "gatilho_nome": "Sucessão / nova liderança",
+      "por_que_agora": "Magnata vietnamita assume presidência e levanta capital maciço, mas é multinacional/mercado externo fora do foco da KA.",
+      "decisor": "",
+      "pessoa_citada": "Khoa Khan",
+      "msg_linkedin": "",
+      "email_assunto": "",
+      "email_corpo": "",
+      "encaixe": 1,
+      "score": 51,
+      "confirmado": true,
+      "sinais": [
+        {
+          "gatilho": "sucessao",
+          "titulo": "A THACO AGRI levanta um capital maciço antes de o magnata Khoa Khan assumir a presidência. - Vietnam.vn",
+          "link": "https://www.vietnam.vn/pt/thaco-agri-tang-von-khung-truoc-khi-dai-gia-khoa-khan-lam-chu-tich",
+          "fonte": "Vietnam.vn",
+          "data": "2026-11-22"
+        }
+      ],
+      "primeiro_sinal": "2026-11-22",
+      "ultimo_sinal": "2026-11-22",
+      "id": "071cffb31f79"
+    },
+    {
       "empresa": "SYM",
       "setor": "Indústria de motos / scooters",
       "local": "",
@@ -4986,7 +5188,7 @@
       "email_assunto": "",
       "email_corpo": "",
       "encaixe": 1,
-      "score": 51,
+      "score": 50,
       "confirmado": true,
       "sinais": [
         {
@@ -5073,7 +5275,7 @@
       "email_assunto": "",
       "email_corpo": "",
       "encaixe": 0,
-      "score": 48,
+      "score": 47,
       "confirmado": true,
       "sinais": [
         {
@@ -5102,7 +5304,7 @@
       "email_assunto": "",
       "email_corpo": "",
       "encaixe": 0,
-      "score": 46,
+      "score": 45,
       "confirmado": true,
       "sinais": [
         {
@@ -5131,7 +5333,7 @@
       "email_assunto": "",
       "email_corpo": "",
       "encaixe": 0,
-      "score": 46,
+      "score": 45,
       "confirmado": true,
       "sinais": [
         {
@@ -5160,7 +5362,7 @@
       "email_assunto": "",
       "email_corpo": "",
       "encaixe": 2,
-      "score": 46,
+      "score": 45,
       "confirmado": true,
       "sinais": [
         {
@@ -5218,7 +5420,7 @@
       "email_assunto": "marca castrolanda na expansão para o tocantins",
       "email_corpo": "Parabenizamos a expansão de R$ 100 milhões. Quando a Castrolanda chega a um estado novo, o mercado lá não tem a história que tem aqui — a marca precisa contar quem você é rápido e claro. A gente especializou um método para empresas grandes que crescem para fora. Vale uma conversa curta?",
       "encaixe": 2,
-      "score": 45,
+      "score": 44,
       "confirmado": true,
       "sinais": [
         {
@@ -5276,7 +5478,7 @@
       "email_assunto": "",
       "email_corpo": "",
       "encaixe": 2,
-      "score": 43,
+      "score": 42,
       "confirmado": true,
       "sinais": [
         {
