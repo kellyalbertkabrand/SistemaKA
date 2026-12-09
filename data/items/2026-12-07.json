@@ -1,6 +1,6 @@
 {
   "date": "2026-12-07",
-  "generated_at": "2026-12-08T17:33:36.249549+00:00",
+  "generated_at": "2026-12-09T19:48:04.948675+00:00",
   "count": 40,
   "items": [
     {
@@ -35,14 +35,14 @@
       "published": "2026-12-07",
       "raw_summary": "Após 25 anos, a KLA renova sua marca e atualiza sua identidade visual.",
       "title_pt": "",
-      "summary_pt": "Marca renova identidade visual após 25 anos de atuação.",
+      "summary_pt": "Empresa renova marca e identidade visual após 25 anos de atuação.",
       "angle_pt": "",
-      "pme_pt": "",
+      "pme_pt": "Exemplo prático de marca consolidada que reposiciona — inspira pequeno/médio empresário a entender que rebranding não é luxo, é renovação estratégica para crescer.",
       "roteiro_pt": "",
-      "link_kelly": "",
+      "link_kelly": "Projeto",
       "authors": "",
       "score": 24,
-      "fetched_at": "2026-12-08T17:28:39.081323+00:00",
+      "fetched_at": "2026-12-09T19:43:54.400330+00:00",
       "id": "31c5f91a347200d9"
     },
     {
@@ -235,27 +235,6 @@
       "id": "5a42a9486b6a6edc"
     },
     {
-      "title": "MAM Baby estreia novo posicionamento no Brasil com a campanha “Confiança de Mãe” - ABC da Comunicação",
-      "link": "https://www.abcdacomunicacao.com.br/mam-baby-estreia-novo-posicionamento-no-brasil-com-a-campanha-confianca-de-mae/",
-      "source": "ABC da Comunicação",
-      "lang": "pt",
-      "region": "BR",
-      "category": "campanha",
-      "kind": "noticia",
-      "published": "2026-12-07",
-      "raw_summary": "A chegada de um bebê costuma ser descrita como uma das fases mais bonitas da vida, mas a rotina também é marcada por inseguranças, dúvidas e descobertas. É a partir desse olhar para a maternidade real,que a MAM Baby, especialista em produtos inteligentes para bebês, apresenta seu novo posicionamento no Brasil. Com a assinatura “Juntos a cada fase”, a marca propõe uma conversa mais próxima e acolhedora sobre a construção da confiança ao longo da jornada da parentalidade, reconhecendo que ela não surge de uma hora para outra, mas se fortalece com a experiência, os aprendizados e as vivências de cada família.",
-      "title_pt": "",
-      "summary_pt": "Marca de produtos para bebês reposiciona com nova assinatura focada em maternidade real e confiança progressiva.",
-      "angle_pt": "",
-      "pme_pt": "Exemplo de reposicionamento que conecta inteligência funcional do produto ao posicionamento emocional — modelo para empresas que entregam valor real mas precisam comunicá-lo de forma mais profunda.",
-      "roteiro_pt": "",
-      "link_kelly": "Projeto",
-      "authors": "",
-      "score": 16,
-      "fetched_at": "2026-12-08T17:29:07.229864+00:00",
-      "id": "c0bb503653d571fa"
-    },
-    {
       "title": "MAM Baby estreia novo posicionamento no Brasil com a campanha “Confiança de Mãe” - Portal da Propaganda",
       "link": "https://www.portaldapropaganda.com.br/noticias/44000/mam-baby-estreia-novo-posicionamento-no-brasil-com-a-campanha-confianca-de-mae/",
       "source": "Portal da Propaganda",
@@ -266,14 +245,14 @@
       "published": "2026-12-07",
       "raw_summary": "Com a nova assinatura \"Juntos a cada fase\", comunicação une a inteligência funcional dos produtos ao apoio emocional na jornada da maternidade. São Paulo, dezembro de 2026 – A chegada de um bebê costuma ser descrita como uma das fases mais bonitas da vida, mas a rotina também é marcada por inseguranças, dúvidas e descobertas.",
       "title_pt": "",
-      "summary_pt": "Lançamento de novo posicionamento conectando produtos inteligentes ao apoio emocional na maternidade.",
+      "summary_pt": "Marca reposiciona com nova assinatura que une funcionalidade do produto ao apoio emocional na maternidade.",
       "angle_pt": "",
-      "pme_pt": "Demonstra execução de reposicionamento que une proposição funcional à percepção emocional — útil para marcas que precisam construir Base Estratégica e comunicá-la via campanha.",
+      "pme_pt": "Exemplo de como reposicionar conectando benefício racional (produto) a benefício emocional (segurança), estratégia essencial para PMEs diferenciarem.",
       "roteiro_pt": "",
-      "link_kelly": "Projeto",
+      "link_kelly": "Projeto (feito sob medida pra você)",
       "authors": "",
       "score": 16,
-      "fetched_at": "2026-12-08T17:29:24.201937+00:00",
+      "fetched_at": "2026-12-09T19:44:37.697180+00:00",
       "id": "c7f10cfbd03e12f7"
     },
     {
@@ -308,14 +287,14 @@
       "published": "2026-12-07",
       "raw_summary": "Flaco López abriu o placar contra o Grêmio no penta do Palmeiras na Copa do Brasil e igualou sua melhor marca de gols em uma temporada pelo clube.",
       "title_pt": "",
-      "summary_pt": "Jogador marca gol e iguala sua melhor temporada pelo clube.",
+      "summary_pt": "Jogador atinge marca histórica de gols em temporada.",
       "angle_pt": "",
       "pme_pt": "",
       "roteiro_pt": "",
       "link_kelly": "",
       "authors": "",
       "score": 16,
-      "fetched_at": "2026-12-08T17:29:34.785199+00:00",
+      "fetched_at": "2026-12-09T19:44:50.377071+00:00",
       "id": "109daf3f71a8de36"
     },
     {
@@ -359,6 +338,27 @@
       "score": 15,
       "fetched_at": "2026-12-08T17:30:46.507271+00:00",
       "id": "4387a0ec5b6b7562"
+    },
+    {
+      "title": "MAM Baby estreia novo posicionamento no Brasil com a campanha “Confiança de Mãe” - ABC da Comunicação",
+      "link": "https://www.abcdacomunicacao.com.br/mam-baby-estreia-novo-posicionamento-no-brasil-com-a-campanha-confianca-de-mae/",
+      "source": "ABC da Comunicação",
+      "lang": "pt",
+      "region": "BR",
+      "category": "campanha",
+      "kind": "noticia",
+      "published": "2026-12-07",
+      "raw_summary": "MAM Baby estreia novo posicionamento no Brasil com a campanha “Confiança de Mãe” ABC da Comunicação",
+      "title_pt": "",
+      "summary_pt": "Marca reposiciona-se no Brasil com campanha que reforça sua essência e conexão emocional.",
+      "angle_pt": "",
+      "pme_pt": "Exemplifica como reposicionamento bem executado (essência clara + comunicação estratégica) permite que marcas se reinventem e sejam percebidas diferente pelo mercado.",
+      "roteiro_pt": "",
+      "link_kelly": "Projeto",
+      "authors": "",
+      "score": 14,
+      "fetched_at": "2026-12-09T19:44:39.194339+00:00",
+      "id": "c0bb503653d571fa"
     },
     {
       "title": "Corridas de rua viram negócio milionário do marketing esportivo e tendência cresce até 2027 - bra1.com.br",
