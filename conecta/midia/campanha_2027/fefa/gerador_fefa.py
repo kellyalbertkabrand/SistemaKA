@@ -4,7 +4,7 @@ ROOT="/home/user/SistemaKA"; HERE=os.path.dirname(__file__)
 FD=ROOT+"/conecta/midia/videos_finais/retrospectiva_2026_fontes/fonts"
 LOGO_W=ROOT+"/conecta/midia/logos/Logo Conecta (branco).png"
 LOGO_B=ROOT+"/conecta/midia/logos/Logo Conecta (azul).png"
-PHOTO=HERE+"/fefa_avatar.png"
+PHOTO=HERE+"/foto_hi.jpg"
 OUT=HERE+"/out"; os.makedirs(OUT,exist_ok=True)
 W,H=1080,1350
 TEAL=(0,206,201); TEALW=(11,140,128)
