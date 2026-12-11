@@ -123,23 +123,29 @@ for i,s in enumerate(slides):
     TX=B_TX if white else N_TX; SUB=B_SUB if white else N_SUB; MUT=B_MUT if white else N_MUT; TL=TEALW if white else TEAL
     im=bg(white); d=ImageDraw.Draw(im)
     if s[0]=="q":
-        qi=s[1]; cover=s[2]
+        qi=s[1]; cover=s[2]; KICK="PERGUNTA %02d"%(qi+1)
         if cover:
             # topo: nome da série discreto
             ctext(d,W/2,86,"CONECTA 2027  ·  VISÃO DE QUEM EMPREENDE",F(18,"sb"),TL,ls=3)
-            # foto + nome/subrole logo abaixo da foto, depois a pergunta
-            pcirc(im,250,W/2,340)
-            ctext(d,W/2,500,NAME,F(44,"eb"),TX)
-            ctext(d,W/2,560,SUBROLE,F(27,"sb"),TL)
-            maxw=660; qf=qfont(d,Q[qi],maxw,hi=66); lh=int(qf.size*1.2); hh=rich_h(d,Q[qi],qf,maxw,lh)
-            draw_rich(d,0,648,Q[qi],qf,maxw,lh,TX,TL,center=True)
+            # grupo (foto + nome + pergunta) centralizado no meio da pagina
+            maxw=660; qf=qfont(d,Q[qi],maxw,hi=64); lh=int(qf.size*1.2); hh=rich_h(d,Q[qi],qf,maxw,lh)
+            grp=250+40+56+74+40+hh
+            top=(H-grp)//2+10
+            pcirc(im,250,W/2,top+125)
+            yn=top+250+40
+            ctext(d,W/2,yn,NAME,F(44,"eb"),TX)
+            ctext(d,W/2,yn+56,SUBROLE,F(27,"sb"),TL)
+            yk=yn+56+74
+            ctext(d,W/2,yk,KICK,F(22,"eb"),TL,ls=4)
+            draw_rich(d,0,yk+40,Q[qi],qf,maxw,lh,TX,TL,center=True)
             swipe(d,W/2,H-150,MUT)
         else:
             # pergunta maior, mais destaque, centralizada no meio + nome igual à capa
             maxw=720; qf=qfont(d,Q[qi],maxw,hi=84,lo=62); lh=int(qf.size*1.18); hh=rich_h(d,Q[qi],qf,maxw,lh)
-            grp=hh+50+44+60
-            qy=(H-grp)//2-30
-            draw_rich(d,0,qy,Q[qi],qf,maxw,lh,TX,TL,center=True); y=qy+hh+56
+            grp=46+hh+56+44+60
+            qy=(H-grp)//2-10
+            ctext(d,W/2,qy,KICK,F(22,"eb"),TL,ls=4)
+            draw_rich(d,0,qy+46,Q[qi],qf,maxw,lh,TX,TL,center=True); y=qy+46+hh+56
             ctext(d,W/2,y,NAME,F(44,"eb"),TX)
             ctext(d,W/2,y+60,SUBROLE,F(27,"sb"),TL)
             swipe(d,W/2,H-150,MUT)
