@@ -103,7 +103,7 @@ A=[
  "Ampliar a visibilidade do *Open Closet*, fortalecer o relacionamento com as expositoras e atrair novos clientes e parceiros.\nCriar oportunidades reais de negócios e novas formas de *monetização no digital*, para o projeto crescer com sustentabilidade.\nAcredito na força do *empreendedorismo colaborativo* e nas conexões que geram resultados.",
  "Já estou organizando o Grupo VIP, divulgando as expositoras e criando estratégias para atrair novos públicos.\nA partir de *janeiro*, vou ampliar as ações digitais, estruturar novos produtos e parcerias e planejar novas experiências presenciais.\nQuero fazer do *Open Closet* um ambiente onde empreendedoras mostrem seu trabalho, conquistem clientes e cresçam com propósito.",
 ]
-CLOSE="Empreender é criar oportunidades, *conectar pessoas* e transformar ideias em negócios."
+CLOSE="*“*Empreender é criar oportunidades, *conectar pessoas* e transformar ideias em negócios.*”*"
 
 slides=[("q",0,True)]
 for qi in range(3):
@@ -124,22 +124,24 @@ for i,s in enumerate(slides):
     im=bg(white); d=ImageDraw.Draw(im)
     if s[0]=="q":
         qi=s[1]; cover=s[2]
-        maxw=660; qf=qfont(d,Q[qi],maxw); lh=int(qf.size*1.2); hh=rich_h(d,Q[qi],qf,maxw,lh)
         if cover:
-            # discreet série no topo
+            # topo: nome da série discreto
             ctext(d,W/2,86,"CONECTA 2027  ·  VISÃO DE QUEM EMPREENDE",F(18,"sb"),TL,ls=3)
-            # grupo centralizado: foto + pergunta + nome
-            pcirc(im,268,W/2,440)
-            qy=620
-            draw_rich(d,0,qy,Q[qi],qf,maxw,lh,TX,TL,center=True); y=qy+hh+42
-            ctext(d,W/2,y,NAME,F(44,"eb"),TX)
-            ctext(d,W/2,y+60,SUBROLE,F(27,"sb"),TL)
+            # foto + nome/subrole logo abaixo da foto, depois a pergunta
+            pcirc(im,250,W/2,340)
+            ctext(d,W/2,500,NAME,F(44,"eb"),TX)
+            ctext(d,W/2,560,SUBROLE,F(27,"sb"),TL)
+            maxw=660; qf=qfont(d,Q[qi],maxw,hi=66); lh=int(qf.size*1.2); hh=rich_h(d,Q[qi],qf,maxw,lh)
+            draw_rich(d,0,648,Q[qi],qf,maxw,lh,TX,TL,center=True)
             swipe(d,W/2,H-150,MUT)
         else:
-            qy=(H-hh)//2-70
-            draw_rich(d,0,qy,Q[qi],qf,maxw,lh,TX,TL,center=True); y=qy+hh+50
-            ctext(d,W/2,y,NAME,F(36,"eb"),TX)
-            ctext(d,W/2,y+52,"nucleada do Conecta, responde.",F(26,"sb"),TL)
+            # pergunta maior, mais destaque, centralizada no meio + nome igual à capa
+            maxw=720; qf=qfont(d,Q[qi],maxw,hi=84,lo=62); lh=int(qf.size*1.18); hh=rich_h(d,Q[qi],qf,maxw,lh)
+            grp=hh+50+44+60
+            qy=(H-grp)//2-30
+            draw_rich(d,0,qy,Q[qi],qf,maxw,lh,TX,TL,center=True); y=qy+hh+56
+            ctext(d,W/2,y,NAME,F(44,"eb"),TX)
+            ctext(d,W/2,y+60,SUBROLE,F(27,"sb"),TL)
             swipe(d,W/2,H-150,MUT)
         save(im,i); continue
     if s[0]=="a":
@@ -152,14 +154,13 @@ for i,s in enumerate(slides):
         d.text((78,y-90),"“",font=F(100,"eb"),fill=TL)
         draw_paras(d,85,y,A[qi],af,W-170,lh,TX,TL,pgap)
         save(im,i); continue
-    # close
-    d.text((78,210),"“",font=F(150,"eb"),fill=TL)
-    f=F(58,"eb"); hh=rich_h(d,CLOSE,f,W-200,76); y=380
-    draw_rich(d,0,y,CLOSE,f,W-200,76,TX,TL,center=True); y+=hh+40
-    pcirc(im,140,W/2,y+84,rw=6)
-    ctext(d,W/2,y+178,NAME,F(34,"eb"),TX); ctext(d,W/2,y+226,SUBROLE,F(27,"sb"),TL)
-    ctext(d,W/2,1070,"E VOCÊ, COMO SE PREPARA PARA 2027?",F(26,"eb"),TX,ls=1)
-    ctext(d,W/2,1116,"Conte pra gente nos comentários.",F(27,"sb"),TL)
-    ctext(d,W/2,H-80,"@conecta.acigra",F(24,"sb"),(TEALW if white else N_SUB))
+    # close — frase com aspas coladas + foto e nome
+    f=F(60,"eb"); maxw=W-200; hh=rich_h(d,CLOSE,f,maxw,78)
+    grp=hh+70+140+120
+    y=(H-grp)//2-10
+    draw_rich(d,0,y,CLOSE,f,maxw,78,TX,TL,center=True); y+=hh+80
+    pcirc(im,150,W/2,y+90,rw=6); y+=180
+    ctext(d,W/2,y+6,NAME,F(40,"eb"),TX); ctext(d,W/2,y+60,SUBROLE,F(27,"sb"),TL)
+    ctext(d,W/2,H-130,"Conte pra gente nos comentários.",F(27,"sb"),TL)
     save(im,i)
 print("slides:",len(slides))
