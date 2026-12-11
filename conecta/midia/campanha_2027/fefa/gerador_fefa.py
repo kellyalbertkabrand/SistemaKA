@@ -88,6 +88,8 @@ def arrow(d,x,y,w,color,th=5):
 def swipe(d,cx,y,color):
     t="arraste"; f=F(26,"sb"); tw=d.textlength(t,font=f); x=cx-(tw+40)/2
     d.text((x,y),t,font=f,fill=color); arrow(d,x+tw+14,y+15,24,TEAL)
+def darrow(d,cx,y,color,w=24,th=5):
+    d.line((cx,y,cx,y+w),fill=color,width=th); d.polygon([(cx-9,y+w-2),(cx+9,y+w-2),(cx,y+w+13)],fill=color)
 def foot(im,white,handle=False):
     d=ImageDraw.Draw(im); lg=(logoB if white else logoW); lw=78; lg=lg.resize((lw,int(lg.height*lw/lg.width)),Image.LANCZOS)
     im.alpha_composite(lg,(80,H-116))
@@ -123,29 +125,29 @@ for i,s in enumerate(slides):
     TX=B_TX if white else N_TX; SUB=B_SUB if white else N_SUB; MUT=B_MUT if white else N_MUT; TL=TEALW if white else TEAL
     im=bg(white); d=ImageDraw.Draw(im)
     if s[0]=="q":
-        qi=s[1]; cover=s[2]; KICK="PERGUNTA %02d"%(qi+1)
+        qi=s[1]; cover=s[2]; KICK="%d."%(qi+1)
         if cover:
             # topo: nome da série discreto
             ctext(d,W/2,86,"CONECTA 2027  ·  VISÃO DE QUEM EMPREENDE",F(18,"sb"),TL,ls=3)
             # grupo (foto + nome + pergunta) centralizado no meio da pagina
             maxw=660; qf=qfont(d,Q[qi],maxw,hi=64); lh=int(qf.size*1.2); hh=rich_h(d,Q[qi],qf,maxw,lh)
-            grp=250+40+56+74+40+hh
+            grp=250+40+56+80+58+hh
             top=(H-grp)//2+10
             pcirc(im,250,W/2,top+125)
             yn=top+250+40
             ctext(d,W/2,yn,NAME,F(44,"eb"),TX)
             ctext(d,W/2,yn+56,SUBROLE,F(27,"sb"),TL)
-            yk=yn+56+74
-            ctext(d,W/2,yk,KICK,F(22,"eb"),TL,ls=4)
-            draw_rich(d,0,yk+40,Q[qi],qf,maxw,lh,TX,TL,center=True)
+            yk=yn+56+80
+            ctext(d,W/2,yk,KICK,F(46,"eb"),TL)
+            draw_rich(d,0,yk+58,Q[qi],qf,maxw,lh,TX,TL,center=True)
             swipe(d,W/2,H-150,MUT)
         else:
             # pergunta maior, mais destaque, centralizada no meio + nome igual à capa
             maxw=720; qf=qfont(d,Q[qi],maxw,hi=84,lo=62); lh=int(qf.size*1.18); hh=rich_h(d,Q[qi],qf,maxw,lh)
-            grp=46+hh+56+44+60
+            grp=58+hh+56+44+60
             qy=(H-grp)//2-10
-            ctext(d,W/2,qy,KICK,F(22,"eb"),TL,ls=4)
-            draw_rich(d,0,qy+46,Q[qi],qf,maxw,lh,TX,TL,center=True); y=qy+46+hh+56
+            ctext(d,W/2,qy,KICK,F(46,"eb"),TL)
+            draw_rich(d,0,qy+58,Q[qi],qf,maxw,lh,TX,TL,center=True); y=qy+58+hh+56
             ctext(d,W/2,y,NAME,F(44,"eb"),TX)
             ctext(d,W/2,y+60,SUBROLE,F(27,"sb"),TL)
             swipe(d,W/2,H-150,MUT)
@@ -160,13 +162,17 @@ for i,s in enumerate(slides):
         d.text((78,y-90),"“",font=F(100,"eb"),fill=TL)
         draw_paras(d,85,y,A[qi],af,W-170,lh,TX,TL,pgap)
         save(im,i); continue
-    # close — frase com aspas coladas + foto e nome
+    # close — frase com aspas coladas (um pouco mais acima) + foto, nome e CTA com seta
     f=F(60,"eb"); maxw=W-200; hh=rich_h(d,CLOSE,f,maxw,78)
-    grp=hh+70+140+120
-    y=(H-grp)//2-10
-    draw_rich(d,0,y,CLOSE,f,maxw,78,TX,TL,center=True); y+=hh+80
-    pcirc(im,150,W/2,y+90,rw=6); y+=180
-    ctext(d,W/2,y+6,NAME,F(40,"eb"),TX); ctext(d,W/2,y+60,SUBROLE,F(27,"sb"),TL)
-    ctext(d,W/2,H-130,"Conte pra gente nos comentários.",F(27,"sb"),TL)
+    y=288
+    draw_rich(d,0,y,CLOSE,f,maxw,78,TX,TL,center=True); y+=hh+66
+    pcirc(im,148,W/2,y+74,rw=6); y+=148+40
+    ctext(d,W/2,y,NAME,F(40,"eb"),TX); ctext(d,W/2,y+54,SUBROLE,F(27,"sb"),TL)
+    # CTA com setinha para baixo
+    CTA="E você, como está preparando a sua empresa para *2027?*"
+    cf=F(29,"eb"); ch=rich_h(d,CTA,cf,760,40); cy=H-262
+    draw_rich(d,0,cy,CTA,cf,760,40,TX,TL,center=True); cy+=ch+14
+    ctext(d,W/2,cy,"Conte aqui nos comentários.",F(27,"sb"),TL)
+    darrow(d,W/2,cy+54,TL)
     save(im,i)
 print("slides:",len(slides))
