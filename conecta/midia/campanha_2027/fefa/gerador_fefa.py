@@ -111,6 +111,12 @@ for qi in range(3):
     slides.append(("a",qi))
 slides.append(("close",))
 def save(im,i): im.convert("RGB").save(OUT+f"/slide{i+1:02d}.png",quality=94)
+def nlines(d,text,f,maxw): L,_=wrapw(d,parse_words(text),f,maxw); return len(L)
+def qfont(d,text,maxw,hi=70,lo=52):
+    for fs in range(hi,lo-1,-1):
+        ff=F(fs,"eb")
+        if nlines(d,text,ff,maxw)<=3: return ff
+    return F(lo,"eb")
 
 for i,s in enumerate(slides):
     white=(i%2==1)
@@ -118,38 +124,42 @@ for i,s in enumerate(slides):
     im=bg(white); d=ImageDraw.Draw(im)
     if s[0]=="q":
         qi=s[1]; cover=s[2]
-        ctext(d,W/2,92,"CONECTA 2027  ·  VISÃO DE QUEM EMPREENDE",F(19,"eb"),TL,ls=2)
-        qf=F(58,"eb"); hh=rich_h(d,Q[qi],qf,W-180,74)
-        qy=190 if cover else max(300,(H-hh)//2-110)
-        draw_rich(d,90,qy,Q[qi],qf,W-180,74,TX,TL)
+        maxw=660; qf=qfont(d,Q[qi],maxw); lh=int(qf.size*1.2); hh=rich_h(d,Q[qi],qf,maxw,lh)
         if cover:
-            pcirc(im,300,W/2,qy+hh+230)
-            ctext(d,W/2,qy+hh+405,NAME,F(46,"eb"),TX)
-            ctext(d,W/2,qy+hh+465,SUBROLE,F(28,"sb"),TL)
-            swipe(d,W/2,H-180,MUT)
+            # discreet série no topo
+            ctext(d,W/2,86,"CONECTA 2027  ·  VISÃO DE QUEM EMPREENDE",F(18,"sb"),TL,ls=3)
+            # grupo centralizado: foto + pergunta + nome
+            pcirc(im,268,W/2,440)
+            qy=620
+            draw_rich(d,0,qy,Q[qi],qf,maxw,lh,TX,TL,center=True); y=qy+hh+42
+            ctext(d,W/2,y,NAME,F(44,"eb"),TX)
+            ctext(d,W/2,y+60,SUBROLE,F(27,"sb"),TL)
+            swipe(d,W/2,H-150,MUT)
         else:
-            yy=qy+hh+50; d.rounded_rectangle([90,yy,150,yy+6],3,fill=TL)
-            d.text((90,yy+28),NAME,font=F(32,"eb"),fill=TX)
-            d.text((90,yy+74),"nucleada do Conecta, responde.",font=F(27,"sb"),fill=SUB)
-            swipe(d,W/2,H-180,MUT)
-        foot(im,white,handle=False); save(im,i); continue
+            qy=(H-hh)//2-70
+            draw_rich(d,0,qy,Q[qi],qf,maxw,lh,TX,TL,center=True); y=qy+hh+50
+            ctext(d,W/2,y,NAME,F(36,"eb"),TX)
+            ctext(d,W/2,y+52,"nucleada do Conecta, responde.",F(26,"sb"),TL)
+            swipe(d,W/2,H-150,MUT)
+        save(im,i); continue
     if s[0]=="a":
         qi=s[1]
-        for fs in range(44,33,-1):
-            af=F(fs,"sb"); lh=int(fs*1.32); pgap=int(fs*0.6)
-            htot=paras_h(d,A[qi],af,W-160,lh,pgap)
-            if htot<=H-320: break
-        y=max(220,(H-htot)//2-20)
-        d.text((80,y-86),"“",font=F(96,"eb"),fill=TL)
-        draw_paras(d,80,y,A[qi],af,W-160,lh,TX,TL,pgap)
-        foot(im,white,handle=False); save(im,i); continue
+        for fs in range(45,33,-1):
+            af=F(fs,"sb"); lh=int(fs*1.34); pgap=int(fs*0.62)
+            htot=paras_h(d,A[qi],af,W-170,lh,pgap)
+            if htot<=H-300: break
+        y=max(200,(H-htot)//2-10)
+        d.text((78,y-90),"“",font=F(100,"eb"),fill=TL)
+        draw_paras(d,85,y,A[qi],af,W-170,lh,TX,TL,pgap)
+        save(im,i); continue
     # close
-    d.text((80,220),"“",font=F(150,"eb"),fill=TL)
-    f=F(56,"eb"); hh=rich_h(d,CLOSE,f,W-200,74); y=370
-    draw_rich(d,0,y,CLOSE,f,W-200,74,TX,TL,center=True); y+=hh+34
-    pcirc(im,130,W/2,y+78,rw=6)
-    ctext(d,W/2,y+166,NAME,F(32,"eb"),TX); ctext(d,W/2,y+212,SUBROLE,F(27,"sb"),TL)
-    ctext(d,W/2,1085,"E VOCÊ, COMO SE PREPARA PARA 2027?",F(26,"eb"),TX,ls=1)
-    ctext(d,W/2,1130,"Conte pra gente nos comentários.",F(27,"sb"),TL)
-    foot(im,white,handle=True); save(im,i)
+    d.text((78,210),"“",font=F(150,"eb"),fill=TL)
+    f=F(58,"eb"); hh=rich_h(d,CLOSE,f,W-200,76); y=380
+    draw_rich(d,0,y,CLOSE,f,W-200,76,TX,TL,center=True); y+=hh+40
+    pcirc(im,140,W/2,y+84,rw=6)
+    ctext(d,W/2,y+178,NAME,F(34,"eb"),TX); ctext(d,W/2,y+226,SUBROLE,F(27,"sb"),TL)
+    ctext(d,W/2,1070,"E VOCÊ, COMO SE PREPARA PARA 2027?",F(26,"eb"),TX,ls=1)
+    ctext(d,W/2,1116,"Conte pra gente nos comentários.",F(27,"sb"),TL)
+    ctext(d,W/2,H-80,"@conecta.acigra",F(24,"sb"),(TEALW if white else N_SUB))
+    save(im,i)
 print("slides:",len(slides))
