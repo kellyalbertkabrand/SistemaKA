@@ -105,6 +105,7 @@ def circle_hl(im,cx,cy,rx,ry,color,th=4,rot=-3,seed=11):
     for i in range(N+1):
         t=a0+(a1-a0)*i/N
         wob=sum(amp[k]*math.sin((k+2)*t+ph[k]) for k in range(3))
+        wob=wob*0.5+5   # vies para fora: o traco nunca entra sobre o texto
         rrx=rx*sc+wob*sc; rry=ry*sc+wob*sc
         x=ox+rrx*math.cos(t+drift*math.sin(t)); y=oy+rry*math.sin(t)
         pts.append((x,y))
@@ -161,7 +162,7 @@ for i,s in enumerate(slides):
             qy=yn+56+130
             draw_rich(d,0,qy,QT,qf,maxw,lh,TX,TL,center=True)
             mw,nl=qbox(d,QT,qf,maxw,lh)
-            circle_hl(im,W/2,qy+nl*lh/2-lh*0.12,mw/2+86,nl*lh/2+54,TEAL)
+            circle_hl(im,W/2,qy+nl*lh/2-lh*0.10,mw/2+78,nl*lh/2+96,TEAL)
             swipe(d,W/2,H-150,MUT)
         else:
             # pergunta maior com numero na frente, centralizada no meio + nome igual à capa
@@ -170,7 +171,7 @@ for i,s in enumerate(slides):
             qy=(H-grp)//2-10
             draw_rich(d,0,qy,QT,qf,maxw,lh,TX,TL,center=True)
             mw,nl=qbox(d,QT,qf,maxw,lh)
-            circle_hl(im,W/2,qy+nl*lh/2-lh*0.12,mw/2+88,nl*lh/2+56,TEAL)
+            circle_hl(im,W/2,qy+nl*lh/2-lh*0.10,mw/2+80,nl*lh/2+98,TEAL)
             y=qy+hh+110
             ctext(d,W/2,y,NAME,F(44,"eb"),TX)
             ctext(d,W/2,y+60,SUBROLE,F(27,"sb"),TL)
