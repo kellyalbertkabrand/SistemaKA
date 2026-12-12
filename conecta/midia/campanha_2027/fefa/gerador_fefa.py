@@ -154,7 +154,7 @@ for i,s in enumerate(slides):
             # grupo (foto maior + nome + pergunta com numero na frente) centralizado
             maxw=680; qf=qfont(d,QT,maxw,hi=64); lh=int(qf.size*1.2); hh=rich_h(d,QT,qf,maxw,lh)
             grp=300+44+56+172+hh
-            top=(H-grp)//2+2
+            top=(H-grp)//2-74
             pcirc(im,300,W/2,top+150)
             yn=top+300+44
             ctext(d,W/2,yn,NAME,F(44,"eb"),TX)
@@ -163,7 +163,7 @@ for i,s in enumerate(slides):
             draw_rich(d,0,qy,QT,qf,maxw,lh,TX,TL,center=True)
             mw,nl=qbox(d,QT,qf,maxw,lh)
             circle_hl(im,W/2,qy+nl*lh/2-lh*0.10,mw/2+78,nl*lh/2+96,TEAL)
-            swipe(d,W/2,H-150,MUT)
+            swipe(d,W/2,H-98,MUT)
         else:
             # pergunta maior com numero na frente, centralizada no meio + nome igual à capa
             maxw=740; qf=qfont(d,QT,maxw,hi=84,lo=60); lh=int(qf.size*1.18); hh=rich_h(d,QT,qf,maxw,lh)
