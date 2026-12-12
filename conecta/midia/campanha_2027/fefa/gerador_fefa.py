@@ -125,29 +125,26 @@ for i,s in enumerate(slides):
     TX=B_TX if white else N_TX; SUB=B_SUB if white else N_SUB; MUT=B_MUT if white else N_MUT; TL=TEALW if white else TEAL
     im=bg(white); d=ImageDraw.Draw(im)
     if s[0]=="q":
-        qi=s[1]; cover=s[2]; KICK="%d."%(qi+1)
+        qi=s[1]; cover=s[2]; QT="%d. "%(qi+1)+Q[qi]
         if cover:
             # topo: nome da série discreto
             ctext(d,W/2,86,"CONECTA 2027  ·  VISÃO DE QUEM EMPREENDE",F(18,"sb"),TL,ls=3)
-            # grupo (foto + nome + pergunta) centralizado no meio da pagina
-            maxw=660; qf=qfont(d,Q[qi],maxw,hi=64); lh=int(qf.size*1.2); hh=rich_h(d,Q[qi],qf,maxw,lh)
-            grp=250+40+56+80+58+hh
-            top=(H-grp)//2+10
-            pcirc(im,250,W/2,top+125)
-            yn=top+250+40
+            # grupo (foto maior + nome + pergunta com numero na frente) centralizado
+            maxw=680; qf=qfont(d,QT,maxw,hi=64); lh=int(qf.size*1.2); hh=rich_h(d,QT,qf,maxw,lh)
+            grp=300+44+56+74+hh
+            top=(H-grp)//2+6
+            pcirc(im,300,W/2,top+150)
+            yn=top+300+44
             ctext(d,W/2,yn,NAME,F(44,"eb"),TX)
             ctext(d,W/2,yn+56,SUBROLE,F(27,"sb"),TL)
-            yk=yn+56+80
-            ctext(d,W/2,yk,KICK,F(46,"eb"),TL)
-            draw_rich(d,0,yk+58,Q[qi],qf,maxw,lh,TX,TL,center=True)
+            draw_rich(d,0,yn+56+74,QT,qf,maxw,lh,TX,TL,center=True)
             swipe(d,W/2,H-150,MUT)
         else:
-            # pergunta maior, mais destaque, centralizada no meio + nome igual à capa
-            maxw=720; qf=qfont(d,Q[qi],maxw,hi=84,lo=62); lh=int(qf.size*1.18); hh=rich_h(d,Q[qi],qf,maxw,lh)
-            grp=58+hh+56+44+60
+            # pergunta maior com numero na frente, centralizada no meio + nome igual à capa
+            maxw=740; qf=qfont(d,QT,maxw,hi=84,lo=60); lh=int(qf.size*1.18); hh=rich_h(d,QT,qf,maxw,lh)
+            grp=hh+56+44+60
             qy=(H-grp)//2-10
-            ctext(d,W/2,qy,KICK,F(46,"eb"),TL)
-            draw_rich(d,0,qy+58,Q[qi],qf,maxw,lh,TX,TL,center=True); y=qy+58+hh+56
+            draw_rich(d,0,qy,QT,qf,maxw,lh,TX,TL,center=True); y=qy+hh+56
             ctext(d,W/2,y,NAME,F(44,"eb"),TX)
             ctext(d,W/2,y+60,SUBROLE,F(27,"sb"),TL)
             swipe(d,W/2,H-150,MUT)
