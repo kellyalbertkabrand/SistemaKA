@@ -1,4 +1,4 @@
-import os,numpy as np
+import os,math,random,numpy as np
 from PIL import Image,ImageDraw,ImageFont,ImageFilter
 ROOT="/home/user/SistemaKA"; HERE=os.path.dirname(__file__)
 FD=ROOT+"/conecta/midia/videos_finais/retrospectiva_2026_fontes/fonts"
@@ -94,12 +94,21 @@ def qbox(d,text,f,maxw,lh):
     L,sp=wrapw(d,parse_words(text),f,maxw)
     ws=[sum(wword(d,w,f) for w in ln)+sp*(len(ln)-1) for ln in L]
     return max(ws),len(L)
-def circle_hl(im,cx,cy,rx,ry,color,th=4,rot=-4):
-    sc=3; pad=th*sc*4
-    w=int((2*rx)*sc+pad*2); h=int((2*ry)*sc+pad*2)
+def circle_hl(im,cx,cy,rx,ry,color,th=4,rot=-3,seed=11):
+    sc=3; mg=60*sc
+    w=int(2*rx*sc+mg*2); h=int(2*ry*sc+mg*2)
     lay=Image.new("RGBA",(w,h),(0,0,0,0)); dl=ImageDraw.Draw(lay)
-    bb=[pad,pad,w-pad,h-pad]
-    dl.arc(bb,start=-18,end=334,fill=color,width=th*sc)
+    ox,oy=w/2,h/2; rnd=random.Random(seed)
+    ph=[rnd.uniform(0,6.283) for _ in range(3)]; amp=[rnd.uniform(1.6,3.4) for _ in range(3)]
+    drift=rnd.uniform(-0.05,0.05)
+    a0=math.radians(-28); a1=math.radians(374); N=220; pts=[]
+    for i in range(N+1):
+        t=a0+(a1-a0)*i/N
+        wob=sum(amp[k]*math.sin((k+2)*t+ph[k]) for k in range(3))
+        rrx=rx*sc+wob*sc; rry=ry*sc+wob*sc
+        x=ox+rrx*math.cos(t+drift*math.sin(t)); y=oy+rry*math.sin(t)
+        pts.append((x,y))
+    dl.line(pts,fill=color,width=th*sc,joint="curve")
     lay=lay.resize((w//sc,h//sc),Image.LANCZOS).rotate(rot,expand=True,resample=Image.BICUBIC)
     im.alpha_composite(lay,(int(cx-lay.width/2),int(cy-lay.height/2)))
 def foot(im,white,handle=False):
@@ -152,17 +161,17 @@ for i,s in enumerate(slides):
             qy=yn+56+130
             draw_rich(d,0,qy,QT,qf,maxw,lh,TX,TL,center=True)
             mw,nl=qbox(d,QT,qf,maxw,lh)
-            circle_hl(im,W/2,qy+nl*lh/2-lh*0.14,mw/2+64,nl*lh/2+26,TEAL)
+            circle_hl(im,W/2,qy+nl*lh/2-lh*0.12,mw/2+86,nl*lh/2+54,TEAL)
             swipe(d,W/2,H-150,MUT)
         else:
             # pergunta maior com numero na frente, centralizada no meio + nome igual à capa
             maxw=740; qf=qfont(d,QT,maxw,hi=84,lo=60); lh=int(qf.size*1.18); hh=rich_h(d,QT,qf,maxw,lh)
-            grp=hh+56+44+60
+            grp=hh+110+44+60
             qy=(H-grp)//2-10
             draw_rich(d,0,qy,QT,qf,maxw,lh,TX,TL,center=True)
             mw,nl=qbox(d,QT,qf,maxw,lh)
-            circle_hl(im,W/2,qy+nl*lh/2-lh*0.14,mw/2+66,nl*lh/2+28,TEAL)
-            y=qy+hh+56
+            circle_hl(im,W/2,qy+nl*lh/2-lh*0.12,mw/2+88,nl*lh/2+56,TEAL)
+            y=qy+hh+110
             ctext(d,W/2,y,NAME,F(44,"eb"),TX)
             ctext(d,W/2,y+60,SUBROLE,F(27,"sb"),TL)
             swipe(d,W/2,H-150,MUT)
