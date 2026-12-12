@@ -90,6 +90,18 @@ def swipe(d,cx,y,color):
     d.text((x,y),t,font=f,fill=color); arrow(d,x+tw+14,y+15,24,TEAL)
 def darrow(d,cx,y,color,w=24,th=5):
     d.line((cx,y,cx,y+w),fill=color,width=th); d.polygon([(cx-9,y+w-2),(cx+9,y+w-2),(cx,y+w+13)],fill=color)
+def qbox(d,text,f,maxw,lh):
+    L,sp=wrapw(d,parse_words(text),f,maxw)
+    ws=[sum(wword(d,w,f) for w in ln)+sp*(len(ln)-1) for ln in L]
+    return max(ws),len(L)
+def circle_hl(im,cx,cy,rx,ry,color,th=4,rot=-4):
+    sc=3; pad=th*sc*4
+    w=int((2*rx)*sc+pad*2); h=int((2*ry)*sc+pad*2)
+    lay=Image.new("RGBA",(w,h),(0,0,0,0)); dl=ImageDraw.Draw(lay)
+    bb=[pad,pad,w-pad,h-pad]
+    dl.arc(bb,start=-18,end=334,fill=color,width=th*sc)
+    lay=lay.resize((w//sc,h//sc),Image.LANCZOS).rotate(rot,expand=True,resample=Image.BICUBIC)
+    im.alpha_composite(lay,(int(cx-lay.width/2),int(cy-lay.height/2)))
 def foot(im,white,handle=False):
     d=ImageDraw.Draw(im); lg=(logoB if white else logoW); lw=78; lg=lg.resize((lw,int(lg.height*lw/lg.width)),Image.LANCZOS)
     im.alpha_composite(lg,(80,H-116))
@@ -137,14 +149,20 @@ for i,s in enumerate(slides):
             yn=top+300+44
             ctext(d,W/2,yn,NAME,F(44,"eb"),TX)
             ctext(d,W/2,yn+56,SUBROLE,F(27,"sb"),TL)
-            draw_rich(d,0,yn+56+130,QT,qf,maxw,lh,TX,TL,center=True)
+            qy=yn+56+130
+            draw_rich(d,0,qy,QT,qf,maxw,lh,TX,TL,center=True)
+            mw,nl=qbox(d,QT,qf,maxw,lh)
+            circle_hl(im,W/2,qy+nl*lh/2-lh*0.14,mw/2+64,nl*lh/2+26,TEAL)
             swipe(d,W/2,H-150,MUT)
         else:
             # pergunta maior com numero na frente, centralizada no meio + nome igual à capa
             maxw=740; qf=qfont(d,QT,maxw,hi=84,lo=60); lh=int(qf.size*1.18); hh=rich_h(d,QT,qf,maxw,lh)
             grp=hh+56+44+60
             qy=(H-grp)//2-10
-            draw_rich(d,0,qy,QT,qf,maxw,lh,TX,TL,center=True); y=qy+hh+56
+            draw_rich(d,0,qy,QT,qf,maxw,lh,TX,TL,center=True)
+            mw,nl=qbox(d,QT,qf,maxw,lh)
+            circle_hl(im,W/2,qy+nl*lh/2-lh*0.14,mw/2+66,nl*lh/2+28,TEAL)
+            y=qy+hh+56
             ctext(d,W/2,y,NAME,F(44,"eb"),TX)
             ctext(d,W/2,y+60,SUBROLE,F(27,"sb"),TL)
             swipe(d,W/2,H-150,MUT)
