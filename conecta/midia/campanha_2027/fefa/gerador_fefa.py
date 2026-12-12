@@ -131,13 +131,13 @@ for i,s in enumerate(slides):
             ctext(d,W/2,86,"CONECTA 2027  ·  VISÃO DE QUEM EMPREENDE",F(18,"sb"),TL,ls=3)
             # grupo (foto maior + nome + pergunta com numero na frente) centralizado
             maxw=680; qf=qfont(d,QT,maxw,hi=64); lh=int(qf.size*1.2); hh=rich_h(d,QT,qf,maxw,lh)
-            grp=300+44+56+74+hh
+            grp=300+44+56+130+hh
             top=(H-grp)//2+6
             pcirc(im,300,W/2,top+150)
             yn=top+300+44
             ctext(d,W/2,yn,NAME,F(44,"eb"),TX)
             ctext(d,W/2,yn+56,SUBROLE,F(27,"sb"),TL)
-            draw_rich(d,0,yn+56+74,QT,qf,maxw,lh,TX,TL,center=True)
+            draw_rich(d,0,yn+56+130,QT,qf,maxw,lh,TX,TL,center=True)
             swipe(d,W/2,H-150,MUT)
         else:
             # pergunta maior com numero na frente, centralizada no meio + nome igual à capa
