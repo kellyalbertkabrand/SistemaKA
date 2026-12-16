@@ -37,6 +37,14 @@ function montarSecoesCompletas(b) {
   return secoes;
 }
 
+// Conta quantas perguntas do modelo foram respondidas (para o resumo no topo).
+function resumoRespostas(secoes) {
+  const modelo = secoes.filter((s) => s.titulo !== 'Outras respostas');
+  const total = modelo.reduce((t, s) => t + s.itens.length, 0);
+  const respondidas = modelo.reduce((t, s) => t + s.itens.filter((i) => i.respondido).length, 0);
+  return { total, respondidas, emBranco: total - respondidas };
+}
+
 // Tela interna: gerar o link do briefing para enviar ao cliente e ver as
 // respostas recebidas.
 export async function renderBriefings(container, opts = {}) {
@@ -188,11 +196,12 @@ function listaBriefings(briefings) {
 function abrirModal(container, b) {
   // Mostra o briefing COMPLETO (todas as perguntas, respondidas ou não).
   const secoes = montarSecoesCompletas(b);
+  const rr = resumoRespostas(secoes);
   const corpo = secoes.map((s) => `
     ${s.titulo ? `<h3 class="brf-modal-secao">${esc(s.titulo)}</h3>` : ''}
     ${s.itens.map((r) => `
       <div class="brf-resp">
-        <p class="brf-resp-p">${esc(r.pergunta)}</p>
+        <p class="brf-resp-p${r.respondido ? '' : ' brf-p-vazio'}">${esc(r.pergunta)}</p>
         <p class="brf-resp-r${r.respondido ? '' : ' brf-nao-resp'}">${esc(r.resposta)}</p>
       </div>`).join('')}
   `).join('');
@@ -206,6 +215,7 @@ function abrirModal(container, b) {
           <button class="btn btn-x" id="brf-fechar" aria-label="Fechar">×</button>
         </div>
         ${b.obraNome ? `<p class="muted">🏗️ ${esc(b.obraNome)}</p>` : ''}
+        <p class="brf-resumo">✓ ${rr.respondidas} de ${rr.total} respondidas${rr.emBranco ? ` · <strong>${rr.emBranco} em branco</strong> (fundo cinza abaixo)` : ' · briefing completo 🎉'}</p>
         <div class="modal-acoes" style="justify-content:flex-start;margin-bottom:.4rem">
           <button class="btn btn-mini btn-primary" id="brf-pdf">📄 Baixar PDF</button>
           <button class="btn btn-mini" id="brf-imprimir">🖨 Imprimir</button>
@@ -282,7 +292,13 @@ async function baixarPdfBriefing(b, secoes, btn) {
       status,
     ].filter(Boolean).join('     ');
     if (metaLinha) { doc.text(metaLinha, M, y); y += 8; }
-    y += 10;
+    y += 8;
+    // Resumo: quantas respondidas / em branco.
+    const rr = resumoRespostas(secoes);
+    doc.setFont('helvetica', 'bold'); doc.setFontSize(9.5);
+    doc.setTextColor(...(rr.emBranco ? TERRA : [78, 156, 107]));
+    doc.text(`${rr.respondidas} de ${rr.total} perguntas respondidas${rr.emBranco ? ` · ${rr.emBranco} em branco (faixa cinza)` : ' · briefing completo'}`, M, y);
+    y += 16;
 
     // Seções e respostas.
     secoes.forEach((s) => {
@@ -295,6 +311,8 @@ async function baixarPdfBriefing(b, secoes, btn) {
       }
       const IND = 11; // recuo da pergunta (deixa espaço p/ a barra terracota)
       const LARANJA = [253, 242, 234]; // laranja bem claro (grifado da pergunta)
+      const CINZA = [238, 234, 227];    // faixa das perguntas em branco
+      const CINZA_BAR = [185, 178, 163];
       s.itens.forEach((r) => {
         const perguntaLinhas = doc.splitTextToSize(r.pergunta, larguraUtil - IND - 6);
         const respostaLinhas = doc.splitTextToSize(r.resposta, larguraUtil - IND);
@@ -302,14 +320,14 @@ async function baixarPdfBriefing(b, secoes, btn) {
         const hResp = respostaLinhas.length * 14;
         novaPaginaSePreciso(hPerg + hResp + 34);
 
-        // Faixa de destaque (laranja bem claro) atrás da pergunta, com a pergunta
-        // CENTRALIZADA na vertical; barra terracota à esquerda.
-        doc.setFillColor(...LARANJA);
+        // Faixa de destaque atrás da pergunta (laranja = respondida; cinza = em
+        // branco), com a pergunta CENTRALIZADA na vertical e barra à esquerda.
+        doc.setFillColor(...(r.respondido ? LARANJA : CINZA));
         doc.rect(M, y - 13, larguraUtil, hPerg + 6, 'F');
-        doc.setFillColor(...TERRA);
+        doc.setFillColor(...(r.respondido ? TERRA : CINZA_BAR));
         doc.rect(M, y - 13, 2.6, hPerg + 6, 'F');
         // Pergunta (rótulo) — maior que a resposta, marrom escuro para contraste.
-        doc.setFont('helvetica', 'bold'); doc.setFontSize(12); doc.setTextColor(90, 74, 64);
+        doc.setFont('helvetica', 'bold'); doc.setFontSize(12); doc.setTextColor(...(r.respondido ? [90, 74, 64] : [133, 125, 113]));
         doc.text(perguntaLinhas, M + IND, y); y += hPerg + 13; // separa a resposta
         // Resposta: normal/escura quando respondida; cinza/itálico quando não.
         doc.setFont('helvetica', r.respondido ? 'normal' : 'italic'); doc.setFontSize(11);
@@ -343,12 +361,13 @@ function imprimirBriefing(b, secoes) {
   const quando = b.atualizadoEm || b.criadoEm;
   const dataTxt = quando ? dataBR(new Date(quando).toISOString()) : '';
   const status = b.concluido ? 'Concluído' : 'Em preenchimento';
+  const rr = resumoRespostas(secoes);
   const corpo = secoes.map((s) => `
     <section class="brf-sec">
       ${s.titulo ? `<h2>${esc(s.titulo)}</h2>` : ''}
       ${s.itens.map((r) => `
         <div class="brf-item">
-          <p class="brf-q">${esc(r.pergunta)}</p>
+          <p class="brf-q${r.respondido ? '' : ' brf-q-vazio'}">${esc(r.pergunta)}</p>
           <p class="brf-a${r.respondido ? '' : ' brf-a-vazio'}">${esc(r.resposta)}</p>
         </div>`).join('')}
     </section>`).join('');
@@ -374,6 +393,8 @@ function imprimirBriefing(b, secoes) {
       .brf-q { font-family: Inter, system-ui, sans-serif; font-size: 15px; font-weight: 600; color: #5a4a40; margin: 0; padding: 7px 11px; background: #fcf2ea; border-left: 3px solid ${COR_ACENTO}; border-radius: 0 5px 5px 0; line-height: 1.3; }
       .brf-a { margin: 9px 0 0 11px; font-size: 14px; white-space: pre-wrap; }
       .brf-a-vazio { color: #8a8276; font-style: italic; }
+      .brf-q-vazio { background: #eeeae3; border-left-color: #b9b2a3; color: #857d71; }
+      .brf-resumo { font-family: Inter, system-ui, sans-serif; font-size: 13.5px; font-weight: 600; color: ${COR_ACENTO}; margin: 6px 0 0; }
       @media print { .no-print { display: none !important; } .corpo { padding: 0; } }
     </style></head>
     <body>
@@ -389,6 +410,7 @@ function imprimirBriefing(b, secoes) {
             ${esc(tituloBriefing(b))}${b.obraNome && b.obraNome !== tituloBriefing(b) ? ' · ' + esc(b.obraNome) : ''}
             ${dataTxt ? ' · ' + esc(dataTxt) : ''} · ${esc(status)}
           </div>
+          <div class="brf-resumo">${rr.respondidas} de ${rr.total} perguntas respondidas${rr.emBranco ? ' · ' + rr.emBranco + ' em branco (faixa cinza)' : ' · briefing completo'}</div>
         </div>
         ${corpo || '<p>Sem respostas.</p>'}
       </div>

@@ -924,6 +924,9 @@ body.modal-aberto { overflow: hidden; }
 .brf-resp-p { margin: 0 0 .5rem; font-size: .92rem; font-weight: 600; color: #5a4a40; padding: .45rem .6rem; background: #fcf2ea; border-left: 3px solid var(--acento); border-radius: 0 5px 5px 0; line-height: 1.3; }
 .brf-resp-r { margin: 0 0 0 .6rem; font-size: .86rem; color: var(--tinta); line-height: 1.45; white-space: pre-wrap; }
 .brf-resp-r.brf-nao-resp { color: var(--muted); font-style: italic; }
+/* Pergunta em branco: faixa cinza (destaca como "buraco" no meio das laranjas). */
+.brf-resp-p.brf-p-vazio { background: #eeeae3; border-left-color: #b9b2a3; color: #857d71; }
+.brf-resumo { margin: .15rem 0 .5rem; font-size: .86rem; color: var(--tinta-2); }
 .brf-status { margin: .6rem 0 0; font-size: .85rem; color: var(--muted); }
 .brf-status.ok { color: var(--ok); font-weight: 600; }
 .brf-status.erro-inline { color: var(--neg); font-weight: 600; }
