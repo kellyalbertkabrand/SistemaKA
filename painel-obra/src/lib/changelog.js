@@ -3,9 +3,17 @@
 // sucinta e clara para o cliente — e atualize a VERSAO (data da publicação).
 // É exibido na página pública /atualizacoes, que pode ser enviada ao cliente.
 
-export const VERSAO = '25/11/2026';
+export const VERSAO = '16/12/2026';
 
 export const CHANGELOG = [
+  {
+    data: '16/12/2026',
+    titulo: 'Briefing mostra o formulário completo',
+    itens: [
+      'Ao ver as respostas do briefing (na tela, no PDF e na impressão), agora aparecem TODAS as perguntas do formulário — não só as que o cliente respondeu.',
+      'As perguntas que o cliente deixou em branco aparecem marcadas como "(não respondido)", para você ter o formulário completo em mãos na reunião.',
+    ],
+  },
   {
     data: '25/11/2026',
     titulo: 'Contrato salva sozinho',

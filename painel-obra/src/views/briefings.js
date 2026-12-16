@@ -3,6 +3,39 @@ import { listarBriefings, listarObras, criarConvite, obterBriefing, excluirBrief
 import { esc, dataBR } from '../lib/format.js';
 import { navBar } from '../lib/nav.js';
 import { MARCA, COR_ACENTO, RGB_ACENTO, logoMarca } from '../lib/marca.js';
+import { BRIEFING } from '../lib/briefingModelo.js';
+
+// Chave para casar uma resposta com a pergunta do modelo (seção + pergunta).
+const chaveResp = (secao, label) => `${(secao || '').trim()}|${(label || '').trim()}`;
+
+// Monta as seções com TODAS as perguntas do modelo — respondidas ou não — para
+// a arquiteta ver o briefing completo na reunião (as não respondidas aparecem
+// marcadas como "(não respondido)"). Respostas que não casam com o modelo
+// (ex.: modelo alterado) entram numa seção "Outras respostas" para não se perder.
+function montarSecoesCompletas(b) {
+  const respostas = b.respostas || [];
+  const mapa = new Map();
+  respostas.forEach((r) => mapa.set(chaveResp(r.secao, r.pergunta), r.resposta));
+  const usadas = new Set();
+  const secoes = BRIEFING.secoes.map((s) => ({
+    titulo: s.titulo,
+    itens: s.perguntas.map((p) => {
+      const chave = chaveResp(s.titulo, p.label);
+      const tem = mapa.has(chave);
+      if (tem) usadas.add(chave);
+      return {
+        secao: s.titulo, pergunta: p.label,
+        resposta: tem ? mapa.get(chave) : '(não respondido)',
+        respondido: tem,
+      };
+    }),
+  }));
+  const extras = respostas.filter((r) => !usadas.has(chaveResp(r.secao, r.pergunta)));
+  if (extras.length) {
+    secoes.push({ titulo: 'Outras respostas', itens: extras.map((r) => ({ secao: 'Outras respostas', pergunta: r.pergunta, resposta: r.resposta, respondido: true })) });
+  }
+  return secoes;
+}
 
 // Tela interna: gerar o link do briefing para enviar ao cliente e ver as
 // respostas recebidas.
@@ -141,19 +174,14 @@ function listaBriefings(briefings) {
 
 // Modal com todas as respostas (agrupadas por seção).
 function abrirModal(container, b) {
-  const respostas = b.respostas || [];
-  const secoes = [];
-  respostas.forEach((r) => {
-    let s = secoes.find((x) => x.titulo === (r.secao || ''));
-    if (!s) { s = { titulo: r.secao || '', itens: [] }; secoes.push(s); }
-    s.itens.push(r);
-  });
+  // Mostra o briefing COMPLETO (todas as perguntas, respondidas ou não).
+  const secoes = montarSecoesCompletas(b);
   const corpo = secoes.map((s) => `
     ${s.titulo ? `<h3 class="brf-modal-secao">${esc(s.titulo)}</h3>` : ''}
     ${s.itens.map((r) => `
       <div class="brf-resp">
         <p class="brf-resp-p">${esc(r.pergunta)}</p>
-        <p class="brf-resp-r">${esc(r.resposta)}</p>
+        <p class="brf-resp-r${r.respondido ? '' : ' brf-nao-resp'}">${esc(r.resposta)}</p>
       </div>`).join('')}
   `).join('');
 
@@ -254,16 +282,16 @@ async function baixarPdfBriefing(b, secoes, btn) {
         y += 14;
       }
       s.itens.forEach((r) => {
-        doc.setFont('helvetica', 'bold'); doc.setFontSize(9.5); doc.setTextColor(...MUTED);
         const perguntaLinhas = doc.splitTextToSize(r.pergunta, larguraUtil);
-        doc.setFont('helvetica', 'normal'); doc.setFontSize(11); doc.setTextColor(...ESCURO);
         const respostaLinhas = doc.splitTextToSize(r.resposta, larguraUtil);
         const alturaBloco = perguntaLinhas.length * 12 + respostaLinhas.length * 14 + 12;
         novaPaginaSePreciso(alturaBloco);
 
         doc.setFont('helvetica', 'bold'); doc.setFontSize(9.5); doc.setTextColor(...MUTED);
         doc.text(perguntaLinhas, M, y); y += perguntaLinhas.length * 12 + 2;
-        doc.setFont('helvetica', 'normal'); doc.setFontSize(11); doc.setTextColor(...ESCURO);
+        // Resposta: normal/escura quando respondida; cinza/itálico quando não.
+        doc.setFont('helvetica', r.respondido ? 'normal' : 'italic'); doc.setFontSize(11);
+        doc.setTextColor(...(r.respondido ? ESCURO : MUTED));
         doc.text(respostaLinhas, M, y); y += respostaLinhas.length * 14 + 8;
       });
       y += 6;
@@ -299,7 +327,7 @@ function imprimirBriefing(b, secoes) {
       ${s.itens.map((r) => `
         <div class="brf-item">
           <p class="brf-q">${esc(r.pergunta)}</p>
-          <p class="brf-a">${esc(r.resposta)}</p>
+          <p class="brf-a${r.respondido ? '' : ' brf-a-vazio'}">${esc(r.resposta)}</p>
         </div>`).join('')}
     </section>`).join('');
 
@@ -323,6 +351,7 @@ function imprimirBriefing(b, secoes) {
       .brf-item:last-child { border-bottom: 0; }
       .brf-q { font-family: Inter, system-ui, sans-serif; font-size: 12.5px; color: #8a8276; margin: 0 0 3px; }
       .brf-a { margin: 0; font-size: 14.5px; white-space: pre-wrap; }
+      .brf-a-vazio { color: #8a8276; font-style: italic; }
       @media print { .no-print { display: none !important; } .corpo { padding: 0; } }
     </style></head>
     <body>
