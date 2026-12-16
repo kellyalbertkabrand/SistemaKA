@@ -287,35 +287,36 @@ async function baixarPdfBriefing(b, secoes, btn) {
     // Seções e respostas.
     secoes.forEach((s) => {
       if (s.titulo) {
-        novaPaginaSePreciso(30);
-        doc.setFont('helvetica', 'bold'); doc.setFontSize(12); doc.setTextColor(...TERRA);
-        doc.text(s.titulo, M, y); y += 6;
+        novaPaginaSePreciso(34);
+        doc.setFont('helvetica', 'bold'); doc.setFontSize(14.5); doc.setTextColor(...TERRA);
+        doc.text(s.titulo, M, y); y += 8;
         doc.setDrawColor(233, 227, 216); doc.setLineWidth(0.8); doc.line(M, y, W - M, y);
-        y += 14;
+        y += 16;
       }
       const IND = 11; // recuo da pergunta (deixa espaço p/ a barra terracota)
-      const LARANJA = [251, 234, 221]; // laranja bem claro (grifado da pergunta)
+      const LARANJA = [253, 242, 234]; // laranja bem claro (grifado da pergunta)
       s.itens.forEach((r) => {
         const perguntaLinhas = doc.splitTextToSize(r.pergunta, larguraUtil - IND - 6);
         const respostaLinhas = doc.splitTextToSize(r.resposta, larguraUtil - IND);
-        const hPerg = perguntaLinhas.length * 12;
+        const hPerg = perguntaLinhas.length * 14; // pergunta um pouco maior
         const hResp = respostaLinhas.length * 14;
-        novaPaginaSePreciso(hPerg + hResp + 26);
+        novaPaginaSePreciso(hPerg + hResp + 34);
 
-        // Faixa de destaque (laranja bem claro) atrás da pergunta + barra terracota.
+        // Faixa de destaque (laranja bem claro) atrás da pergunta, com a pergunta
+        // CENTRALIZADA na vertical; barra terracota à esquerda.
         doc.setFillColor(...LARANJA);
-        doc.rect(M, y - 9, larguraUtil, hPerg + 7, 'F');
+        doc.rect(M, y - 13, larguraUtil, hPerg + 6, 'F');
         doc.setFillColor(...TERRA);
-        doc.rect(M, y - 9, 2.6, hPerg + 7, 'F');
-        // Pergunta (rótulo) — marrom escuro para contraste na faixa.
-        doc.setFont('helvetica', 'bold'); doc.setFontSize(10); doc.setTextColor(90, 74, 64);
-        doc.text(perguntaLinhas, M + IND, y); y += hPerg + 8;
+        doc.rect(M, y - 13, 2.6, hPerg + 6, 'F');
+        // Pergunta (rótulo) — maior que a resposta, marrom escuro para contraste.
+        doc.setFont('helvetica', 'bold'); doc.setFontSize(12); doc.setTextColor(90, 74, 64);
+        doc.text(perguntaLinhas, M + IND, y); y += hPerg + 13; // separa a resposta
         // Resposta: normal/escura quando respondida; cinza/itálico quando não.
         doc.setFont('helvetica', r.respondido ? 'normal' : 'italic'); doc.setFontSize(11);
         doc.setTextColor(...(r.respondido ? ESCURO : MUTED));
-        doc.text(respostaLinhas, M + IND, y); y += hResp + 16;
+        doc.text(respostaLinhas, M + IND, y); y += hResp + 18;
       });
-      y += 6;
+      y += 8;
     });
 
     // Rodapé com numeração em todas as páginas.
@@ -367,11 +368,11 @@ function imprimirBriefing(b, secoes) {
       .cab h1 { font-size: 22px; margin: 8px 0 4px; }
       .cab .meta { font-family: Inter, system-ui, sans-serif; font-size: 13px; color: #574f47; }
       .brf-sec { margin: 0 0 20px; break-inside: avoid; }
-      .brf-sec h2 { font-size: 16px; color: ${COR_ACENTO}; border-bottom: 1px solid #e9e3d8; padding-bottom: 5px; margin: 0 0 10px; }
-      .brf-item { padding: 0 0 15px; margin: 0 0 15px; border-bottom: 1px solid #e3dccd; break-inside: avoid; }
+      .brf-sec h2 { font-size: 18.5px; color: ${COR_ACENTO}; border-bottom: 1px solid #e9e3d8; padding-bottom: 5px; margin: 0 0 11px; }
+      .brf-item { padding: 0 0 16px; margin: 0 0 16px; border-bottom: 1px solid #e3dccd; break-inside: avoid; }
       .brf-item:last-child { border-bottom: 0; margin-bottom: 0; }
-      .brf-q { font-family: Inter, system-ui, sans-serif; font-size: 13px; font-weight: 600; color: #5a4a40; margin: 0 0 6px; padding: 4px 9px; background: #fbeadd; border-left: 3px solid ${COR_ACENTO}; border-radius: 0 5px 5px 0; }
-      .brf-a { margin: 0 0 0 11px; font-size: 14.5px; white-space: pre-wrap; }
+      .brf-q { font-family: Inter, system-ui, sans-serif; font-size: 15px; font-weight: 600; color: #5a4a40; margin: 0; padding: 7px 11px; background: #fcf2ea; border-left: 3px solid ${COR_ACENTO}; border-radius: 0 5px 5px 0; line-height: 1.3; }
+      .brf-a { margin: 9px 0 0 11px; font-size: 14px; white-space: pre-wrap; }
       .brf-a-vazio { color: #8a8276; font-style: italic; }
       @media print { .no-print { display: none !important; } .corpo { padding: 0; } }
     </style></head>

@@ -915,14 +915,14 @@ body.modal-aberto { overflow: hidden; }
 /* Modal de respostas (usa .modal-overlay/.modal-card já existentes). */
 .brf-modal-corpo { margin-top: .6rem; }
 .brf-modal-secao {
-  margin: 1rem 0 .4rem; font-size: 1rem; color: var(--acento);
+  margin: 1.1rem 0 .5rem; font-size: 1.15rem; font-weight: 700; color: var(--acento);
   padding-bottom: .35rem; border-bottom: 1px solid var(--linha);
 }
 .brf-modal-secao:first-child { margin-top: .2rem; }
-.brf-resp { padding: 0 0 .75rem; margin: 0 0 .75rem; border-bottom: 1px solid var(--linha); }
+.brf-resp { padding: 0 0 .8rem; margin: 0 0 .8rem; border-bottom: 1px solid var(--linha); }
 .brf-resp:last-child { border-bottom: 0; margin-bottom: 0; }
-.brf-resp-p { margin: 0 0 .35rem; font-size: .84rem; font-weight: 600; color: #5a4a40; padding: .3rem .55rem; background: #fbeadd; border-left: 3px solid var(--acento); border-radius: 0 5px 5px 0; }
-.brf-resp-r { margin: 0 0 0 .6rem; color: var(--tinta); line-height: 1.4; white-space: pre-wrap; }
+.brf-resp-p { margin: 0 0 .5rem; font-size: .92rem; font-weight: 600; color: #5a4a40; padding: .45rem .6rem; background: #fcf2ea; border-left: 3px solid var(--acento); border-radius: 0 5px 5px 0; line-height: 1.3; }
+.brf-resp-r { margin: 0 0 0 .6rem; font-size: .86rem; color: var(--tinta); line-height: 1.45; white-space: pre-wrap; }
 .brf-resp-r.brf-nao-resp { color: var(--muted); font-style: italic; }
 .brf-status { margin: .6rem 0 0; font-size: .85rem; color: var(--muted); }
 .brf-status.ok { color: var(--ok); font-weight: 600; }
