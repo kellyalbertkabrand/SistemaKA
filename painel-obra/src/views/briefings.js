@@ -124,10 +124,22 @@ export async function renderBriefings(container, opts = {}) {
   });
 
   // ---- Ver respostas (modal) ----
-  container.querySelectorAll('[data-ver-brf]').forEach((b) => {
-    b.addEventListener('click', async () => {
-      const brf = await obterBriefing(b.getAttribute('data-ver-brf'));
+  container.querySelectorAll('[data-ver-brf]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const id = btn.getAttribute('data-ver-brf');
+      // Abre direto com o briefing JÁ carregado na lista (sem recarregar da
+      // rede — era o que às vezes falhava e não abria). Só recorre à rede se,
+      // por algum motivo, ele não estiver na lista.
+      let brf = (briefings || []).find((x) => x.id === id);
+      if (!brf) {
+        const rot = btn.textContent;
+        btn.disabled = true; btn.textContent = 'Abrindo…';
+        try { brf = await obterBriefing(id); }
+        catch { /* trata abaixo */ }
+        finally { btn.disabled = false; btn.textContent = rot; }
+      }
       if (brf) abrirModal(container, brf);
+      else alert('Não consegui abrir este briefing agora. Verifique a conexão e tente de novo.');
     });
   });
 
@@ -281,20 +293,23 @@ async function baixarPdfBriefing(b, secoes, btn) {
         doc.setDrawColor(233, 227, 216); doc.setLineWidth(0.8); doc.line(M, y, W - M, y);
         y += 14;
       }
-      const IND = 11; // recuo para a barrinha de destaque da pergunta
+      const IND = 11; // recuo da pergunta (deixa espaço p/ a barra terracota)
+      const LARANJA = [251, 234, 221]; // laranja bem claro (grifado da pergunta)
       s.itens.forEach((r) => {
-        const perguntaLinhas = doc.splitTextToSize(r.pergunta, larguraUtil - IND);
+        const perguntaLinhas = doc.splitTextToSize(r.pergunta, larguraUtil - IND - 6);
         const respostaLinhas = doc.splitTextToSize(r.resposta, larguraUtil - IND);
         const hPerg = perguntaLinhas.length * 12;
         const hResp = respostaLinhas.length * 14;
-        novaPaginaSePreciso(hPerg + hResp + 24);
+        novaPaginaSePreciso(hPerg + hResp + 26);
 
-        // Barra de destaque (cor da marca) à esquerda da pergunta.
+        // Faixa de destaque (laranja bem claro) atrás da pergunta + barra terracota.
+        doc.setFillColor(...LARANJA);
+        doc.rect(M, y - 9, larguraUtil, hPerg + 7, 'F');
         doc.setFillColor(...TERRA);
-        doc.rect(M, y - 7.5, 2.6, hPerg + 2, 'F');
-        // Pergunta (rótulo).
-        doc.setFont('helvetica', 'bold'); doc.setFontSize(10); doc.setTextColor(...MUTED);
-        doc.text(perguntaLinhas, M + IND, y); y += hPerg + 4;
+        doc.rect(M, y - 9, 2.6, hPerg + 7, 'F');
+        // Pergunta (rótulo) — marrom escuro para contraste na faixa.
+        doc.setFont('helvetica', 'bold'); doc.setFontSize(10); doc.setTextColor(90, 74, 64);
+        doc.text(perguntaLinhas, M + IND, y); y += hPerg + 8;
         // Resposta: normal/escura quando respondida; cinza/itálico quando não.
         doc.setFont('helvetica', r.respondido ? 'normal' : 'italic'); doc.setFontSize(11);
         doc.setTextColor(...(r.respondido ? ESCURO : MUTED));
@@ -355,7 +370,7 @@ function imprimirBriefing(b, secoes) {
       .brf-sec h2 { font-size: 16px; color: ${COR_ACENTO}; border-bottom: 1px solid #e9e3d8; padding-bottom: 5px; margin: 0 0 10px; }
       .brf-item { padding: 0 0 15px; margin: 0 0 15px; border-bottom: 1px solid #e3dccd; break-inside: avoid; }
       .brf-item:last-child { border-bottom: 0; margin-bottom: 0; }
-      .brf-q { font-family: Inter, system-ui, sans-serif; font-size: 13px; font-weight: 600; color: #5a5249; margin: 0 0 5px; padding-left: 11px; border-left: 3px solid ${COR_ACENTO}; }
+      .brf-q { font-family: Inter, system-ui, sans-serif; font-size: 13px; font-weight: 600; color: #5a4a40; margin: 0 0 6px; padding: 4px 9px; background: #fbeadd; border-left: 3px solid ${COR_ACENTO}; border-radius: 0 5px 5px 0; }
       .brf-a { margin: 0 0 0 11px; font-size: 14.5px; white-space: pre-wrap; }
       .brf-a-vazio { color: #8a8276; font-style: italic; }
       @media print { .no-print { display: none !important; } .corpo { padding: 0; } }

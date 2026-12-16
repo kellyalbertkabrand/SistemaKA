@@ -921,7 +921,7 @@ body.modal-aberto { overflow: hidden; }
 .brf-modal-secao:first-child { margin-top: .2rem; }
 .brf-resp { padding: 0 0 .75rem; margin: 0 0 .75rem; border-bottom: 1px solid var(--linha); }
 .brf-resp:last-child { border-bottom: 0; margin-bottom: 0; }
-.brf-resp-p { margin: 0 0 .28rem; font-size: .84rem; font-weight: 600; color: var(--tinta-2); padding-left: .6rem; border-left: 3px solid var(--acento); }
+.brf-resp-p { margin: 0 0 .35rem; font-size: .84rem; font-weight: 600; color: #5a4a40; padding: .3rem .55rem; background: #fbeadd; border-left: 3px solid var(--acento); border-radius: 0 5px 5px 0; }
 .brf-resp-r { margin: 0 0 0 .6rem; color: var(--tinta); line-height: 1.4; white-space: pre-wrap; }
 .brf-resp-r.brf-nao-resp { color: var(--muted); font-style: italic; }
 .brf-status { margin: .6rem 0 0; font-size: .85rem; color: var(--muted); }
