@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-16T01:53:02.383462+00:00",
-  "count": 288,
+  "generated_at": "2026-12-16T16:38:01.341432+00:00",
+  "count": 297,
   "leads": [
     {
       "empresa": "Vicky Foods",
@@ -225,21 +225,28 @@
     },
     {
       "empresa": "Grupo Tauá",
-      "setor": "Turismo e hotelaria",
-      "local": "Brasília/DF",
+      "setor": "Varejo / Comércio",
+      "local": "Paraíba",
       "porte": "média",
       "gatilho": "aniversario",
       "gatilho_nome": "Aniversário de marca",
-      "por_que_agora": "40 anos é o momento exato para provar que a marca é sólida e tradicional sem parecer ultrapassada — e para redefinir como ela será percebida nos próximos 40.",
+      "por_que_agora": "Aniversário de 40 anos é o pretexto perfeito para renovar a marca sem perder o que foi construído — virar tradicional sem parecer ultrapassada.",
       "decisor": "Fundador(a) / CEO",
       "pessoa_citada": "",
-      "msg_linkedin": "40 anos do Grupo Tauá é data redonda demais pra passar só com cupom. É a hora de a marca contar quem ela é — de verdade — para quem ainda não conhece.",
-      "email_assunto": "40 anos tauá: posicionamento além do cupom",
-      "email_corpo": "Parabéns aos 40 anos do Grupo Tauá. Datas redondas como essa são raras e caras — a gente costuma desperdiçar com promoção. Mas você tem uma chance: transformar esse aniversário em reposicionamento. Enquanto o cupom expira, o posicionamento fica. Marcar uma conversa rápida pra explorar como a marca Tauá pode falar mais forte nos próximos 40 anos?\n\nKelly Albert · KA | Inteligência para Marcas",
+      "msg_linkedin": "Grupo Tauá aos 40 anos. Data redonda é o melhor momento para contar a verdadeira história da marca e renovar a percepção do mercado sem perder força. Vale conversar?",
+      "email_assunto": "grupo tauá: 40 anos é hora de renovar",
+      "email_corpo": "Vi que o Grupo Tauá completa 40 anos — parabéns. Marca que chega nessa idade pode simplesmente envelhecer ou pode se renovar. Os melhores fazem isso revelando a essência que já existe (desde o fundador) e atualizando a linguagem. É o momento certo. Gostaria de uma conversa rápida sobre como transformar esses 40 anos em um posicionamento mais forte?\n\nKelly Albert · KA | Inteligência para Marcas",
       "encaixe": 7,
       "score": 131,
       "confirmado": true,
       "sinais": [
+        {
+          "gatilho": "aniversario",
+          "titulo": "Grupo Tauá completa 40 anos com cupom de R$ 500 de desconto - Paraíba Já",
+          "link": "https://paraibaja.com.br/stories/grupo-taua-completa-40-anos-com-cupom-de-r-500-de-desconto/",
+          "fonte": "Paraíba Já",
+          "data": "2026-12-16"
+        },
         {
           "gatilho": "aniversario",
           "titulo": "Grupo Tauá celebra 40 anos com cupom de R$ 500 no Tauá Resort Alexânia - Visite Brasília",
@@ -291,7 +298,7 @@
         }
       ],
       "primeiro_sinal": "2026-12-10",
-      "ultimo_sinal": "2026-12-14",
+      "ultimo_sinal": "2026-12-16",
       "id": "685a759dfb38"
     },
     {
@@ -711,6 +718,42 @@
       "id": "e540cdd1328b"
     },
     {
+      "empresa": "Master Freios",
+      "setor": "Autopeças / Freios",
+      "local": "São Paulo/SP",
+      "porte": "média",
+      "gatilho": "aniversario",
+      "gatilho_nome": "Aniversário de marca",
+      "por_que_agora": "Expansão internacional exige que a marca fale sozinha em outro mercado, sem o boca a boca local — posicionamento claro é essencial.",
+      "decisor": "Fundador(a) / CEO",
+      "pessoa_citada": "",
+      "msg_linkedin": "Master Freios chega ao mercado internacional. Fora daqui, ninguém conhece sua história. Que mensagem clara a marca vai levar? Momento certo para posicionar antes de expandir.",
+      "email_assunto": "master freios: posicionar antes de ir pro exterior",
+      "email_corpo": "Vi que a Master Freios vai pro mercado internacional. Parabéns pelo crescimento. Fora do Brasil, você não tem boca a boca que tem aqui — a marca precisa contar quem você é em poucos segundos e em outro idioma. Vale a gente conversar 15 minutos sobre como sua essência (o que realmente faz a Master diferente) vira posicionamento que viaja bem?\n\nKelly Albert · KA | Inteligência para Marcas",
+      "encaixe": 8,
+      "score": 112,
+      "confirmado": true,
+      "sinais": [
+        {
+          "gatilho": "aniversario",
+          "titulo": "Master Freios expande operação para mercado internacional - Revista O Mecânico",
+          "link": "https://omecanico.com.br/master-freios-expande-operacao-para-mercado-internacional/",
+          "fonte": "Revista O Mecânico",
+          "data": "2026-12-16"
+        },
+        {
+          "gatilho": "aniversario",
+          "titulo": "Master Freios amplia operação logística na Ásia e na Europa - Frota&Cia",
+          "link": "https://frotacia.com.br/master-freios-amplia-operacao-logistica-na-asia-e-na-europa/",
+          "fonte": "Frota&Cia",
+          "data": "2026-11-27"
+        }
+      ],
+      "primeiro_sinal": "2026-11-27",
+      "ultimo_sinal": "2026-12-16",
+      "id": "4f91044d63b5"
+    },
+    {
       "empresa": "Fluss Haus Land",
       "setor": "Gastronomia / Café Colonial",
       "local": "Santa Catarina",
@@ -993,6 +1036,35 @@
       "id": "b11d0a950e8a"
     },
     {
+      "empresa": "Asupel Autopeças",
+      "setor": "Autopeças / varejo",
+      "local": "Foz do Iguaçu/PR",
+      "porte": "média",
+      "gatilho": "sucessao",
+      "gatilho_nome": "Sucessão / nova liderança",
+      "por_que_agora": "50 anos de história + homenagem ao fundador indicam momento de transição geracional; marca clássica que precisa provar tradição sem parecer ultrapassada.",
+      "decisor": "Fundador(a) / Herdeiro(a) / CEO",
+      "pessoa_citada": "Jackes Liston",
+      "msg_linkedin": "50 anos de Asupel — história que merece estar clara na marca. Momento perfeito pra revisar como você fala pra quem não conhece ainda.",
+      "email_assunto": "50 anos de Asupel — marca à altura da história",
+      "email_corpo": "Jackes e a Asupel completam 50 anos com respeito ganho na região. Nesse ponto, a marca pode provar que é tradicional sem parecer parada no tempo. Muitas autopeças clássicas se renovam e ficam mais fortes. Vale conversar sobre como sua marca fala pra Foz do Iguaçu — e além?",
+      "encaixe": 7,
+      "score": 105,
+      "confirmado": true,
+      "sinais": [
+        {
+          "gatilho": "sucessao",
+          "titulo": "Jackes Liston recebe homenagem da ACIFI pelos 50 anos de história da Asupel Autopeças - Portal da Cidade - Foz do Iguaçu / PR",
+          "link": "https://foz.portaldacidade.com/noticias/cidade/jackes-liston-recebe-homenagem-da-acifi-pelos-50-anos-de-historia-da-asupel-autopecas-2950",
+          "fonte": "Portal da Cidade - Foz do Iguaçu / PR",
+          "data": "2026-12-16"
+        }
+      ],
+      "primeiro_sinal": "2026-12-16",
+      "ultimo_sinal": "2026-12-16",
+      "id": "22e2e13f8455"
+    },
+    {
       "empresa": "Construtora Fenícia",
       "setor": "Construção e incorporação imobiliária",
       "local": "",
@@ -1020,6 +1092,35 @@
       "primeiro_sinal": "2026-12-14",
       "ultimo_sinal": "2026-12-14",
       "id": "64512283eb84"
+    },
+    {
+      "empresa": "Marco Pires Imóveis",
+      "setor": "Imobiliário",
+      "local": "Camaquã/RS",
+      "porte": "pequena",
+      "gatilho": "sucessao",
+      "gatilho_nome": "Sucessão / nova liderança",
+      "por_que_agora": "Aniversário de 16 anos é momento clássico de revisar como a marca é percebida; imobiliária regional tem perfil alinhado ao cliente ideal da KA.",
+      "decisor": "Fundador(a) / Proprietário(a)",
+      "pessoa_citada": "",
+      "msg_linkedin": "16 anos é trajetória — mas será que a marca conta a história como você quer? Nesse ponto, muitas imobiliárias renovam como falam de si.",
+      "email_assunto": "16 anos: é hora de revisar como você é percebido",
+      "email_corpo": "Parabéns pelos 16 anos em Camaquã. Datas redondas são pretexto ideal pra revisar se a marca está do tamanho da sua história. Muitas imobiliárias regionais redescobrem força quando deixam clara quem são e o que as diferencia. Vale conversar sobre como sua marca fala sozinha no mercado imobiliário?",
+      "encaixe": 6,
+      "score": 104,
+      "confirmado": true,
+      "sinais": [
+        {
+          "gatilho": "sucessao",
+          "titulo": "Marco Pires Imóveis celebra 16 anos e destaca trajetória no mercado imobiliário de Camaquã - Rádio Acústica FM",
+          "link": "https://acusticafm.com.br/marco-pires-imoveis-celebra-16-anos-e-destaca-trajetoria-no-mercado-imobiliario-de-camaqua/",
+          "fonte": "Rádio Acústica FM",
+          "data": "2026-12-16"
+        }
+      ],
+      "primeiro_sinal": "2026-12-16",
+      "ultimo_sinal": "2026-12-16",
+      "id": "7bc14196f1c3"
     },
     {
       "empresa": "Grupo Soares",
@@ -1334,12 +1435,12 @@
     },
     {
       "empresa": "Grupo Lacasa",
-      "setor": "Alimentos e bebidas",
+      "setor": "Alimentos / Confeitaria",
       "local": "",
       "porte": "grande",
       "gatilho": "sucessao",
       "gatilho_nome": "Sucessão / nova liderança",
-      "por_que_agora": "Multinacional consolidada com marcas fortes (Lacasitos, Conguitos); sucessão de CEO vindo do Bimbo é movimento corporativo, não gatilho clássico de reposicionamento.",
+      "por_que_agora": "Multinacional de 175 anos em expansão, mas escala global não se alinha com perfil de cliente KA.",
       "decisor": "",
       "pessoa_citada": "Rubén Herrera, novo CEO (ex-Grupo Bimbo)",
       "msg_linkedin": "",
@@ -1349,6 +1450,20 @@
       "score": 100,
       "confirmado": true,
       "sinais": [
+        {
+          "gatilho": "sucessao",
+          "titulo": "Grupo Lacasa tem novo CEO - Human Resources Portugal",
+          "link": "https://hrportugal.sapo.pt/ruben-herrera-do-grupo-bimbo-e-o-novo-ceo-do-dono-dos-lacasitos-e-dos-conguitos/",
+          "fonte": "Human Resources Portugal",
+          "data": "2026-12-15"
+        },
+        {
+          "gatilho": "sucessao",
+          "titulo": "Com 175 anos de história, dona dos Lacasitos e Conguitos muda de liderança e procura novos mercados - Executive Digest",
+          "link": "https://executivedigest.sapo.pt/com-175-anos-de-historia-dona-dos-lacasitos-e-conguitos-muda-de-lideranca-e-procura-novos-mercados/",
+          "fonte": "Executive Digest",
+          "data": "2026-12-14"
+        },
         {
           "gatilho": "sucessao",
           "titulo": "Dona de marcas Lacasitos e Conguitos entrega a liderança a um ex-Grupo Bimbo - Marketeer",
@@ -1379,7 +1494,7 @@
         }
       ],
       "primeiro_sinal": "2026-12-14",
-      "ultimo_sinal": "2026-12-14",
+      "ultimo_sinal": "2026-12-15",
       "id": "6a20eba48e36"
     },
     {
@@ -2039,6 +2154,35 @@
       "primeiro_sinal": "2026-12-15",
       "ultimo_sinal": "2026-12-15",
       "id": "a59246ab6f97"
+    },
+    {
+      "empresa": "Huse",
+      "setor": "Saúde / Hospital",
+      "local": "Sergipe",
+      "porte": "média",
+      "gatilho": "aniversario",
+      "gatilho_nome": "Aniversário de marca",
+      "por_que_agora": "Aniversário de 40 anos como referência hospitalar é o momento de provar que é tradição sem parecer ultrapassada — reposicionar a marca.",
+      "decisor": "Diretor(a) de Marketing / CEO",
+      "pessoa_citada": "",
+      "msg_linkedin": "Huse aos 40 anos como referência. Momento perfeito para contar essa história de forma que o mercado realmente entenda — e renove a percepção da marca.",
+      "email_assunto": "huse: 40 anos é hora de renovar o posicionamento",
+      "email_corpo": "Vi que o Huse completa 40 anos como referência em Sergipe — que história. Hospital com esse histórico pode seguir invisível ou se reposicionar. A gente ajuda a revelar a essência desses 40 anos e transformar em posicionamento que realmente diferencia. Vale uma conversa de 15 minutos?\n\nKelly Albert · KA | Inteligência para Marcas",
+      "encaixe": 7,
+      "score": 95,
+      "confirmado": true,
+      "sinais": [
+        {
+          "gatilho": "aniversario",
+          "titulo": "Huse completa 40 anos como referência hospitalar em Sergipe - Imprensa 24h",
+          "link": "https://imprensa24h.com.br/huse-40-anos-hospital-sergipe/",
+          "fonte": "Imprensa 24h",
+          "data": "2026-12-15"
+        }
+      ],
+      "primeiro_sinal": "2026-12-15",
+      "ultimo_sinal": "2026-12-15",
+      "id": "9884a9468dc0"
     },
     {
       "empresa": "CREDITMS",
@@ -3780,6 +3924,64 @@
       "id": "fc7daa5e2ebc"
     },
     {
+      "empresa": "Coopermil",
+      "setor": "Agronegócio / cooperativa",
+      "local": "",
+      "porte": "média",
+      "gatilho": "sucessao",
+      "gatilho_nome": "Sucessão / nova liderança",
+      "por_que_agora": "Cooperativa forma jovens para gestão; sinal de sucessão e renovação, mas o foco é programa educativo, não reposicionamento de marca.",
+      "decisor": "Presidente / Diretor Administrativo",
+      "pessoa_citada": "",
+      "msg_linkedin": "Vimos a Coopermil investindo na próxima geração. Quando a marca tem que falar pra esses novos líderes e pra fora, ela precisa estar clara — de dentro pra fora.",
+      "email_assunto": "próxima geração na cooperativa — e a marca acompanha?",
+      "email_corpo": "A terceira edição do IA Jovem mostra que você está pensando em futuro. Quando esses jovens assumem, a marca da cooperativa costuma ficar no tamanho de antes. Vale a pena conversar sobre como sua marca fala pra essa geração que chega — e mantém quem já confia em você. Marca clara é economia em comunicação. Quer conversar?",
+      "encaixe": 3,
+      "score": 85,
+      "confirmado": true,
+      "sinais": [
+        {
+          "gatilho": "sucessao",
+          "titulo": "Coopermil forma 25 jovens na terceira edição do projeto IA Jovem - Jornal Noroeste",
+          "link": "https://jornalnoroeste.com.br/noroestefm/noticia/comportamento/coopermil-forma-25-jovens-na-terceira-edicao-do-projeto-ia-jovem",
+          "fonte": "Jornal Noroeste",
+          "data": "2026-12-16"
+        }
+      ],
+      "primeiro_sinal": "2026-12-16",
+      "ultimo_sinal": "2026-12-16",
+      "id": "ebbc0a945346"
+    },
+    {
+      "empresa": "URT SAF",
+      "setor": "Futebol / gestão de clube",
+      "local": "",
+      "porte": "média",
+      "gatilho": "sucessao",
+      "gatilho_nome": "Sucessão / nova liderança",
+      "por_que_agora": "Novo comando de marketing coincide com reinauguração de loja; momento para alinhar marca e comunicação com estratégia renovada.",
+      "decisor": "Diretora de Marketing e Comunicação / CEO",
+      "pessoa_citada": "Aline Borges · Diretora de Marketing e Comunicação",
+      "msg_linkedin": "Aline, vi que você assume a Marketing e Comunicação da URT. Reinauguração de loja é o timing perfeito para alinhar a marca com a estratégia de crescimento. Conversa rápida sobre isso?",
+      "email_assunto": "marca clara para o novo momento da URT",
+      "email_corpo": "Aline, parabéns pela chegada na URT. Reinauguração de loja e estreia em casa são momentos que pedem marca à altura — se a comunicação vier confusa, perde força. A gente trabalha com posicionamento de empresas em virada de liderança. Seria legal uma conversa de 15 minutos? kelly@ka.com.br",
+      "encaixe": 3,
+      "score": 85,
+      "confirmado": true,
+      "sinais": [
+        {
+          "gatilho": "sucessao",
+          "titulo": "Aline Borges nova diretora de Marketing e Comunicação da URT SAF destaca reinauguração da loja na Arena DB e prepara festa para estreia em casa - Clube Notícia",
+          "link": "https://clubenoticia.com.br/nova-diretora-de-marketing-e-comunicacao-da-urt-saf-destaca-reinauguracao-da-loja-na-arena-db-e-prepara-festa-para-estreia-em-casa/",
+          "fonte": "Clube Notícia",
+          "data": "2026-12-15"
+        }
+      ],
+      "primeiro_sinal": "2026-12-15",
+      "ultimo_sinal": "2026-12-15",
+      "id": "d03670072fb2"
+    },
+    {
       "empresa": "Memorial Park",
       "setor": "Varejo / Shopping",
       "local": "Sorocaba/SP",
@@ -4925,35 +5127,6 @@
       "id": "08f097001329"
     },
     {
-      "empresa": "Master Freios",
-      "setor": "Autopeças / Freios",
-      "local": "São Paulo/SP",
-      "porte": "média",
-      "gatilho": "aniversario",
-      "gatilho_nome": "Aniversário de marca",
-      "por_que_agora": "Expansão internacional para Ásia e Europa requer que a marca converse claramente em culturas novas, sem depender do boca a boca que já existe no Brasil.",
-      "decisor": "Fundador(a) / CEO",
-      "pessoa_citada": "",
-      "msg_linkedin": "Master Freios chega à Ásia e Europa — e aí a marca precisa falar por si mesma, longe da rede que já conhece vocês. É o momento de deixar o posicionamento à prova de culturas.",
-      "email_assunto": "marca na ásia e europa: como falar sozinha",
-      "email_corpo": "Vi que a Master Freios está ampliando para Ásia e Europa — grande passo. Lá fora, ninguém conhece a história que você construiu aqui. A marca precisa contar quem vocês são em poucos segundos, em contextos bem diferentes. Podemos conversar 15 minutos sobre como deixar seu posicionamento claro o suficiente para viajar bem?\n\nKelly Albert · KA | Inteligência para Marcas",
-      "encaixe": 5,
-      "score": 79,
-      "confirmado": true,
-      "sinais": [
-        {
-          "gatilho": "aniversario",
-          "titulo": "Master Freios amplia operação logística na Ásia e na Europa - Frota&Cia",
-          "link": "https://frotacia.com.br/master-freios-amplia-operacao-logistica-na-asia-e-na-europa/",
-          "fonte": "Frota&Cia",
-          "data": "2026-11-27"
-        }
-      ],
-      "primeiro_sinal": "2026-11-27",
-      "ultimo_sinal": "2026-11-27",
-      "id": "4f91044d63b5"
-    },
-    {
       "empresa": "Mig-Plus",
       "setor": "Nutrição Animal / Agronegócio",
       "local": "",
@@ -5416,6 +5589,35 @@
       "primeiro_sinal": "2026-11-16",
       "ultimo_sinal": "2026-11-16",
       "id": "9e29abe9aedd"
+    },
+    {
+      "empresa": "Cineinsite",
+      "setor": "Mídia / cinema",
+      "local": "",
+      "porte": "?",
+      "gatilho": "aniversario",
+      "gatilho_nome": "Aniversário de marca",
+      "por_que_agora": "30 anos é o pretexto perfeito para renovar marca sem perder traço tradicional; novo site é sinal de movimento estratégico.",
+      "decisor": "Fundador(a) / CEO",
+      "pessoa_citada": "",
+      "msg_linkedin": "Cineinsite, 30 anos é data redonda que merece marca à altura: tradicional, mas longe de parecer antiga. Vi que tem novidades no ar. Vale conversar sobre posicionamento?",
+      "email_assunto": "marca renovada para os 30 anos da Cineinsite",
+      "email_corpo": "Cineinsite, que legal chegar aos 30 anos trazendo novidades. Aniversário redondo é o momento exato para revisar como a marca é percebida: provar que é sólida e, ao mesmo tempo, viva. A gente faz isso com método. Quer conhecer? kelly@ka.com.br",
+      "encaixe": 5,
+      "score": 75,
+      "confirmado": true,
+      "sinais": [
+        {
+          "gatilho": "aniversario",
+          "titulo": "Cineinsite completa 30 anos com novo site e novidades para os leitores - A TARDE",
+          "link": "https://atarde.com.br/cineinsite/cineinsite-completa-30-anos-com-novo-site-e-novidades-para-os-leitores-1412742",
+          "fonte": "A TARDE",
+          "data": "2026-12-16"
+        }
+      ],
+      "primeiro_sinal": "2026-12-16",
+      "ultimo_sinal": "2026-12-16",
+      "id": "06db58294641"
     },
     {
       "empresa": "Invista-se",
@@ -6126,6 +6328,35 @@
       "primeiro_sinal": "2026-11-09",
       "ultimo_sinal": "2026-11-26",
       "id": "d388cbbf0976"
+    },
+    {
+      "empresa": "TVTEC",
+      "setor": "Comunicação / Televisão regional",
+      "local": "Jundiaí/SP",
+      "porte": "pequena",
+      "gatilho": "aniversario",
+      "gatilho_nome": "Aniversário de marca",
+      "por_que_agora": "30 anos é o pretexto perfeito para sair da sombra de «TVE» e contar quem você é hoje — antes que o mercado defina por você.",
+      "decisor": "Diretor(a) de Programação / Gestor(a)",
+      "pessoa_citada": "",
+      "msg_linkedin": "TVTEC, 30 anos é mais que data redonda: é a chance de mostrar que evolui sem perder raiz. Se a marca ainda é «a eterna TVE», talvez seja hora de contar a verdade.",
+      "email_assunto": "uma conversa sobre os 30 anos da TVTEC",
+      "email_corpo": "Vi que você marca 30 anos com a identidade dividida entre TVTEC e «a eterna TVE». Momento clássico: o nome mudou, mas o posicionamento ficou lá trás. Enquanto você prepara a comemoração, que tal deixar claro para Jundiaí quem você é hoje? Uma conversa rápida (15 minutos) pode valer a pena.\n\nKelly Albert · KA | Inteligência para Marcas",
+      "encaixe": 3,
+      "score": 71,
+      "confirmado": true,
+      "sinais": [
+        {
+          "gatilho": "aniversario",
+          "titulo": "TVTEC, a eterna TVE, completa 30 anos de trabalho, jornalismo e história em Jundiaí - TVTEC Jundiaí",
+          "link": "https://tvtecjundiai.com.br/news/2026/12/16/tvtec-a-eterna-tve-completa-30-anos-de-trabalho-jornalismo-e-historia-em-jundiai/",
+          "fonte": "TVTEC Jundiaí",
+          "data": "2026-12-16"
+        }
+      ],
+      "primeiro_sinal": "2026-12-16",
+      "ultimo_sinal": "2026-12-16",
+      "id": "f6031f3d06d6"
     },
     {
       "empresa": "Nova Rota",
@@ -7627,6 +7858,35 @@
       "id": "686bc4902251"
     },
     {
+      "empresa": "Codec",
+      "setor": "Desenvolvimento econômico / órgão estatal",
+      "local": "Belém/PA",
+      "porte": "?",
+      "gatilho": "aniversario",
+      "gatilho_nome": "Aniversário de marca",
+      "por_que_agora": "Codec completa 50 anos, momento clássico de renovação de marca, mas como órgão público estadual não é cliente ideal da KA.",
+      "decisor": "",
+      "pessoa_citada": "",
+      "msg_linkedin": "",
+      "email_assunto": "",
+      "email_corpo": "",
+      "encaixe": 1,
+      "score": 55,
+      "confirmado": true,
+      "sinais": [
+        {
+          "gatilho": "aniversario",
+          "titulo": "Aos 50 anos de criação, Codec tem impacto direto na expansão industrial do Pará - vamos adiante",
+          "link": "https://vamosadiante.com.br/noticia/170349/aos-50-anos-de-criacao-codec-tem-impacto-direto-na-expansao-industrial-do-para",
+          "fonte": "vamos adiante",
+          "data": "2026-12-16"
+        }
+      ],
+      "primeiro_sinal": "2026-12-16",
+      "ultimo_sinal": "2026-12-16",
+      "id": "d061f60af2b5"
+    },
+    {
       "empresa": "Audio Film",
       "setor": "Produção audiovisual / Comunicação",
       "local": "",
@@ -7654,6 +7914,35 @@
       "primeiro_sinal": "2026-12-15",
       "ultimo_sinal": "2026-12-15",
       "id": "c56f9ff7832b"
+    },
+    {
+      "empresa": "JBS",
+      "setor": "Alimentos e proteína animal",
+      "local": "São Paulo/SP",
+      "porte": "grande",
+      "gatilho": "sucessao",
+      "gatilho_nome": "Sucessão / nova liderança",
+      "por_que_agora": "Mudança de CEO global exigirá alinhamento de marca e posicionamento em mercados internacionais, mas JBS é gigante multinacional — fora do escopo da KA.",
+      "decisor": "Conselho de Administração / Diretor de Marketing Global",
+      "pessoa_citada": "Wesley Filho, novo CEO Global da JBS",
+      "msg_linkedin": "",
+      "email_assunto": "",
+      "email_corpo": "",
+      "encaixe": 1,
+      "score": 55,
+      "confirmado": true,
+      "sinais": [
+        {
+          "gatilho": "sucessao",
+          "titulo": "Acionistas aprovam Wesley Filho como novo CEO Global da JBS a partir de janeiro - Estadão",
+          "link": "https://www.estadao.com.br/economia/negocios/acionistas-aprovam-wesley-filho-como-novo-ceo-global-da-jbs-a-partir-de-janeiro/",
+          "fonte": "Estadão",
+          "data": "2026-12-15"
+        }
+      ],
+      "primeiro_sinal": "2026-12-15",
+      "ultimo_sinal": "2026-12-15",
+      "id": "0ec63676c030"
     },
     {
       "empresa": "PACCAR",
