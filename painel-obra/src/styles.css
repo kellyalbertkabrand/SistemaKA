@@ -919,10 +919,10 @@ body.modal-aberto { overflow: hidden; }
   padding-bottom: .35rem; border-bottom: 1px solid var(--linha);
 }
 .brf-modal-secao:first-child { margin-top: .2rem; }
-.brf-resp { padding: .6rem 0; border-bottom: 1px solid var(--linha); }
-.brf-resp:last-child { border-bottom: 0; }
-.brf-resp-p { margin: 0 0 .2rem; font-size: .82rem; color: var(--muted); }
-.brf-resp-r { margin: 0; color: var(--tinta); line-height: 1.4; white-space: pre-wrap; }
+.brf-resp { padding: 0 0 .75rem; margin: 0 0 .75rem; border-bottom: 1px solid var(--linha); }
+.brf-resp:last-child { border-bottom: 0; margin-bottom: 0; }
+.brf-resp-p { margin: 0 0 .28rem; font-size: .84rem; font-weight: 600; color: var(--tinta-2); padding-left: .6rem; border-left: 3px solid var(--acento); }
+.brf-resp-r { margin: 0 0 0 .6rem; color: var(--tinta); line-height: 1.4; white-space: pre-wrap; }
 .brf-resp-r.brf-nao-resp { color: var(--muted); font-style: italic; }
 .brf-status { margin: .6rem 0 0; font-size: .85rem; color: var(--muted); }
 .brf-status.ok { color: var(--ok); font-weight: 600; }

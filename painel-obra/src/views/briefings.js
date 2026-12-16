@@ -281,18 +281,24 @@ async function baixarPdfBriefing(b, secoes, btn) {
         doc.setDrawColor(233, 227, 216); doc.setLineWidth(0.8); doc.line(M, y, W - M, y);
         y += 14;
       }
+      const IND = 11; // recuo para a barrinha de destaque da pergunta
       s.itens.forEach((r) => {
-        const perguntaLinhas = doc.splitTextToSize(r.pergunta, larguraUtil);
-        const respostaLinhas = doc.splitTextToSize(r.resposta, larguraUtil);
-        const alturaBloco = perguntaLinhas.length * 12 + respostaLinhas.length * 14 + 12;
-        novaPaginaSePreciso(alturaBloco);
+        const perguntaLinhas = doc.splitTextToSize(r.pergunta, larguraUtil - IND);
+        const respostaLinhas = doc.splitTextToSize(r.resposta, larguraUtil - IND);
+        const hPerg = perguntaLinhas.length * 12;
+        const hResp = respostaLinhas.length * 14;
+        novaPaginaSePreciso(hPerg + hResp + 24);
 
-        doc.setFont('helvetica', 'bold'); doc.setFontSize(9.5); doc.setTextColor(...MUTED);
-        doc.text(perguntaLinhas, M, y); y += perguntaLinhas.length * 12 + 2;
+        // Barra de destaque (cor da marca) à esquerda da pergunta.
+        doc.setFillColor(...TERRA);
+        doc.rect(M, y - 7.5, 2.6, hPerg + 2, 'F');
+        // Pergunta (rótulo).
+        doc.setFont('helvetica', 'bold'); doc.setFontSize(10); doc.setTextColor(...MUTED);
+        doc.text(perguntaLinhas, M + IND, y); y += hPerg + 4;
         // Resposta: normal/escura quando respondida; cinza/itálico quando não.
         doc.setFont('helvetica', r.respondido ? 'normal' : 'italic'); doc.setFontSize(11);
         doc.setTextColor(...(r.respondido ? ESCURO : MUTED));
-        doc.text(respostaLinhas, M, y); y += respostaLinhas.length * 14 + 8;
+        doc.text(respostaLinhas, M + IND, y); y += hResp + 16;
       });
       y += 6;
     });
@@ -347,10 +353,10 @@ function imprimirBriefing(b, secoes) {
       .cab .meta { font-family: Inter, system-ui, sans-serif; font-size: 13px; color: #574f47; }
       .brf-sec { margin: 0 0 20px; break-inside: avoid; }
       .brf-sec h2 { font-size: 16px; color: ${COR_ACENTO}; border-bottom: 1px solid #e9e3d8; padding-bottom: 5px; margin: 0 0 10px; }
-      .brf-item { padding: 7px 0; border-bottom: 1px solid #f0ece3; break-inside: avoid; }
-      .brf-item:last-child { border-bottom: 0; }
-      .brf-q { font-family: Inter, system-ui, sans-serif; font-size: 12.5px; color: #8a8276; margin: 0 0 3px; }
-      .brf-a { margin: 0; font-size: 14.5px; white-space: pre-wrap; }
+      .brf-item { padding: 0 0 15px; margin: 0 0 15px; border-bottom: 1px solid #e3dccd; break-inside: avoid; }
+      .brf-item:last-child { border-bottom: 0; margin-bottom: 0; }
+      .brf-q { font-family: Inter, system-ui, sans-serif; font-size: 13px; font-weight: 600; color: #5a5249; margin: 0 0 5px; padding-left: 11px; border-left: 3px solid ${COR_ACENTO}; }
+      .brf-a { margin: 0 0 0 11px; font-size: 14.5px; white-space: pre-wrap; }
       .brf-a-vazio { color: #8a8276; font-style: italic; }
       @media print { .no-print { display: none !important; } .corpo { padding: 0; } }
     </style></head>
