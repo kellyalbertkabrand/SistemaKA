@@ -3,9 +3,17 @@
 // sucinta e clara para o cliente — e atualize a VERSAO (data da publicação).
 // É exibido na página pública /atualizacoes, que pode ser enviada ao cliente.
 
-export const VERSAO = '16/12/2026';
+export const VERSAO = '17/12/2026';
 
 export const CHANGELOG = [
+  {
+    data: '17/12/2026',
+    titulo: 'Contrato gera as parcelas no Financeiro',
+    itens: [
+      'No contrato (vinculado a uma obra) há um botão "📊 Parcelas no Financeiro": ele já traz o valor do projeto, você confirma o nº de parcelas e a 1ª data, e as parcelas são criadas no Financeiro daquela obra — editáveis como sempre.',
+      'Vale para contratos novos e para os que já foram gerados. Se a obra já tiver parcelas, o sistema pergunta antes de substituir.',
+    ],
+  },
   {
     data: '16/12/2026',
     titulo: 'Briefing mostra o formulário completo',

@@ -1,10 +1,11 @@
 import {
   listarClientes, listarObras, listarContratos, obterContrato,
-  criarContrato, atualizarContrato, excluirContrato, sair,
+  criarContrato, atualizarContrato, excluirContrato, atualizarObra, sair,
 } from '../dados.js';
 import { jsPDF } from 'jspdf';
 import html2canvas from 'html2canvas';
-import { esc, dataBR } from '../lib/format.js';
+import { esc, dataBR, moeda } from '../lib/format.js';
+import { gerarPlano } from '../lib/parcelas.js';
 import { navBar } from '../lib/nav.js';
 import { MODELOS, modeloPorId } from '../lib/contratos.js';
 import { MARCA, COR_ACENTO, logoMarca } from '../lib/marca.js';
@@ -155,6 +156,66 @@ export async function renderContratos(container, opts = {}) {
     liga();
   }
 
+  // ---- Parcelas no Financeiro: gera o plano de parcelas da obra a partir do
+  // valor do contrato (botão no contrato). A obra precisa estar vinculada. ----
+  function abrirFormParcelas() {
+    const box = container.querySelector('#ct-parcelas-box');
+    if (!box) return;
+    if (!obraId) {
+      box.innerHTML = `<div class="preview-card" style="margin:.6rem 0 0"><p class="erro" style="display:block;margin:0">Para gerar as parcelas no Financeiro, primeiro vincule este contrato a uma obra em "← Editar dados" → "Vincular a uma obra".</p></div>`;
+      return;
+    }
+    const valorBase = Number(dados.valorProjeto || 0);
+    const hoje = new Date().toISOString().slice(0, 10);
+    box.innerHTML = `
+      <div class="preview-card" style="margin:.6rem 0 0">
+        <p class="muted" style="margin:0 0 .5rem">Gerar parcelas no Financeiro da obra <strong>${esc(obraNome || '')}</strong> (você pode ajustar antes):</p>
+        <div class="form-grid">
+          <label>Valor total (R$)<input id="pf-valor" type="number" min="0" step="0.01" value="${valorBase}" /></label>
+          <label>Nº de parcelas<input id="pf-n" type="number" min="1" max="60" step="1" value="1" /></label>
+          <label>1ª data de vencimento<input id="pf-data" type="date" value="${hoje}" /></label>
+          <label>Forma<input id="pf-forma" value="Pix" /></label>
+        </div>
+        <div class="row-end" style="margin-top:.5rem">
+          <button type="button" class="btn btn-mini btn-ghost" id="pf-cancelar">Cancelar</button>
+          <button type="button" class="btn btn-mini btn-primary" id="pf-gerar">Gerar parcelas</button>
+        </div>
+        <p class="erro" id="pf-erro" hidden></p>
+      </div>`;
+    box.querySelector('#pf-cancelar').addEventListener('click', () => { box.innerHTML = ''; });
+    box.querySelector('#pf-gerar').addEventListener('click', gerarParcelasFin);
+    box.querySelector('#pf-valor').focus();
+  }
+
+  async function gerarParcelasFin() {
+    const box = container.querySelector('#ct-parcelas-box');
+    const erro = box.querySelector('#pf-erro');
+    erro.hidden = true;
+    const valor = Number(box.querySelector('#pf-valor').value || 0);
+    const n = Math.max(1, Math.floor(Number(box.querySelector('#pf-n').value || 1)));
+    const data1 = box.querySelector('#pf-data').value || new Date().toISOString().slice(0, 10);
+    const forma = (box.querySelector('#pf-forma').value || '').trim() || 'Pix';
+    if (!(valor > 0)) { erro.textContent = 'Informe o valor total do projeto.'; erro.hidden = false; return; }
+
+    // Se a obra já tem um plano de parcelas, confirma a substituição.
+    const obra = obras.find((o) => o.id === obraId);
+    if (obra && Array.isArray(obra.parcelasPlano) && obra.parcelasPlano.length) {
+      if (!confirm(`A obra "${obraNome}" já tem um plano de parcelas no Financeiro. Substituir pelas parcelas deste contrato?`)) return;
+    }
+
+    const plano = gerarPlano(valor, n, data1).map((p) => ({ ...p, forma }));
+    const btn = box.querySelector('#pf-gerar');
+    btn.disabled = true; btn.textContent = 'Gerando…';
+    try {
+      await atualizarObra(obraId, { parcelasPlano: plano });
+    } catch (e) {
+      btn.disabled = false; btn.textContent = 'Gerar parcelas';
+      erro.textContent = 'Não consegui salvar: ' + (e?.message || e); erro.hidden = false; return;
+    }
+    if (obra) obra.parcelasPlano = plano; // reflete na cópia local (próxima checagem)
+    box.innerHTML = `<div class="preview-card" style="margin:.6rem 0 0"><p class="brf-status ok" style="margin:0">✓ ${n} ${n === 1 ? 'parcela gerada' : 'parcelas geradas'} (${moeda(valor)}) no Financeiro da obra "${esc(obraNome)}". <a data-link href="/financeiro">Abrir Financeiro →</a></p></div>`;
+  }
+
   // ---- Passo 3: contrato (editável) ----
   function telaContrato() {
     const m = modeloPorId(modeloId);
@@ -166,12 +227,14 @@ export async function renderContratos(container, opts = {}) {
           <span id="ct-autosave" class="ct-autosave"></span>
         </span>
         <span class="row-end">
+          <button class="btn btn-mini" id="ct-parcelas-fin" title="Gerar as parcelas deste contrato no Financeiro da obra vinculada">📊 Parcelas no Financeiro</button>
           <button class="btn btn-mini" id="ct-editar">✏️ Editar contrato</button>
           <button class="btn btn-mini" id="ct-salvar-pdf">💾 Salvar e PDF</button>
           <button class="btn btn-mini" id="ct-imprimir">📄 Baixar PDF</button>
           <button class="btn btn-mini btn-primary" id="ct-word">⬇ Baixar Word</button>
         </span>
       </div>
+      <div id="ct-parcelas-box"></div>
       <div class="card contrato-folha">
         <div class="contrato-cabecalho" style="text-align:center;margin:0 0 14px"><img src="${logoMarca}" alt="${esc(MARCA.nome)}" style="max-height:70px;max-width:60%" /></div>
         <div id="ct-editavel" class="contrato-editavel" contenteditable="false">${html}</div>
@@ -247,6 +310,9 @@ export async function renderContratos(container, opts = {}) {
       if (ligando) editavel.focus();
       else { clearTimeout(autoTimer); autoSalvar(); } // ao concluir edição, grava na hora
     });
+
+    const btnParcelas = container.querySelector('#ct-parcelas-fin');
+    if (btnParcelas) btnParcelas.addEventListener('click', abrirFormParcelas);
 
     // Salvamento automático: grava sozinho ao gerar e a cada edição do texto.
     if (editavel) {
