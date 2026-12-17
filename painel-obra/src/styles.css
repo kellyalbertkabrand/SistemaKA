@@ -927,6 +927,12 @@ body.modal-aberto { overflow: hidden; }
 /* Pergunta em branco: faixa cinza (destaca como "buraco" no meio das laranjas). */
 .brf-resp-p.brf-p-vazio { background: #eeeae3; border-left-color: #b9b2a3; color: #857d71; }
 .brf-resumo { margin: .15rem 0 .5rem; font-size: .86rem; color: var(--tinta-2); }
+/* Lista de parcelas (botão "Parcelas no Financeiro" do contrato). */
+.pf-cab, .pf-row { display: grid; grid-template-columns: 1.3fr .9fr 1fr auto; gap: .4rem; align-items: center; }
+.pf-cab { font-size: .72rem; margin: .2rem 0 .1rem; }
+.pf-row { margin-bottom: .35rem; }
+.pf-row input { width: 100%; }
+.pf-data { font-size: .82rem; }
 .brf-status { margin: .6rem 0 0; font-size: .85rem; color: var(--muted); }
 .brf-status.ok { color: var(--ok); font-weight: 600; }
 .brf-status.erro-inline { color: var(--neg); font-weight: 600; }

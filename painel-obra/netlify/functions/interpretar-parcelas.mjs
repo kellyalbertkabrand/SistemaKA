@@ -1,10 +1,11 @@
-// Netlify Function: lê a forma de pagamento de um contrato de projeto e diz em
-// quantas parcelas o RESTANTE (60%) é dividido. A ENTRADA é sempre 40% do valor
-// do projeto (regra fixa do escritório), então aqui só extraímos o restante.
+// Netlify Function: lê a cláusula de HONORÁRIOS / FORMA DE PAGAMENTO de um
+// contrato de projeto e extrai TODAS as parcelas — o valor de cada uma e quantos
+// dias após a assinatura ela vence (0 = na assinatura). O sistema calcula as
+// datas reais a partir da data de assinatura informada pela arquiteta.
 //
-// O front manda { valor, texto } por POST e recebe { ok, nRestante, intervaloMeses }.
+// Front manda { valor, texto } por POST e recebe { ok, parcelas:[{valor,diasApos}] }.
 // A chave da Anthropic fica só aqui no servidor (ANTHROPIC_API_KEY).
-// Devolvemos SEMPRE HTTP 200 com { ok, mensagem } para o front mostrar o motivo.
+// Devolve SEMPRE HTTP 200 com { ok, mensagem } para o front mostrar o motivo.
 
 const MODEL = "claude-haiku-4-5";
 
@@ -15,13 +16,14 @@ function json(body, status = 200) {
   });
 }
 
-const SISTEMA = `Você lê a FORMA DE PAGAMENTO de um contrato de projeto de arquitetura (em pt-BR) e extrai o parcelamento.
-REGRA FIXA: a ENTRADA é sempre 40% do valor do projeto (primeira parcela) — você NÃO precisa extrair a entrada.
-Sua tarefa é descobrir em quantas parcelas o RESTANTE (os 60% que sobram) é dividido e o intervalo entre elas.
+const SISTEMA = `Você lê a cláusula de HONORÁRIOS / FORMA DE PAGAMENTO de um contrato de projeto de arquitetura (em pt-BR) e extrai TODAS as parcelas.
+Para CADA parcela, extraia:
+- valor: o valor em reais (número, ex.: 1872.00). Se o contrato mostra o valor em R$ (ex.: "R$ 1.872,00"), use exatamente esse número. Se só houver percentual, calcule valor = percentual × valor total do projeto.
+- diasApos: quantos DIAS após a ASSINATURA do contrato a parcela vence. "na assinatura do contrato" = 0. "30 dias após a assinatura" = 30. "60 dias" = 60, etc. Se o prazo vier em meses, converta (1 mês = 30 dias).
+Considere apenas as parcelas do HONORÁRIO DO PROJETO (cláusula de honorários). Ignore multas, juros, reajustes e valores de muro/extra.
 Responda SOMENTE um JSON válido, sem texto antes ou depois, no formato exato:
-{"nRestante": 1, "intervaloMeses": 1}
-- nRestante: número inteiro >= 1 de parcelas em que o RESTANTE é dividido. Se o contrato disser que o restante é pago de uma vez (à vista / parcela única / na entrega), use 1. Se disser "em 3x", use 3; "6 parcelas", use 6; e assim por diante.
-- intervaloMeses: intervalo entre as parcelas, em meses (mensal = 1; a cada 2 meses = 2). Na dúvida, use 1.`;
+{"parcelas":[{"valor":1872.00,"diasApos":0},{"valor":4680.00,"diasApos":30}]}
+Liste as parcelas na ordem de vencimento (menor diasApos primeiro). Se não encontrar parcelamento, devolva {"parcelas":[]}.`;
 
 function chamarAnthropic(apiKey, corpo) {
   return fetch("https://api.anthropic.com/v1/messages", {
@@ -44,14 +46,16 @@ function extrairJSON(texto) {
 }
 
 function normalizar(o) {
-  if (!o || typeof o !== "object") return null;
-  let n = Math.floor(Number(o.nRestante));
-  let iv = Math.floor(Number(o.intervaloMeses));
-  if (!Number.isFinite(n) || n < 1) n = 1;
-  if (n > 60) n = 60;
-  if (!Number.isFinite(iv) || iv < 1) iv = 1;
-  if (iv > 12) iv = 12;
-  return { nRestante: n, intervaloMeses: iv };
+  if (!o || typeof o !== "object" || !Array.isArray(o.parcelas)) return null;
+  const parcelas = o.parcelas
+    .map((p) => ({
+      valor: Math.round((Number(p && p.valor) || 0) * 100) / 100,
+      diasApos: Math.max(0, Math.floor(Number(p && p.diasApos) || 0)),
+    }))
+    .filter((p) => p.valor > 0)
+    .slice(0, 36)
+    .sort((a, b) => a.diasApos - b.diasApos);
+  return { parcelas };
 }
 
 export default async (req) => {
@@ -67,7 +71,7 @@ export default async (req) => {
   try {
     const body = await req.json();
     valor = Number(body?.valor || 0);
-    texto = (body?.texto ?? "").toString().slice(0, 6000).trim();
+    texto = (body?.texto ?? "").toString().slice(0, 8000).trim();
   } catch {
     return json({ ok: false, erro: "body_invalido", mensagem: "Pedido inválido." }, 400);
   }
@@ -75,9 +79,9 @@ export default async (req) => {
 
   const corpo = {
     model: MODEL,
-    max_tokens: 120,
+    max_tokens: 500,
     system: SISTEMA,
-    messages: [{ role: "user", content: `Valor do projeto: R$ ${valor}.\nForma de pagamento no contrato:\n"""${texto}"""` }],
+    messages: [{ role: "user", content: `Valor total do projeto: R$ ${valor}.\nTexto do contrato (forma de pagamento):\n"""${texto}"""` }],
   };
 
   try {
@@ -100,9 +104,9 @@ export default async (req) => {
     const bloco = (data?.content || []).find((b) => b.type === "text");
     const r = normalizar(extrairJSON(bloco?.text));
     if (!r) {
-      return json({ ok: false, erro: "sem_resposta", mensagem: "A IA não conseguiu ler o parcelamento. Preencha o nº de parcelas manualmente." });
+      return json({ ok: false, erro: "sem_resposta", mensagem: "A IA não conseguiu ler o parcelamento. Preencha as parcelas manualmente." });
     }
-    return json({ ok: true, nRestante: r.nRestante, intervaloMeses: r.intervaloMeses });
+    return json({ ok: true, parcelas: r.parcelas });
   } catch (e) {
     return json({ ok: false, erro: "falha", mensagem: "Falha de conexão com a IA. Tente de novo.", detalhe: String(e).slice(0, 200) });
   }
