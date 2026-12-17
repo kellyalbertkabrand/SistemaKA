@@ -99,6 +99,12 @@ export async function atualizarObra(id, dados) {
   await updateDoc(doc(db, 'obras', id), dados);
 }
 
+// Remove o plano de parcelas da obra (usado no "Desfazer" quando a obra não
+// tinha plano antes de gerar pelo contrato).
+export async function removerParcelasPlano(id) {
+  await updateDoc(doc(db, 'obras', id), { parcelasPlano: deleteField() });
+}
+
 export async function definirPublicado(id, valor) {
   await updateDoc(doc(db, 'obras', id), { publicado: Boolean(valor) });
 }

@@ -13,6 +13,7 @@ export const CHANGELOG = [
       'No contrato (vinculado a uma obra) há um botão "📊 Parcelas no Financeiro". Ao clicar, a IA LÊ o contrato e extrai TODAS as parcelas exatamente como estão lá — cada valor e quando vence (ex.: na assinatura, 30, 60, 90, 120 dias).',
       'Você informa a data da assinatura; o sistema calcula as datas de cada parcela e mostra a lista para você conferir/ajustar antes de gerar.',
       'As parcelas aparecem no Financeiro daquela obra, editáveis como sempre. Vale para contratos novos e antigos; se a obra já tiver parcelas, o sistema pergunta antes de substituir (não duplica).',
+      'Logo após gerar, aparece um botão "↩ Desfazer" que apaga as parcelas criadas por aquele contrato (restaurando o que havia antes).',
     ],
   },
   {

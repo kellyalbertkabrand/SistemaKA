@@ -1,6 +1,6 @@
 import {
   listarClientes, listarObras, listarContratos, obterContrato,
-  criarContrato, atualizarContrato, excluirContrato, atualizarObra, sair,
+  criarContrato, atualizarContrato, excluirContrato, atualizarObra, removerParcelasPlano, sair,
 } from '../dados.js';
 import { jsPDF } from 'jspdf';
 import html2canvas from 'html2canvas';
@@ -268,7 +268,9 @@ export async function renderContratos(container, opts = {}) {
 
     // Se a obra já tem um plano de parcelas, confirma a substituição (não duplica).
     const obra = obras.find((o) => o.id === obraId);
-    if (obra && Array.isArray(obra.parcelasPlano) && obra.parcelasPlano.length) {
+    // Backup do estado ANTERIOR para o "Desfazer" (null = não havia plano).
+    const backupPlano = obra && Array.isArray(obra.parcelasPlano) && obra.parcelasPlano.length ? obra.parcelasPlano.slice() : null;
+    if (backupPlano) {
       if (!confirm(`A obra "${obraNome}" já tem um plano de parcelas no Financeiro. Substituir pelas parcelas deste contrato?`)) return;
     }
     const btn = box.querySelector('#pf-gerar');
@@ -281,7 +283,26 @@ export async function renderContratos(container, opts = {}) {
     }
     if (obra) obra.parcelasPlano = plano;
     const total = plano.reduce((t, p) => t + p.valor, 0);
-    box.innerHTML = `<div class="preview-card" style="margin:.6rem 0 0"><p class="brf-status ok" style="margin:0">✓ Geradas ${plano.length} ${plano.length === 1 ? 'parcela' : 'parcelas'} (${moeda(total)}) no Financeiro da obra "${esc(obraNome)}". <a data-link href="/financeiro">Abrir Financeiro →</a></p></div>`;
+    box.innerHTML = `
+      <div class="preview-card" style="margin:.6rem 0 0">
+        <p class="brf-status ok" style="margin:0 0 .4rem">✓ Geradas ${plano.length} ${plano.length === 1 ? 'parcela' : 'parcelas'} (${moeda(total)}) no Financeiro da obra "${esc(obraNome)}".</p>
+        <div class="row-end" style="gap:.4rem">
+          <button type="button" class="btn btn-mini btn-ghost" id="pf-desfazer">↩ Desfazer</button>
+          <a class="btn btn-mini" data-link href="/financeiro">Abrir Financeiro →</a>
+        </div>
+      </div>`;
+    box.querySelector('#pf-desfazer').addEventListener('click', async (e) => {
+      const b = e.currentTarget;
+      b.disabled = true; b.textContent = 'Desfazendo…';
+      try {
+        if (backupPlano) { await atualizarObra(obraId, { parcelasPlano: backupPlano }); if (obra) obra.parcelasPlano = backupPlano; }
+        else { await removerParcelasPlano(obraId); if (obra) delete obra.parcelasPlano; }
+      } catch (err) {
+        b.disabled = false; b.textContent = '↩ Desfazer';
+        alert('Não consegui desfazer: ' + (err?.message || err)); return;
+      }
+      box.innerHTML = `<div class="preview-card" style="margin:.6rem 0 0"><p class="muted" style="margin:0">↩ Desfeito. ${backupPlano ? 'As parcelas anteriores da obra foram restauradas.' : 'As parcelas geradas foram removidas do Financeiro.'}</p></div>`;
+    });
   }
 
   // ---- Passo 3: contrato (editável) ----
