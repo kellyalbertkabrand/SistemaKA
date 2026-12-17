@@ -5,7 +5,7 @@ import {
 import { jsPDF } from 'jspdf';
 import html2canvas from 'html2canvas';
 import { esc, dataBR, moeda } from '../lib/format.js';
-import { gerarPlano } from '../lib/parcelas.js';
+import { gerarPlano, dividirValor, somarMeses } from '../lib/parcelas.js';
 import { navBar } from '../lib/nav.js';
 import { MODELOS, modeloPorId } from '../lib/contratos.js';
 import { MARCA, COR_ACENTO, logoMarca } from '../lib/marca.js';
@@ -156,9 +156,23 @@ export async function renderContratos(container, opts = {}) {
     liga();
   }
 
-  // ---- Parcelas no Financeiro: gera o plano de parcelas da obra a partir do
-  // valor do contrato (botão no contrato). A obra precisa estar vinculada. ----
-  function abrirFormParcelas() {
+  // ---- Parcelas no Financeiro ----
+  // A IA LÊ o contrato e monta o parcelamento: a ENTRADA é sempre 40% do valor
+  // do projeto (1ª parcela) e o RESTANTE (60%) vai no nº de parcelas que o
+  // contrato indicar. A arquiteta confere/ajusta e gera no Financeiro da obra.
+  function montarPlano40(valor, nRestante, intervaloMeses, dataBase, forma) {
+    const v = Number(valor) || 0;
+    const entrada = Math.round(v * 0.4 * 100) / 100;
+    const restante = Math.round((v - entrada) * 100) / 100;
+    const n = Math.max(1, Math.floor(nRestante || 1));
+    const iv = Math.max(1, Math.floor(intervaloMeses || 1));
+    const valores = dividirValor(restante, n);
+    const plano = [{ n: 1, valor: entrada, data: dataBase, forma, pago: false }];
+    valores.forEach((val, i) => plano.push({ n: i + 2, valor: val, data: somarMeses(dataBase, iv * (i + 1)), forma, pago: false }));
+    return plano;
+  }
+
+  async function abrirFormParcelas() {
     const box = container.querySelector('#ct-parcelas-box');
     if (!box) return;
     if (!obraId) {
@@ -166,14 +180,38 @@ export async function renderContratos(container, opts = {}) {
       return;
     }
     const valorBase = Number(dados.valorProjeto || 0);
+    // Texto do contrato para a IA ler a forma de pagamento (campo + corpo).
+    const corpoTxt = (conteudoAtual() || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+    const textoIA = [dados.formaProjeto, dados.formaGestao, corpoTxt].filter(Boolean).join('\n').slice(0, 6000);
+
+    box.innerHTML = `<div class="preview-card" style="margin:.6rem 0 0"><p class="muted" style="margin:0">🤖 A IA está lendo o contrato para montar o parcelamento…</p></div>`;
+    let ia = { nRestante: 1, intervaloMeses: 1, lido: false };
+    try {
+      const resp = await fetch('/.netlify/functions/interpretar-parcelas', {
+        method: 'POST', headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ valor: valorBase, texto: textoIA }),
+      });
+      const d = await resp.json();
+      if (d && d.ok) ia = { nRestante: d.nRestante, intervaloMeses: d.intervaloMeses, lido: true };
+    } catch { /* usa padrão; a arquiteta ajusta manualmente */ }
+    mostrarFormParcelas(valorBase, ia);
+  }
+
+  function mostrarFormParcelas(valorBase, ia) {
+    const box = container.querySelector('#ct-parcelas-box');
     const hoje = new Date().toISOString().slice(0, 10);
+    const nota = ia.lido
+      ? `🤖 A IA leu o contrato: <strong>entrada de 40%</strong> + restante em <strong>${ia.nRestante}x</strong>${ia.intervaloMeses > 1 ? ` (a cada ${ia.intervaloMeses} meses)` : ' (mensal)'}. Confira e ajuste se precisar.`
+      : `Não consegui ler o parcelamento no contrato. A <strong>entrada é 40%</strong>; confira o nº de parcelas do restante.`;
     box.innerHTML = `
       <div class="preview-card" style="margin:.6rem 0 0">
-        <p class="muted" style="margin:0 0 .5rem">Gerar parcelas no Financeiro da obra <strong>${esc(obraNome || '')}</strong> (você pode ajustar antes):</p>
+        <p class="muted" style="margin:0 0 .5rem">${nota}</p>
         <div class="form-grid">
-          <label>Valor total (R$)<input id="pf-valor" type="number" min="0" step="0.01" value="${valorBase}" /></label>
-          <label>Nº de parcelas<input id="pf-n" type="number" min="1" max="60" step="1" value="1" /></label>
-          <label>1ª data de vencimento<input id="pf-data" type="date" value="${hoje}" /></label>
+          <label>Valor do projeto (R$)<input id="pf-valor" type="number" min="0" step="0.01" value="${valorBase}" /></label>
+          <label>Entrada (40%)<input id="pf-entrada" type="text" value="${moeda(valorBase * 0.4)}" readonly /></label>
+          <label>Parcelas do restante (60%)<input id="pf-n" type="number" min="1" max="60" step="1" value="${ia.nRestante}" /></label>
+          <label>Intervalo (meses)<input id="pf-iv" type="number" min="1" max="12" step="1" value="${ia.intervaloMeses}" /></label>
+          <label>1ª data (entrada)<input id="pf-data" type="date" value="${hoje}" /></label>
           <label>Forma<input id="pf-forma" value="Pix" /></label>
         </div>
         <div class="row-end" style="margin-top:.5rem">
@@ -182,9 +220,11 @@ export async function renderContratos(container, opts = {}) {
         </div>
         <p class="erro" id="pf-erro" hidden></p>
       </div>`;
+    const valInput = box.querySelector('#pf-valor');
+    const entInput = box.querySelector('#pf-entrada');
+    valInput.addEventListener('input', () => { entInput.value = moeda(Number(valInput.value || 0) * 0.4); });
     box.querySelector('#pf-cancelar').addEventListener('click', () => { box.innerHTML = ''; });
     box.querySelector('#pf-gerar').addEventListener('click', gerarParcelasFin);
-    box.querySelector('#pf-valor').focus();
   }
 
   async function gerarParcelasFin() {
@@ -192,18 +232,19 @@ export async function renderContratos(container, opts = {}) {
     const erro = box.querySelector('#pf-erro');
     erro.hidden = true;
     const valor = Number(box.querySelector('#pf-valor').value || 0);
-    const n = Math.max(1, Math.floor(Number(box.querySelector('#pf-n').value || 1)));
+    const nRest = Math.max(1, Math.floor(Number(box.querySelector('#pf-n').value || 1)));
+    const iv = Math.max(1, Math.floor(Number(box.querySelector('#pf-iv').value || 1)));
     const data1 = box.querySelector('#pf-data').value || new Date().toISOString().slice(0, 10);
     const forma = (box.querySelector('#pf-forma').value || '').trim() || 'Pix';
-    if (!(valor > 0)) { erro.textContent = 'Informe o valor total do projeto.'; erro.hidden = false; return; }
+    if (!(valor > 0)) { erro.textContent = 'Informe o valor do projeto.'; erro.hidden = false; return; }
 
-    // Se a obra já tem um plano de parcelas, confirma a substituição.
+    // Se a obra já tem um plano de parcelas, confirma a substituição (não duplica).
     const obra = obras.find((o) => o.id === obraId);
     if (obra && Array.isArray(obra.parcelasPlano) && obra.parcelasPlano.length) {
       if (!confirm(`A obra "${obraNome}" já tem um plano de parcelas no Financeiro. Substituir pelas parcelas deste contrato?`)) return;
     }
 
-    const plano = gerarPlano(valor, n, data1).map((p) => ({ ...p, forma }));
+    const plano = montarPlano40(valor, nRest, iv, data1, forma);
     const btn = box.querySelector('#pf-gerar');
     btn.disabled = true; btn.textContent = 'Gerando…';
     try {
@@ -212,8 +253,9 @@ export async function renderContratos(container, opts = {}) {
       btn.disabled = false; btn.textContent = 'Gerar parcelas';
       erro.textContent = 'Não consegui salvar: ' + (e?.message || e); erro.hidden = false; return;
     }
-    if (obra) obra.parcelasPlano = plano; // reflete na cópia local (próxima checagem)
-    box.innerHTML = `<div class="preview-card" style="margin:.6rem 0 0"><p class="brf-status ok" style="margin:0">✓ ${n} ${n === 1 ? 'parcela gerada' : 'parcelas geradas'} (${moeda(valor)}) no Financeiro da obra "${esc(obraNome)}". <a data-link href="/financeiro">Abrir Financeiro →</a></p></div>`;
+    if (obra) obra.parcelasPlano = plano;
+    const entrada = plano[0].valor;
+    box.innerHTML = `<div class="preview-card" style="margin:.6rem 0 0"><p class="brf-status ok" style="margin:0">✓ Geradas ${plano.length} parcelas no Financeiro da obra "${esc(obraNome)}": entrada de ${moeda(entrada)} (40%) + ${nRest}x. <a data-link href="/financeiro">Abrir Financeiro →</a></p></div>`;
   }
 
   // ---- Passo 3: contrato (editável) ----

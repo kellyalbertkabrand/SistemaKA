@@ -8,10 +8,11 @@ export const VERSAO = '17/12/2026';
 export const CHANGELOG = [
   {
     data: '17/12/2026',
-    titulo: 'Contrato gera as parcelas no Financeiro',
+    titulo: 'Contrato gera as parcelas no Financeiro (a IA lê o contrato)',
     itens: [
-      'No contrato (vinculado a uma obra) há um botão "📊 Parcelas no Financeiro": ele já traz o valor do projeto, você confirma o nº de parcelas e a 1ª data, e as parcelas são criadas no Financeiro daquela obra — editáveis como sempre.',
-      'Vale para contratos novos e para os que já foram gerados. Se a obra já tiver parcelas, o sistema pergunta antes de substituir.',
+      'No contrato (vinculado a uma obra) há um botão "📊 Parcelas no Financeiro". Ao clicar, a IA LÊ o contrato e monta o parcelamento: entrada de 40% do valor do projeto + o restante (60%) no número de parcelas que o contrato indicar.',
+      'Você confere/ajusta (valor, nº de parcelas, 1ª data, forma) e gera — as parcelas aparecem no Financeiro daquela obra, editáveis como sempre.',
+      'Vale para contratos novos e para os que já foram gerados. Se a obra já tiver parcelas, o sistema pergunta antes de substituir (não duplica).',
     ],
   },
   {
