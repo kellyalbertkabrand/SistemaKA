@@ -16,10 +16,13 @@ export const CHANGELOG = [
   },
   {
     data: '16/12/2026',
-    titulo: 'Briefing mostra o formulário completo',
+    titulo: 'Briefing completo e mais fácil de ler',
     itens: [
       'Ao ver as respostas do briefing (na tela, no PDF e na impressão), agora aparecem TODAS as perguntas do formulário — não só as que o cliente respondeu.',
-      'As perguntas que o cliente deixou em branco aparecem marcadas como "(não respondido)", para você ter o formulário completo em mãos na reunião.',
+      'As perguntas que o cliente deixou em branco aparecem marcadas como "(não respondido)", com fundo cinza, para você achá-las rápido e ter o formulário completo em mãos na reunião.',
+      'Um resumo no topo mostra quantas perguntas foram respondidas (ex.: "24 de 25 · 1 em branco").',
+      'Leitura mais clara: cada pergunta ganhou um destaque (grifado laranja) e mais separação da resposta.',
+      'Correção: o botão "Ver respostas" que às vezes não abria (principalmente no segundo briefing) agora abre sempre.',
     ],
   },
   {
