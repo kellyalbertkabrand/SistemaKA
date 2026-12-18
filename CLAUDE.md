@@ -466,23 +466,52 @@ Canva: o manual de logotipo (`DAHX5uimpHY`) e o carrossel oficial
 - **Layout** (`martini.css`, tokens em `.martini-card`): desenhado no Feed 4:5
   (1080×1350) e escalado por `--m-escala` nos outros formatos (story 1.06,
   quadrado 0.9, apresentação 16:9 0.78). Margem do conteúdo 86px.
-  - **Rodapé do logo: pequeno e à ESQUERDA** (`--m-logo-larg: 330px`,
-    `justify-content: flex-start`), não centralizado — foi medido nos cards
-    reais do carrossel (faixa a 86–91% da altura, começando na margem do texto).
-    `--m-rodape-folga` (260px no feed) é a altura que o conteúdo precisa deixar
-    livre acima dele; é token justamente para não virar número solto em cada
-    bloco. Campo `logo: 'nao'` esconde o rodapé.
+  - **Rodapé do logo: pequeno e à ESQUERDA por padrão** (`--m-logo-larg: 330px`)
+    — foi medido nos cards reais do carrossel (faixa a 86–91% da altura,
+    começando na margem do texto). `--m-rodape-folga` (260px no feed) é a altura
+    que o conteúdo precisa deixar livre acima dele; é token justamente para não
+    virar número solto em cada bloco.
   - **Âncoras do conteúdo:** `--base` (ancorado embaixo: capa, citação),
     `--meio` (começa onde a foto termina: foto+texto, faixa), `--centro`
     (centralizado: chamada, frase, número) e **`--cheio`** (ocupa a altura
     entre a margem de cima e o rodapé, centralizado nela) — este último é dos
     cards de TEXTO (tópicos, apresentação), que ancorados embaixo deixavam a
     metade de cima do card vazia.
+- **LOGO: LADO E COR ESCOLHÍVEIS (dez/2026, a pedido da KA).** O logo sai sobre
+  FOTO, então nem sempre o dourado resolve — e nem sempre o canto esquerdo é o
+  canto livre. Dois campos, em todos os cards com rodapé:
+  - **`logo`** = `esquerda` (padrão) · `centro` · `direita` · `nao` (esconde).
+    Classes `.m-rodape--esquerda/--centro/--direita`. ⚠️ O valor ANTIGO `'sim'`
+    continua valendo como esquerda (`ladoDoLogo()` em `MartiniCards.tsx`), senão
+    card já montado mudaria de lugar sozinho. No **16:9** o conteúdo ocupa a
+    esquerda, então `centro` é tratado como direita (senão cairia sobre o texto).
+  - **`logo_cor`** = `dourado` (oficial) · `branco` (p/ foto escura) · `preto`
+    (p/ foto clara). `arquivoLogo(cor, empilhado?)` em `cores.ts` devolve o
+    arquivo. As versões branca e preta levam uma **sombra leve**
+    (`.m-rodape__logo--mono` / `.m-cta__logo--mono`, `drop-shadow` escalado por
+    `--m-escala`) para não sumirem no trecho da foto que tem a mesma luz que
+    elas; o dourado fica limpo. **Conferido que o `drop-shadow` sobrevive ao
+    export em PNG** (o `html-to-image` rasteriza o filtro).
+  - ⚠️ **As monocromáticas NÃO são do manual** — ele traz só o dourado (e o
+    dourado com o nome em branco, p. 12). Foram derivadas do próprio lockup
+    oficial: o miolo do escudo já é vago no PNG keyado, então pintar os traços
+    de uma cor só preserva o desenho (conferido sobre claro, verde e escuro).
+    Se o designer do Lucas mandar as oficiais, é trocar os 4 arquivos
+    `martini-{horizontal,empilhado}-{branco,preto}.png`.
+  - O **card de Chamada não tem rodapé** (o logo dele é o grande, no meio), então
+    ali entra só `logo_cor` — o empilhado também troca de cor. Sem campo de lado,
+    que não faria nada.
+  - ⚠️ **O TEXTO tem o mesmo problema e a mesma saída:** `cor: 'auto'` deriva do
+    FUNDO DO CARD, não da foto. Com véu baixo sobre foto clara o título sai creme
+    e some — a KA troca em "Cor — Título". Amostrar a luz da foto resolveria
+    sozinho, mas é feature maior (não feita).
 - **Destaque:** `*asteriscos*` viram dourado (`.m-destaque`) — é o único acento
   de cor da marca. Cada texto tem os companheiros `${id}_tam` (slider) e
   `${id}_cor` (paleta, 'auto' = por contraste), como nos outros clientes.
 - **Véu sobre a foto** (`campoVeuMartini`): a cor do card cobre a foto em
-  gradiente, p/ o texto ficar legível. Foto clara pede véu mais forte.
+  gradiente, p/ o texto ficar legível. Foto clara pede véu mais forte. ⚠️ Com o
+  véu no padrão (~50%) TODA foto fica esverdeada escura — a foto só aparece
+  clara de verdade com o véu baixo, e é aí que o logo preto faz sentido.
 - **Os 9 templates:** Capa · Citação sobre foto · Foto em cima, texto embaixo ·
   Faixa de destaque · Chamada (último card) · Frase (sem foto) · Número / dado ·
   Tópicos · Apresentação. Todos nos 4 formatos (feed/story/quadrado/16:9).

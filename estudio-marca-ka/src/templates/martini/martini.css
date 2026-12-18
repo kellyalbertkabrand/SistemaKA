@@ -336,13 +336,31 @@
   bottom: calc(76px * var(--m-escala));
   z-index: 3;
   display: flex;
-  justify-content: flex-start;
   padding: 0 calc(86px * var(--m-escala));
+}
+/* De que lado o logo fica. Esquerda é o padrão (é o dos cards reais do
+   Lucas); centro e direita existem porque o lado bom depende da FOTO — se o
+   rosto dele está à esquerda, o logo vai para o outro lado. */
+.m-rodape--esquerda {
+  justify-content: flex-start;
+}
+.m-rodape--centro {
+  justify-content: center;
+}
+.m-rodape--direita {
+  justify-content: flex-end;
 }
 .m-rodape__logo {
   width: calc(var(--m-logo-larg) * var(--m-escala));
   height: auto;
   display: block;
+}
+/* Sombra só nas versões branca e preta: elas vão POR CIMA de foto, e sem a
+   sombra somem no trecho da imagem que tem a mesma luz que elas. O dourado
+   fica limpo — é a versão oficial, e sai sobre o fundo da marca. */
+.m-rodape__logo--mono,
+.m-cta__logo--mono {
+  filter: drop-shadow(0 calc(3px * var(--m-escala)) calc(9px * var(--m-escala)) rgba(0, 0, 0, 0.5));
 }
 
 /* ===========================================================================
@@ -371,6 +389,11 @@
 }
 .martini-card--deitado .m-rodape {
   padding-left: calc(86px * var(--m-escala));
+}
+/* No 16:9 o conteúdo ocupa a esquerda, então o logo centralizado cairia em
+   cima do texto — ali 'centro' vale como direita. */
+.martini-card--deitado .m-rodape--centro {
+  justify-content: flex-end;
 }
 
 /* No fundo claro (creme) o texto vira escuro — e a moldura também. */

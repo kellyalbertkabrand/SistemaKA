@@ -311,15 +311,39 @@ function campoVeuMartini(): Campo {
   }
 }
 
+/* Onde o logo fica no rodapé. O lado bom depende da FOTO: se o Lucas está à
+   esquerda do quadro, o logo vai para o outro lado. 'Esconder' no mesmo campo
+   p/ não virar três controles seguidos. (O valor antigo 'sim' continua
+   valendo como esquerda — card já montado não muda.) */
 function campoLogoMartini(): Campo {
   return {
     id: 'logo',
     label: 'Logo no rodapé',
     tipo: 'select',
-    padrao: 'sim',
+    padrao: 'esquerda',
     opcoes: [
-      { valor: 'sim', rotulo: 'Mostrar' },
+      { valor: 'esquerda', rotulo: 'À esquerda' },
+      { valor: 'centro', rotulo: 'No centro' },
+      { valor: 'direita', rotulo: 'À direita' },
       { valor: 'nao', rotulo: 'Esconder' },
+    ],
+  }
+}
+
+/* A cor do logo. O dourado é a versão oficial e resolve no fundo da marca;
+   sobre FOTO ele some às vezes — por isso branco e preto, que saem com uma
+   sombra leve p/ segurar na imagem. Foto clara pede preto, foto escura pede
+   branco. */
+function campoLogoCorMartini(): Campo {
+  return {
+    id: 'logo_cor',
+    label: 'Cor do logo',
+    tipo: 'select',
+    padrao: 'dourado',
+    opcoes: [
+      { valor: 'dourado', rotulo: 'Dourado (oficial)' },
+      { valor: 'branco', rotulo: 'Branco · p/ foto escura' },
+      { valor: 'preto', rotulo: 'Preto · p/ foto clara' },
     ],
   }
 }
@@ -1937,6 +1961,7 @@ export const TEMPLATES: Template[] = [
       campoCorM('titulo', 'Cor — Título'),
       campoFundoMartini('verde'),
       campoLogoMartini(),
+      campoLogoCorMartini(),
     ],
     render: MartiniCapaCard,
   },
@@ -1974,6 +1999,7 @@ export const TEMPLATES: Template[] = [
       campoCorM('texto', 'Cor — Texto'),
       campoFundoMartini('marrom'),
       campoLogoMartini(),
+      campoLogoCorMartini(),
     ],
     render: MartiniCitacaoCard,
   },
@@ -2011,6 +2037,7 @@ export const TEMPLATES: Template[] = [
       campoCorM('texto', 'Cor — Texto'),
       campoFundoMartini('marrom'),
       campoLogoMartini(),
+      campoLogoCorMartini(),
     ],
     render: MartiniFotoTextoCard,
   },
@@ -2049,6 +2076,7 @@ export const TEMPLATES: Template[] = [
       campoCorM('frase', 'Cor — Frase'),
       campoFundoMartini('marrom'),
       campoLogoMartini(),
+      campoLogoCorMartini(),
     ],
     render: MartiniFaixaCard,
   },
@@ -2076,6 +2104,9 @@ export const TEMPLATES: Template[] = [
       campoTamM('botao', 'Tamanho — Chamada'),
       campoCorM('botao', 'Cor — Chamada'),
       campoFundoMartini('marrom'),
+      /* Aqui a cor vale para o logo GRANDE do meio (este card não tem rodapé),
+         então não há escolha de lado. */
+      campoLogoCorMartini(),
     ],
     render: MartiniCtaCard,
   },
@@ -2104,6 +2135,7 @@ export const TEMPLATES: Template[] = [
       campoCorM('assinatura', 'Cor — Assinatura'),
       campoFundoMartini('verde'),
       campoLogoMartini(),
+      campoLogoCorMartini(),
     ],
     render: MartiniFraseCard,
   },
@@ -2136,6 +2168,7 @@ export const TEMPLATES: Template[] = [
       campoCorM('apoio', 'Cor — Apoio'),
       campoFundoMartini('verde'),
       campoLogoMartini(),
+      campoLogoCorMartini(),
     ],
     render: MartiniNumeroCard,
   },
@@ -2174,6 +2207,7 @@ export const TEMPLATES: Template[] = [
       campoCorM('itens', 'Cor — Itens'),
       campoFundoMartini('verde'),
       campoLogoMartini(),
+      campoLogoCorMartini(),
     ],
     render: MartiniTopicosCard,
   },
@@ -2206,6 +2240,7 @@ export const TEMPLATES: Template[] = [
       campoCorM('credenciais', 'Cor — Credenciais'),
       campoFundoMartini('verde'),
       campoLogoMartini(),
+      campoLogoCorMartini(),
     ],
     render: MartiniPerfilCard,
   },

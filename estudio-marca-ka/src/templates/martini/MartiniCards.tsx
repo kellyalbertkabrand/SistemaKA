@@ -6,8 +6,7 @@ import {
   COR_DOURADO,
   COR_MARROM,
   COR_VERDE_FAIXA,
-  LOGO_EMPILHADO,
-  LOGO_HORIZONTAL,
+  arquivoLogo,
   corApoio,
   corEscolhida,
   corTitulo,
@@ -112,11 +111,24 @@ function comAlfa(hex: string, alfa: number): string {
 }
 
 /** Assinatura do rodapé: o lockup dourado, centralizado. */
+/* Onde o logo fica no rodapé. 'sim' é o valor ANTIGO (antes de existir a
+   escolha de lado) e vale como esquerda, p/ não mudar card já montado. */
+function ladoDoLogo(valor: string): 'esquerda' | 'centro' | 'direita' {
+  if (valor === 'centro' || valor === 'direita') return valor
+  return 'esquerda'
+}
+
 function Rodape({ valores }: { valores: ValoresPeca }) {
-  if (String(valores.logo || 'sim') === 'nao') return null
+  const onde = String(valores.logo || 'esquerda')
+  if (onde === 'nao') return null
+  const cor = String(valores.logo_cor || 'dourado')
   return (
-    <div className="m-rodape">
-      <img className="m-rodape__logo" src={LOGO_HORIZONTAL} alt="Martini · Proteção & Sucessão" />
+    <div className={`m-rodape m-rodape--${ladoDoLogo(onde)}`}>
+      <img
+        className={`m-rodape__logo${cor === 'dourado' ? '' : ' m-rodape__logo--mono'}`}
+        src={arquivoLogo(cor)}
+        alt="Martini · Proteção & Sucessão"
+      />
     </div>
   )
 }
@@ -287,7 +299,11 @@ export function MartiniCtaCard({ valores, formato }: RenderProps) {
       {/* A moldura de cantos arredondados é a assinatura deste card. */}
       <div className="m-moldura" />
       <div className="m-conteudo m-conteudo--centro">
-        <img className="m-cta__logo" src={LOGO_EMPILHADO} alt="Lucas Martini" />
+        <img
+          className={`m-cta__logo${String(valores.logo_cor || 'dourado') === 'dourado' ? '' : ' m-cta__logo--mono'}`}
+          src={arquivoLogo(String(valores.logo_cor || 'dourado'), true)}
+          alt="Lucas Martini"
+        />
         {frase && (
           <div className="m-corpo m-corpo--centro" style={est(valores, 'frase', corApoio(fundo))}>
             {comDestaque(frase)}
