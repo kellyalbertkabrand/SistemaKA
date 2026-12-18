@@ -434,6 +434,60 @@ Receita manual equivalente (fallback/histórico — IA no sandbox):
 
 ---
 
+## 4d. A marca Lucas Martini (assets em `public/clientes/martini/`, código em `src/templates/martini/`)
+
+Cliente = **Lucas Martini · Proteção & Sucessão** (planejamento patrimonial,
+sucessão, seguros). Entrou em dez/2026 a partir de dois materiais da KA no
+Canva: o manual de logotipo (`DAHX5uimpHY`) e o carrossel oficial
+(`DAHapfA07NY`). **9 templates** no `registry.ts`.
+
+- **Cores** (`src/templates/martini/cores.ts`): as oficiais do manual são
+  verde `#4A534E`, cinza `#8E8E8E` e preto `#000000`. Os fundos dos cards
+  foram **medidos nos cards reais** (o manual não os traz): verde-musgo
+  `#37433B` (padrão), marrom `#211B13`, verde da faixa `#4A5C50`, creme
+  `#E6D9BC`, branco quente `#F4EEE7`. O **dourado `#C9A86A`** é o único acento
+  de cor — vem do logo. `ehFundoEscuro`/`corTitulo`/`corApoio` derivam o texto
+  por contraste; `FUNDOS_MARTINI` e `CORES_MARTINI` alimentam os campos.
+- **Logos** (keyados do PDF do manual, fundo transparente):
+  `martini-horizontal.png` (escudo + MARTINI + tagline — é o do rodapé),
+  `martini-empilhado.png`, `martini-empilhado-claro.png` (p/ fundo claro) e
+  `martini-escudo.png` (só o símbolo). ⚠️ Keyar por **saturação**
+  (`sat < 14 && min > 232`), NÃO por flood fill a partir da borda: o
+  preenchimento branco DENTRO do escudo é fechado e o flood fill o deixava
+  opaco (o escudo saía com um miolo branco sobre o verde).
+- **Fontes** (`public/clientes/martini/fonts/`, auto-hospedadas, variáveis):
+  **DM Sans** (`dmsans-var.woff2`) é a fonte de corpo REAL da marca, conforme o
+  manual. ⚠️ A display oficial é a **Allrounder**, que é **comercial e não está
+  no projeto** — no lugar dela entrou a **Cormorant Garamond**
+  (`cormorant-var.woff2` + itálico), que é a serifada livre mais próxima do
+  desenho. Trocar é UMA linha: mudar `--m-serifada` em `martini.css` e largar o
+  woff2 da Allrounder na mesma pasta. Famílias CSS: `'Martini Serif'` e
+  `'Martini Sans'`.
+- **Layout** (`martini.css`, tokens em `.martini-card`): desenhado no Feed 4:5
+  (1080×1350) e escalado por `--m-escala` nos outros formatos (story 1.06,
+  quadrado 0.9, apresentação 16:9 0.78). Margem do conteúdo 86px.
+  - **Rodapé do logo: pequeno e à ESQUERDA** (`--m-logo-larg: 330px`,
+    `justify-content: flex-start`), não centralizado — foi medido nos cards
+    reais do carrossel (faixa a 86–91% da altura, começando na margem do texto).
+    `--m-rodape-folga` (260px no feed) é a altura que o conteúdo precisa deixar
+    livre acima dele; é token justamente para não virar número solto em cada
+    bloco. Campo `logo: 'nao'` esconde o rodapé.
+  - **Âncoras do conteúdo:** `--base` (ancorado embaixo: capa, citação),
+    `--meio` (começa onde a foto termina: foto+texto, faixa), `--centro`
+    (centralizado: chamada, frase, número) e **`--cheio`** (ocupa a altura
+    entre a margem de cima e o rodapé, centralizado nela) — este último é dos
+    cards de TEXTO (tópicos, apresentação), que ancorados embaixo deixavam a
+    metade de cima do card vazia.
+- **Destaque:** `*asteriscos*` viram dourado (`.m-destaque`) — é o único acento
+  de cor da marca. Cada texto tem os companheiros `${id}_tam` (slider) e
+  `${id}_cor` (paleta, 'auto' = por contraste), como nos outros clientes.
+- **Véu sobre a foto** (`campoVeuMartini`): a cor do card cobre a foto em
+  gradiente, p/ o texto ficar legível. Foto clara pede véu mais forte.
+- **Os 9 templates:** Capa · Citação sobre foto · Foto em cima, texto embaixo ·
+  Faixa de destaque · Chamada (último card) · Frase (sem foto) · Número / dado ·
+  Tópicos · Apresentação. Todos nos 4 formatos (feed/story/quadrado/16:9).
+- Estúdio em **`/estudio?marca=martini`**.
+
 ## 4c. Gestão interna (clientes, orçamentos, contratos, cobranças)
 
 > ⚠️ **BACKEND MIGRADO PARA O FIREBASE (jul/2026).** Depois de uma queda do
@@ -1881,8 +1935,12 @@ estudio-marca-ka/
         │   ├── FeedbackCard.tsx, ProdutoCard.tsx, slides.tsx
         │   ├── ShapesClips.tsx     # defs do clip-path
         │   └── shapes.css
-        └── ka/
-            ├── cores.ts            # 3 fundos oficiais + texto/destaque derivados
-            ├── KaCards.tsx         # moldura comum + 6 cards do padrão KA
-            └── ka.css              # @font-face variáveis + estilos dos cards
+        ├── ka/
+        │   ├── cores.ts            # 3 fundos oficiais + texto/destaque derivados
+        │   ├── KaCards.tsx         # moldura comum + 6 cards do padrão KA
+        │   └── ka.css              # @font-face variáveis + estilos dos cards
+        └── martini/
+            ├── cores.ts            # paleta medida + fundos/contraste
+            ├── MartiniCards.tsx    # os 9 cards do carrossel do Lucas
+            └── martini.css         # @font-face + tokens de layout
 ```

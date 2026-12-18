@@ -7,6 +7,7 @@ import { CORES_PRIMARIAS, CORES_SECUNDARIAS } from './shapes/cores'
 import { PALETA_KA, COR_MARINHO } from './ka/cores'
 import { PALETA_CONECTA, COR_NAVY as COR_NAVY_CONECTA } from './conecta/cores'
 import { PALETA_GRAZI } from './grazi/cores'
+import { PALETA_MARTINI, COR_VERDE as COR_VERDE_MARTINI, LOGO_HORIZONTAL as LOGO_MARTINI } from './martini/cores'
 
 export interface MarcaVisual {
   /** Cor principal da marca (fallback da capa e detalhes). */
@@ -48,6 +49,12 @@ const MARCAS: Record<string, MarcaVisual> = {
     corPrincipal: '#AF7632',
     paleta: PALETA_GRAZI,
     tagline: 'Comportamento Humano · Método The One© — @sougrazimartini.',
+  },
+  martini: {
+    corPrincipal: COR_VERDE_MARTINI,
+    logo: LOGO_MARTINI,
+    paleta: PALETA_MARTINI,
+    tagline: 'Proteção & Sucessão — planejamento patrimonial com Lucas Martini.',
   },
 }
 

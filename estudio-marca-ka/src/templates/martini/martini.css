@@ -1,0 +1,382 @@
+/* ===========================================================================
+   LUCAS MARTINI — Proteção & Sucessão (dez/2026)
+
+   Desenhado em cima dos 9 cards oficiais do cliente. As medidas são em px
+   REAIS do card de 1080px de largura (como nas outras marcas do sistema) e a
+   escala por formato vem no fim do arquivo.
+
+   ⚠️ TIPOGRAFIA — leia antes de trocar:
+   O manual da marca pede **Allrounder** (display) e **DM Sans** (apoio).
+   O DM Sans é livre e está aqui de verdade. A Allrounder é comercial e não
+   entrou: no lugar dela está a **Cormorant Garamond**, serifada livre de alto
+   contraste, que é o parente mais próximo. Se o Lucas mandar o arquivo da
+   Allrounder, trocar é UMA linha: ponha o woff2 em
+   `public/clientes/martini/fonts/` e mude a família em `--m-serifada`.
+   =========================================================================== */
+
+@font-face {
+  font-family: 'Martini Serif';
+  src: url('/clientes/martini/fonts/cormorant-var.woff2') format('woff2-variations');
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Martini Serif';
+  src: url('/clientes/martini/fonts/cormorant-var-italic.woff2') format('woff2-variations');
+  font-weight: 300 700;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Martini Sans';
+  src: url('/clientes/martini/fonts/dmsans-var.woff2') format('woff2-variations');
+  font-weight: 100 1000;
+  font-style: normal;
+  font-display: swap;
+}
+
+.martini-card {
+  --m-serifada: 'Martini Serif', Georgia, 'Times New Roman', serif;
+  --m-sans: 'Martini Sans', system-ui, -apple-system, sans-serif;
+  --m-dourado: #c9a86a;
+  --m-escala: 1; /* ajustada por formato no fim do arquivo */
+  /* Medido nos cards reais do carrossel do Lucas: o lockup do rodapé é
+     DISCRETO e alinhado à ESQUERDA (começa na mesma margem do texto), não
+     centralizado. 330px de largura dão ~114px de altura; com os 76px da base,
+     o conteúdo precisa parar acima de ~190px — daí a folga. */
+  --m-logo-larg: 330px;
+  --m-rodape-folga: 260px;
+  position: relative;
+  overflow: hidden;
+  box-sizing: border-box;
+  font-family: var(--m-sans);
+  color: #f4eee7;
+  isolation: isolate;
+}
+.martini-card * {
+  box-sizing: border-box;
+}
+
+/* ---- Fundo: foto + véu, ou cor chapada ---- */
+.m-fundo {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+.m-fundo__foto {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.m-fundo__veu {
+  position: absolute;
+  inset: 0;
+}
+
+/* Foto que ocupa só a parte de cima do card (modelos 3 e 4). */
+.m-meia-foto {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  overflow: hidden;
+  z-index: 0;
+}
+.m-meia-foto img {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* ---- Caixa do conteúdo ---- */
+.m-conteudo {
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  padding: 0 calc(86px * var(--m-escala));
+}
+/* Ancorado embaixo, acima do rodapé do logo. */
+.m-conteudo--base {
+  bottom: calc(var(--m-rodape-folga) * var(--m-escala));
+  gap: calc(30px * var(--m-escala));
+}
+/* Começa onde a foto termina e ocupa o resto (modelos 3 e 4). */
+.m-conteudo--meio {
+  bottom: calc(var(--m-rodape-folga) * var(--m-escala));
+  justify-content: center;
+  gap: calc(26px * var(--m-escala));
+}
+.m-conteudo--centro {
+  top: 0;
+  bottom: calc(272px * var(--m-escala));
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: calc(26px * var(--m-escala));
+}
+/* Cards de TEXTO (tópicos, apresentação): o bloco ocupa a altura entre a
+   margem de cima e o rodapé, centralizado nela — ancorar embaixo deixava a
+   metade de cima do card vazia. O texto continua alinhado à esquerda. */
+.m-conteudo--cheio {
+  top: calc(150px * var(--m-escala));
+  bottom: calc(var(--m-rodape-folga) * var(--m-escala));
+  justify-content: center;
+  gap: calc(30px * var(--m-escala));
+}
+/* A chamada não tem logo no rodapé (o logo dela é o grande, no meio), então
+   ali o conteúdo pode usar o card inteiro. */
+.martini-cta .m-conteudo--centro {
+  bottom: 0;
+}
+
+/* ---- Tipografia ---- */
+.m-chapeu {
+  font-family: var(--m-sans);
+  font-size: calc(26px * var(--m-escala) * var(--t, 1));
+  font-weight: 500;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  line-height: 1.4;
+}
+
+.m-titulo {
+  font-family: var(--m-serifada);
+  font-size: calc(74px * var(--m-escala) * var(--t, 1));
+  font-weight: 500;
+  letter-spacing: 0.07em;
+  line-height: 1.16;
+  text-transform: uppercase;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+/* Na capa o título ganha a régua dourada vertical à esquerda. */
+.m-titulo--capa {
+  display: flex;
+  align-items: stretch;
+  gap: calc(30px * var(--m-escala));
+  font-size: calc(86px * var(--m-escala) * var(--t, 1));
+}
+.m-titulo__regua {
+  flex: none;
+  width: calc(4px * var(--m-escala));
+  background: var(--m-dourado);
+  align-self: stretch;
+}
+.m-titulo--frase {
+  font-size: calc(64px * var(--m-escala) * var(--t, 1));
+  text-transform: none;
+  letter-spacing: 0.04em;
+  line-height: 1.26;
+}
+.m-titulo--rotulo {
+  font-size: calc(52px * var(--m-escala) * var(--t, 1));
+}
+
+.m-corpo {
+  font-family: var(--m-sans);
+  font-size: calc(32px * var(--m-escala) * var(--t, 1));
+  font-weight: 300;
+  line-height: 1.58;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.m-corpo--centro {
+  text-align: center;
+  max-width: calc(760px * var(--m-escala));
+}
+
+/* Palavra entre *asteriscos* — o acento dourado, nunca outra cor. */
+.m-destaque {
+  color: var(--m-dourado);
+  font-weight: 600;
+}
+
+/* ---- Bloco de citação: aspas + régua ---- */
+.m-citacao {
+  display: flex;
+  gap: calc(24px * var(--m-escala));
+  align-items: flex-start;
+}
+.m-aspas {
+  flex: none;
+  font-family: var(--m-serifada);
+  font-size: calc(86px * var(--m-escala));
+  font-weight: 600;
+  line-height: 0.82;
+  color: var(--m-dourado);
+}
+.m-aspas--solta {
+  line-height: 1;
+}
+.m-citacao__corpo {
+  flex: 1;
+  border-left: calc(2px * var(--m-escala)) solid rgba(201, 168, 106, 0.55);
+  padding-left: calc(26px * var(--m-escala));
+  display: flex;
+  flex-direction: column;
+  gap: calc(18px * var(--m-escala));
+}
+/* Quando o bloco carrega a FRASE grande, a régua some (o peso já é do texto). */
+.m-citacao--frase .m-citacao__corpo {
+  border-left: none;
+  padding-left: 0;
+}
+
+/* ---- Faixa de destaque (modelo 4) ---- */
+.m-faixa {
+  margin: 0 calc(-86px * var(--m-escala));
+  padding: calc(26px * var(--m-escala)) calc(86px * var(--m-escala));
+  text-align: center;
+  font-size: calc(30px * var(--m-escala) * var(--t, 1));
+  font-weight: 400;
+  line-height: 1.45;
+}
+
+/* ---- Número grande (modelo 7) ---- */
+.m-numero {
+  font-family: var(--m-serifada);
+  font-size: calc(190px * var(--m-escala) * var(--t, 1));
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.02em;
+}
+.m-risco {
+  width: calc(90px * var(--m-escala));
+  height: calc(2px * var(--m-escala));
+  background: rgba(201, 168, 106, 0.6);
+}
+
+/* ---- Lista de tópicos (modelo 8) ---- */
+.m-lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: calc(22px * var(--m-escala));
+  font-size: calc(31px * var(--m-escala) * var(--t, 1));
+  font-weight: 300;
+  line-height: 1.45;
+}
+.m-lista li {
+  display: flex;
+  align-items: baseline;
+  gap: calc(20px * var(--m-escala));
+}
+.m-marcador {
+  flex: none;
+  width: calc(10px * var(--m-escala));
+  height: calc(10px * var(--m-escala));
+  margin-top: calc(10px * var(--m-escala));
+  background: var(--m-dourado);
+  transform: rotate(45deg);
+}
+
+/* ---- Credenciais (modelo 9) ---- */
+.m-credenciais {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(14px * var(--m-escala));
+  font-size: calc(24px * var(--m-escala) * var(--t, 1));
+  font-weight: 400;
+}
+.m-credencial {
+  border: calc(1px * var(--m-escala)) solid rgba(201, 168, 106, 0.5);
+  padding: calc(10px * var(--m-escala)) calc(20px * var(--m-escala));
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.m-assinatura {
+  font-family: var(--m-sans);
+  font-size: calc(26px * var(--m-escala) * var(--t, 1));
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+}
+
+/* ---- Chamada / CTA (modelo 5) ---- */
+.m-moldura {
+  position: absolute;
+  inset: calc(54px * var(--m-escala));
+  border: calc(2px * var(--m-escala)) solid rgba(244, 238, 231, 0.5);
+  border-radius: calc(90px * var(--m-escala));
+  z-index: 1;
+  pointer-events: none;
+}
+.m-cta__logo {
+  width: calc(560px * var(--m-escala));
+  max-width: 72%;
+  height: auto;
+  display: block;
+}
+.m-pilula {
+  padding: calc(26px * var(--m-escala)) calc(54px * var(--m-escala));
+  border-radius: 999px;
+  font-size: calc(28px * var(--m-escala) * var(--t, 1));
+  font-weight: 500;
+  font-style: italic;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1.35;
+  text-align: center;
+  max-width: 86%;
+}
+
+/* ---- Rodapé: o lockup dourado ---- */
+.m-rodape {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(76px * var(--m-escala));
+  z-index: 3;
+  display: flex;
+  justify-content: flex-start;
+  padding: 0 calc(86px * var(--m-escala));
+}
+.m-rodape__logo {
+  width: calc(var(--m-logo-larg) * var(--m-escala));
+  height: auto;
+  display: block;
+}
+
+/* ===========================================================================
+   Escala por formato. O desenho nasceu no Feed 4:5 (1080×1350); os outros
+   formatos reaproveitam as mesmas medidas com um fator, em vez de um layout
+   novo para cada um.
+   =========================================================================== */
+.martini-card.fmt-story {
+  --m-escala: 1.06;
+  --m-rodape-folga: 330px; /* o story é mais alto: o texto sobe mais */
+}
+.martini-card.fmt-card {
+  --m-escala: 0.9;
+  --m-rodape-folga: 240px;
+}
+/* Apresentação 16:9: o conteúdo vai para a esquerda, não para o rodapé. */
+.martini-card--deitado {
+  --m-escala: 0.78;
+  --m-rodape-folga: 140px;
+}
+.martini-card--deitado .m-conteudo--base {
+  bottom: auto;
+  top: 50%;
+  transform: translateY(-50%);
+  right: 45%;
+}
+.martini-card--deitado .m-rodape {
+  padding-left: calc(86px * var(--m-escala));
+}
+
+/* No fundo claro (creme) o texto vira escuro — e a moldura também. */
+.martini-card.claro .m-moldura {
+  border-color: rgba(33, 27, 19, 0.35);
+}
+.martini-card.claro .m-credencial {
+  border-color: rgba(33, 27, 19, 0.3);
+}

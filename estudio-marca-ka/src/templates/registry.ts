@@ -47,6 +47,18 @@ import {
   GraziCapaCard,
 } from './grazi/GraziCards'
 import { FUNDOS_GRAZI } from './grazi/cores'
+import {
+  MartiniCapaCard,
+  MartiniCitacaoCard,
+  MartiniFotoTextoCard,
+  MartiniFaixaCard,
+  MartiniCtaCard,
+  MartiniFraseCard,
+  MartiniNumeroCard,
+  MartiniTopicosCard,
+  MartiniPerfilCard,
+} from './martini/MartiniCards'
+import { FUNDOS_MARTINI, CORES_MARTINI } from './martini/cores'
 
 // Paleta oficial da Shapes (primárias + gama secundária) para os fundos.
 const SWATCHES = PALETA_SHAPES
@@ -243,6 +255,91 @@ const FORMATOS_CONECTA: FormatoDef[] = [
   { formato: 'card', rotulo: 'Quadrado 1:1', largura: 1080, altura: 1080 },
   { formato: 'carrossel', rotulo: 'Apresentação 16:9', largura: 1920, altura: 1080 },
 ]
+
+// ---------------------------------------------------------------------------
+// LUCAS MARTINI — campos repetidos nos 9 modelos.
+// ---------------------------------------------------------------------------
+const CLIENTE_MARTINI = 'Lucas Martini · Proteção & Sucessão'
+
+const FORMATOS_MARTINI: FormatoDef[] = [
+  { formato: 'post', rotulo: 'Feed 4:5', largura: 1080, altura: 1350 },
+  { formato: 'story', rotulo: 'Story 9:16', largura: 1080, altura: 1920 },
+  { formato: 'card', rotulo: 'Quadrado 1:1', largura: 1080, altura: 1080 },
+  { formato: 'carrossel', rotulo: 'Apresentação 16:9', largura: 1920, altura: 1080 },
+]
+
+const AJUDA_DESTAQUE_M =
+  'Escreva com quebras de linha. A palavra entre *asteriscos* fica em DOURADO — ' +
+  'é o único acento de cor da marca.'
+
+// Fundo do card: só as cores do manual. O dourado nunca é fundo.
+function campoFundoMartini(padrao: string): Campo {
+  return {
+    id: 'cor_fundo',
+    label: 'Cor do card',
+    tipo: 'paleta',
+    padrao,
+    ajuda: 'Verde-musgo e marrom escuro são os fundos do carrossel oficial.',
+    opcoes: FUNDOS_MARTINI.map((f) => ({ valor: f.valor, rotulo: f.rotulo, cor: f.hex })),
+  }
+}
+
+// Foto do card: entra por baixo do véu, que garante a leitura do texto.
+function campoFotoMartini(obrigatorio = false): Campo {
+  return {
+    id: 'foto',
+    label: obrigatorio ? 'Foto' : 'Foto (opcional)',
+    tipo: 'imagem',
+    obrigatorio,
+    aceitaVideo: true,
+    ajuda:
+      'Sem foto, o card fica na cor cheia. Use o "Véu" para escurecer mais ou ' +
+      'menos — foto clara pede véu mais forte.',
+  }
+}
+
+function campoVeuMartini(): Campo {
+  return {
+    id: 'veu',
+    label: 'Véu sobre a foto',
+    tipo: 'range',
+    min: 30,
+    max: 100,
+    passo: 5,
+    padrao: 70,
+    ajuda: 'Quanto a cor do card cobre a foto. Mais véu = texto mais legível.',
+  }
+}
+
+function campoLogoMartini(): Campo {
+  return {
+    id: 'logo',
+    label: 'Logo no rodapé',
+    tipo: 'select',
+    padrao: 'sim',
+    opcoes: [
+      { valor: 'sim', rotulo: 'Mostrar' },
+      { valor: 'nao', rotulo: 'Esconder' },
+    ],
+  }
+}
+
+function campoTamM(id: string, label: string): Campo {
+  return { id: `${id}_tam`, label, tipo: 'range', min: 60, max: 160, passo: 2, padrao: 100 }
+}
+
+function campoCorM(id: string, label: string): Campo {
+  return {
+    id: `${id}_cor`,
+    label,
+    tipo: 'paleta',
+    padrao: 'auto',
+    opcoes: [
+      { valor: 'auto', rotulo: 'Automático' },
+      ...CORES_MARTINI.map((c) => ({ valor: c.valor, rotulo: c.rotulo, cor: c.hex })),
+    ],
+  }
+}
 
 // Fundo do card: só as famílias do Design System — Navy (gradiente), Navy CTA
 // (radial) e Warm (claro). Turquesa nunca é fundo inteiro.
@@ -1807,6 +1904,310 @@ export const TEMPLATES: Template[] = [
       },
     ],
     render: GraziCapaCard,
+  },
+
+  // =========================================================================
+  // LUCAS MARTINI · Proteção & Sucessão — 9 modelos tirados do carrossel
+  // oficial do cliente (MARTINI_01) + o que ele publica toda semana.
+  // =========================================================================
+  {
+    id: 'martini-capa',
+    clienteSlug: 'martini',
+    clienteNome: CLIENTE_MARTINI,
+    nome: 'Capa',
+    descricao:
+      'Abertura do carrossel: foto do Lucas ocupando o card, véu escuro, ' +
+      'título em serifada com a régua dourada e o logo no rodapé.',
+    formatos: FORMATOS_MARTINI,
+    campos: [
+      campoFotoMartini(true),
+      { id: 'chapeu', label: 'Chapéu (opcional)', tipo: 'texto', placeholder: 'Ex.: PROTEÇÃO PATRIMONIAL', padrao: '' },
+      {
+        id: 'titulo',
+        label: 'Título',
+        tipo: 'textarea',
+        obrigatorio: true,
+        ajuda: AJUDA_DESTAQUE_M,
+        padrao: 'Quem é\nLucas Martini',
+      },
+      campoVeuMartini(),
+      campoTamM('chapeu', 'Tamanho — Chapéu'),
+      campoCorM('chapeu', 'Cor — Chapéu'),
+      campoTamM('titulo', 'Tamanho — Título'),
+      campoCorM('titulo', 'Cor — Título'),
+      campoFundoMartini('verde'),
+      campoLogoMartini(),
+    ],
+    render: MartiniCapaCard,
+  },
+  {
+    id: 'martini-citacao',
+    clienteSlug: 'martini',
+    clienteNome: CLIENTE_MARTINI,
+    nome: 'Citação sobre foto',
+    descricao:
+      'O slide que mais se repete no carrossel: foto com véu, título em cima ' +
+      'e o bloco de citação com as aspas douradas e a régua.',
+    formatos: FORMATOS_MARTINI,
+    campos: [
+      campoFotoMartini(true),
+      {
+        id: 'titulo',
+        label: 'Título',
+        tipo: 'textarea',
+        ajuda: AJUDA_DESTAQUE_M,
+        padrao: 'Transformar\nexperiência em\nproteção.',
+      },
+      {
+        id: 'texto',
+        label: 'Texto (vai dentro das aspas)',
+        tipo: 'textarea',
+        obrigatorio: true,
+        ajuda: AJUDA_DESTAQUE_M,
+        padrao:
+          'Há mais de 10 anos, atuo com planejamento financeiro e proteção patrimonial, ajudando profissionais, famílias e empresários a proteger sua capacidade de gerar renda.',
+      },
+      campoVeuMartini(),
+      campoTamM('titulo', 'Tamanho — Título'),
+      campoCorM('titulo', 'Cor — Título'),
+      campoTamM('texto', 'Tamanho — Texto'),
+      campoCorM('texto', 'Cor — Texto'),
+      campoFundoMartini('marrom'),
+      campoLogoMartini(),
+    ],
+    render: MartiniCitacaoCard,
+  },
+  {
+    id: 'martini-foto-texto',
+    clienteSlug: 'martini',
+    clienteNome: CLIENTE_MARTINI,
+    nome: 'Foto em cima, texto embaixo',
+    descricao:
+      'A foto aparece inteira (sem véu) na parte de cima e o texto fica no ' +
+      'bloco escuro embaixo. Para foto de reunião, evento ou bastidor.',
+    formatos: FORMATOS_MARTINI,
+    campos: [
+      campoFotoMartini(true),
+      {
+        id: 'texto',
+        label: 'Texto (vai dentro das aspas)',
+        tipo: 'textarea',
+        obrigatorio: true,
+        ajuda: AJUDA_DESTAQUE_M,
+        padrao:
+          'Essa experiência ampliou minha compreensão sobre como decisões, imprevistos e falta de planejamento podem impactar a vida de famílias e empresas.',
+      },
+      {
+        id: 'altura_foto',
+        label: 'Altura da foto (%)',
+        tipo: 'range',
+        min: 35,
+        max: 72,
+        passo: 1,
+        padrao: 55,
+        ajuda: 'Quanto do card a foto ocupa, de cima para baixo.',
+      },
+      campoTamM('texto', 'Tamanho — Texto'),
+      campoCorM('texto', 'Cor — Texto'),
+      campoFundoMartini('marrom'),
+      campoLogoMartini(),
+    ],
+    render: MartiniFotoTextoCard,
+  },
+  {
+    id: 'martini-faixa',
+    clienteSlug: 'martini',
+    clienteNome: CLIENTE_MARTINI,
+    nome: 'Faixa de destaque',
+    descricao:
+      'Foto em cima, faixa verde com UMA linha de contexto e a frase forte ' +
+      'embaixo. É o card de virada do carrossel.',
+    formatos: FORMATOS_MARTINI,
+    campos: [
+      campoFotoMartini(true),
+      { id: 'faixa', label: 'Linha da faixa', tipo: 'texto', padrao: 'Mais do que proteger patrimônio.' },
+      {
+        id: 'frase',
+        label: 'Frase',
+        tipo: 'textarea',
+        obrigatorio: true,
+        ajuda: AJUDA_DESTAQUE_M,
+        padrao: 'Trabalho para\npreservar possibilidades\nquando a vida\nfoge do previsto.',
+      },
+      {
+        id: 'altura_foto',
+        label: 'Altura da foto (%)',
+        tipo: 'range',
+        min: 28,
+        max: 62,
+        passo: 1,
+        padrao: 45,
+      },
+      campoTamM('faixa', 'Tamanho — Faixa'),
+      campoCorM('faixa', 'Cor — Faixa'),
+      campoTamM('frase', 'Tamanho — Frase'),
+      campoCorM('frase', 'Cor — Frase'),
+      campoFundoMartini('marrom'),
+      campoLogoMartini(),
+    ],
+    render: MartiniFaixaCard,
+  },
+  {
+    id: 'martini-cta',
+    clienteSlug: 'martini',
+    clienteNome: CLIENTE_MARTINI,
+    nome: 'Chamada (último card)',
+    descricao:
+      'Fecha o carrossel: logo grande, a frase de propósito e a pílula creme ' +
+      'com a chamada. Moldura de cantos arredondados.',
+    formatos: FORMATOS_MARTINI,
+    campos: [
+      campoFotoMartini(false),
+      { id: 'frase', label: 'Frase', tipo: 'textarea', padrao: 'Para o que precisa continuar.' },
+      {
+        id: 'botao',
+        label: 'Chamada (pílula)',
+        tipo: 'textarea',
+        padrao: 'Acesse o link da bio\npara conversar comigo',
+      },
+      campoVeuMartini(),
+      campoTamM('frase', 'Tamanho — Frase'),
+      campoCorM('frase', 'Cor — Frase'),
+      campoTamM('botao', 'Tamanho — Chamada'),
+      campoCorM('botao', 'Cor — Chamada'),
+      campoFundoMartini('marrom'),
+    ],
+    render: MartiniCtaCard,
+  },
+  {
+    id: 'martini-frase',
+    clienteSlug: 'martini',
+    clienteNome: CLIENTE_MARTINI,
+    nome: 'Frase (sem foto)',
+    descricao:
+      'A frase sozinha no fundo da marca, com as aspas douradas. Para o post ' +
+      'avulso de posicionamento, sem precisar de imagem.',
+    formatos: FORMATOS_MARTINI,
+    campos: [
+      {
+        id: 'frase',
+        label: 'Frase',
+        tipo: 'textarea',
+        obrigatorio: true,
+        ajuda: AJUDA_DESTAQUE_M,
+        padrao: 'Não existe solução pronta.\nCada história exige um\n*planejamento próprio*.',
+      },
+      { id: 'assinatura', label: 'Assinatura (opcional)', tipo: 'texto', padrao: 'Lucas Martini' },
+      campoTamM('frase', 'Tamanho — Frase'),
+      campoCorM('frase', 'Cor — Frase'),
+      campoTamM('assinatura', 'Tamanho — Assinatura'),
+      campoCorM('assinatura', 'Cor — Assinatura'),
+      campoFundoMartini('verde'),
+      campoLogoMartini(),
+    ],
+    render: MartiniFraseCard,
+  },
+  {
+    id: 'martini-numero',
+    clienteSlug: 'martini',
+    clienteNome: CLIENTE_MARTINI,
+    nome: 'Número / dado',
+    descricao:
+      'Um número grande em dourado com o rótulo embaixo — "mais de mil ' +
+      'clientes", "10 anos", "2ª região". Prova em um golpe de vista.',
+    formatos: FORMATOS_MARTINI,
+    campos: [
+      campoFotoMartini(false),
+      { id: 'numero', label: 'Número', tipo: 'texto', obrigatorio: true, maxLen: 8, padrao: '+1.000' },
+      { id: 'rotulo', label: 'Rótulo', tipo: 'textarea', padrao: 'clientes atendidos' },
+      {
+        id: 'apoio',
+        label: 'Texto de apoio (opcional)',
+        tipo: 'textarea',
+        ajuda: AJUDA_DESTAQUE_M,
+        padrao: 'Ao longo de mais de 10 anos de trajetória em planejamento e proteção patrimonial.',
+      },
+      campoVeuMartini(),
+      campoTamM('numero', 'Tamanho — Número'),
+      campoCorM('numero', 'Cor — Número'),
+      campoTamM('rotulo', 'Tamanho — Rótulo'),
+      campoCorM('rotulo', 'Cor — Rótulo'),
+      campoTamM('apoio', 'Tamanho — Apoio'),
+      campoCorM('apoio', 'Cor — Apoio'),
+      campoFundoMartini('verde'),
+      campoLogoMartini(),
+    ],
+    render: MartiniNumeroCard,
+  },
+  {
+    id: 'martini-topicos',
+    clienteSlug: 'martini',
+    clienteNome: CLIENTE_MARTINI,
+    nome: 'Tópicos',
+    descricao:
+      'Lista curta com marcador dourado — o que proteger, por onde começar, ' +
+      'sinais de alerta. Uma linha por item.',
+    formatos: FORMATOS_MARTINI,
+    campos: [
+      campoFotoMartini(false),
+      {
+        id: 'titulo',
+        label: 'Título',
+        tipo: 'textarea',
+        obrigatorio: true,
+        ajuda: AJUDA_DESTAQUE_M,
+        padrao: 'O que precisa\nser protegido',
+      },
+      {
+        id: 'itens',
+        label: 'Itens (um por linha)',
+        tipo: 'textarea',
+        obrigatorio: true,
+        ajuda: 'Cada LINHA vira um item com o losango dourado. De 3 a 5 itens.',
+        padrao:
+          'Sua capacidade de gerar renda\nO patrimônio que levou anos para construir\nA continuidade do seu negócio\nO futuro de quem depende de você',
+      },
+      campoVeuMartini(),
+      campoTamM('titulo', 'Tamanho — Título'),
+      campoCorM('titulo', 'Cor — Título'),
+      campoTamM('itens', 'Tamanho — Itens'),
+      campoCorM('itens', 'Cor — Itens'),
+      campoFundoMartini('verde'),
+      campoLogoMartini(),
+    ],
+    render: MartiniTopicosCard,
+  },
+  {
+    id: 'martini-perfil',
+    clienteSlug: 'martini',
+    clienteNome: CLIENTE_MARTINI,
+    nome: 'Apresentação',
+    descricao:
+      'Autoridade: foto, cargo, nome com a régua dourada e as credenciais em ' +
+      'etiquetas (MDRT, Top Regional, prêmios).',
+    formatos: FORMATOS_MARTINI,
+    campos: [
+      campoFotoMartini(true),
+      { id: 'cargo', label: 'Cargo / especialidade', tipo: 'texto', padrao: 'PLANEJADOR PATRIMONIAL' },
+      { id: 'nome', label: 'Nome', tipo: 'textarea', obrigatorio: true, padrao: 'Lucas Martini' },
+      {
+        id: 'credenciais',
+        label: 'Credenciais (uma por linha)',
+        tipo: 'textarea',
+        ajuda: 'Cada LINHA vira uma etiqueta com borda dourada.',
+        padrao: 'MDRT 2026\nTop Regional\n+10 anos',
+      },
+      campoVeuMartini(),
+      campoTamM('cargo', 'Tamanho — Cargo'),
+      campoCorM('cargo', 'Cor — Cargo'),
+      campoTamM('nome', 'Tamanho — Nome'),
+      campoCorM('nome', 'Cor — Nome'),
+      campoTamM('credenciais', 'Tamanho — Credenciais'),
+      campoCorM('credenciais', 'Cor — Credenciais'),
+      campoFundoMartini('verde'),
+      campoLogoMartini(),
+    ],
+    render: MartiniPerfilCard,
   },
 ]
 
