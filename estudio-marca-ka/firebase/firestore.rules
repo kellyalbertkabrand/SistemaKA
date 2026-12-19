@@ -92,6 +92,11 @@ service cloud.firestore {
 //
 //     // FUNIL KA: grupos do MailerLite e mensagens por etapa. Só a KA.
 //     match /funil_config/{id} { allow read, write: if ehKA(); }
+//     // Motor do Funil KA (precisa de conta de serviço no modo produção).
+//     match /funil_automacoes/{id} { allow read, write: if ehKA(); }
+//     match /funil_execucoes/{id} { allow read, write: if ehKA(); }
+//     match /funil_tarefas/{id} { allow read, write: if ehKA(); }
+//     match /funil_eventos/{id} { allow read, write: if ehKA(); }
 //
 //     // Métricas de acesso ao site (Relatórios → Desempenho do site): só a KA.
 //     match /site_metricas/{id} { allow read, write: if ehKA(); }

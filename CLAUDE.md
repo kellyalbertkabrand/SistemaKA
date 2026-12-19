@@ -1701,6 +1701,42 @@ a KA decidiu construir o próprio funil em vez de assinar a ferramenta.
   coexistência (mesmo número, app do celular continua). Regra combinada: a IA
   só responde quem está no funil; o resto continua só com a KA.
 - `funil_config` entra no backup e tem regra no `firestore.rules` (modo seguro).
+- **Fases 1 e 2 (dez/2026): motor de automações + linha do tempo.** Visões
+  novas **Hoje** (lista do que o motor deixou: WhatsApp pronto para tocar e
+  enviar, avisos) e **Automações** (modelos prontos, editor vertical de caixas
+  e setas: gatilho → passos; ligar/desligar; "N pessoas dentro"; "O que o
+  motor fez por último"). Botão **Histórico** no cartão abre `PainelPessoa`
+  (veio de, consentimento, etiquetas, linha do tempo). Telas em
+  `FunilAutomacoes.tsx`; dados em `src/lib/funilMotor.ts`.
+  - **Coleções:** `funil_automacoes` (nome, ativa, gatilho, passos,
+    `parar_se_mudar_etapa`, `repetir`), `funil_execucoes` (id
+    `<automacao>__<chave da pessoa>` → "uma vez por pessoa" sem índice;
+    status ativa/pausada/concluida/cancelada, `passo`, `proxima_em` ISO,
+    `historico`), `funil_tarefas` (lista Hoje; `feita`), `funil_eventos`
+    (linha do tempo; `pendente: true` = o motor ainda vai ler).
+  - **Gatilhos:** `novo_lead` (evento gravado pela `salvar-lead.js` do SITE),
+    `entrou_etapa` (evento gravado por `moverPessoa` e pelo passo "mover"),
+    `parado` (varredura 1x/dia às 12h UTC = 9h Brasília). **Passos:**
+    esperar (min/h/dias), whatsapp (tarefa na lista Hoje; o texto guarda
+    `{nome}` etc. e é preenchido NA TELA), email_grupo (põe no grupo do
+    MailerLite; respeita consentimento), mover, avisar, tag, condicao (só
+    Sim/Não: "não" encerra). Mudança de etapa encerra as execuções com
+    `parar_se_mudar_etapa` (menos a que moveu e as que começam nessa etapa).
+    Desligar a automação PAUSA quem está dentro (`proxima_em: null`); ligar
+    retoma.
+  - **Motor:** `netlify/lib/funil-motor.mjs` (lógica), rodado por
+    `functions/funil-motor.mjs` (AGENDADA, `*/5 * * * *`, só no site
+    publicado, limite 30 s) e por `functions/funil-motor-agora.mjs` (botão
+    "Rodar agora", exige login de admin; força a varredura de parados).
+    Consultas só de 1 campo (sem índice composto): eventos `pendente ==
+    true`, execuções `proxima_em <= agora` (null fica de fora). Sinal de vida
+    em `funil_config/motor` (a tela mostra "verificou há X min").
+  - ⚠️ O motor fala com o Firestore pela **API REST sem login** (igual à
+    `salvar-lead.js`): depende das Regras em MODO TESTE. Antes de ligar o modo
+    produção, dar ao motor uma conta de serviço (ou abrir só estas coleções).
+  - Teste de ponta a ponta feito contra o banco real com lead de teste
+    (apagado depois): entrada, espera, condição, mover → dispara a outra
+    automação, parado e saída por mudança de etapa.
 
 ### Prospecção (aba dentro do SaaS — nov/2026)
 

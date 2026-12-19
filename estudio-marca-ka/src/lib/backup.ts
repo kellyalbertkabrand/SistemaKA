@@ -35,6 +35,8 @@ export const COLECOES_BACKUP = [
   'prospeccao',
   'prospeccao_config',
   'funil_config',
+  'funil_automacoes',
+  'funil_tarefas',
   'usuarios',
   'convites',
 ] as const

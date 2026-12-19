@@ -29,6 +29,7 @@ import {
   type GrupoML,
   type Pessoa,
 } from '../../lib/funil'
+import { Automacoes, Hoje, PainelPessoa } from './FunilAutomacoes'
 import '../../styles/funil.css'
 
 // ============================================================================
@@ -43,10 +44,12 @@ import '../../styles/funil.css'
 //                passo).
 // ============================================================================
 
-type Visao = 'quadro' | 'numeros' | 'emails' | 'whatsapp'
+type Visao = 'hoje' | 'quadro' | 'automacoes' | 'numeros' | 'emails' | 'whatsapp'
 
 const VISOES: { valor: Visao; rotulo: string }[] = [
+  { valor: 'hoje', rotulo: 'Hoje' },
   { valor: 'quadro', rotulo: 'Quadro' },
+  { valor: 'automacoes', rotulo: 'Automações' },
   { valor: 'numeros', rotulo: 'Números' },
   { valor: 'emails', rotulo: 'E-mails' },
   { valor: 'whatsapp', rotulo: 'WhatsApp' },
@@ -73,6 +76,8 @@ export function GestaoFunil() {
   const [cfg, setCfg] = useState<ConfigFunil>(CONFIG_PADRAO)
   const [carregando, setCarregando] = useState(true)
   const [erro, setErro] = useState<string | null>(null)
+  const [aberta, setAberta] = useState<Pessoa | null>(null)
+  const [totalHoje, setTotalHoje] = useState<number | null>(null)
 
   const recarregar = useCallback(async () => {
     setCarregando(true)
@@ -151,7 +156,7 @@ export function GestaoFunil() {
         <span className="espaco" />
       </div>
 
-      <div className="ferr-abas" role="tablist" aria-label="Visão do funil">
+      <div className="ferr-abas funil-abas" role="tablist" aria-label="Visão do funil">
         {VISOES.map((v) => (
           <button
             key={v.valor}
@@ -161,6 +166,7 @@ export function GestaoFunil() {
             onClick={() => trocarVisao(v.valor)}
           >
             {v.rotulo}
+            {v.valor === 'hoje' && !!totalHoje && <span className="funil-abas__n">{totalHoje}</span>}
           </button>
         ))}
       </div>
@@ -168,9 +174,13 @@ export function GestaoFunil() {
       {erro && <div className="erro-msg">{erro}</div>}
       {carregando && <p className="funil-nota">Carregando…</p>}
 
-      {!carregando && visao === 'quadro' && (
-        <Quadro pessoas={pessoas} cfg={cfg} aoMudarEtapa={(p, e) => void mudarEtapa(p, e)} />
+      {!carregando && visao === 'hoje' && (
+        <Hoje pessoas={pessoas} aoAbrirPessoa={setAberta} aoMudarTotal={setTotalHoje} />
       )}
+      {!carregando && visao === 'quadro' && (
+        <Quadro pessoas={pessoas} cfg={cfg} aoMudarEtapa={(p, e) => void mudarEtapa(p, e)} aoAbrirPessoa={setAberta} />
+      )}
+      {!carregando && visao === 'automacoes' && <Automacoes pessoas={pessoas} aoAbrirPessoa={setAberta} />}
       {!carregando && visao === 'numeros' && <Numeros pessoas={pessoas} />}
       {!carregando && visao === 'emails' && (
         <Emails pessoas={pessoas} cfg={cfg} aoSalvar={(c, aviso) => void guardarConfig(c, aviso)} />
@@ -178,6 +188,7 @@ export function GestaoFunil() {
       {!carregando && visao === 'whatsapp' && (
         <WhatsApp cfg={cfg} aoSalvar={(c) => void guardarConfig(c, 'Mensagens salvas.')} />
       )}
+      {aberta && <PainelPessoa p={aberta} aoFechar={() => setAberta(null)} />}
     </>
   )
 }
@@ -190,10 +201,12 @@ function Quadro({
   pessoas,
   cfg,
   aoMudarEtapa,
+  aoAbrirPessoa,
 }: {
   pessoas: Pessoa[]
   cfg: ConfigFunil
   aoMudarEtapa: (p: Pessoa, e: EtapaFunil) => void
+  aoAbrirPessoa: (p: Pessoa) => void
 }) {
   const navigate = useNavigate()
   const [busca, setBusca] = useState('')
@@ -202,7 +215,9 @@ function Quadro({
   const filtradas = useMemo(() => {
     const t = normalizar(busca)
     if (!t) return pessoas
-    return pessoas.filter((p) => normalizar(`${p.nome} ${p.email} ${p.negocio} ${p.fonte}`).includes(t))
+    return pessoas.filter((p) =>
+      normalizar(`${p.nome} ${p.email} ${p.negocio} ${p.fonte} ${p.origemPrimeira} ${p.tags.join(' ')}`).includes(t),
+    )
   }, [pessoas, busca])
 
   const colunas = ETAPAS.map((e) => e.valor).filter((e) => e !== 'agora_nao' || verAgoraNao)
@@ -308,8 +323,20 @@ function Quadro({
                         <span className={`data-chip ${dias != null && dias >= 7 && col !== 'cliente' ? 'data-chip--atrasado' : ''}`}>
                           {dias === 0 ? 'hoje' : dias === 1 ? 'há 1 dia' : `há ${dias ?? '-'} dias`}
                         </span>
-                        <span className="data-chip">{p.fonte}</span>
+                        <span className="data-chip" title="De onde a pessoa veio">
+                          via {p.origemPrimeira || p.fonte}
+                        </span>
                         {p.abreEmails && <span className="data-chip data-chip--perto">abre os e-mails</span>}
+                        {p.consentimento === false && (
+                          <span className="data-chip funil-chip-nao" title="Recusou e-mails no site (LGPD)">
+                            sem e-mail
+                          </span>
+                        )}
+                        {p.tags.map((t) => (
+                          <span key={t} className="data-chip funil-chip-tag">
+                            {t}
+                          </span>
+                        ))}
                       </div>
                       <div className="funil-card__acoes" data-nao-arrasta>
                         <button
@@ -318,6 +345,9 @@ function Quadro({
                           onClick={() => abrirWhatsApp(p.whatsapp, mensagemDaEtapa(p, col, cfg), p.nome)}
                         >
                           WhatsApp
+                        </button>
+                        <button className="btn-mini" onClick={() => aoAbrirPessoa(p)}>
+                          Histórico
                         </button>
                         <button className="btn-mini" onClick={() => navigate(`/leads?id=${encodeURIComponent(p.principal.id)}`)}>
                           Ficha

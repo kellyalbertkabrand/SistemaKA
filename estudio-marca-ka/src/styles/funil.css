@@ -246,3 +246,613 @@
 .funil-msg textarea::placeholder {
   color: var(--t-400);
 }
+
+/* ============================================================================
+   FASES 1 e 2 — Hoje, Automações e Histórico da pessoa
+   ============================================================================ */
+
+/* Abas: 3 por linha no celular (são 6). */
+.funil-abas__n {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.25rem;
+  height: 1.25rem;
+  padding: 0 0.3rem;
+  border-radius: 999px;
+  background: #d86f2a;
+  color: #fff;
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+.ferr-aba--on .funil-abas__n {
+  background: #fff;
+  color: #d86f2a;
+}
+@media (max-width: 640px) {
+  .funil-abas .ferr-aba {
+    flex: 1 1 calc(33.3% - 0.3rem);
+    padding: 0.55rem 0.3rem;
+  }
+}
+
+.btn-icone {
+  border: 1px solid var(--bg-3);
+  background: #fff;
+  border-radius: 8px;
+  width: 2rem;
+  height: 2rem;
+  display: inline-grid;
+  place-items: center;
+  font-size: 0.85rem;
+  color: var(--t-700);
+  cursor: pointer;
+  flex: none;
+}
+.btn-icone:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.funil-bloco__cab {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+}
+.funil-bloco__cab h3 {
+  margin: 0;
+}
+.funil-dica {
+  font-size: 0.75rem;
+  color: var(--t-500);
+  line-height: 1.5;
+  margin: 0.4rem 0 0;
+}
+.funil-alerta-leve {
+  background: var(--dourado-soft);
+  border-radius: 10px;
+  padding: 0.6rem 0.8rem;
+}
+.funil-perigo {
+  color: var(--erro) !important;
+}
+.funil-chip-nao {
+  background: rgba(178, 58, 58, 0.1) !important;
+  color: var(--erro) !important;
+}
+.funil-chip-tag {
+  background: rgba(61, 107, 126, 0.12) !important;
+  color: var(--essencia) !important;
+}
+
+/* ---- Sinal do motor ------------------------------------------------------- */
+.funil-motor {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.7rem;
+  background: #fff;
+  border: 1px solid var(--bg-3);
+  border-radius: 12px;
+  padding: 0.6rem 0.8rem;
+  margin-bottom: 1rem;
+  font-size: 0.8rem;
+  color: var(--t-700);
+}
+.funil-motor__txt {
+  flex: 1 1 200px;
+}
+.funil-motor__luz {
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  background: var(--t-400);
+  flex: none;
+}
+.funil-motor--ok .funil-motor__luz {
+  background: #25a35a;
+  box-shadow: 0 0 0 3px rgba(37, 163, 90, 0.18);
+}
+.funil-motor--parado .funil-motor__luz {
+  background: #d86f2a;
+}
+
+/* ---- Hoje -------------------------------------------------------------------- */
+.funil-tarefas {
+  display: grid;
+  gap: 0.7rem;
+  margin-top: 0.6rem;
+}
+.funil-tarefa {
+  border: 1px solid var(--bg-3);
+  border-left: 4px solid #25d366;
+  border-radius: 12px;
+  padding: 0.75rem 0.9rem;
+  background: #fff;
+}
+.funil-tarefa--aviso {
+  border-left-color: #d86f2a;
+}
+.funil-tarefa__cab {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.6rem;
+  align-items: baseline;
+}
+.funil-tarefa__quando,
+.funil-tarefa__meta {
+  font-size: 0.72rem;
+  color: var(--t-500);
+}
+.funil-tarefa__meta {
+  margin: 0.15rem 0 0;
+}
+.funil-tarefa__texto {
+  margin: 0.4rem 0 0;
+  font-size: 0.88rem;
+}
+.funil-tarefa__msg {
+  white-space: pre-wrap;
+  font-family: var(--body);
+  font-size: 0.82rem;
+  line-height: 1.5;
+  background: var(--bg-1);
+  border-radius: 10px;
+  padding: 0.6rem 0.75rem;
+  margin: 0.5rem 0 0;
+  max-height: 11rem;
+  overflow: auto;
+}
+.funil-tarefa__acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.6rem;
+}
+
+/* ---- Automações (lista) ------------------------------------------------------ */
+.funil-modelos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 0.6rem;
+  margin: 0.8rem 0;
+}
+.funil-modelo {
+  text-align: left;
+  border: 1px solid var(--bg-3);
+  background: var(--bg-1);
+  border-radius: 12px;
+  padding: 0.75rem 0.85rem;
+  cursor: pointer;
+  display: grid;
+  gap: 0.25rem;
+  font-family: var(--body);
+  color: var(--t-700);
+}
+.funil-modelo:hover {
+  border-color: var(--essencia);
+}
+.funil-modelo strong {
+  font-size: 0.88rem;
+  color: var(--marinho);
+}
+.funil-modelo span {
+  font-size: 0.75rem;
+  line-height: 1.45;
+}
+.funil-autos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 0.8rem;
+  margin-top: 0.8rem;
+}
+.funil-auto {
+  border: 1px solid var(--bg-3);
+  border-radius: 14px;
+  padding: 0.85rem 0.95rem;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+.funil-auto--on {
+  border-color: rgba(37, 163, 90, 0.45);
+}
+.funil-auto__cab {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.6rem;
+  align-items: flex-start;
+}
+.funil-auto__gatilho {
+  font-size: 0.8rem;
+  color: var(--essencia);
+  margin: 0;
+}
+.funil-auto__passos {
+  margin: 0;
+  padding-left: 1.2rem;
+  font-size: 0.78rem;
+  color: var(--t-700);
+  line-height: 1.55;
+}
+.funil-auto__dentro {
+  font-size: 0.75rem;
+  color: var(--t-500);
+  margin: 0;
+}
+.funil-auto__acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: auto;
+  padding-top: 0.4rem;
+}
+.funil-auto__acoes button {
+  font-size: 0.78rem;
+  padding: 0.45rem 0.8rem;
+}
+.funil-pilula {
+  font-size: 0.68rem;
+  font-weight: 600;
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  background: var(--bg-3);
+  color: var(--t-500);
+  white-space: nowrap;
+}
+.funil-pilula--on {
+  background: rgba(37, 163, 90, 0.14);
+  color: #1d7a44;
+}
+
+.funil-atividade {
+  list-style: none;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.1rem;
+}
+.funil-atividade li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.1rem 0.8rem;
+  padding: 0.55rem 0;
+  border-bottom: 1px solid var(--bg-3);
+  font-size: 0.78rem;
+}
+.funil-atividade__quem {
+  justify-self: start;
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  font-weight: 600;
+  color: var(--marinho);
+  cursor: pointer;
+  text-align: left;
+}
+.funil-atividade__quem:disabled {
+  cursor: default;
+}
+.funil-atividade__quando {
+  grid-column: 2;
+  grid-row: 1;
+  color: var(--t-400);
+  font-size: 0.72rem;
+}
+.funil-atividade__auto {
+  grid-column: 1 / -1;
+  color: var(--essencia);
+  font-size: 0.72rem;
+}
+.funil-atividade__txt {
+  grid-column: 1 / -1;
+  color: var(--t-500);
+}
+
+/* ---- Editor de automação -------------------------------------------------------- */
+.funil-editor {
+  display: grid;
+  gap: 0.9rem;
+}
+.funil-editor__topo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+.funil-editor__topo .espaco {
+  flex: 1;
+}
+.funil-campo {
+  display: grid;
+  gap: 0.3rem;
+  font-size: 0.78rem;
+  color: var(--t-500);
+}
+.funil-campo input {
+  font-size: 1rem;
+}
+.funil-fluxo {
+  display: grid;
+  justify-items: stretch;
+  max-width: 620px;
+}
+.funil-caixa {
+  background: #fff;
+  border: 1px solid var(--bg-3);
+  border-left: 4px solid var(--essencia);
+  border-radius: 14px;
+  padding: 0.75rem 0.85rem;
+}
+.funil-caixa--gatilho {
+  border-left-color: #d86f2a;
+  background: #fffaf5;
+}
+.funil-caixa--esperar {
+  border-left-color: var(--t-400);
+  background: var(--bg-1);
+}
+.funil-caixa--whatsapp {
+  border-left-color: #25d366;
+}
+.funil-caixa--condicao {
+  border-left-color: #7a5099;
+}
+.funil-caixa--avisar {
+  border-left-color: #d86f2a;
+}
+.funil-caixa--fim {
+  border-style: dashed;
+  border-left-style: solid;
+  border-left-color: var(--bg-3);
+}
+.funil-caixa__tit {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: var(--marinho);
+  margin-bottom: 0.5rem;
+}
+.funil-caixa__tit .espaco {
+  flex: 1;
+}
+.funil-caixa__corpo {
+  display: grid;
+  gap: 0.45rem;
+}
+.funil-caixa__corpo select,
+.funil-caixa__corpo input,
+.funil-caixa__corpo textarea {
+  width: 100%;
+  font-size: 0.95rem;
+}
+.funil-caixa__corpo textarea {
+  font-family: var(--body);
+  line-height: 1.5;
+}
+.funil-linha {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.85rem;
+}
+.funil-caixa__corpo .funil-linha select,
+.funil-caixa__corpo .funil-linha input {
+  width: auto;
+  flex: 1 1 140px;
+}
+.funil-caixa__corpo .funil-linha input[type='number'] {
+  flex: 0 0 5rem;
+}
+.funil-seta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 2.2rem;
+  color: var(--t-400);
+  font-size: 1.1rem;
+}
+.funil-seta__mais {
+  font-size: 0.7rem;
+  border: 1px dashed var(--bg-3);
+  background: transparent;
+  border-radius: 999px;
+  padding: 0.15rem 0.6rem;
+  color: var(--t-500);
+  cursor: pointer;
+}
+.funil-escolher {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 0.45rem;
+  margin-bottom: 0.5rem;
+}
+.funil-escolher__op {
+  text-align: left;
+  display: grid;
+  gap: 0.15rem;
+  border: 1px solid var(--bg-3);
+  border-radius: 10px;
+  padding: 0.5rem 0.6rem;
+  background: var(--bg-1);
+  font-family: var(--body);
+  cursor: pointer;
+}
+.funil-escolher__op:hover {
+  border-color: var(--essencia);
+}
+.funil-escolher__op strong {
+  font-size: 0.78rem;
+  color: var(--marinho);
+}
+.funil-escolher__op span {
+  font-size: 0.68rem;
+  color: var(--t-500);
+  line-height: 1.4;
+}
+.funil-opcoes {
+  display: grid;
+  gap: 0.5rem;
+  max-width: 620px;
+}
+.funil-opcoes .funil-check {
+  align-items: flex-start;
+}
+
+/* ---- Painel da pessoa ------------------------------------------------------------- */
+.funil-painel {
+  max-width: 560px;
+  max-height: 88vh;
+  overflow: auto;
+  text-align: left;
+}
+.funil-painel__cab {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.8rem;
+  align-items: flex-start;
+}
+.funil-painel__nome {
+  font-family: var(--heading);
+  font-size: 1.3rem;
+  color: var(--marinho);
+}
+.funil-painel__negocio {
+  font-size: 0.8rem;
+  color: var(--t-500);
+}
+.funil-painel__dados {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.7rem 1rem;
+  margin: 1rem 0;
+}
+.funil-painel__dados dt {
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--t-400);
+}
+.funil-painel__dados dd {
+  margin: 0.15rem 0 0;
+  font-size: 0.85rem;
+  color: var(--t-700);
+  overflow-wrap: anywhere;
+}
+.funil-consent {
+  font-size: 0.72rem;
+  color: var(--t-500);
+}
+.funil-consent--sim {
+  color: #1d7a44;
+}
+.funil-consent--nao {
+  color: var(--erro);
+}
+.funil-painel__sub {
+  margin: 0.4rem 0 0.5rem;
+  font-size: 0.9rem;
+  color: var(--marinho);
+}
+.funil-tempo {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 0.9rem;
+  border-left: 2px solid var(--bg-3);
+  display: grid;
+  gap: 0.6rem;
+}
+.funil-tempo__item {
+  position: relative;
+  display: grid;
+  gap: 0.1rem;
+  font-size: 0.82rem;
+}
+.funil-tempo__item::before {
+  content: '';
+  position: absolute;
+  left: -1.27rem;
+  top: 0.3rem;
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  background: var(--essencia);
+  border: 2px solid #fff;
+}
+.funil-tempo__item--site::before {
+  background: #d86f2a;
+}
+.funil-tempo__item--whatsapp::before {
+  background: #25d366;
+}
+.funil-tempo__item--email::before {
+  background: var(--dourado);
+}
+.funil-tempo__quando {
+  font-size: 0.7rem;
+  color: var(--t-400);
+}
+@media (max-width: 640px) {
+  .funil-painel__dados {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Campos do editor e da lista (mesmo visual dos formulários do app). */
+.funil-editor input,
+.funil-editor select,
+.funil-editor textarea {
+  font-family: var(--body);
+  font-size: 0.9rem;
+  color: var(--t-900);
+  background: var(--bg-1);
+  border: 1px solid rgba(15, 25, 35, 0.12);
+  border-radius: 10px;
+  padding: 0.55rem 0.7rem;
+  box-sizing: border-box;
+}
+.funil-editor input[type='checkbox'] {
+  padding: 0;
+  width: auto;
+}
+.funil-editor input:focus,
+.funil-editor select:focus,
+.funil-editor textarea:focus {
+  outline: none;
+  border-color: var(--essencia);
+}
+@media (max-width: 640px) {
+  /* 16px evita o zoom automático do Safari ao tocar no campo. */
+  .funil-editor input,
+  .funil-editor select,
+  .funil-editor textarea {
+    font-size: 16px;
+  }
+}
+
+/* No celular, nada do editor pode passar da largura da tela. */
+.funil-editor,
+.funil-fluxo {
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+}
+.funil-fluxo__item,
+.funil-caixa,
+.funil-caixa__corpo {
+  min-width: 0;
+}
+.funil-editor input,
+.funil-editor select,
+.funil-editor textarea {
+  max-width: 100%;
+}
+.funil-caixa__tit > span:first-child {
+  min-width: 0;
+}
