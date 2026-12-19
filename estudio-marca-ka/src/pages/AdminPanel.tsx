@@ -19,6 +19,7 @@ import { GestaoFormularios } from './gestao/GestaoFormularios'
 import { GestaoLixeira } from './gestao/GestaoLixeira'
 import { GestaoLeads } from './gestao/GestaoLeads'
 import { GestaoProspeccao } from './gestao/GestaoProspeccao'
+import { GestaoFunil } from './gestao/GestaoFunil'
 import '../styles/painel.css'
 import '../styles/gestao.css'
 
@@ -37,6 +38,7 @@ type Aba =
   | 'formularios'
   | 'leads'
   | 'prospeccao'
+  | 'funil'
   | 'lixeira'
 
 // Atalhos da HOME, agrupados por categoria. Ícones de linha (elegantes, no
@@ -59,6 +61,7 @@ const GRUPOS: { titulo: string; itens: { id: Aba; rotulo: string; icone: string;
       { id: 'cobrancas', rotulo: 'Cobranças', icone: 'cobrancas', tom: 'dinheiro' },
       { id: 'financeiro', rotulo: 'Financeiro', icone: 'financeiro', tom: 'dinheiro' },
       { id: 'formularios', rotulo: 'Formulários', icone: 'formularios' },
+      { id: 'funil', rotulo: 'Funil KA', icone: 'funil' },
       { id: 'leads', rotulo: 'Leads', icone: 'leads' },
       { id: 'prospeccao', rotulo: 'Prospecção', icone: 'prospeccao' },
       { id: 'relatorios', rotulo: 'Relatórios', icone: 'relatorios' },
@@ -164,6 +167,12 @@ function IconeAtalho({ nome }: { nome: string }) {
           <circle cx="12" cy="12" r="1" />
         </svg>
       )
+    case 'funil':
+      return (
+        <svg {...p}>
+          <path d="M4 5h16l-6 7.2V18l-4 2v-7.8z" />
+        </svg>
+      )
     case 'prospeccao':
       return (
         <svg {...p}>
@@ -200,6 +209,7 @@ const MENU: ItemMenu[] = [
       { id: 'orcamentos', rotulo: 'Orçamentos' },
       { id: 'contratos', rotulo: 'Contratos' },
       { id: 'cobrancas', rotulo: 'Cobranças' },
+      { id: 'funil', rotulo: 'Funil KA' },
       { id: 'leads', rotulo: 'Leads' },
       { id: 'prospeccao', rotulo: 'Prospecção' },
       { id: 'financeiro', rotulo: 'Financeiro' },
@@ -225,6 +235,7 @@ const CABECALHOS: Record<Aba, { titulo: string; sub: string }> = {
   cuidadoras: { titulo: 'Cuidadoras 🔒', sub: 'Seu controle pessoal — cadastro pelo link, ficha e documentos de cada cuidadora.' },
   formularios: { titulo: 'Formulários 🔒', sub: 'Etapas do Marca com Essência© — envie o link, o cliente preenche e salva sozinho.' },
   leads: { titulo: 'Leads 🔒', sub: 'Teste, formulário de posicionamento e a lista da newsletter — cada um na sua aba.' },
+  funil: { titulo: 'Funil KA 🔒', sub: 'Do teste no site ao projeto fechado: etapas, números, e-mails do MailerLite e WhatsApp num lugar só.' },
   prospeccao: { titulo: 'Prospecção 🔒', sub: 'Empresas médias para conquistar: radar diário, Google Maps, tamanho pelo CNPJ e abordagem pronta.' },
   lixeira: { titulo: 'Lixeira 🗑️', sub: 'Itens excluídos. Restaure o que apagou por engano ou esvazie de vez.' },
 }
@@ -243,6 +254,7 @@ const ABAS_VALIDAS: Aba[] = [
   'formularios',
   'leads',
   'prospeccao',
+  'funil',
   'lixeira',
 ]
 
@@ -448,6 +460,11 @@ export function AdminPanel() {
             {aba === 'leads' && (
               <GateAdmin>
                 <GestaoLeads />
+              </GateAdmin>
+            )}
+            {aba === 'funil' && (
+              <GateAdmin>
+                <GestaoFunil />
               </GateAdmin>
             )}
             {aba === 'prospeccao' && (

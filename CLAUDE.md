@@ -1656,6 +1656,52 @@ guarda **anotações** (`nota`) e exclui (lixeira).
   na lista, data do último teste + "1º em", e o card **Histórico de testes** na
   ficha. Excluir manda todos os registros do grupo para a lixeira.
 
+### Funil KA (aba dentro do SaaS — dez/2026)
+
+Aba **Funil KA 🔒** (`/funil`, grupo "Gestão do negócio" da home + menu Gestão,
+`GestaoFunil.tsx` + `src/lib/funil.ts` + `src/styles/funil.css` + função
+`netlify/functions/funil-mailerlite.mjs`). É o "ClickFunnels da KA": o caminho
+de quem chega pelas ferramentas do site até virar cliente, com e-mail e
+WhatsApp no mesmo lugar. Nasceu da pesquisa sobre o ClickFunnels (dez/2026):
+a KA decidiu construir o próprio funil em vez de assinar a ferramenta.
+
+- **Dados:** os MESMOS leads da aba Leads (coleção `leads`), sem os assinantes
+  da newsletter (sem nome/WhatsApp; servem só para o selo "abre os e-mails").
+  `montarPessoas()` junta os registros da mesma pessoa (e-mail OU WhatsApp)
+  **atravessando as ferramentas**: quem fez o teste E o formulário é UM cartão
+  (`ids` = todos os registros). O funil grava no doc do lead `funil_etapa`,
+  `funil_movido_em` e `funil_historico` (arrayUnion `{etapa, em}`).
+- **Etapas:** Entrou → Em conversa → Sessão marcada → Proposta enviada → Virou
+  cliente, mais "Agora não" (fora da conta de conversão, escondida por padrão
+  no quadro). Sem `funil_etapa`, a etapa é deduzida do `status` da aba Leads
+  (contatado/inscrito = Em conversa; sem_interesse = Agora não). Mover no funil
+  mantém a aba Leads coerente (`moverPessoa`: Agora não → `sem_interesse`;
+  avançar tira de "Novo").
+- **Visões:** **Quadro** (arrastar com `useArrastarCartoes`, ou o seletor do
+  cartão; WhatsApp com a mensagem da etapa; "Ficha" abre `/leads?id=`),
+  **Números** (30/90 dias/tudo; quem chegou PELO MENOS a cada etapa via
+  `alcance`, taxa etapa a etapa, origem = `utm_source` ou página, ferramenta),
+  **E-mails** (MailerLite) e **WhatsApp** (mensagem por etapa com `{nome}`,
+  `{negocio}`, `{resultado}`; "Entrou" sem texto usa `mensagemLead`; + passos
+  da conexão oficial).
+- **MailerLite:** cada etapa pode ter um GRUPO (`funil_config/ka.grupos`). Ao
+  mudar a etapa, a função põe a pessoa no grupo novo e (se `tirarDoAnterior`)
+  tira do anterior; a automação "entra no grupo" do MailerLite manda os
+  e-mails. Botão "Enviar todos para os grupos das etapas" (600 ms entre
+  pedidos; o MailerLite aceita ~120/min). Quem tem `consentimento === false`
+  nunca vai para a lista (`podeReceberEmail`).
+- **Função `funil-mailerlite`:** chave em **`MAILERLITE_API_KEY`** no Netlify
+  DESTE app (estudio-marca-ka). Como o painel está em ACESSO_ABERTO, a função
+  exige o token de login do Firebase (Google) e o confere no Identity Toolkit
+  (`accounts:lookup`); só atende e-mail de admin verificado
+  (`FUNIL_ADMIN_EMAILS`, padrão o da KA). Ações: `status`, `grupos`,
+  `campanhas` (últimas 10 enviadas), `mover {email, nome, para, de}`. Sem
+  login, a aba E-mails mostra "Entrar com o Google".
+- **WhatsApp oficial (próximo passo):** API da Meta pela 360dialog em
+  coexistência (mesmo número, app do celular continua). Regra combinada: a IA
+  só responde quem está no funil; o resto continua só com a KA.
+- `funil_config` entra no backup e tem regra no `firestore.rules` (modo seguro).
+
 ### Prospecção (aba dentro do SaaS — nov/2026)
 
 Aba **Prospecção 🔒** (`/prospeccao`, grupo "Gestão do negócio" da home + menu

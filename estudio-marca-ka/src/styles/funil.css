@@ -1,0 +1,248 @@
+/* ============================================================================
+   FUNIL KA — estilos próprios da aba. O resto (colunas, cartões, tabelas,
+   chips, cards de números) vem de gestao.css e global.css.
+   ============================================================================ */
+
+.funil-nota {
+  color: var(--t-500);
+  font-size: 0.8rem;
+  line-height: 1.5;
+  text-wrap: balance;
+}
+
+.funil-barra-topo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1rem;
+  margin-bottom: 0.5rem;
+}
+.funil-barra-topo .busca {
+  flex: 1 1 260px;
+}
+
+.funil-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.8rem;
+  color: var(--t-700);
+  cursor: pointer;
+}
+
+/* A aba escolhida não pode sumir quando o mouse está em cima dela. */
+.ferr-aba.ferr-aba--on:hover,
+.ferr-aba.ferr-aba--on:focus {
+  color: #fff;
+  background: #d86f2a;
+}
+
+/* ---- Quadro ---------------------------------------------------------------- */
+.funil-quadro {
+  margin-top: 0.8rem;
+}
+.funil-quadro .ativ-col {
+  min-width: 240px;
+}
+.ativ-col__tit .funil-ml {
+  margin-left: 0.35rem;
+  color: var(--dourado);
+  font-size: 0.8rem;
+}
+.etapa--entrou .ativ-col__tit {
+  color: var(--essencia);
+}
+.etapa--conversa .ativ-col__tit {
+  color: #8a4b1f;
+}
+.etapa--sessao .ativ-col__tit {
+  color: #7a5099;
+}
+.etapa--proposta .ativ-col__tit {
+  color: #b5621f;
+}
+.etapa--cliente .ativ-col__tit {
+  color: #2e6b45;
+}
+.etapa--agora_nao .ativ-col__tit {
+  color: var(--t-500);
+}
+
+.funil-card {
+  padding: 0.7rem 0.75rem;
+}
+.funil-card__negocio {
+  font-size: 0.78rem;
+  color: var(--t-700);
+  margin-top: 0.15rem;
+}
+.funil-card__resultado {
+  font-size: 0.74rem;
+  color: var(--essencia);
+  font-weight: 600;
+  margin-top: 0.25rem;
+}
+.funil-card__selos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin-top: 0.5rem;
+}
+.funil-card__acoes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 0.6rem;
+}
+.funil-card__mover {
+  font-family: var(--body);
+  font-size: 0.72rem;
+  padding: 0.3rem 0.4rem;
+  border: 1px solid rgba(15, 25, 35, 0.15);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--t-700);
+  max-width: 100%;
+}
+
+/* ---- Números --------------------------------------------------------------- */
+.funil-periodo {
+  margin: 0.4rem 0 1rem;
+}
+.funil-bloco {
+  margin-bottom: 1rem;
+}
+.funil-bloco h3 {
+  margin-bottom: 0.4rem;
+}
+.funil-barras {
+  display: grid;
+  gap: 0.55rem;
+  margin-top: 0.9rem;
+}
+.funil-linha {
+  display: grid;
+  grid-template-columns: 8.5rem 1fr 2.5rem 3rem;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.82rem;
+}
+.funil-linha__nome {
+  font-weight: 600;
+  color: var(--t-700);
+}
+.funil-linha__trilho {
+  height: 14px;
+  border-radius: 100px;
+  background: rgba(15, 25, 35, 0.06);
+  overflow: hidden;
+}
+.funil-linha__fill {
+  display: block;
+  height: 100%;
+  border-radius: 100px;
+  background: var(--essencia);
+  min-width: 2px;
+  transition: width 0.3s ease;
+}
+.etapa-fill--conversa {
+  background: #8a4b1f;
+}
+.etapa-fill--sessao {
+  background: #7a5099;
+}
+.etapa-fill--proposta {
+  background: #d86f2a;
+}
+.etapa-fill--cliente {
+  background: #2e6b45;
+}
+.funil-linha__n {
+  font-weight: 800;
+  text-align: right;
+}
+.funil-linha__taxa {
+  color: var(--t-500);
+  font-size: 0.76rem;
+}
+@media (max-width: 640px) {
+  .funil-linha {
+    grid-template-columns: 6.5rem 1fr 2rem 2.6rem;
+    gap: 0.4rem;
+    font-size: 0.76rem;
+  }
+}
+
+/* ---- E-mails --------------------------------------------------------------- */
+.funil-passos {
+  margin: 0.5rem 0 0.6rem 1.2rem;
+  display: grid;
+  gap: 0.35rem;
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: var(--t-700);
+}
+.funil-alerta {
+  border-color: rgba(216, 111, 42, 0.45);
+  background: rgba(216, 111, 42, 0.05);
+}
+.funil-mapa {
+  display: grid;
+  gap: 0.6rem;
+  margin-top: 0.8rem;
+}
+.funil-mapa__linha {
+  display: grid;
+  grid-template-columns: 1fr minmax(180px, 280px);
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.55rem 0;
+  border-bottom: 1px solid rgba(15, 25, 35, 0.07);
+}
+.funil-mapa__etapa {
+  display: grid;
+  gap: 0.1rem;
+  font-size: 0.86rem;
+}
+.funil-mapa__linha select {
+  font-family: var(--body);
+  font-size: 0.82rem;
+  padding: 0.45rem 0.5rem;
+  border: 1px solid rgba(15, 25, 35, 0.15);
+  border-radius: 10px;
+  background: #fff;
+  width: 100%;
+}
+@media (max-width: 640px) {
+  .funil-mapa__linha {
+    grid-template-columns: 1fr;
+    gap: 0.4rem;
+  }
+}
+
+/* ---- WhatsApp -------------------------------------------------------------- */
+.funil-msgs {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 0.8rem;
+  margin-top: 0.8rem;
+}
+.funil-msg {
+  display: grid;
+  gap: 0.35rem;
+  font-size: 0.84rem;
+}
+.funil-msg textarea {
+  font-family: var(--body);
+  font-size: 0.84rem;
+  line-height: 1.45;
+  padding: 0.55rem 0.65rem;
+  border: 1px solid rgba(15, 25, 35, 0.15);
+  border-radius: 10px;
+  resize: vertical;
+  background: #fff;
+}
+.funil-msg textarea::placeholder {
+  color: var(--t-400);
+}
