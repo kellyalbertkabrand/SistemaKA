@@ -75,6 +75,7 @@ export function rotuloOrigem(o: OrigemVisita | string | null | undefined): strin
   const t = src.toLowerCase().replace(/^https?:\/\//, '').replace(/^www\./, '')
   if (!t) return ''
   const pago = /cpc|paid|ads|anuncio|patrocinado/.test(med) ? ' (anúncio)' : ''
+  if (t === 'meta') return 'Instagram ou Facebook' + (pago || ' (anúncio)')
   if (/^(ig|insta|instagram)|instagram\.com/.test(t)) return 'Instagram' + pago
   if (/^(fb|facebook)|facebook\.com|fb\.com/.test(t)) return 'Facebook' + pago
   if (/google\./.test(t) || t === 'google') return 'Google' + pago

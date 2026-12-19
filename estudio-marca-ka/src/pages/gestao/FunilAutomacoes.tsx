@@ -873,7 +873,13 @@ function linhasDosRegistros(p: Pessoa, eventos: EventoFunil[]): LinhaTempo[] {
     for (const h of l.funil_historico ?? [])
       if (!movidosPorEvento.has(h.em)) out.push({ em: h.em, tipo: 'etapa', texto: `Foi para "${rotuloEtapa(h.etapa)}"` })
   }
-  for (const e of eventos) if (e.tipo !== 'novo_lead') out.push({ em: e.em, tipo: e.tipo, texto: e.texto })
+  const criacoes = p.registros.map((l) => new Date(l.criado_em).getTime()).filter((t) => !isNaN(t))
+  for (const e of eventos) {
+    // "Chegou pelo site" já aparece pela data do registro; o evento só entra
+    // quando a pessoa usou outra ferramenta depois (mesmo registro atualizado).
+    if (e.tipo === 'novo_lead' && criacoes.some((t) => Math.abs(t - new Date(e.em).getTime()) < 5 * 60000)) continue
+    out.push({ em: e.em, tipo: e.tipo === 'novo_lead' ? 'site' : e.tipo, texto: e.texto })
+  }
   // Tira repetidos (o mesmo registro pode aparecer pelo lead e pelo evento).
   const vistos = new Set<string>()
   return out
