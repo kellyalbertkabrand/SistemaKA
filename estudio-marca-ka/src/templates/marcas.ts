@@ -8,6 +8,7 @@ import { PALETA_KA, COR_MARINHO } from './ka/cores'
 import { PALETA_CONECTA, COR_NAVY as COR_NAVY_CONECTA } from './conecta/cores'
 import { PALETA_GRAZI } from './grazi/cores'
 import { PALETA_MARTINI, COR_VERDE as COR_VERDE_MARTINI, LOGO_HORIZONTAL as LOGO_MARTINI } from './martini/cores'
+import { PALETA_FORMA, COR_MADEIRA, HORIZONTAL_PRETO as LOGO_FORMA } from './forma/cores'
 
 export interface MarcaVisual {
   /** Cor principal da marca (fallback da capa e detalhes). */
@@ -55,6 +56,12 @@ const MARCAS: Record<string, MarcaVisual> = {
     logo: LOGO_MARTINI,
     paleta: PALETA_MARTINI,
     tagline: 'Proteção & Sucessão — planejamento patrimonial com Lucas Martini.',
+  },
+  forma: {
+    corPrincipal: COR_MADEIRA,
+    logo: LOGO_FORMA,
+    paleta: PALETA_FORMA,
+    tagline: 'Ambientes Personalizados — móveis planejados de alto padrão.',
   },
 }
 

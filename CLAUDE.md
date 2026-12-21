@@ -517,6 +517,67 @@ Canva: o manual de logotipo (`DAHX5uimpHY`) e o carrossel oficial
   Tópicos · Apresentação. Todos nos 4 formatos (feed/story/quadrado/16:9).
 - Estúdio em **`/estudio?marca=martini`**.
 
+## 4e. A marca Forma (assets em `public/clientes/forma/`, código em `src/templates/forma/`)
+
+Cliente = **Forma · Ambientes Personalizados** (móveis planejados de alto padrão,
+Flávia Muccelin). Entrou em dez/2026 a partir do carrossel oficial do Canva
+(`DAHeApuVkNY`, "FORMA_CARROSSEL_03_PORTFOLIO", 11 páginas) e dos logotipos
+oficiais que a KA mandou pelo Drive. **9 templates** no `registry.ts`.
+
+- ⚠️ **A Base Estratégica (`DAHaDspuldY`) NÃO traz cores nem fontes** — só
+  estratégia (arquétipos Governante + Cuidador, assinatura "Excelência que se vê.
+  Cuidado que se sente.", voz "segura, técnica, elegante, acolhedora"). Por isso
+  **toda a paleta foi MEDIDA pixel a pixel** nos cards reais e os valores vivem
+  documentados no cabeçalho de `cores.ts`. Se a Forma mandar o manual, conferir.
+- **Cores** (`src/templates/forma/cores.ts`): papel `#EFEBDE` (o fundo creme dos
+  cards), creme `#F5F1E5` (o off-white **oficial**, medido no PNG do logo),
+  madeira `#5E4433` com degradê `GRADIENTE_MADEIRA` (135°, `#4C3526` →`#836E53`
+  — é o fundo marrom dos cards), café `#30231A`, taupe `#8A7B6A`, tinta
+  `#1A1816` (o preto quente dos títulos na arte) e `#000000` (o preto **oficial**
+  do logotipo). `FUNDOS_FORMA` = papel · papel claro · madeira · café · taupe;
+  `ehFundoEscuro`/`corTitulo`/`corApoio`/`corRegua` derivam o texto por contraste.
+  **A Forma não tem cor de acento** — `*asteriscos*` ficam na MESMA cor do texto,
+  só em peso maior (diferente da Martini, onde o destaque é dourado).
+- **Logos** (os oficiais do Drive, fundo transparente, recortados na bbox). São
+  **dois desenhos diferentes do F**, os dois oficiais, e isso não é erro de
+  extração — conferido ampliando os dois lockups:
+  - **vazado** (o F em contorno, densidade 14%) — é o do carrossel: 
+    `forma-empilhado-{preto,claro}.png`, `forma-horizontal-{preto,claro}.png`,
+    `forma-monograma-{preto,claro}.png`;
+  - **sólido** (o F cheio, densidade 49%) — `forma-monograma-solido-{preto,claro}.png`,
+    que é o que se segura sobre foto, onde o vazado some.
+  De cada par, a KA mandou uma cor e a outra foi derivada repintando o alfa do
+  oficial (o desenho é o mesmo, só muda a tinta). `arquivoMonograma(cor, fundoEscuro,
+  solido)` e `arquivoLockup(cor, fundoEscuro, deitado)` escolhem o arquivo.
+- **Fontes** (`public/clientes/forma/fonts/`, variáveis, auto-hospedadas, as
+  mesmas da KA): **Playfair Display** (`'Forma Serif'`) nos títulos e
+  **Montserrat** (`'Forma Sans'`) no corpo. ⚠️ **Identificação conferida, não
+  chutada:** a palavra "AMBIENTE" do card 02 foi recortada e medida — altura de
+  caixa alta 101px, largura **700px**; a Playfair na mesma altura dá **693px**
+  (1% de diferença) e as letras batem traço a traço. **Conferido também que as
+  duas fontes saem EMBUTIDAS no PNG exportado** (o "PROJETOS" da capa sai em
+  Playfair de verdade, não no fallback do sistema).
+- **Layout** (`forma.css`, tokens em `.forma-card`): desenhado no Feed 4:5 e
+  escalado por `--f-escala` (story 1.06, quadrado 0.9, 16:9 0.74). Margem do
+  conteúdo **136px** e régua de **4px** — as duas medidas saíram dos cards reais.
+  A régua do card 02 **sangra pela esquerda** (`.f-regua--sangra`).
+- **Rodapé:** "FORMA AMBIENTES PERSONALIZADOS" centralizado (letter-spacing
+  .42em) + o monograma à direita. O campo **`marca`** escolhe: nome + monograma
+  (oficial) · só o monograma à direita/centro/esquerda · esconder. Mais
+  **`marca_cor`** (auto/claro/preto) e **`marca_traco`** (vazado/sólido).
+- **Véu sobre a foto** (`campoVeuForma`, padrão **70**): a cor do card cobre a
+  foto em degradê. ⚠️ O padrão nasceu em 55 e o texto dos cards Tópicos e Citação
+  ficava ilegível sobre foto clara — 70 é o mínimo que segura o texto.
+- **Os 9 templates:** Capa · Manifesto · Ambiente (foto grande + título embaixo)
+  · Mosaico A e Mosaico B (3 fotos em grade, proporções diferentes) · Moldura ·
+  Citação · Tópicos · Chamada (último card). Todos nos 4 formatos.
+  ⚠️ São **8 componentes para 9 cards** — os dois mosaicos compartilham o
+  `Mosaico`, mudando só a classe da grade.
+- ⚠️ **Toda raiz de card leva `style={medida(formato)}`** (largura+altura do
+  formato). Sem isso o card renderiza com **altura 0** e a miniatura do painel
+  sai em branco — foi exatamente o bug desta implementação.
+- Estúdio em **`/estudio?marca=forma`**.
+
 ## 4c. Gestão interna (clientes, orçamentos, contratos, cobranças)
 
 > ⚠️ **BACKEND MIGRADO PARA O FIREBASE (jul/2026).** Depois de uma queda do
@@ -1968,8 +2029,12 @@ estudio-marca-ka/
         │   ├── cores.ts            # 3 fundos oficiais + texto/destaque derivados
         │   ├── KaCards.tsx         # moldura comum + 6 cards do padrão KA
         │   └── ka.css              # @font-face variáveis + estilos dos cards
-        └── martini/
+        ├── martini/
             ├── cores.ts            # paleta medida + fundos/contraste
             ├── MartiniCards.tsx    # os 9 cards do carrossel do Lucas
             └── martini.css         # @font-face + tokens de layout
+        └── forma/
+            ├── cores.ts            # paleta medida + logos oficiais (vazado/sólido)
+            ├── FormaCards.tsx      # os 9 cards da Forma (8 componentes)
+            └── forma.css           # @font-face + tokens de layout
 ```

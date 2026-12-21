@@ -1,0 +1,496 @@
+/* ===========================================================================
+   FORMA · Ambientes Personalizados (dez/2026)
+
+   Desenhado em cima do carrossel oficial FORMA_CARROSSEL_03_PORTFOLIO. As
+   medidas são em px REAIS do card de 1080px de largura (como nas outras
+   marcas do sistema) e a escala por formato vem no fim do arquivo.
+
+   TIPOGRAFIA — as duas fontes foram CONFERIDAS contra a arte, não chutadas:
+   "AMBIENTE" do card 02 foi medido (altura de caixa alta 101px, largura
+   700px) e o Playfair Display, no mesmo tamanho, dá 693px — 1% de
+   diferença, e as letras batem traço a traço. O corpo é Montserrat. As duas
+   são livres (OFL) e estão auto-hospedadas aqui, para o PNG exportado sair
+   com a fonte certa sem depender do Google.
+
+   O SISTEMA, em uma frase: papel creme ou foto com véu quente, título em
+   serifada de alto contraste, uma régua fina de respiro, corpo leve e muito
+   espaço — "sofisticação sem ostentação", como diz a base estratégica.
+   =========================================================================== */
+
+@font-face {
+  font-family: 'Forma Serif';
+  src: url('/clientes/forma/fonts/playfair-var.woff2') format('woff2-variations');
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Forma Serif';
+  src: url('/clientes/forma/fonts/playfair-var-italic.woff2') format('woff2-variations');
+  font-weight: 400 900;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Forma Sans';
+  src: url('/clientes/forma/fonts/montserrat-var.woff2') format('woff2-variations');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+.forma-card {
+  --f-serifada: 'Forma Serif', Georgia, 'Times New Roman', serif;
+  --f-sans: 'Forma Sans', system-ui, -apple-system, sans-serif;
+  --f-escala: 1; /* ajustada por formato no fim do arquivo */
+  /* Margem do conteúdo, medida no card 02 do carrossel (o texto começa em
+     x=136). É uma margem generosa de propósito: o vazio é parte do luxo. */
+  --f-margem: 136px;
+  /* Altura que o conteúdo precisa deixar livre embaixo para o rodapé da
+     marca (texto espaçado + monograma), medido em 1190–1292 do card real. */
+  --f-rodape-folga: 230px;
+  --f-gap: 26px; /* calha entre as fotos do mosaico */
+  position: relative;
+  overflow: hidden;
+  box-sizing: border-box;
+  font-family: var(--f-sans);
+  color: #1a1816;
+  isolation: isolate;
+}
+.forma-card * {
+  box-sizing: border-box;
+}
+
+/* ---- Fundo: foto + véu, ou a cor/degradê do card ---- */
+.f-fundo {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+.f-fundo__foto {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.f-fundo__veu {
+  position: absolute;
+  inset: 0;
+}
+
+/* Monograma grande como marca d'água — o "F" de linha que aparece gigante e
+   quase apagado na capa e no card de manifesto. */
+.f-marca-dagua {
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+  height: calc(620px * var(--f-escala));
+  width: auto;
+  opacity: 0.14;
+}
+.f-marca-dagua--esquerda {
+  top: calc(-60px * var(--f-escala));
+  left: calc(-110px * var(--f-escala));
+}
+.f-marca-dagua--direita {
+  top: calc(140px * var(--f-escala));
+  right: calc(-120px * var(--f-escala));
+}
+
+/* ---- Caixa do conteúdo ---- */
+.f-conteudo {
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  padding: 0 calc(var(--f-margem) * var(--f-escala));
+}
+/* Ancorado embaixo, logo acima do rodapé da marca. */
+.f-conteudo--base {
+  bottom: calc(var(--f-rodape-folga) * var(--f-escala));
+  gap: calc(28px * var(--f-escala));
+}
+/* Centralizado na altura livre (capa, citação, chamada). */
+.f-conteudo--centro {
+  top: 0;
+  bottom: calc(var(--f-rodape-folga) * var(--f-escala));
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: calc(28px * var(--f-escala));
+}
+/* Ocupa a altura entre a margem de cima e o rodapé (cards de texto). */
+.f-conteudo--cheio {
+  top: calc(150px * var(--f-escala));
+  bottom: calc(var(--f-rodape-folga) * var(--f-escala));
+  justify-content: center;
+  gap: calc(30px * var(--f-escala));
+}
+
+/* ---- Tipografia ---- */
+.f-chapeu {
+  font-family: var(--f-sans);
+  font-size: calc(58px * var(--f-escala) * var(--t, 1));
+  font-weight: 300;
+  letter-spacing: 0.02em;
+  line-height: 1.1;
+  margin: 0;
+  white-space: pre-line;
+}
+.f-titulo {
+  font-family: var(--f-serifada);
+  font-size: calc(118px * var(--f-escala) * var(--t, 1));
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: 0.005em;
+  margin: 0;
+  white-space: pre-line;
+}
+/* Título dos cards de portfólio (COZINHAS, DORMITÓRIOS…): menor que o do
+   manifesto, porque divide o card com as fotos. */
+.f-titulo--medio {
+  font-size: calc(62px * var(--f-escala) * var(--t, 1));
+  line-height: 1.06;
+}
+.f-titulo--capa {
+  font-size: calc(124px * var(--f-escala) * var(--t, 1));
+  letter-spacing: 0.03em;
+}
+.f-texto {
+  font-family: var(--f-sans);
+  font-size: calc(34px * var(--f-escala) * var(--t, 1));
+  font-weight: 300;
+  line-height: 1.62;
+  margin: 0;
+  white-space: pre-line;
+}
+.f-texto--grande {
+  font-size: calc(40px * var(--f-escala) * var(--t, 1));
+}
+.f-destaque {
+  font-weight: 600;
+}
+
+/* A régua fina: o único ornamento da marca. 4px, medida no card real. */
+.f-regua {
+  height: calc(4px * var(--f-escala));
+  width: calc(190px * var(--f-escala));
+  flex: none;
+  border: 0;
+  margin: calc(4px * var(--f-escala)) 0;
+}
+/* Versão que SANGRA pela esquerda — é assim no card de manifesto: a régua
+   nasce fora do card e entra até depois da margem do texto. */
+.f-regua--sangra {
+  position: absolute;
+  left: 0;
+  width: calc(250px * var(--f-escala));
+  margin: 0;
+}
+
+/* ---- Mosaico de fotos (cards de portfólio) ---- */
+.f-mosaico {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: calc(var(--f-rodape-folga) * var(--f-escala));
+  z-index: 1;
+  display: grid;
+  gap: calc(var(--f-gap) * var(--f-escala));
+}
+/* A: título no alto à direita, foto grande à esquerda, duas à direita. */
+.f-mosaico--a {
+  grid-template-columns: 52% auto;
+  grid-template-rows: 25% 37% 38%;
+}
+.f-mosaico--a .f-mos__foto1 {
+  grid-column: 1;
+  grid-row: 1 / 4;
+}
+.f-mosaico--a .f-mos__titulo {
+  grid-column: 2;
+  grid-row: 1;
+}
+.f-mosaico--a .f-mos__foto2 {
+  grid-column: 2;
+  grid-row: 2;
+}
+.f-mosaico--a .f-mos__foto3 {
+  grid-column: 2;
+  grid-row: 3;
+}
+/* B: foto grande à esquerda, duas à direita, título embaixo à esquerda. */
+.f-mosaico--b {
+  grid-template-columns: 52% auto;
+  grid-template-rows: 40% 30% 30%;
+}
+.f-mosaico--b .f-mos__foto1 {
+  grid-column: 1;
+  grid-row: 1 / 3;
+}
+.f-mosaico--b .f-mos__foto2 {
+  grid-column: 2;
+  grid-row: 1;
+}
+.f-mosaico--b .f-mos__foto3 {
+  grid-column: 2;
+  grid-row: 2 / 4;
+}
+.f-mosaico--b .f-mos__titulo {
+  grid-column: 1;
+  grid-row: 3;
+}
+/* Uma foto só, com a faixa do título embaixo (card Ambiente). */
+.f-mosaico--solo {
+  grid-template-columns: 100%;
+  grid-template-rows: 74% 26%;
+}
+.f-mosaico--solo .f-mos__foto1 {
+  grid-column: 1;
+  grid-row: 1;
+}
+.f-mosaico--solo .f-mos__titulo {
+  grid-column: 1;
+  grid-row: 2;
+}
+
+.f-mos__cel {
+  position: relative;
+  overflow: hidden;
+}
+.f-mos__cel img {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+/* Célula vazia: fica como um retângulo do papel, com um traço discreto, para
+   a KA ver onde a foto entra. */
+.f-mos__vazia {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--f-sans);
+  font-size: calc(24px * var(--f-escala));
+  font-weight: 300;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  opacity: 0.4;
+  border: calc(2px * var(--f-escala)) dashed currentColor;
+}
+.f-mos__titulo {
+  display: flex;
+  min-height: 0;
+  overflow: hidden;
+  flex-direction: column;
+  justify-content: center;
+  gap: calc(18px * var(--f-escala));
+  padding: calc(18px * var(--f-escala)) calc(var(--f-margem) * var(--f-escala))
+    calc(18px * var(--f-escala)) calc(var(--f-margem) * var(--f-escala));
+}
+/* No mosaico A o título fica na coluna da direita, então a margem grande da
+   esquerda não vale ali — ele respira com a calha. */
+.f-mosaico--a .f-mos__titulo {
+  padding-left: calc(44px * var(--f-escala));
+  padding-right: calc(54px * var(--f-escala));
+}
+
+/* ---- Foto emoldurada (card "PERSONALIZAÇÃO") ---- */
+.f-moldura {
+  position: relative;
+  align-self: center;
+  width: calc(640px * var(--f-escala));
+  padding: calc(22px * var(--f-escala));
+  border: calc(2px * var(--f-escala)) solid currentColor;
+  flex: none;
+}
+.f-moldura__janela {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+}
+.f-moldura__janela img {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* ---- Lista de tópicos ---- */
+.f-topicos {
+  display: flex;
+  flex-direction: column;
+  gap: calc(26px * var(--f-escala));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.f-topico {
+  display: flex;
+  align-items: baseline;
+  gap: calc(24px * var(--f-escala));
+  font-family: var(--f-sans);
+  font-size: calc(34px * var(--f-escala) * var(--t, 1));
+  font-weight: 300;
+  line-height: 1.45;
+}
+.f-topico__n {
+  font-family: var(--f-serifada);
+  font-size: calc(40px * var(--f-escala) * var(--t, 1));
+  font-weight: 400;
+  opacity: 0.55;
+  flex: none;
+  min-width: calc(58px * var(--f-escala));
+}
+
+/* ---- Número / dado ---- */
+.f-numero {
+  font-family: var(--f-serifada);
+  font-size: calc(230px * var(--f-escala) * var(--t, 1));
+  font-weight: 400;
+  line-height: 0.92;
+  margin: 0;
+}
+
+/* ---- Chamada (último card) ---- */
+.f-cta__lockup {
+  width: calc(520px * var(--f-escala));
+  height: auto;
+  display: block;
+}
+.f-cta__botao {
+  display: inline-block;
+  font-family: var(--f-sans);
+  font-size: calc(30px * var(--f-escala));
+  font-weight: 300;
+  letter-spacing: 0.04em;
+  padding: calc(26px * var(--f-escala)) calc(56px * var(--f-escala));
+  border: calc(2px * var(--f-escala)) solid currentColor;
+}
+.f-cta__fita {
+  display: inline-block;
+  font-family: var(--f-sans);
+  font-size: calc(32px * var(--f-escala));
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: calc(16px * var(--f-escala)) calc(40px * var(--f-escala));
+  background: rgba(26, 24, 22, 0.42);
+  border-radius: calc(10px * var(--f-escala));
+}
+
+/* ---- Citação ---- */
+.f-citacao {
+  font-family: var(--f-serifada);
+  font-size: calc(70px * var(--f-escala) * var(--t, 1));
+  font-weight: 400;
+  font-style: italic;
+  line-height: 1.26;
+  margin: 0;
+  white-space: pre-line;
+}
+.f-assinatura {
+  font-family: var(--f-sans);
+  font-size: calc(26px * var(--f-escala) * var(--t, 1));
+  font-weight: 300;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+/* ---- Rodapé da marca ---- */
+.f-rodape {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(58px * var(--f-escala));
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  padding: 0 calc(60px * var(--f-escala));
+}
+.f-rodape__texto {
+  flex: 1;
+  text-align: center;
+  font-family: var(--f-sans);
+  font-size: calc(20px * var(--f-escala));
+  font-weight: 300;
+  letter-spacing: 0.42em;
+  /* O tracking empurra o texto para a esquerda do eixo (o espaço extra sobra
+     depois da última letra); o recuo devolve o bloco ao centro óptico. */
+  text-indent: 0.42em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.f-rodape__mono {
+  height: calc(92px * var(--f-escala));
+  width: auto;
+  display: block;
+  flex: none;
+}
+/* Só o monograma, sem o texto: ele escolhe o canto. */
+.f-rodape--monograma .f-rodape__texto {
+  display: none;
+}
+.f-rodape--esquerda {
+  justify-content: flex-start;
+}
+.f-rodape--centro {
+  justify-content: center;
+}
+.f-rodape--direita {
+  justify-content: flex-end;
+}
+
+/* ===========================================================================
+   Escala por formato. O desenho nasceu no Feed 4:5 (1080×1350); os outros
+   reaproveitam as mesmas medidas com um fator, em vez de um layout novo.
+   =========================================================================== */
+.forma-card.fmt-story {
+  --f-escala: 1.06;
+  --f-rodape-folga: 300px; /* o story é mais alto: o texto sobe mais */
+}
+.forma-card.fmt-card {
+  --f-escala: 0.9;
+  --f-rodape-folga: 210px;
+}
+/* Apresentação 16:9: tudo encolhe e o rodapé encosta mais na base. */
+.forma-card--deitado {
+  --f-escala: 0.74;
+  --f-rodape-folga: 150px;
+  --f-margem: 110px;
+}
+/* No 16:9 o mosaico fica largo demais em 3 linhas — vira 3 colunas. */
+.forma-card--deitado .f-mosaico--a,
+.forma-card--deitado .f-mosaico--b {
+  grid-template-columns: 42% auto auto;
+  grid-template-rows: 55% auto;
+}
+.forma-card--deitado .f-mosaico--a .f-mos__foto1,
+.forma-card--deitado .f-mosaico--b .f-mos__foto1 {
+  grid-column: 1;
+  grid-row: 1 / 3;
+}
+.forma-card--deitado .f-mosaico--a .f-mos__titulo,
+.forma-card--deitado .f-mosaico--b .f-mos__titulo {
+  grid-column: 2 / 4;
+  grid-row: 1;
+  padding-left: calc(44px * var(--f-escala));
+}
+.forma-card--deitado .f-mosaico--a .f-mos__foto2,
+.forma-card--deitado .f-mosaico--b .f-mos__foto2 {
+  grid-column: 2;
+  grid-row: 2;
+}
+.forma-card--deitado .f-mosaico--a .f-mos__foto3,
+.forma-card--deitado .f-mosaico--b .f-mos__foto3 {
+  grid-column: 3;
+  grid-row: 2;
+}
+.forma-card--deitado .f-marca-dagua {
+  height: calc(560px * var(--f-escala));
+}

@@ -59,6 +59,18 @@ import {
   MartiniPerfilCard,
 } from './martini/MartiniCards'
 import { FUNDOS_MARTINI, CORES_MARTINI } from './martini/cores'
+import {
+  FormaCapaCard,
+  FormaManifestoCard,
+  FormaAmbienteCard,
+  FormaMosaicoACard,
+  FormaMosaicoBCard,
+  FormaMolduraCard,
+  FormaCitacaoCard,
+  FormaTopicosCard,
+  FormaChamadaCard,
+} from './forma/FormaCards'
+import { FUNDOS_FORMA, CORES_FORMA } from './forma/cores'
 
 // Paleta oficial da Shapes (primárias + gama secundária) para os fundos.
 const SWATCHES = PALETA_SHAPES
@@ -346,6 +358,149 @@ function campoLogoCorMartini(): Campo {
       { valor: 'preto', rotulo: 'Preto · p/ foto clara' },
     ],
   }
+}
+
+// =========================================================================
+// FORMA · Ambientes Personalizados — campos repetidos nos 9 modelos.
+// =========================================================================
+
+const CLIENTE_FORMA = 'Forma · Ambientes Personalizados'
+
+const FORMATOS_FORMA: FormatoDef[] = [
+  { formato: 'post', rotulo: 'Feed 4:5', largura: 1080, altura: 1350 },
+  { formato: 'story', rotulo: 'Story 9:16', largura: 1080, altura: 1920 },
+  { formato: 'card', rotulo: 'Quadrado 1:1', largura: 1080, altura: 1080 },
+  { formato: 'carrossel', rotulo: 'Apresentação 16:9', largura: 1920, altura: 1080 },
+]
+
+const AJUDA_DESTAQUE_F =
+  'Escreva com quebras de linha. A palavra entre *asteriscos* fica em negrito — ' +
+  'na MESMA cor do texto, porque a Forma não usa cor de destaque.'
+
+function campoFundoForma(padrao: string): Campo {
+  return {
+    id: 'cor_fundo',
+    label: 'Cor do card',
+    tipo: 'paleta',
+    padrao,
+    ajuda: 'O papel creme é o fundo do carrossel oficial; a madeira é o degradê quente.',
+    opcoes: FUNDOS_FORMA.map((f) => ({ valor: f.valor, rotulo: f.rotulo, cor: f.hex })),
+  }
+}
+
+function campoFotoForma(id: string, label: string, obrigatorio = false): Campo {
+  return {
+    id,
+    label,
+    tipo: 'imagem',
+    obrigatorio,
+    aceitaVideo: true,
+    ajuda: 'Use o enquadramento para escolher que parte do ambiente aparece.',
+  }
+}
+
+function campoVeuForma(): Campo {
+  return {
+    id: 'veu',
+    label: 'Véu sobre a foto',
+    tipo: 'range',
+    min: 0,
+    max: 100,
+    passo: 5,
+    padrao: 70,
+    ajuda:
+      'Quanto a cor do card cobre a foto, para o texto ficar legível. Foto clara ' +
+      'pede véu mais forte; foto escura aguenta véu baixo.',
+  }
+}
+
+/* Onde a assinatura fica. 'Completo' é o rodapé do carrossel (o nome espaçado
+   + o monograma no canto). As outras opções deixam só o monograma, para o card
+   em que o nome escrito competiria com o texto. */
+function campoMarcaForma(): Campo {
+  return {
+    id: 'marca',
+    label: 'Assinatura no rodapé',
+    tipo: 'select',
+    padrao: 'completo',
+    opcoes: [
+      { valor: 'completo', rotulo: 'Nome + monograma (oficial)' },
+      { valor: 'monograma-dir', rotulo: 'Só o monograma · à direita' },
+      { valor: 'monograma-centro', rotulo: 'Só o monograma · no centro' },
+      { valor: 'monograma-esq', rotulo: 'Só o monograma · à esquerda' },
+      { valor: 'nao', rotulo: 'Esconder' },
+    ],
+  }
+}
+
+/* A cor da marca. 'Automático' segue o fundo do CARD — o que basta no papel
+   creme, mas sobre FOTO quem manda é a imagem: foto clara pede preto, foto
+   escura pede off-white. */
+function campoMarcaCorForma(): Campo {
+  return {
+    id: 'marca_cor',
+    label: 'Cor da marca',
+    tipo: 'select',
+    padrao: 'auto',
+    opcoes: [
+      { valor: 'auto', rotulo: 'Automático (segue o fundo)' },
+      { valor: 'claro', rotulo: 'Off-white · p/ foto escura' },
+      { valor: 'preto', rotulo: 'Preto · p/ foto clara' },
+    ],
+  }
+}
+
+/* Vazado × sólido: os DOIS são oficiais. O vazado é o do carrossel; o sólido
+   o designer desenhou porque o traço fino some sobre imagem e em tamanho
+   pequeno. Card com foto normalmente pede o sólido. */
+function campoMarcaTracoForma(): Campo {
+  return {
+    id: 'marca_traco',
+    label: 'Monograma',
+    tipo: 'select',
+    padrao: 'vazado',
+    opcoes: [
+      { valor: 'vazado', rotulo: 'Vazado (o do carrossel)' },
+      { valor: 'solido', rotulo: 'Sólido · p/ foto' },
+    ],
+  }
+}
+
+function campoMarcaDaguaForma(): Campo {
+  return {
+    id: 'marca_dagua',
+    label: 'Monograma grande ao fundo',
+    tipo: 'select',
+    padrao: 'nao',
+    ajuda: 'O "F" gigante e quase apagado atrás do texto, como na capa do carrossel.',
+    opcoes: [
+      { valor: 'nao', rotulo: 'Não' },
+      { valor: 'direita', rotulo: 'À direita' },
+      { valor: 'esquerda', rotulo: 'À esquerda' },
+    ],
+  }
+}
+
+function campoTamF(id: string, label: string): Campo {
+  return { id: `${id}_tam`, label, tipo: 'range', min: 60, max: 160, passo: 2, padrao: 100 }
+}
+
+function campoCorF(id: string, label: string): Campo {
+  return {
+    id: `${id}_cor`,
+    label,
+    tipo: 'paleta',
+    padrao: 'auto',
+    opcoes: [
+      { valor: 'auto', rotulo: 'Automático' },
+      ...CORES_FORMA.map((c) => ({ valor: c.valor, rotulo: c.rotulo, cor: c.hex })),
+    ],
+  }
+}
+
+/** Os três campos de assinatura, que vão no fim de quase todos os modelos. */
+function camposMarcaForma(): Campo[] {
+  return [campoMarcaForma(), campoMarcaCorForma(), campoMarcaTracoForma()]
 }
 
 function campoTamM(id: string, label: string): Campo {
@@ -2243,6 +2398,326 @@ export const TEMPLATES: Template[] = [
       campoLogoCorMartini(),
     ],
     render: MartiniPerfilCard,
+  },
+
+  // =========================================================================
+  // FORMA · Ambientes Personalizados — 9 modelos tirados do carrossel oficial
+  // de portfólio (FORMA_CARROSSEL_03) + o que uma marcenaria de alto padrão
+  // publica toda semana. Marca de móveis planejados sob medida, liderada por
+  // Flávia Muccelin. Assinatura: "Excelência que se vê. Cuidado que se sente."
+  // =========================================================================
+  {
+    id: 'forma-capa',
+    clienteSlug: 'forma',
+    clienteNome: CLIENTE_FORMA,
+    nome: 'Capa',
+    descricao:
+      'Abertura do carrossel: foto do ambiente ocupando o card, véu quente, ' +
+      'título centralizado em serifada, régua fina e o subtítulo embaixo.',
+    formatos: FORMATOS_FORMA,
+    campos: [
+      campoFotoForma('foto', 'Foto', true),
+      { id: 'chapeu', label: 'Chapéu (opcional)', tipo: 'texto', placeholder: 'Ex.: PORTFÓLIO 2027', padrao: '' },
+      {
+        id: 'titulo',
+        label: 'Título',
+        tipo: 'textarea',
+        obrigatorio: true,
+        ajuda: AJUDA_DESTAQUE_F,
+        padrao: 'PROJETOS',
+      },
+      {
+        id: 'subtitulo',
+        label: 'Subtítulo',
+        tipo: 'texto',
+        padrao: 'Sua ideia, nosso compromisso.',
+      },
+      campoVeuForma(),
+      campoMarcaDaguaForma(),
+      campoTamF('chapeu', 'Tamanho — Chapéu'),
+      campoCorF('chapeu', 'Cor — Chapéu'),
+      campoTamF('titulo', 'Tamanho — Título'),
+      campoCorF('titulo', 'Cor — Título'),
+      campoTamF('subtitulo', 'Tamanho — Subtítulo'),
+      campoCorF('subtitulo', 'Cor — Subtítulo'),
+      campoFundoForma('cafe'),
+      ...camposMarcaForma(),
+    ],
+    render: FormaCapaCard,
+  },
+  {
+    id: 'forma-manifesto',
+    clienteSlug: 'forma',
+    clienteNome: CLIENTE_FORMA,
+    nome: 'Manifesto',
+    descricao:
+      'O card de texto da marca: chapéu curto, título grande em serifada, a ' +
+      'régua que sangra pela esquerda e o parágrafo embaixo.',
+    formatos: FORMATOS_FORMA,
+    campos: [
+      { id: 'chapeu', label: 'Chapéu', tipo: 'texto', padrao: 'CADA' },
+      {
+        id: 'titulo',
+        label: 'Título',
+        tipo: 'textarea',
+        obrigatorio: true,
+        ajuda: AJUDA_DESTAQUE_F,
+        padrao: 'AMBIENTE',
+      },
+      {
+        id: 'texto',
+        label: 'Texto',
+        tipo: 'textarea',
+        obrigatorio: true,
+        ajuda: AJUDA_DESTAQUE_F,
+        padrao:
+          'carrega uma história.\nUm estilo de vida e escolhas\nque merecem ser respeitadas.',
+      },
+      campoFotoForma('foto', 'Foto de fundo (opcional)'),
+      campoVeuForma(),
+      campoMarcaDaguaForma(),
+      campoTamF('chapeu', 'Tamanho — Chapéu'),
+      campoCorF('chapeu', 'Cor — Chapéu'),
+      campoTamF('titulo', 'Tamanho — Título'),
+      campoCorF('titulo', 'Cor — Título'),
+      campoTamF('texto', 'Tamanho — Texto'),
+      campoCorF('texto', 'Cor — Texto'),
+      campoFundoForma('papel'),
+      ...camposMarcaForma(),
+    ],
+    render: FormaManifestoCard,
+  },
+  {
+    id: 'forma-ambiente',
+    clienteSlug: 'forma',
+    clienteNome: CLIENTE_FORMA,
+    nome: 'Ambiente (uma foto)',
+    descricao:
+      'Uma foto só, grande, com o nome do ambiente numa faixa de papel ' +
+      'embaixo. É o card de entrega — a cozinha, o closet, o escritório.',
+    formatos: FORMATOS_FORMA,
+    campos: [
+      campoFotoForma('foto', 'Foto do ambiente', true),
+      {
+        id: 'titulo',
+        label: 'Título',
+        tipo: 'textarea',
+        obrigatorio: true,
+        ajuda: AJUDA_DESTAQUE_F,
+        padrao: 'COZINHAS',
+      },
+      {
+        id: 'texto',
+        label: 'Texto (opcional)',
+        tipo: 'textarea',
+        ajuda: AJUDA_DESTAQUE_F,
+        padrao: '',
+      },
+      campoTamF('titulo', 'Tamanho — Título'),
+      campoCorF('titulo', 'Cor — Título'),
+      campoTamF('texto', 'Tamanho — Texto'),
+      campoCorF('texto', 'Cor — Texto'),
+      campoFundoForma('papel'),
+      ...camposMarcaForma(),
+    ],
+    render: FormaAmbienteCard,
+  },
+  {
+    id: 'forma-mosaico-a',
+    clienteSlug: 'forma',
+    clienteNome: CLIENTE_FORMA,
+    nome: 'Mosaico — título no alto',
+    descricao:
+      'Três fotos do mesmo projeto: uma grande à esquerda e duas à direita, ' +
+      'com o título no alto. É a página de portfólio do carrossel.',
+    formatos: FORMATOS_FORMA,
+    campos: [
+      campoFotoForma('foto', 'Foto grande (esquerda)', true),
+      campoFotoForma('foto2', 'Foto do meio (direita)'),
+      campoFotoForma('foto3', 'Foto de baixo (direita)'),
+      {
+        id: 'titulo',
+        label: 'Título',
+        tipo: 'textarea',
+        obrigatorio: true,
+        ajuda: AJUDA_DESTAQUE_F,
+        padrao: 'ESPAÇOS\nGOURMET',
+      },
+      { id: 'texto', label: 'Texto (opcional)', tipo: 'textarea', ajuda: AJUDA_DESTAQUE_F, padrao: '' },
+      campoTamF('titulo', 'Tamanho — Título'),
+      campoCorF('titulo', 'Cor — Título'),
+      campoTamF('texto', 'Tamanho — Texto'),
+      campoCorF('texto', 'Cor — Texto'),
+      campoFundoForma('papel'),
+      ...camposMarcaForma(),
+    ],
+    render: FormaMosaicoACard,
+  },
+  {
+    id: 'forma-mosaico-b',
+    clienteSlug: 'forma',
+    clienteNome: CLIENTE_FORMA,
+    nome: 'Mosaico — título embaixo',
+    descricao:
+      'A outra montagem do portfólio: foto grande à esquerda, duas à direita ' +
+      'e o título no canto de baixo, sobre o papel.',
+    formatos: FORMATOS_FORMA,
+    campos: [
+      campoFotoForma('foto', 'Foto grande (esquerda)', true),
+      campoFotoForma('foto2', 'Foto de cima (direita)'),
+      campoFotoForma('foto3', 'Foto de baixo (direita)'),
+      {
+        id: 'titulo',
+        label: 'Título',
+        tipo: 'textarea',
+        obrigatorio: true,
+        ajuda: AJUDA_DESTAQUE_F,
+        padrao: 'SALAS &\nAMBIENTES DE\nCONVIVÊNCIA',
+      },
+      { id: 'texto', label: 'Texto (opcional)', tipo: 'textarea', ajuda: AJUDA_DESTAQUE_F, padrao: '' },
+      campoTamF('titulo', 'Tamanho — Título'),
+      campoCorF('titulo', 'Cor — Título'),
+      campoTamF('texto', 'Tamanho — Texto'),
+      campoCorF('texto', 'Cor — Texto'),
+      campoFundoForma('papel'),
+      ...camposMarcaForma(),
+    ],
+    render: FormaMosaicoBCard,
+  },
+  {
+    id: 'forma-moldura',
+    clienteSlug: 'forma',
+    clienteNome: CLIENTE_FORMA,
+    nome: 'Foto emoldurada',
+    descricao:
+      'Fundo da marca, título em cima, a foto dentro de um fio fino e o texto ' +
+      'embaixo. É o card "Personalização" do carrossel — bom para bastidor, ' +
+      'projeto técnico, detalhe de acabamento.',
+    formatos: FORMATOS_FORMA,
+    campos: [
+      campoFotoForma('foto', 'Foto', true),
+      {
+        id: 'titulo',
+        label: 'Título',
+        tipo: 'textarea',
+        obrigatorio: true,
+        ajuda: AJUDA_DESTAQUE_F,
+        padrao: 'PERSONALIZAÇÃO',
+      },
+      {
+        id: 'texto',
+        label: 'Texto',
+        tipo: 'textarea',
+        obrigatorio: true,
+        ajuda: AJUDA_DESTAQUE_F,
+        padrao:
+          'Personalizar é ir além das medidas.\nÉ compreender e respeitar o que torna\ncada projeto singular.',
+      },
+      campoTamF('titulo', 'Tamanho — Título'),
+      campoCorF('titulo', 'Cor — Título'),
+      campoTamF('texto', 'Tamanho — Texto'),
+      campoCorF('texto', 'Cor — Texto'),
+      campoFundoForma('madeira'),
+      ...camposMarcaForma(),
+    ],
+    render: FormaMolduraCard,
+  },
+  {
+    id: 'forma-citacao',
+    clienteSlug: 'forma',
+    clienteNome: CLIENTE_FORMA,
+    nome: 'Citação sobre foto',
+    descricao:
+      'A frase da marca entre duas réguas, em serifada itálica, sobre a foto ' +
+      'com véu. Serve para depoimento de cliente e para a assinatura da Forma.',
+    formatos: FORMATOS_FORMA,
+    campos: [
+      campoFotoForma('foto', 'Foto', true),
+      {
+        id: 'citacao',
+        label: 'Frase',
+        tipo: 'textarea',
+        obrigatorio: true,
+        ajuda: AJUDA_DESTAQUE_F,
+        padrao: 'Excelência que se vê.\nCuidado que se sente.',
+      },
+      { id: 'autor', label: 'Assinatura (opcional)', tipo: 'texto', padrao: 'FORMA' },
+      campoVeuForma(),
+      campoTamF('citacao', 'Tamanho — Frase'),
+      campoCorF('citacao', 'Cor — Frase'),
+      campoTamF('autor', 'Tamanho — Assinatura'),
+      campoCorF('autor', 'Cor — Assinatura'),
+      campoFundoForma('cafe'),
+      ...camposMarcaForma(),
+    ],
+    render: FormaCitacaoCard,
+  },
+  {
+    id: 'forma-topicos',
+    clienteSlug: 'forma',
+    clienteNome: CLIENTE_FORMA,
+    nome: 'Tópicos',
+    descricao:
+      'Lista numerada sobre o papel: as etapas do projeto, o que está incluso, ' +
+      'o que a Forma executa. Uma linha por tópico.',
+    formatos: FORMATOS_FORMA,
+    campos: [
+      {
+        id: 'titulo',
+        label: 'Título',
+        tipo: 'textarea',
+        obrigatorio: true,
+        ajuda: AJUDA_DESTAQUE_F,
+        padrao: 'Como nasce\num projeto',
+      },
+      {
+        id: 'topicos',
+        label: 'Tópicos (um por linha)',
+        tipo: 'textarea',
+        obrigatorio: true,
+        ajuda: 'Cada LINHA vira um item numerado. A palavra entre *asteriscos* fica em negrito.',
+        padrao:
+          'Visita técnica e medição no local\nProjeto 3D e escolha dos acabamentos\nFabricação na nossa estrutura\nInstalação e conferência final',
+      },
+      campoFotoForma('foto', 'Foto de fundo (opcional)'),
+      campoVeuForma(),
+      campoTamF('titulo', 'Tamanho — Título'),
+      campoCorF('titulo', 'Cor — Título'),
+      campoTamF('topicos', 'Tamanho — Tópicos'),
+      campoCorF('topicos', 'Cor — Tópicos'),
+      campoFundoForma('papel'),
+      ...camposMarcaForma(),
+    ],
+    render: FormaTopicosCard,
+  },
+  {
+    id: 'forma-chamada',
+    clienteSlug: 'forma',
+    clienteNome: CLIENTE_FORMA,
+    nome: 'Chamada (último card)',
+    descricao:
+      'O card que fecha o carrossel: a frase, a fita, o logotipo grande e o ' +
+      'convite para falar com a Forma. Não leva o rodapé — o logo dele é o grande.',
+    formatos: FORMATOS_FORMA,
+    campos: [
+      campoFotoForma('foto', 'Foto de fundo (opcional)'),
+      {
+        id: 'frase',
+        label: 'Frase',
+        tipo: 'textarea',
+        obrigatorio: true,
+        ajuda: AJUDA_DESTAQUE_F,
+        padrao: 'Uma ideia singular merece\n*uma execução à sua altura.*',
+      },
+      { id: 'fita', label: 'Fita (opcional)', tipo: 'texto', padrao: 'TRAGA SEU PROJETO PARA A' },
+      { id: 'botao', label: 'Botão', tipo: 'texto', padrao: 'Entre em contato pelo link da bio' },
+      campoVeuForma(),
+      campoTamF('frase', 'Tamanho — Frase'),
+      campoCorF('frase', 'Cor — Frase'),
+      campoFundoForma('cafe'),
+      campoMarcaCorForma(),
+    ],
+    render: FormaChamadaCard,
   },
 ]
 
