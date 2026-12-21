@@ -399,6 +399,32 @@ function campoFotoForma(id: string, label: string, obrigatorio = false): Campo {
   }
 }
 
+// Mosaico de 3 fotos OU uma foto só ocupando o card inteiro. A KA pediu a
+// segunda opção para abrir carrossel e para o ambiente que fala sozinho.
+// `padraoMosaico` diz qual é o layout normal daquele card.
+function campoModoFotoForma(rotuloPadrao: string, valorPadrao: string): Campo {
+  return {
+    id: 'foto_modo',
+    label: 'Fotos',
+    tipo: 'select',
+    padrao: valorPadrao,
+    opcoes: [
+      { valor: valorPadrao, rotulo: rotuloPadrao },
+      { valor: 'inteira', rotulo: 'Uma foto só (card inteiro)' },
+    ],
+    ajuda:
+      'Em "uma foto só" a foto ocupa o card todo e o texto fica por cima; ' +
+      'deixando título e texto em branco, sai só a foto.',
+  }
+}
+// Só aparece quando a pessoa escolheu a foto que ocupa o card inteiro.
+function soNaFotoInteira(c: Campo): Campo {
+  return { ...c, mostrarSe: { campo: 'foto_modo', valor: 'inteira' } }
+}
+// Some quando ela escolhe a foto inteira (as outras fotos do mosaico).
+function soNoMosaico(c: Campo, valorPadrao: string): Campo {
+  return { ...c, mostrarSe: { campo: 'foto_modo', valor: valorPadrao } }
+}
 function campoVeuForma(): Campo {
   return {
     id: 'veu',
@@ -611,6 +637,14 @@ export const TEMPLATES: Template[] = [
     ],
     campos: [
       {
+        id: 'cor_fundo',
+        label: 'Cor de fundo',
+        tipo: 'cor',
+        padrao: TEXTURA_LARANJA,
+        ajuda: 'A textura laranja é o padrão. Escolha uma cor da marca nas amostras ou qualquer cor no seletor.',
+        opcoes: SWATCHES_FEEDBACK,
+      },
+      {
         id: 'stars',
         label: 'Nota (estrelas)',
         tipo: 'estrelas',
@@ -634,14 +668,6 @@ export const TEMPLATES: Template[] = [
         ajuda: 'Primeiro nome + inicial, ou @ do Instagram.',
         padrao: 'nome da cliente',
       },
-      {
-        id: 'cor_fundo',
-        label: 'Cor de fundo',
-        tipo: 'cor',
-        padrao: TEXTURA_LARANJA,
-        ajuda: 'A textura laranja é o padrão. Escolha uma cor da marca nas amostras ou qualquer cor no seletor.',
-        opcoes: SWATCHES_FEEDBACK,
-      },
       { id: 'cor_fonte', label: 'Cor do texto', tipo: 'cor', padrao: '#FFFFFF', opcoes: SWATCHES },
       campoCorLogo(),
     ],
@@ -662,6 +688,14 @@ export const TEMPLATES: Template[] = [
     ],
     campos: [
       {
+        id: 'cor_fundo',
+        label: 'Cor de fundo',
+        tipo: 'cor',
+        padrao: '#FF7829',
+        ajuda: 'Escolha uma cor da marca nas amostras ou qualquer cor no seletor, a Shapes tem liberdade cromática.',
+        opcoes: SWATCHES,
+      },
+      {
         id: 'foto',
         label: 'Foto ou vídeo do produto',
         tipo: 'imagem',
@@ -670,14 +704,6 @@ export const TEMPLATES: Template[] = [
         ajuda: 'Envie uma foto OU vídeo do produto. Fica dentro da forma orgânica. Com vídeo, dá para baixar a moldura (p/ CapCut) ou o vídeo pronto com áudio.',
       },
       { id: 'forma', label: 'Forma da foto', tipo: 'forma', padrao: 'shape-blob1' },
-      {
-        id: 'cor_fundo',
-        label: 'Cor de fundo',
-        tipo: 'cor',
-        padrao: '#FF7829',
-        ajuda: 'Escolha uma cor da marca nas amostras ou qualquer cor no seletor, a Shapes tem liberdade cromática.',
-        opcoes: SWATCHES,
-      },
       { id: 'cor_fonte', label: 'Cor do texto', tipo: 'cor', padrao: '#FFFFFF', opcoes: SWATCHES },
       {
         id: 'texto',
@@ -709,19 +735,19 @@ export const TEMPLATES: Template[] = [
     formatos: FORMATOS,
     campos: [
       {
+        id: 'cor_fundo',
+        label: 'Cor de fundo',
+        tipo: 'cor',
+        padrao: '#EDE9DE',
+        opcoes: SWATCHES,
+      },
+      {
         id: 'foto',
         label: 'Foto ou vídeo',
         tipo: 'imagem',
         obrigatorio: true,
         aceitaVideo: true,
         ajuda: 'Aceita foto OU vídeo. Use "Tamanho da foto" para ocupar o card todo (100%) ou menor, mostrando a cor de fundo em volta. Com vídeo, dá para baixar a moldura (p/ CapCut) ou o vídeo pronto com áudio.',
-      },
-      {
-        id: 'cor_fundo',
-        label: 'Cor de fundo',
-        tipo: 'cor',
-        padrao: '#EDE9DE',
-        opcoes: SWATCHES,
       },
       {
         id: 'cor_fonte',
@@ -752,6 +778,7 @@ export const TEMPLATES: Template[] = [
       'uma frase embaixo. Sem logotipo. Itálico com *asteriscos*.',
     formatos: FORMATOS,
     campos: [
+      { id: 'cor_fundo', label: 'Cor de fundo', tipo: 'cor', padrao: '#F1E9DA', opcoes: SWATCHES },
       {
         id: 'texto_cima',
         label: 'Texto de cima',
@@ -776,7 +803,6 @@ export const TEMPLATES: Template[] = [
         placeholder: 'Ex.: cria experiências sensoriais.',
         padrao: 'cria experiências sensoriais.',
       },
-      { id: 'cor_fundo', label: 'Cor de fundo', tipo: 'cor', padrao: '#F1E9DA', opcoes: SWATCHES },
       { id: 'cor_fonte', label: 'Cor do texto', tipo: 'cor', padrao: '#131313', opcoes: SWATCHES },
     ],
     render: ShapesFraseCard,
@@ -791,6 +817,7 @@ export const TEMPLATES: Template[] = [
       'em cima e embaixo e a foto no centro (tamanho ajustável). Sem logotipo.',
     formatos: FORMATOS,
     campos: [
+      { id: 'cor_fundo', label: 'Cor de fundo', tipo: 'cor', padrao: '#FFFFFF', opcoes: SWATCHES },
       {
         id: 'texto_cima',
         label: 'Texto de cima',
@@ -815,7 +842,6 @@ export const TEMPLATES: Template[] = [
         placeholder: 'Ex.: texto de baixo',
         padrao: 'texto de baixo',
       },
-      { id: 'cor_fundo', label: 'Cor de fundo', tipo: 'cor', padrao: '#FFFFFF', opcoes: SWATCHES },
       { id: 'cor_grafismo', label: 'Cor dos grafismos', tipo: 'cor', padrao: '#DFC0DF', opcoes: SWATCHES },
       { id: 'cor_fonte', label: 'Cor do texto', tipo: 'cor', padrao: '#131313', opcoes: SWATCHES },
     ],
@@ -890,6 +916,13 @@ export const TEMPLATES: Template[] = [
     formatos: FORMATOS,
     campos: [
       {
+        id: 'cor_fundo',
+        label: 'Cor da forma',
+        tipo: 'cor',
+        padrao: '#363E31',
+        opcoes: SWATCHES,
+      },
+      {
         id: 'foto',
         label: 'Foto ou vídeo de fundo',
         tipo: 'imagem',
@@ -898,13 +931,6 @@ export const TEMPLATES: Template[] = [
         ajuda: 'Aceita foto OU vídeo de fundo. Aqui "Tamanho da foto" controla o tamanho da forma orgânica. Com vídeo, dá para baixar a moldura (p/ CapCut) ou o vídeo pronto com áudio.',
       },
       { id: 'forma', label: 'Forma (o texto fica dentro)', tipo: 'forma', padrao: 'shape-blob1' },
-      {
-        id: 'cor_fundo',
-        label: 'Cor da forma',
-        tipo: 'cor',
-        padrao: '#363E31',
-        opcoes: SWATCHES,
-      },
       { id: 'cor_fonte', label: 'Cor do texto', tipo: 'cor', padrao: '#FFFFFF', opcoes: SWATCHES },
       { id: 'texto_botao', label: 'Texto do botão', tipo: 'texto', padrao: 'ACESSE A LOJA' },
       { id: 'texto_sub', label: 'Subtexto', tipo: 'texto', padrao: 'no botão abaixo' },
@@ -991,6 +1017,7 @@ export const TEMPLATES: Template[] = [
       'unificado da KA (cabeçalho, rodapé e fundos oficiais).',
     formatos: FORMATO_KA,
     campos: [
+      campoFundoKA('marinho'),
       {
         id: 'titulo',
         label: 'Gancho (título grande)',
@@ -1000,7 +1027,6 @@ export const TEMPLATES: Template[] = [
         ajuda: AJUDA_DESTAQUE + ' Quebre em linhas curtas.',
         padrao: 'Sua marca não é\no que você diz.\nÉ o que *percebem.*',
       },
-      campoFundoKA('marinho'),
       campoCorTextoKA(),
       campoTexturaKA(),
     ],
@@ -1016,6 +1042,7 @@ export const TEMPLATES: Template[] = [
       'Playfair (opcional) e corpo em Montserrat, com destaques em negrito.',
     formatos: FORMATO_KA,
     campos: [
+      campoFundoKA('papel'),
       {
         id: 'titulo',
         label: 'Título (opcional)',
@@ -1034,7 +1061,6 @@ export const TEMPLATES: Template[] = [
           'Posicionamento não é um slogan bonito.\n\n' +
           'É a decisão sobre qual espaço a sua marca ocupa na *mente de quem compra.*',
       },
-      campoFundoKA('papel'),
       campoCorTextoKA(),
       campoTexturaKA(),
     ],
@@ -1050,6 +1076,7 @@ export const TEMPLATES: Template[] = [
       'sequências didáticas do carrossel educativo.',
     formatos: FORMATO_KA,
     campos: [
+      campoFundoKA('papel'),
       {
         id: 'numero',
         label: 'Número do passo',
@@ -1066,7 +1093,6 @@ export const TEMPLATES: Template[] = [
         ajuda: AJUDA_DESTAQUE,
         padrao: 'Defina o território que a sua marca pode *dominar.*',
       },
-      campoFundoKA('papel'),
       campoCorTextoKA(),
       campoTexturaKA(),
     ],
@@ -1082,6 +1108,7 @@ export const TEMPLATES: Template[] = [
       'vídeo) como prova. Horizontal e quadrada: mídia embaixo; vertical: mídia à direita.',
     formatos: FORMATO_KA,
     campos: [
+      campoFundoKA('papel'),
       {
         id: 'texto',
         label: 'Texto',
@@ -1113,7 +1140,6 @@ export const TEMPLATES: Template[] = [
           { valor: '9:16', rotulo: 'Vertical 9:16' },
         ],
       },
-      campoFundoKA('papel'),
       campoCorTextoKA(),
       campoTexturaKA(),
     ],
@@ -1129,6 +1155,7 @@ export const TEMPLATES: Template[] = [
       '@usuário e o comentário, como um print de texto.',
     formatos: FORMATO_KA,
     campos: [
+      campoFundoKA('marinho'),
       {
         id: 'texto',
         label: 'Texto',
@@ -1152,7 +1179,6 @@ export const TEMPLATES: Template[] = [
         placeholder: 'Cole aqui o comentário…',
         padrao: 'Nunca vi uma marca se reposicionar tão rápido. Aula.',
       },
-      campoFundoKA('marinho'),
       campoCorTextoKA(),
       campoTexturaKA(),
     ],
@@ -1168,6 +1194,7 @@ export const TEMPLATES: Template[] = [
       'grande e botão pill "Link na minha bio" com contorno caramelo.',
     formatos: FORMATO_KA,
     campos: [
+      campoFundoKA('papel'),
       {
         id: 'frase',
         label: 'Frase',
@@ -1191,7 +1218,6 @@ export const TEMPLATES: Template[] = [
         tipo: 'texto',
         padrao: 'Link na minha bio',
       },
-      campoFundoKA('papel'),
       campoCorTextoKA(),
       campoTexturaKA(),
     ],
@@ -1207,6 +1233,7 @@ export const TEMPLATES: Template[] = [
       'box branco com avatar, nome, estrelas douradas e o depoimento real.',
     formatos: FORMATO_KA,
     campos: [
+      campoFundoKA('caramelo'),
       {
         id: 'nome',
         label: 'Nome do cliente',
@@ -1247,7 +1274,6 @@ export const TEMPLATES: Template[] = [
         padrao: '',
       },
       { id: 'rotulo', label: 'Rótulo do topo', tipo: 'texto', padrao: 'FEEDBACK ;)' },
-      campoFundoKA('caramelo'),
       campoCorTextoKA(),
     ],
     render: KaFeedbackCard,
@@ -1264,6 +1290,7 @@ export const TEMPLATES: Template[] = [
       'chave em turquesa, linha e subtítulo. Navy ou Warm.',
     formatos: FORMATOS_CONECTA,
     campos: [
+      campoFundoConecta('navy'),
       campoTagConecta('CONECTA'),
       {
         id: 'titulo',
@@ -1291,7 +1318,6 @@ export const TEMPLATES: Template[] = [
       campoTam('deslize', 'Tamanho — Rodapé'),
       campoCor('deslize', 'Cor — Rodapé'),
       campoCorLogoConecta(),
-      campoFundoConecta('navy'),
     ],
     render: ConectaCapaCard,
   },
@@ -1305,6 +1331,7 @@ export const TEMPLATES: Template[] = [
       'keyword turquesa, linha e texto de apoio. MISSÃO, VISÃO, dicas, sinais.',
     formatos: FORMATOS_CONECTA,
     campos: [
+      campoFundoConecta('navy'),
       { id: 'numero', label: 'Número (opcional)', tipo: 'texto', maxLen: 2, placeholder: 'Ex.: 01', padrao: '01' },
       campoTagConecta('SINAL 01'),
       {
@@ -1330,7 +1357,6 @@ export const TEMPLATES: Template[] = [
       campoTam('texto', 'Tamanho — Texto'),
       campoCor('texto', 'Cor — Texto'),
       campoCorLogoConecta(),
-      campoFundoConecta('navy'),
     ],
     render: ConectaConteudoCard,
   },
@@ -1344,6 +1370,7 @@ export const TEMPLATES: Template[] = [
       'o rótulo em turquesa. Ex.: VALORES, OBJETIVOS.',
     formatos: FORMATOS_CONECTA,
     campos: [
+      campoFundoConecta('navy'),
       campoTagConecta('O NÚCLEO'),
       { id: 'titulo', label: 'Título (opcional)', tipo: 'texto', placeholder: 'Ex.: Nossos valores', padrao: 'Nossos valores' },
       {
@@ -1366,7 +1393,6 @@ export const TEMPLATES: Template[] = [
       campoTam('itens', 'Tamanho — Itens'),
       campoCor('itens', 'Cor — Itens'),
       campoCorLogoConecta(),
-      campoFundoConecta('navy'),
     ],
     render: ConectaListaCard,
   },
@@ -1381,6 +1407,7 @@ export const TEMPLATES: Template[] = [
       '(use o sobretítulo "Convidados especiais").',
     formatos: FORMATOS_CONECTA,
     campos: [
+      campoFundoConecta('navy'),
       {
         id: 'foto',
         label: 'Foto ou vídeo',
@@ -1410,7 +1437,6 @@ export const TEMPLATES: Template[] = [
       campoTam('apoio', 'Tamanho — Data/local'),
       campoCor('apoio', 'Cor — Data/local'),
       campoCorLogoConecta(),
-      campoFundoConecta('navy'),
     ],
     render: ConectaFotoCard,
   },
@@ -1425,6 +1451,7 @@ export const TEMPLATES: Template[] = [
       'Navy (full-bleed) ou Warm (emoldurada).',
     formatos: FORMATOS_CONECTA,
     campos: [
+      campoFundoConecta('navy'),
       {
         id: 'foto',
         label: 'Foto ou vídeo',
@@ -1445,7 +1472,6 @@ export const TEMPLATES: Template[] = [
       campoTam('pessoaDir', 'Tamanho — participante direita'),
       campoCor('pessoaDir', 'Cor — participante direita'),
       campoCorLogoConecta(),
-      campoFundoConecta('navy'),
     ],
     render: ConectaUmAUmCard,
   },
@@ -1459,6 +1485,7 @@ export const TEMPLATES: Template[] = [
       'mês gigante ao fundo. Para anunciar os eventos do mês.',
     formatos: FORMATOS_CONECTA,
     campos: [
+      campoFundoConecta('navy'),
       campoTagConecta('CALENDÁRIO'),
       { id: 'mes', label: 'Mês', tipo: 'texto', obrigatorio: true, padrao: 'Abril' },
       { id: 'ano', label: 'Ano', tipo: 'texto', padrao: '2025' },
@@ -1473,7 +1500,6 @@ export const TEMPLATES: Template[] = [
       campoTam('rodape', 'Tamanho — Rodapé'),
       campoCor('rodape', 'Cor — Rodapé'),
       campoCorLogoConecta(),
-      campoFundoConecta('navy'),
     ],
     render: ConectaCalendarioCard,
   },
@@ -1487,6 +1513,7 @@ export const TEMPLATES: Template[] = [
       'chave em turquesa, texto de apoio e "Deslize →".',
     formatos: FORMATOS_CONECTA,
     campos: [
+      campoFundoConecta('navy'),
       campoTagConecta('DICA CONECTA'),
       {
         id: 'titulo',
@@ -1512,7 +1539,6 @@ export const TEMPLATES: Template[] = [
       campoTam('deslize', 'Tamanho — Rodapé'),
       campoCor('deslize', 'Cor — Rodapé'),
       campoCorLogoConecta(),
-      campoFundoConecta('navy'),
     ],
     render: ConectaEducativoCard,
   },
@@ -1526,6 +1552,7 @@ export const TEMPLATES: Template[] = [
       'leve, com a palavra-chave em turquesa.',
     formatos: FORMATOS_CONECTA,
     campos: [
+      campoFundoConecta('navy'),
       {
         id: 'frase',
         label: 'Frase',
@@ -1537,7 +1564,6 @@ export const TEMPLATES: Template[] = [
       campoTam('frase', 'Tamanho — Frase'),
       campoCor('frase', 'Cor — Frase'),
       campoCorLogoConecta(),
-      campoFundoConecta('navy'),
     ],
     render: ConectaFraseCard,
   },
@@ -1551,6 +1577,7 @@ export const TEMPLATES: Template[] = [
       'exclusividade (as vagas abrem duas vezes por ano). Fundo radial.',
     formatos: FORMATOS_CONECTA,
     campos: [
+      campoFundoConecta('cta'),
       campoTagConecta('NÚCLEO DE NEGÓCIOS ACIGRA'),
       {
         id: 'frase',
@@ -1568,7 +1595,6 @@ export const TEMPLATES: Template[] = [
       campoTam('exclusivo', 'Tamanho — Exclusividade'),
       campoCor('exclusivo', 'Cor — Exclusividade'),
       campoCorLogoConecta(),
-      campoFundoConecta('cta'),
     ],
     render: ConectaCtaCard,
   },
@@ -1582,6 +1608,7 @@ export const TEMPLATES: Template[] = [
       'depoimento real. Navy ou Warm.',
     formatos: FORMATOS_CONECTA,
     campos: [
+      campoFundoConecta('navy'),
       { id: 'rotulo', label: 'Tag do topo', tipo: 'texto', padrao: 'DEPOIMENTO' },
       {
         id: 'nome',
@@ -1621,7 +1648,6 @@ export const TEMPLATES: Template[] = [
       campoTam('rotulo', 'Tamanho — Tag'),
       campoCor('rotulo', 'Cor — Tag'),
       campoCorLogoConecta(),
-      campoFundoConecta('navy'),
     ],
     render: ConectaFeedbackCard,
   },
@@ -1637,6 +1663,7 @@ export const TEMPLATES: Template[] = [
       '(destaque) e o botão "Leia a Legenda". Faixa verde no rodapé.',
     formatos: FORMATO_GRAZI,
     campos: [
+      campoFundoGrazi('mostarda'),
       {
         id: 'titulo',
         label: 'Título (caixa-alta)',
@@ -1661,7 +1688,6 @@ export const TEMPLATES: Template[] = [
         placeholder: 'Ex.: Leia a Legenda',
         padrao: 'Leia a Legenda',
       },
-      campoFundoGrazi('mostarda'),
       campoCorTextoGrazi(),
       {
         id: 'script_tam',
@@ -1700,6 +1726,7 @@ export const TEMPLATES: Template[] = [
       'marca d’água "depoimento". Depoimento sempre real.',
     formatos: FORMATO_GRAZI,
     campos: [
+      campoFundoGrazi('verde-escuro'),
       { id: 'nome', label: 'Nome de quem avaliou', tipo: 'texto', obrigatorio: true, padrao: 'Emerson Raiza Batagin' },
       {
         id: 'sub',
@@ -1717,7 +1744,6 @@ export const TEMPLATES: Template[] = [
           'A Grazi é simplesmente espetacular. Domina de muitos assuntos e traz diversos insights práticos e ferramentas que auxiliam na análise comportamental, principalmente. As sessões são super dinâmicas.',
       },
       { id: 'estrelas', label: 'Estrelas', tipo: 'estrelas', padrao: 5 },
-      campoFundoGrazi('verde-escuro'),
       campoPosGrazi(),
       campoTamanhoGrazi(),
       campoSeloPosGrazi(),
@@ -1735,6 +1761,7 @@ export const TEMPLATES: Template[] = [
       'Palavra entre "aspas" fica em negrito.',
     formatos: FORMATO_GRAZI,
     campos: [
+      campoFundoGrazi('verde'),
       {
         id: 'titulo',
         label: 'Título (opcional)',
@@ -1751,7 +1778,6 @@ export const TEMPLATES: Template[] = [
         padrao:
           'A liderança não quebra num grande erro. Ela se desgasta nas "pequenas incoerências" do dia a dia — o que você cobra, mas não pratica.',
       },
-      campoFundoGrazi('verde'),
       campoCorTextoGrazi(),
       campoPosGrazi(),
       campoTamanhoGrazi(),
@@ -1768,6 +1794,7 @@ export const TEMPLATES: Template[] = [
     descricao: 'Número grande + título + texto. Para etapas do método ou listas.',
     formatos: FORMATO_GRAZI,
     campos: [
+      campoFundoGrazi('terracota'),
       { id: 'numero', label: 'Número', tipo: 'texto', obrigatorio: true, padrao: '01' },
       {
         id: 'titulo',
@@ -1784,7 +1811,6 @@ export const TEMPLATES: Template[] = [
         padrao:
           'Antes de cobrar coerência da equipe, organize o que você sente. A liderança começa por dentro.',
       },
-      campoFundoGrazi('terracota'),
       campoCorTextoGrazi(),
       campoPosGrazi(),
       campoTamanhoGrazi(),
@@ -1802,6 +1828,7 @@ export const TEMPLATES: Template[] = [
       'Card de encerramento: uma frase + nome em script + botão. Fecha o carrossel.',
     formatos: FORMATO_GRAZI,
     campos: [
+      campoFundoGrazi('bege-dourado'),
       { id: 'frase', label: 'Frase', tipo: 'texto', padrao: 'Vamos organizar a sua', obrigatorio: true },
       {
         id: 'produto',
@@ -1811,7 +1838,6 @@ export const TEMPLATES: Template[] = [
         padrao: 'liderança',
       },
       { id: 'botao', label: 'Texto do botão', tipo: 'texto', padrao: 'Agende sua sessão' },
-      campoFundoGrazi('bege-dourado'),
       campoCorTextoGrazi(),
       campoPosGrazi(),
       campoTamanhoGrazi(),
@@ -1830,6 +1856,7 @@ export const TEMPLATES: Template[] = [
       'destaque em "aspas") e uma nota manuscrita. Fundo verde.',
     formatos: FORMATO_GRAZI,
     campos: [
+      campoFundoGrazi('verde'),
       {
         id: 'texto_cima',
         label: 'Intro (1ª linha maior)',
@@ -1859,7 +1886,6 @@ export const TEMPLATES: Template[] = [
         padrao: 'antes de exigir coerência da equipe.',
       },
       { id: 'botao', label: 'Rodapé (opcional)', tipo: 'texto', padrao: 'leia a legenda' },
-      campoFundoGrazi('verde'),
       campoCorTextoGrazi(),
       campoPosGrazi(),
       campoTamanhoGrazi(),
@@ -1878,6 +1904,7 @@ export const TEMPLATES: Template[] = [
       'fecho embaixo. Tamanho da foto ajustável.',
     formatos: FORMATO_GRAZI,
     campos: [
+      campoFundoGrazi('vinho'),
       {
         id: 'titulo',
         label: 'Título',
@@ -1903,7 +1930,6 @@ export const TEMPLATES: Template[] = [
         placeholder: 'Ex.: Reconhecer é o primeiro passo para reorganizar.',
         padrao: 'Reconhecer é o primeiro passo para "reorganizar".',
       },
-      campoFundoGrazi('vinho'),
       campoCorTextoGrazi(),
       campoPosGrazi(),
       campoTamanhoGrazi(),
@@ -1922,6 +1948,7 @@ export const TEMPLATES: Template[] = [
       'que você quiser). Uma linha por item.',
     formatos: FORMATO_GRAZI,
     campos: [
+      campoFundoGrazi('verde'),
       {
         id: 'titulo',
         label: 'Título (opcional)',
@@ -1947,7 +1974,6 @@ export const TEMPLATES: Template[] = [
         ajuda: 'Uma linha por item. Palavra entre "aspas" fica em negrito.',
         padrao: 'Escuta antes de agir\nConfia e delega\nDecide com clareza\nResponde com intenção',
       },
-      campoFundoGrazi('verde'),
       campoCorTextoGrazi(),
       campoPosGrazi(),
       campoTamanhoGrazi(),
@@ -1966,6 +1992,7 @@ export const TEMPLATES: Template[] = [
       'Para listas e reflexões com um ar pessoal.',
     formatos: FORMATO_GRAZI,
     campos: [
+      campoFundoGrazi('bege-dourado'),
       {
         id: 'chamada',
         label: 'Chamada (acima do bloco, opcional)',
@@ -1983,7 +2010,6 @@ export const TEMPLATES: Template[] = [
         padrao:
           '1. O que eu estou sentindo agora?\n2. Isso é sobre a equipe ou sobre mim?\n3. Qual resposta a minha "melhor versão" daria?',
       },
-      campoFundoGrazi('bege-dourado'),
       campoCorTextoGrazi(),
       campoPosGrazi(),
       campoTamanhoGrazi(),
@@ -2099,6 +2125,7 @@ export const TEMPLATES: Template[] = [
       'título em serifada com a régua dourada e o logo no rodapé.',
     formatos: FORMATOS_MARTINI,
     campos: [
+      campoFundoMartini('verde'),
       campoFotoMartini(true),
       { id: 'chapeu', label: 'Chapéu (opcional)', tipo: 'texto', placeholder: 'Ex.: PROTEÇÃO PATRIMONIAL', padrao: '' },
       {
@@ -2114,7 +2141,6 @@ export const TEMPLATES: Template[] = [
       campoCorM('chapeu', 'Cor — Chapéu'),
       campoTamM('titulo', 'Tamanho — Título'),
       campoCorM('titulo', 'Cor — Título'),
-      campoFundoMartini('verde'),
       campoLogoMartini(),
       campoLogoCorMartini(),
     ],
@@ -2130,6 +2156,7 @@ export const TEMPLATES: Template[] = [
       'e o bloco de citação com as aspas douradas e a régua.',
     formatos: FORMATOS_MARTINI,
     campos: [
+      campoFundoMartini('marrom'),
       campoFotoMartini(true),
       {
         id: 'titulo',
@@ -2152,7 +2179,6 @@ export const TEMPLATES: Template[] = [
       campoCorM('titulo', 'Cor — Título'),
       campoTamM('texto', 'Tamanho — Texto'),
       campoCorM('texto', 'Cor — Texto'),
-      campoFundoMartini('marrom'),
       campoLogoMartini(),
       campoLogoCorMartini(),
     ],
@@ -2168,6 +2194,7 @@ export const TEMPLATES: Template[] = [
       'bloco escuro embaixo. Para foto de reunião, evento ou bastidor.',
     formatos: FORMATOS_MARTINI,
     campos: [
+      campoFundoMartini('marrom'),
       campoFotoMartini(true),
       {
         id: 'texto',
@@ -2190,7 +2217,6 @@ export const TEMPLATES: Template[] = [
       },
       campoTamM('texto', 'Tamanho — Texto'),
       campoCorM('texto', 'Cor — Texto'),
-      campoFundoMartini('marrom'),
       campoLogoMartini(),
       campoLogoCorMartini(),
     ],
@@ -2206,6 +2232,7 @@ export const TEMPLATES: Template[] = [
       'embaixo. É o card de virada do carrossel.',
     formatos: FORMATOS_MARTINI,
     campos: [
+      campoFundoMartini('marrom'),
       campoFotoMartini(true),
       { id: 'faixa', label: 'Linha da faixa', tipo: 'texto', padrao: 'Mais do que proteger patrimônio.' },
       {
@@ -2229,7 +2256,6 @@ export const TEMPLATES: Template[] = [
       campoCorM('faixa', 'Cor — Faixa'),
       campoTamM('frase', 'Tamanho — Frase'),
       campoCorM('frase', 'Cor — Frase'),
-      campoFundoMartini('marrom'),
       campoLogoMartini(),
       campoLogoCorMartini(),
     ],
@@ -2245,6 +2271,7 @@ export const TEMPLATES: Template[] = [
       'com a chamada. Moldura de cantos arredondados.',
     formatos: FORMATOS_MARTINI,
     campos: [
+      campoFundoMartini('marrom'),
       campoFotoMartini(false),
       { id: 'frase', label: 'Frase', tipo: 'textarea', padrao: 'Para o que precisa continuar.' },
       {
@@ -2258,7 +2285,6 @@ export const TEMPLATES: Template[] = [
       campoCorM('frase', 'Cor — Frase'),
       campoTamM('botao', 'Tamanho — Chamada'),
       campoCorM('botao', 'Cor — Chamada'),
-      campoFundoMartini('marrom'),
       /* Aqui a cor vale para o logo GRANDE do meio (este card não tem rodapé),
          então não há escolha de lado. */
       campoLogoCorMartini(),
@@ -2275,6 +2301,7 @@ export const TEMPLATES: Template[] = [
       'avulso de posicionamento, sem precisar de imagem.',
     formatos: FORMATOS_MARTINI,
     campos: [
+      campoFundoMartini('verde'),
       {
         id: 'frase',
         label: 'Frase',
@@ -2288,7 +2315,6 @@ export const TEMPLATES: Template[] = [
       campoCorM('frase', 'Cor — Frase'),
       campoTamM('assinatura', 'Tamanho — Assinatura'),
       campoCorM('assinatura', 'Cor — Assinatura'),
-      campoFundoMartini('verde'),
       campoLogoMartini(),
       campoLogoCorMartini(),
     ],
@@ -2304,6 +2330,7 @@ export const TEMPLATES: Template[] = [
       'clientes", "10 anos", "2ª região". Prova em um golpe de vista.',
     formatos: FORMATOS_MARTINI,
     campos: [
+      campoFundoMartini('verde'),
       campoFotoMartini(false),
       { id: 'numero', label: 'Número', tipo: 'texto', obrigatorio: true, maxLen: 8, padrao: '+1.000' },
       { id: 'rotulo', label: 'Rótulo', tipo: 'textarea', padrao: 'clientes atendidos' },
@@ -2321,7 +2348,6 @@ export const TEMPLATES: Template[] = [
       campoCorM('rotulo', 'Cor — Rótulo'),
       campoTamM('apoio', 'Tamanho — Apoio'),
       campoCorM('apoio', 'Cor — Apoio'),
-      campoFundoMartini('verde'),
       campoLogoMartini(),
       campoLogoCorMartini(),
     ],
@@ -2337,6 +2363,7 @@ export const TEMPLATES: Template[] = [
       'sinais de alerta. Uma linha por item.',
     formatos: FORMATOS_MARTINI,
     campos: [
+      campoFundoMartini('verde'),
       campoFotoMartini(false),
       {
         id: 'titulo',
@@ -2360,7 +2387,6 @@ export const TEMPLATES: Template[] = [
       campoCorM('titulo', 'Cor — Título'),
       campoTamM('itens', 'Tamanho — Itens'),
       campoCorM('itens', 'Cor — Itens'),
-      campoFundoMartini('verde'),
       campoLogoMartini(),
       campoLogoCorMartini(),
     ],
@@ -2376,6 +2402,7 @@ export const TEMPLATES: Template[] = [
       'etiquetas (MDRT, Top Regional, prêmios).',
     formatos: FORMATOS_MARTINI,
     campos: [
+      campoFundoMartini('verde'),
       campoFotoMartini(true),
       { id: 'cargo', label: 'Cargo / especialidade', tipo: 'texto', padrao: 'PLANEJADOR PATRIMONIAL' },
       { id: 'nome', label: 'Nome', tipo: 'textarea', obrigatorio: true, padrao: 'Lucas Martini' },
@@ -2393,7 +2420,6 @@ export const TEMPLATES: Template[] = [
       campoCorM('nome', 'Cor — Nome'),
       campoTamM('credenciais', 'Tamanho — Credenciais'),
       campoCorM('credenciais', 'Cor — Credenciais'),
-      campoFundoMartini('verde'),
       campoLogoMartini(),
       campoLogoCorMartini(),
     ],
@@ -2416,6 +2442,7 @@ export const TEMPLATES: Template[] = [
       'título centralizado em serifada, régua fina e o subtítulo embaixo.',
     formatos: FORMATOS_FORMA,
     campos: [
+      campoFundoForma('cafe'),
       campoFotoForma('foto', 'Foto', true),
       { id: 'chapeu', label: 'Chapéu (opcional)', tipo: 'texto', placeholder: 'Ex.: PORTFÓLIO 2027', padrao: '' },
       {
@@ -2440,7 +2467,6 @@ export const TEMPLATES: Template[] = [
       campoCorF('titulo', 'Cor — Título'),
       campoTamF('subtitulo', 'Tamanho — Subtítulo'),
       campoCorF('subtitulo', 'Cor — Subtítulo'),
-      campoFundoForma('cafe'),
       ...camposMarcaForma(),
     ],
     render: FormaCapaCard,
@@ -2455,6 +2481,7 @@ export const TEMPLATES: Template[] = [
       'régua que sangra pela esquerda e o parágrafo embaixo.',
     formatos: FORMATOS_FORMA,
     campos: [
+      campoFundoForma('papel'),
       { id: 'chapeu', label: 'Chapéu', tipo: 'texto', padrao: 'CADA' },
       {
         id: 'titulo',
@@ -2482,7 +2509,6 @@ export const TEMPLATES: Template[] = [
       campoCorF('titulo', 'Cor — Título'),
       campoTamF('texto', 'Tamanho — Texto'),
       campoCorF('texto', 'Cor — Texto'),
-      campoFundoForma('papel'),
       ...camposMarcaForma(),
     ],
     render: FormaManifestoCard,
@@ -2497,7 +2523,11 @@ export const TEMPLATES: Template[] = [
       'embaixo. É o card de entrega — a cozinha, o closet, o escritório.',
     formatos: FORMATOS_FORMA,
     campos: [
-      campoFotoForma('foto', 'Foto do ambiente', true),
+      campoFundoForma('papel'),
+      campoModoFotoForma('Foto grande + título embaixo', 'faixa'),
+      soNoMosaico(campoFotoForma('foto', 'Foto do ambiente', true), 'faixa'),
+      soNaFotoInteira(campoFotoForma('foto', 'Foto (ocupa o card todo)', true)),
+      soNaFotoInteira(campoVeuForma()),
       {
         id: 'titulo',
         label: 'Título',
@@ -2517,7 +2547,6 @@ export const TEMPLATES: Template[] = [
       campoCorF('titulo', 'Cor — Título'),
       campoTamF('texto', 'Tamanho — Texto'),
       campoCorF('texto', 'Cor — Texto'),
-      campoFundoForma('papel'),
       ...camposMarcaForma(),
     ],
     render: FormaAmbienteCard,
@@ -2532,9 +2561,16 @@ export const TEMPLATES: Template[] = [
       'com o título no alto. É a página de portfólio do carrossel.',
     formatos: FORMATOS_FORMA,
     campos: [
-      campoFotoForma('foto', 'Foto grande (esquerda)', true),
-      campoFotoForma('foto2', 'Foto do meio (direita)'),
-      campoFotoForma('foto3', 'Foto de baixo (direita)'),
+      campoFundoForma('papel'),
+      campoModoFotoForma('Mosaico (3 fotos)', 'mosaico'),
+      // Duas entradas do MESMO campo `foto`: muda só o rótulo conforme o modo
+      // (no mosaico ela é a foto da esquerda; sozinha, ocupa o card). O valor
+      // é o mesmo, então trocar de modo não perde a foto já escolhida.
+      soNoMosaico(campoFotoForma('foto', 'Foto grande (esquerda)', true), 'mosaico'),
+      soNaFotoInteira(campoFotoForma('foto', 'Foto (ocupa o card todo)', true)),
+      soNoMosaico(campoFotoForma('foto2', 'Foto do meio (direita)'), 'mosaico'),
+      soNoMosaico(campoFotoForma('foto3', 'Foto de baixo (direita)'), 'mosaico'),
+      soNaFotoInteira(campoVeuForma()),
       {
         id: 'titulo',
         label: 'Título',
@@ -2548,7 +2584,6 @@ export const TEMPLATES: Template[] = [
       campoCorF('titulo', 'Cor — Título'),
       campoTamF('texto', 'Tamanho — Texto'),
       campoCorF('texto', 'Cor — Texto'),
-      campoFundoForma('papel'),
       ...camposMarcaForma(),
     ],
     render: FormaMosaicoACard,
@@ -2563,9 +2598,16 @@ export const TEMPLATES: Template[] = [
       'e o título no canto de baixo, sobre o papel.',
     formatos: FORMATOS_FORMA,
     campos: [
-      campoFotoForma('foto', 'Foto grande (esquerda)', true),
-      campoFotoForma('foto2', 'Foto de cima (direita)'),
-      campoFotoForma('foto3', 'Foto de baixo (direita)'),
+      campoFundoForma('papel'),
+      campoModoFotoForma('Mosaico (3 fotos)', 'mosaico'),
+      // Duas entradas do MESMO campo `foto`: muda só o rótulo conforme o modo
+      // (no mosaico ela é a foto da esquerda; sozinha, ocupa o card). O valor
+      // é o mesmo, então trocar de modo não perde a foto já escolhida.
+      soNoMosaico(campoFotoForma('foto', 'Foto grande (esquerda)', true), 'mosaico'),
+      soNaFotoInteira(campoFotoForma('foto', 'Foto (ocupa o card todo)', true)),
+      soNoMosaico(campoFotoForma('foto2', 'Foto de cima (direita)'), 'mosaico'),
+      soNoMosaico(campoFotoForma('foto3', 'Foto de baixo (direita)'), 'mosaico'),
+      soNaFotoInteira(campoVeuForma()),
       {
         id: 'titulo',
         label: 'Título',
@@ -2579,7 +2621,6 @@ export const TEMPLATES: Template[] = [
       campoCorF('titulo', 'Cor — Título'),
       campoTamF('texto', 'Tamanho — Texto'),
       campoCorF('texto', 'Cor — Texto'),
-      campoFundoForma('papel'),
       ...camposMarcaForma(),
     ],
     render: FormaMosaicoBCard,
@@ -2595,6 +2636,7 @@ export const TEMPLATES: Template[] = [
       'projeto técnico, detalhe de acabamento.',
     formatos: FORMATOS_FORMA,
     campos: [
+      campoFundoForma('madeira'),
       campoFotoForma('foto', 'Foto', true),
       {
         id: 'titulo',
@@ -2617,7 +2659,6 @@ export const TEMPLATES: Template[] = [
       campoCorF('titulo', 'Cor — Título'),
       campoTamF('texto', 'Tamanho — Texto'),
       campoCorF('texto', 'Cor — Texto'),
-      campoFundoForma('madeira'),
       ...camposMarcaForma(),
     ],
     render: FormaMolduraCard,
@@ -2632,6 +2673,7 @@ export const TEMPLATES: Template[] = [
       'com véu. Serve para depoimento de cliente e para a assinatura da Forma.',
     formatos: FORMATOS_FORMA,
     campos: [
+      campoFundoForma('cafe'),
       campoFotoForma('foto', 'Foto', true),
       {
         id: 'citacao',
@@ -2647,7 +2689,6 @@ export const TEMPLATES: Template[] = [
       campoCorF('citacao', 'Cor — Frase'),
       campoTamF('autor', 'Tamanho — Assinatura'),
       campoCorF('autor', 'Cor — Assinatura'),
-      campoFundoForma('cafe'),
       ...camposMarcaForma(),
     ],
     render: FormaCitacaoCard,
@@ -2662,6 +2703,7 @@ export const TEMPLATES: Template[] = [
       'o que a Forma executa. Uma linha por tópico.',
     formatos: FORMATOS_FORMA,
     campos: [
+      campoFundoForma('papel'),
       {
         id: 'titulo',
         label: 'Título',
@@ -2685,7 +2727,6 @@ export const TEMPLATES: Template[] = [
       campoCorF('titulo', 'Cor — Título'),
       campoTamF('topicos', 'Tamanho — Tópicos'),
       campoCorF('topicos', 'Cor — Tópicos'),
-      campoFundoForma('papel'),
       ...camposMarcaForma(),
     ],
     render: FormaTopicosCard,
@@ -2700,6 +2741,7 @@ export const TEMPLATES: Template[] = [
       'convite para falar com a Forma. Não leva o rodapé — o logo dele é o grande.',
     formatos: FORMATOS_FORMA,
     campos: [
+      campoFundoForma('cafe'),
       campoFotoForma('foto', 'Foto de fundo (opcional)'),
       {
         id: 'frase',
@@ -2714,7 +2756,6 @@ export const TEMPLATES: Template[] = [
       campoVeuForma(),
       campoTamF('frase', 'Tamanho — Frase'),
       campoCorF('frase', 'Cor — Frase'),
-      campoFundoForma('cafe'),
       campoMarcaCorForma(),
     ],
     render: FormaChamadaCard,

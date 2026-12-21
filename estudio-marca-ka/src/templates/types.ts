@@ -28,6 +28,19 @@ export interface CampoBase {
   tipo: CampoTipo
   ajuda?: string
   obrigatorio?: boolean
+  /** Só aparece no editor quando OUTRO campo está com um destes valores.
+   *  Ex.: as fotos 2 e 3 do mosaico somem quando a pessoa escolhe
+   *  "uma foto só". O valor continua guardado — voltar a opção traz tudo
+   *  de volta, nada se perde. */
+  mostrarSe?: { campo: string; valor: string | string[] }
+}
+
+/** O campo deve aparecer agora? (sem `mostrarSe`, sempre.) */
+export function campoVisivel(c: Campo, valores: Record<string, unknown>): boolean {
+  if (!c.mostrarSe) return true
+  const atual = String(valores[c.mostrarSe.campo] ?? '')
+  const aceitos = Array.isArray(c.mostrarSe.valor) ? c.mostrarSe.valor : [c.mostrarSe.valor]
+  return aceitos.includes(atual)
 }
 
 export interface CampoTexto extends CampoBase {

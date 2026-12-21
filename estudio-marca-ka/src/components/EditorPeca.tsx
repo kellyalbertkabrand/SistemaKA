@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { Template, ValoresPeca, FormatoDef } from '../templates/types'
-import { valoresPadrao } from '../templates/types'
+import { campoVisivel, valoresPadrao } from '../templates/types'
 import { baixarPng, entregarArquivo } from '../lib/exportar'
 import { baixarMolduraPng, gerarVideoBlob, suportaGravacaoVideo, CANCELADO } from '../lib/exportarVideo'
 import { metaPadrao } from '../lib/assinatura'
@@ -125,7 +125,9 @@ export function EditorPeca({ template }: { template: Template }) {
   const podeBaixar = useMemo(
     () =>
       template.campos
-        .filter((c) => c.obrigatorio)
+        // Campo escondido pela escolha da pessoa (ex.: as fotos 2 e 3 quando
+        // ela pede "uma foto só") não pode travar o download.
+        .filter((c) => c.obrigatorio && campoVisivel(c, valores))
         .every((c) => String(valores[c.id] ?? '').trim().length > 0),
     [template.campos, valores],
   )

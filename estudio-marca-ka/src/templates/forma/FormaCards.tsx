@@ -243,6 +243,9 @@ export function FormaAmbienteCard({ valores, formato }: RenderProps) {
   const fundo = String(valores.cor_fundo || 'papel')
   const escuro = ehFundoEscuro(fundo)
   const texto = String(valores.texto || '')
+  if (String(valores.foto_modo || 'faixa') === 'inteira') {
+    return <FotoInteira valores={valores} formato={formato} classe="forma-ambiente" />
+  }
   return (
     <div
       className={classeCard('forma-ambiente', formato, escuro)}
@@ -267,10 +270,43 @@ export function FormaAmbienteCard({ valores, formato }: RenderProps) {
 }
 
 /** Os dois mosaicos só diferem na grade — o miolo é o mesmo. */
+// "Uma foto só (card inteiro)": a foto ocupa o card TODO e o texto fica por
+// cima, ancorado embaixo (onde o véu é mais forte e a leitura se segura).
+// Sem título nem texto, sai só a foto — é o card de abertura de carrossel.
+function FotoInteira({ valores, formato, classe }: RenderProps & { classe: string }) {
+  const fundo = String(valores.cor_fundo || 'papel')
+  const escuro = ehFundoEscuro(fundo)
+  const titulo = String(valores.titulo || '')
+  const texto = String(valores.texto || '')
+  return (
+    <div className={classeCard(classe, formato, escuro)} style={medida(formato)}>
+      <Fundo valores={valores} />
+      {(titulo || texto) && (
+        <div className="f-conteudo f-conteudo--base">
+          {titulo && (
+            <h1 className="f-titulo f-titulo--medio" style={est(valores, 'titulo', corTitulo(fundo))}>
+              {comDestaque(titulo)}
+            </h1>
+          )}
+          {texto && (
+            <p className="f-texto" style={est(valores, 'texto', corApoio(fundo))}>
+              {comDestaque(texto)}
+            </p>
+          )}
+        </div>
+      )}
+      <Rodape valores={valores} fundoEscuro={escuro} />
+    </div>
+  )
+}
+
 function Mosaico({ valores, formato, variante }: RenderProps & { variante: 'a' | 'b' }) {
   const fundo = String(valores.cor_fundo || 'papel')
   const escuro = ehFundoEscuro(fundo)
   const texto = String(valores.texto || '')
+  if (String(valores.foto_modo || 'mosaico') === 'inteira') {
+    return <FotoInteira valores={valores} formato={formato} classe={`forma-mosaico-${variante}`} />
+  }
   return (
     <div
       className={classeCard(`forma-mosaico-${variante}`, formato, escuro)}

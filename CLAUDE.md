@@ -1876,6 +1876,85 @@ teste; upsert por ID determinístico) está em `BRIEFING-NOTICIAS-NO-SAAS.md`
 ---
 
 
+## 4f. O que vale em TODOS os estúdios (transversal — dez/2026)
+
+Três pedidos da KA que não são de uma marca só: valem em todo estúdio, hoje e
+nos clientes que entrarem depois.
+
+### Cor do FUNDO sempre primeiro no editor
+
+> "em todos os estúdios de marca, a primeira opção de escolha de cor seja
+> sempre o fundo. Primeiro o fundo, que é a primeira que a pessoa vai ver."
+
+O campo de fundo (`cor_fundo` / `campoFundo*`) é o **primeiro item de `campos`**
+em todos os templates que têm um — **50 templates reordenados**, 2 já estavam
+(`shapes-cores`, `shapes-forma`). O editor desenha na ordem do array, então a
+ordem do `registry.ts` É a ordem da tela; não há índice separado. ⚠️ Dois
+templates NÃO têm campo de fundo e não deviam ganhar um: `grazi-capa` e
+`shapes-imagem` são cards de foto sangrada — a foto é o fundo. (`grazi-depoimento`,
+`grazi-cta` e `grazi-notas` também não têm.)
+
+### "Uma foto só (card inteiro)" nos cards de mosaico
+
+> "sabe aquela opção do mosaico? … eu quero que você dê a opção de eu colocar
+> só uma foto … Mas aí uma foto que pegue todo o card, todinho."
+
+Campo `foto_modo` (`campoModoFotoForma` no `registry.ts`) nos cards da Forma que
+têm mais de uma foto — **Mosaico A**, **Mosaico B** e **Ambiente**. Escolhendo
+"Uma foto só (card inteiro)", a foto sangra no card todo (componente
+`FotoInteira` em `FormaCards.tsx`, que reaproveita o `Fundo`), o texto fica por
+cima ancorado embaixo (onde o véu segura a leitura) e **sem título nem texto sai
+só a foto** — é o card de abertura de carrossel.
+
+- **Campos CONDICIONAIS (mecânica nova, serve para qualquer marca):**
+  `Campo.mostrarSe = { campo, valor }` + `campoVisivel(c, valores)` em
+  `types.ts`; `CamposEditor` filtra por ele e o `podeBaixar` do `EditorPeca`
+  **ignora obrigatório escondido** (senão o download travaria pedindo a foto 2,
+  que nem está na tela).
+- ⚠️ O mesmo id `foto` aparece **duas vezes** em `campos`, com `mostrarSe`
+  opostos — muda só o RÓTULO ("Foto grande (esquerda)" × "Foto (ocupa o card
+  todo)"). O valor é o mesmo, então **trocar de modo não perde a foto** já
+  escolhida. O véu (`campoVeuForma`) só aparece no modo inteiro.
+
+### Baixar o LOGOTIPO (PNG transparente · PDF · SVG)
+
+> "em todos os estúdios de marca … a pessoa poder baixar o logotipo … em PNG
+> com fundo transparente, nas cores que a marca pode ser exportada, ela também
+> pode exportar em PDF"
+
+Card **"Baixar o logotipo"** no `BrandStudio` (ao lado de "Montar carrossel"),
+com seletor de versão, chips de cor, tamanho (1000/2000/4000 px), prévia em
+xadrez e três downloads. Arquivos: `src/templates/logos.ts` (catálogo),
+`src/lib/exportarLogo.ts` (geração), `src/components/BaixarLogo.tsx` (tela).
+
+- **Recolorir** = repintar o canal **alfa** (`source-in`). Só funciona em arquivo
+  de UMA cor — auditei todos os PNGs: os únicos multitom são os 4 da Martini,
+  por isso ali o `-preto` é a `fonte` (repintável) e o dourado é o `original`
+  (baixa como veio, com o degradê). No SVG a troca é no texto (`fill`), então o
+  vetor sai vetor.
+- **Aparar sempre.** Os arquivos vêm com moldura; sem aparar, o PNG sairia com
+  margem enorme. `caixaDoDesenho` acha a bbox do alfa > 8.
+- ⚠️ **Os SVGs da Shapes são PRANCHAS, não logos soltos** — foi o bug do 1º
+  teste: o "lockup horizontal" saía como uma tira 10:1 com os TRÊS lockups
+  (shapes · shapes STUDIO · shapes DESIGN) colados. `logo-lockup-horizontal/
+  vertical/empilhado.svg` trazem 3 cada, `simbolos-concha.svg` 3 conchas e
+  `tagline.svg` 2 taglines. Solução: `VersaoLogo.recorte` = `[x,y,larg,alt]` em
+  unidades do viewBox (`svgRecortado`, +1% de folga) — aponta o viewBox para um
+  bloco, **sem rasterizar e sem mexer nos traçados**. As caixas foram MEDIDAS
+  rasterizando cada prancha e separando os blocos por espaço vazio. A Shapes tem
+  hoje **14 versões**; `cores-formas.svg` ficou de fora (é cartela de cor, não
+  logo).
+- **O PDF é montado à mão** (`pdfDoCanvas`): XObject RGB + `/SMask` DeviceGray
+  para o alfa, os dois em FlateDecode via `CompressionStream`, página com
+  `/Group /S /Transparency` e tamanho do logo a 300 dpi. Sem biblioteca nova.
+  Navegador sem `CompressionStream` perde só o PDF (o PNG continua).
+- ⚠️ Os três botões são `<a download href={blob}>` **gerados ANTES do clique**
+  (`useEffect`) — regra do iPhone já conhecida no projeto: nada de `a.click()`
+  depois de `await`.
+- **Grazi não aparece** no catálogo de propósito: não existe arquivo de logo
+  dela no repo. A tela mostra um aviso pedindo os arquivos à KA, em vez de um
+  botão quebrado.
+
 ## 5. Export de PNG: assinatura + SEO
 
 - **Assinatura KA** (`src/lib/assinatura.ts`): todo PNG exportado recebe
@@ -2065,6 +2144,7 @@ estudio-marca-ka/
     ├── context/AuthContext.tsx     # sessão + admin por e-mail
     ├── lib/
     │   ├── exportar.ts             # baixarPng / baixarZip (assinado)
+    │   ├── exportarLogo.ts         # logo em PNG/PDF/SVG (recolorir + aparar + recortar)
     │   ├── assinatura.ts           # metadados iTXt no PNG
     │   ├── firebase.ts, api.ts, database.types.ts
     │   ├── gestao.ts               # dados de orçamentos/contratos/cobranças
@@ -2084,6 +2164,7 @@ estudio-marca-ka/
     │   ├── BotaoMic.tsx            # botão de microfone (ditado)
     │   ├── BrandStudio.tsx         # estúdio por marca ("o que criar?")
     │   ├── MiniPreview.tsx         # miniatura ao vivo de template (scale)
+    │   ├── BaixarLogo.tsx          # painel "Baixar o logotipo" (versões + cores)
     │   ├── EditorPeca.tsx          # editor de peça única
     │   ├── Carrossel.tsx           # construtor de carrossel (até 10 slides)
     │   ├── CamposEditor.tsx        # controles a partir de `campos`
@@ -2099,6 +2180,7 @@ estudio-marca-ka/
     └── templates/
         ├── types.ts                # interface Template + valoresPadrao
         ├── registry.ts             # TODOS os templates
+        ├── logos.ts                # catálogo de logos por marca (versões/cores/recortes)
         ├── marcas.ts               # visual da marca p/ cards do painel
         ├── formas.ts               # 3 formas + caixaContida/caixaFoto
         ├── imagem.ts               # estiloImagem (posição/zoom)

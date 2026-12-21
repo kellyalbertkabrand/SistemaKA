@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { campoVisivel } from '../templates/types'
 import type { Campo, ValoresPeca } from '../templates/types'
 import { FORMAS } from '../templates/formas'
 import { TEXTURAS_KA, estiloTextura } from '../templates/ka/texturas'
@@ -90,7 +91,7 @@ export function CamposEditor({ campos, valores, onSet, idPrefix = '' }: Props) {
 
   return (
     <>
-      {campos.map((c) => {
+      {campos.filter((c) => campoVisivel(c, valores)).map((c) => {
         const inputId = `${idPrefix}${c.id}`
         return (
           <div className="field" key={c.id}>

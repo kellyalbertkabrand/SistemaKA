@@ -5,15 +5,22 @@ import { EditorPeca } from './EditorPeca'
 import { Carrossel } from './Carrossel'
 import { MiniPreview } from './MiniPreview'
 import { Novidades } from './Novidades'
+import { BaixarLogo } from './BaixarLogo'
+import { logosDaMarca } from '../templates/logos'
 import '../styles/painel.css'
 
-type Selecao = Template | 'carrossel' | null
+type Selecao = Template | 'carrossel' | 'logo' | null
 
 // Estúdio de uma marca: lista os templates daquela marca e abre o editor real.
 // Reutilizado pelo painel da KA (por cliente) e pela área do cliente.
 export function BrandStudio({ slug, admin = false }: { slug: string; admin?: boolean }) {
   const templates = templatesDoCliente(slug)
   const [sel, setSel] = useState<Selecao>(null)
+  // Miniatura do cartão: a 1ª versão do logo, como o arquivo está no disco.
+  const marcaLogos = logosDaMarca(slug)
+  const primeira = marcaLogos?.versoes[0]
+  const capaLogo = primeira?.vetor ?? primeira?.original ?? primeira?.fonte ?? ''
+  const temLogo = Boolean(capaLogo)
 
   if (templates.length === 0) {
     return (
@@ -21,6 +28,24 @@ export function BrandStudio({ slug, admin = false }: { slug: string; admin?: boo
         <h3>Nenhum template para esta marca ainda.</h3>
         <p>Os layouts desta marca serão adicionados em breve.</p>
       </div>
+    )
+  }
+
+  if (sel === 'logo') {
+    return (
+      <>
+        <div className="page__head">
+          <div className="eyebrow">{templates[0].clienteNome}</div>
+          <h1>Baixar o logotipo</h1>
+          <p>Escolha a versão, a cor e o tamanho. O PNG sai com fundo transparente.</p>
+          <p style={{ marginTop: '0.7rem' }}>
+            <button className="btn--voltar" onClick={() => setSel(null)}>
+              ← Voltar
+            </button>
+          </p>
+        </div>
+        <BaixarLogo slug={slug} />
+      </>
     )
   }
 
@@ -91,6 +116,29 @@ export function BrandStudio({ slug, admin = false }: { slug: string; admin?: boo
             <div className="tpl-card__meta">
               <span>Feed 4:5</span>
               <span>Export .zip</span>
+            </div>
+          </div>
+        </button>
+
+        <button className="tpl-card tpl-card--logo" onClick={() => setSel('logo')}>
+          <div className="tpl-card__thumb">
+            <div className="tpl-logo" aria-hidden="true">
+              {temLogo ? (
+                <img src={capaLogo} alt="" />
+              ) : (
+                <span className="tpl-logo__vazio">logo</span>
+              )}
+            </div>
+          </div>
+          <div className="tpl-card__corpo">
+            <h3>Baixar o logotipo</h3>
+            <p>
+              O logotipo da marca em PNG com fundo transparente, PDF e, quando existe, o vetor em
+              SVG — nas cores oficiais.
+            </p>
+            <div className="tpl-card__meta">
+              <span>PNG transparente</span>
+              <span>PDF</span>
             </div>
           </div>
         </button>
