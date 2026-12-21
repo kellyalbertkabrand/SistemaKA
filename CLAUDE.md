@@ -1717,6 +1717,88 @@ guarda **anotações** (`nota`) e exclui (lixeira).
   na lista, data do último teste + "1º em", e o card **Histórico de testes** na
   ficha. Excluir manda todos os registros do grupo para a lixeira.
 
+### Funil KA (aba dentro do SaaS — dez/2026)
+
+Aba **Funil KA 🔒** (`/funil`, grupo "Gestão do negócio" da home + menu Gestão,
+`GestaoFunil.tsx` + `src/lib/funil.ts` + `src/styles/funil.css` + função
+`netlify/functions/funil-mailerlite.mjs`). É o "ClickFunnels da KA": o caminho
+de quem chega pelas ferramentas do site até virar cliente, com e-mail e
+WhatsApp no mesmo lugar. Nasceu da pesquisa sobre o ClickFunnels (dez/2026):
+a KA decidiu construir o próprio funil em vez de assinar a ferramenta.
+
+- **Dados:** os MESMOS leads da aba Leads (coleção `leads`), sem os assinantes
+  da newsletter (sem nome/WhatsApp; servem só para o selo "abre os e-mails").
+  `montarPessoas()` junta os registros da mesma pessoa (e-mail OU WhatsApp)
+  **atravessando as ferramentas**: quem fez o teste E o formulário é UM cartão
+  (`ids` = todos os registros). O funil grava no doc do lead `funil_etapa`,
+  `funil_movido_em` e `funil_historico` (arrayUnion `{etapa, em}`).
+- **Etapas:** Entrou → Em conversa → Sessão marcada → Proposta enviada → Virou
+  cliente, mais "Agora não" (fora da conta de conversão, escondida por padrão
+  no quadro). Sem `funil_etapa`, a etapa é deduzida do `status` da aba Leads
+  (contatado/inscrito = Em conversa; sem_interesse = Agora não). Mover no funil
+  mantém a aba Leads coerente (`moverPessoa`: Agora não → `sem_interesse`;
+  avançar tira de "Novo").
+- **Visões:** **Quadro** (arrastar com `useArrastarCartoes`, ou o seletor do
+  cartão; WhatsApp com a mensagem da etapa; "Ficha" abre `/leads?id=`),
+  **Números** (30/90 dias/tudo; quem chegou PELO MENOS a cada etapa via
+  `alcance`, taxa etapa a etapa, origem = `utm_source` ou página, ferramenta),
+  **E-mails** (MailerLite) e **WhatsApp** (mensagem por etapa com `{nome}`,
+  `{negocio}`, `{resultado}`; "Entrou" sem texto usa `mensagemLead`; + passos
+  da conexão oficial).
+- **MailerLite:** cada etapa pode ter um GRUPO (`funil_config/ka.grupos`). Ao
+  mudar a etapa, a função põe a pessoa no grupo novo e (se `tirarDoAnterior`)
+  tira do anterior; a automação "entra no grupo" do MailerLite manda os
+  e-mails. Botão "Enviar todos para os grupos das etapas" (600 ms entre
+  pedidos; o MailerLite aceita ~120/min). Quem tem `consentimento === false`
+  nunca vai para a lista (`podeReceberEmail`).
+- **Função `funil-mailerlite`:** chave em **`MAILERLITE_API_KEY`** no Netlify
+  DESTE app (estudio-marca-ka). Como o painel está em ACESSO_ABERTO, a função
+  exige o token de login do Firebase (Google) e o confere no Identity Toolkit
+  (`accounts:lookup`); só atende e-mail de admin verificado
+  (`FUNIL_ADMIN_EMAILS`, padrão o da KA). Ações: `status`, `grupos`,
+  `campanhas` (últimas 10 enviadas), `mover {email, nome, para, de}`. Sem
+  login, a aba E-mails mostra "Entrar com o Google".
+- **WhatsApp oficial (próximo passo):** API da Meta pela 360dialog em
+  coexistência (mesmo número, app do celular continua). Regra combinada: a IA
+  só responde quem está no funil; o resto continua só com a KA.
+- `funil_config` entra no backup e tem regra no `firestore.rules` (modo seguro).
+- **Fases 1 e 2 (dez/2026): motor de automações + linha do tempo.** Visões
+  novas **Hoje** (lista do que o motor deixou: WhatsApp pronto para tocar e
+  enviar, avisos) e **Automações** (modelos prontos, editor vertical de caixas
+  e setas: gatilho → passos; ligar/desligar; "N pessoas dentro"; "O que o
+  motor fez por último"). Botão **Histórico** no cartão abre `PainelPessoa`
+  (veio de, consentimento, etiquetas, linha do tempo). Telas em
+  `FunilAutomacoes.tsx`; dados em `src/lib/funilMotor.ts`.
+  - **Coleções:** `funil_automacoes` (nome, ativa, gatilho, passos,
+    `parar_se_mudar_etapa`, `repetir`), `funil_execucoes` (id
+    `<automacao>__<chave da pessoa>` → "uma vez por pessoa" sem índice;
+    status ativa/pausada/concluida/cancelada, `passo`, `proxima_em` ISO,
+    `historico`), `funil_tarefas` (lista Hoje; `feita`), `funil_eventos`
+    (linha do tempo; `pendente: true` = o motor ainda vai ler).
+  - **Gatilhos:** `novo_lead` (evento gravado pela `salvar-lead.js` do SITE),
+    `entrou_etapa` (evento gravado por `moverPessoa` e pelo passo "mover"),
+    `parado` (varredura 1x/dia às 12h UTC = 9h Brasília). **Passos:**
+    esperar (min/h/dias), whatsapp (tarefa na lista Hoje; o texto guarda
+    `{nome}` etc. e é preenchido NA TELA), email_grupo (põe no grupo do
+    MailerLite; respeita consentimento), mover, avisar, tag, condicao (só
+    Sim/Não: "não" encerra). Mudança de etapa encerra as execuções com
+    `parar_se_mudar_etapa` (menos a que moveu e as que começam nessa etapa).
+    Desligar a automação PAUSA quem está dentro (`proxima_em: null`); ligar
+    retoma.
+  - **Motor:** `netlify/lib/funil-motor.mjs` (lógica), rodado por
+    `functions/funil-motor.mjs` (AGENDADA, `*/5 * * * *`, só no site
+    publicado, limite 30 s) e por `functions/funil-motor-agora.mjs` (botão
+    "Rodar agora", exige login de admin; força a varredura de parados).
+    Consultas só de 1 campo (sem índice composto): eventos `pendente ==
+    true`, execuções `proxima_em <= agora` (null fica de fora). Sinal de vida
+    em `funil_config/motor` (a tela mostra "verificou há X min").
+  - ⚠️ O motor fala com o Firestore pela **API REST sem login** (igual à
+    `salvar-lead.js`): depende das Regras em MODO TESTE. Antes de ligar o modo
+    produção, dar ao motor uma conta de serviço (ou abrir só estas coleções).
+  - Teste de ponta a ponta feito contra o banco real com lead de teste
+    (apagado depois): entrada, espera, condição, mover → dispara a outra
+    automação, parado e saída por mudança de etapa.
+
 ### Prospecção (aba dentro do SaaS — nov/2026)
 
 Aba **Prospecção 🔒** (`/prospeccao`, grupo "Gestão do negócio" da home + menu

@@ -62,6 +62,7 @@ export default function App() {
             'formularios',
             'leads',
             'prospeccao',
+            'funil',
             'lixeira',
           ].map((secao) => (
             <Route key={secao} path={`/${secao}`} element={<AdminPanel />} />
