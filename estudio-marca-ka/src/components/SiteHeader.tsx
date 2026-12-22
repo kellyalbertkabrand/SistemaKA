@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import './menu.css'
@@ -24,6 +24,7 @@ export function SiteHeader({ itens = [], ativo, onSelecionar }: Props) {
   const [aberto, setAberto] = useState(false)
   const [dropAberto, setDropAberto] = useState<string | null>(null)
   const { session, signOut } = useAuth()
+  const topRef = useRef<HTMLElement | null>(null)
   const navRef = useRef<HTMLElement>(null)
 
   // Fecha o menu suspenso ao clicar fora dele.
@@ -42,10 +43,37 @@ export function SiteHeader({ itens = [], ativo, onSelecionar }: Props) {
     setDropAberto(null)
   }
 
+  // Publica a ALTURA do cabeçalho em `--ka-top-h` (na raiz do documento).
+  // Ele é sticky no topo com z-index 50, então todo outro elemento sticky — o
+  // card do editor, por exemplo — precisa grudar ABAIXO dele. Sem isso o card
+  // gruda em top:6px, fica atrás do cabeçalho e aparece CORTADO no celular
+  // (medido: 61px dos 260px do card, 23% do topo). A medida é feita no
+  // navegador porque a altura muda entre celular e computador; na gaveta do
+  // celular o menu é `position: absolute`, então abri-la não mexe na altura.
+  useLayoutEffect(() => {
+    const el = topRef.current
+    if (!el) return
+    const medir = () => {
+      const h = Math.round(el.getBoundingClientRect().height)
+      document.documentElement.style.setProperty('--ka-top-h', `${h}px`)
+    }
+    medir()
+    const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(medir) : null
+    if (ro) ro.observe(el)
+    window.addEventListener('resize', medir)
+    return () => {
+      if (ro) ro.disconnect()
+      window.removeEventListener('resize', medir)
+      // Fora das telas com cabeçalho (a rota pública /<marca>), a variável
+      // some e os sticky voltam a grudar no topo da janela.
+      document.documentElement.style.removeProperty('--ka-top-h')
+    }
+  }, [])
+
   const temNav = itens.length > 0
 
   return (
-    <header className="ka-top">
+    <header className="ka-top" ref={topRef}>
       <Link
         className="ka-logo"
         to="/"

@@ -2025,6 +2025,49 @@ estava errado era o controle de cima.
   caminhos de render diferentes (`Midia` do Conecta, `Fundo` da Forma e do
   Martini).
 
+### O CARD CORTADO NO CELULAR + BOTÃO "AMPLIAR" (dez/2026)
+
+> "conforme eu vou descendo … a imagem em cima vai ficando pequenininha … ele
+> aparece só da metade para baixo, sabe? O card. Será que teria como ter um
+> botãozinho … do lado esquerdo … tipo ampliar?"
+
+Eram DUAS coisas, e a primeira era um bug de verdade.
+
+- **O corte.** `.ka-top` (o cabeçalho) é `position: sticky; top: 0; z-index: 50`
+  e o `.editor__stage` grudava em `top: 6px; z-index: 5` — ou seja, **atrás** do
+  cabeçalho. Medido no iPhone (390×844), estúdio da Forma: **61 px dos 260 px do
+  card ficavam escondidos**, 23% do topo, em QUALQUER rolagem — justo onde fica
+  o título. A correção: o `SiteHeader` publica a própria altura em
+  **`--ka-top-h`** (`useLayoutEffect` + `ResizeObserver`, medida no navegador
+  porque muda entre celular e computador) e o palco gruda em
+  `top: var(--ka-top-h, 6px)`. Na rota pública `/<marca>`, que não tem
+  cabeçalho, a variável não existe e o fallback devolve o comportamento antigo.
+  ⚠️ O palco ganhou **fundo próprio** (`--bg-1`) no celular: sem ele o
+  formulário aparece rolando por trás do card. E a folga de 6 px virou 0 com
+  cabeçalho — ela era uma fresta por onde o texto espiava.
+- **O botão** — `src/components/BotaoAmpliar.tsx` (`useAmpliarFlutuante` +
+  `BotaoAmpliar`, estilos `.ampliar-flutuante` no fim de `editor.css`). Abre o
+  `PreviewCheia` que JÁ existia (card grande, × e Esc) — o que faltava era um
+  gatilho que acompanhasse a rolagem, porque o "⛶ Tela cheia" da barra rola
+  para fora. Vale no **EditorPeca e no Carrossel** (os dois usam o mesmo palco),
+  logo em todos os estúdios.
+  - ⚠️ **Não é `position: fixed`.** Solto no meio da tela ele caía EM CIMA dos
+    campos — medido: por cima de um `select` — e roubava o toque. Ele mora
+    DENTRO do `.editor__stage`, que é sticky, então acompanha a rolagem do mesmo
+    jeito e fica na faixa vazia ao lado do card. `bottom: 0` (a linha do rótulo)
+    porque 24 px acima disso ele encostava na arte no formato Quadrado.
+  - Aparece quando a barra de ações sai da tela, por `IntersectionObserver` com
+    `rootMargin` lido da MESMA `--ka-top-h` (um botão por baixo do cabeçalho
+    ainda conta como "visível" para o observador, mas o olho não vê) e
+    `intersectionRatio < 0.5` — com `!isIntersecting` o carrossel deixava a
+    barra com 12 px espiando e o botão não entrava.
+  - **Só no celular/tablet** (`max-width: 899px`): acima disso o card já fica
+    fixo em tamanho cheio na coluna da direita.
+- Conferido sem erro de página em Forma, Conecta e Shapes, no painel e na rota
+  pública, no iPhone (390), iPad (820) e computador (1440), e no carrossel:
+  **0 px escondidos** em todos, botão ausente no computador, pop-up abrindo
+  72% maior no iPhone e fechando no ×.
+
 ### SALVAR NO ROLO DA CÂMERA — o estúdio conhece o aparelho (dez/2026)
 
 > "o estúdio tem que identificar se a pessoa está no iOS, no Android, num

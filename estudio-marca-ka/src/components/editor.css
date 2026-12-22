@@ -27,7 +27,7 @@
   }
   .editor__stage {
     order: 2;
-    top: 16px;
+    top: calc(var(--ka-top-h, 0px) + 16px);
   }
 }
 
@@ -518,9 +518,17 @@
   gap: 0.35rem;
   padding: 0.3rem 0 0.5rem;
   /* Card fixo: fica grudado no topo enquanto você rola os controles e vai
-     vendo as mudanças de cor/fonte/texto ao vivo. */
+     vendo as mudanças de cor/fonte/texto ao vivo.
+     ⚠️ Gruda ABAIXO do cabeçalho (`--ka-top-h`, publicado pelo SiteHeader), e
+     não no topo da janela: o cabeçalho é sticky com z-index 50 e cobria os
+     61px de cima do card — ele aparecia "só da metade para baixo" no celular.
+     Na rota pública, que não tem cabeçalho, a variável não existe e o fallback
+     0px devolve o comportamento antigo. */
   position: sticky;
-  top: 6px;
+  /* Encostado no cabeçalho: a folga de 6px virava uma fresta por onde o
+     texto do formulário aparecia rolando por trás. Sem cabeçalho (rota
+     pública), o fallback devolve os 6px de respiro. */
+  top: var(--ka-top-h, 6px);
   z-index: 5;
   background: var(--bg-1);
   border-radius: 0 0 12px 12px;
@@ -558,4 +566,65 @@
   font-size: 0.78rem;
   line-height: 1.45;
   color: rgba(21, 37, 53, 0.6);
+}
+
+
+/* ---- Botão flutuante "Ampliar" (celular/tablet) ----------------------------
+   Acompanha a rolagem e abre o card em tela cheia. Existe porque, descendo
+   para mexer nos controles de baixo, o card grudado no topo fica pequeno e
+   não dá para conferir o resultado sem subir a página inteira.
+   Entra em cena exatamente quando o "⛶ Tela cheia" da barra sai da tela
+   (IntersectionObserver no EditorPeca/Carrossel), para não haver dois botões
+   iguais à vista. No computador não aparece: lá o card já fica fixo em
+   tamanho cheio na coluna da direita. */
+.ampliar-flutuante {
+  display: none;
+}
+
+@media (max-width: 899px) {
+  /* O card gruda no topo e o formulário rola POR TRÁS dele. Sem um fundo
+     próprio, o texto dos campos aparece passando na faixa em volta do card. */
+  .editor__stage {
+    background: var(--bg-1);
+    box-shadow: 0 6px 14px -9px rgba(15, 25, 35, 0.28);
+  }
+
+  .ampliar-flutuante {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    /* Mora DENTRO do palco, que é sticky — então acompanha a rolagem junto
+       com o card, do lado esquerdo dele. ⚠️ Não é `fixed` de propósito: solto
+       no meio da tela ele caía EM CIMA dos campos (medido: por cima de um
+       select) e roubava o toque. Aqui fica na faixa vazia ao lado do card. */
+    position: absolute;
+    left: 0;
+    /* Na LINHA DO RÓTULO, abaixo do card: no formato Quadrado, que é o mais
+       largo, 24px acima disso punha o botão por cima da arte. */
+    bottom: 0;
+    z-index: 6;
+    min-height: 44px;
+    padding: 0 0.7rem 0 0.56rem;
+    border: 1px solid rgba(21, 37, 53, 0.12);
+    /* Redondo de propósito: o navegador não captura o toque nos cantos de
+       fora, então o que ele cobre de um controle atrás é só o círculo. */
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.97);
+    color: #152535;
+    font-family: inherit;
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    box-shadow: 0 8px 22px rgba(15, 25, 35, 0.24);
+    cursor: pointer;
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+  }
+  .ampliar-flutuante:active {
+    background: #f4f1ea;
+  }
+  .ampliar-flutuante__icone {
+    font-size: 1rem;
+    line-height: 1;
+  }
 }

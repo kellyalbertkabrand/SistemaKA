@@ -7,6 +7,7 @@ import { baixarMolduraPng, gerarVideoBlob, suportaGravacaoVideo, CANCELADO } fro
 import { metaPadrao } from '../lib/assinatura'
 import { CamposEditor } from './CamposEditor'
 import { PreviewCheia } from './PreviewCheia'
+import { BotaoAmpliar, useAmpliarFlutuante } from './BotaoAmpliar'
 import { salvarRascunho, lerRascunho, limparRascunho } from '../lib/persistencia'
 import { useHistorico } from '../lib/historico'
 import { confirmar } from '../lib/confirmar'
@@ -57,6 +58,8 @@ export function EditorPeca({ template }: { template: Template }) {
   const [recuperado, setRecuperado] = useState(inicial.current.recuperado)
   const [formato, setFormato] = useState<FormatoDef>(template.formatos[0])
   const [telaCheia, setTelaCheia] = useState(false)
+  // Botão flutuante que entra quando o "Tela cheia" da barra sai da tela.
+  const { barraRef, mostrar: mostrarAmpliar } = useAmpliarFlutuante()
   // Qual ação está rodando (null = nenhuma) e o texto de progresso do vídeo.
   const [acao, setAcao] = useState<'png' | 'moldura' | 'video' | null>(null)
   const [statusVideo, setStatusVideo] = useState<string | null>(null)
@@ -208,7 +211,7 @@ export function EditorPeca({ template }: { template: Template }) {
           </div>
         )}
 
-        <div className="acoes-rapidas">
+        <div className="acoes-rapidas" ref={barraRef}>
           <button type="button" onClick={desfazer} disabled={!podeDesfazer || ocupado} title="Desfazer">
             ↶ Desfazer
           </button>
@@ -367,6 +370,7 @@ export function EditorPeca({ template }: { template: Template }) {
         <span className="editor__label">
           {formato.rotulo} · {formato.largura}×{formato.altura}
         </span>
+        <BotaoAmpliar mostrar={mostrarAmpliar && !telaCheia} onAmpliar={() => setTelaCheia(true)} />
       </div>
 
       {telaCheia && (

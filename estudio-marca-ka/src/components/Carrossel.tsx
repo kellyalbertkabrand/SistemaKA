@@ -3,6 +3,7 @@ import type { FormatoDef, Template, ValoresPeca } from '../templates/types'
 import { valoresPadrao } from '../templates/types'
 import { CamposEditor, reduzirImagem, MAX_IMAGEM_MB } from './CamposEditor'
 import { PreviewCheia } from './PreviewCheia'
+import { BotaoAmpliar, useAmpliarFlutuante } from './BotaoAmpliar'
 import { salvarRascunho, lerRascunho, limparRascunho } from '../lib/persistencia'
 import { useHistorico } from '../lib/historico'
 import { migrarConteudo } from '../templates/migrar'
@@ -132,6 +133,8 @@ export function Carrossel({ templates }: { templates: Template[] }) {
   const [recuperado, setRecuperado] = useState(inicial.current.recuperado)
   const [sel, setSel] = useState(0)
   const [telaCheia, setTelaCheia] = useState(false)
+  // Botão flutuante que entra quando o "Tela cheia" da barra sai da tela.
+  const { barraRef, mostrar: mostrarAmpliar } = useAmpliarFlutuante()
   // Criar vários slides de uma vez, colando os textos.
   const [modoLote, setModoLote] = useState(false)
   const [textoLote, setTextoLote] = useState('')
@@ -733,7 +736,7 @@ export function Carrossel({ templates }: { templates: Template[] }) {
         {/* Editor do slide selecionado */}
         <div className="carrossel__editor">
           <div className="editor__panel">
-            <div className="acoes-rapidas">
+            <div className="acoes-rapidas" ref={barraRef}>
               <button type="button" onClick={desfazer} disabled={!podeDesfazer || ocupado} title="Desfazer">
                 ↶ Desfazer
               </button>
@@ -883,6 +886,7 @@ export function Carrossel({ templates }: { templates: Template[] }) {
             <span className="editor__label">
               Slide {sel + 1} · {formato.rotulo}
             </span>
+            <BotaoAmpliar mostrar={mostrarAmpliar && !telaCheia} onAmpliar={() => setTelaCheia(true)} />
           </div>
         </div>
       </div>
