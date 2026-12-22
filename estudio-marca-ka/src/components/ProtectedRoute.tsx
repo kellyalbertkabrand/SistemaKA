@@ -20,7 +20,9 @@ export function ProtectedRoute({ children, papel }: Props) {
   if (!session) return <Navigate to="/login" replace />
 
   // Sem perfil em `usuarios` ainda (provisionamento) — tratar como cliente.
-  if (papel === 'admin' && !isAdmin) return <Navigate to="/estudio" replace />
+  // Logado mas não é a KA: vai para a área do cliente. (Era '/estudio', que
+  // hoje é a ABA do painel — e, protegida, daria um laço de redirecionamento.)
+  if (papel === 'admin' && !isAdmin) return <Navigate to="/area-cliente" replace />
   if (papel === 'cliente' && isAdmin) return <Navigate to="/admin" replace />
 
   // Evita warning de "perfil não usado" e documenta a dependência.

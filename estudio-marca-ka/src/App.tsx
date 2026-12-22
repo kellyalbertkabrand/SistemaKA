@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route } from 'react-router-dom'
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
 import { AuthProvider } from './context/AuthContext'
 import { ToastProvider } from './components/Toast'
 import { ProtectedRoute } from './components/ProtectedRoute'
@@ -16,6 +16,7 @@ import { FormularioPublico } from './pages/publico/FormularioPublico'
 import { PortalVM } from './pages/publico/PortalVM'
 import { PropostaDoc } from './pages/publico/PropostaDoc'
 import { modeloPropostaPadrao } from './lib/gestao'
+import { marcaDoHost } from './lib/host'
 
 // Dev-only: /proposta-modelo mostra o layout da proposta com o modelo padrão.
 function PropostaModeloDev() {
@@ -34,16 +35,57 @@ function PropostaModeloDev() {
   )
 }
 
+// ENDEREÇO PRÓPRIO DA MARCA (ex.: conecta.kellyalbert.com.br).
+// Neste endereço o app é SÓ o estúdio daquela marca: a raiz já abre o estúdio
+// e nenhum caminho do painel da KA existe — apagar o que vem depois da barra
+// volta para o estúdio, não para o sistema da KA.
+function RotasDaMarca({ slug }: { slug: string }) {
+  return (
+    <Routes>
+      <Route path="/" element={<DemoStudio slugFixo={slug} />} />
+      <Route path="*" element={<Navigate to="/" replace />} />
+    </Routes>
+  )
+}
+
 export default function App() {
+  const marcaDesteEndereco = marcaDoHost()
+
+  if (marcaDesteEndereco) {
+    return (
+      <AuthProvider>
+        <ToastProvider>
+          <BrowserRouter>
+            <RotasDaMarca slug={marcaDesteEndereco} />
+          </BrowserRouter>
+        </ToastProvider>
+      </AuthProvider>
+    )
+  }
+
   return (
     <AuthProvider>
       <ToastProvider>
         <BrowserRouter>
           <Routes>
-          {/* Painel administrativo da KA (gestão) — aberto, sem login.
-              Fica na raiz e em /admin. O /ka agora é o ESTÚDIO da marca KA
-              (cai na rota dinâmica /:slug lá embaixo), igual ao /shapes. */}
-          <Route path="/" element={<AdminPanel />} />
+          {/* Painel administrativo da KA (gestão). Fica na raiz e em /admin.
+              O /ka agora é o ESTÚDIO da marca KA (cai na rota dinâmica /:slug
+              lá embaixo), igual ao /shapes.
+
+              PROTEGIDO: a raiz e as seções exigem o login de admin da KA — do
+              contrário, quem recebesse o link de um estúdio podia apagar o
+              trecho depois da barra e cair no painel (clientes, cobranças,
+              financeiro). Enquanto ACESSO_ABERTO for `true` o guarda deixa
+              todo mundo passar, então a tranca de verdade é aquela chave
+              (ver lib/config.ts). */}
+          <Route
+            path="/"
+            element={
+              <ProtectedRoute papel="admin">
+                <AdminPanel />
+              </ProtectedRoute>
+            }
+          />
 
           {/* URLs LIMPAS de cada seção do painel (ex.: /clientes, /financeiro).
               O AdminPanel lê a seção do caminho. Ficam ANTES da rota dinâmica
@@ -65,7 +107,15 @@ export default function App() {
             'funil',
             'lixeira',
           ].map((secao) => (
-            <Route key={secao} path={`/${secao}`} element={<AdminPanel />} />
+            <Route
+              key={secao}
+              path={`/${secao}`}
+              element={
+                <ProtectedRoute papel="admin">
+                  <AdminPanel />
+                </ProtectedRoute>
+              }
+            />
           ))}
 
           {/* Estúdio público por marca — ex.: /shapes, /ka (e alias /ver/:slug) */}

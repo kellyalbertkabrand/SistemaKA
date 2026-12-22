@@ -4,7 +4,7 @@ import { useAuth } from '../context/AuthContext'
 import { Loading } from '../components/Loading'
 
 export function Login() {
-  const { session, loading, isAdmin, signIn, signInGoogle } = useAuth()
+  const { session, loading, isAdmin, erroLogin, signIn, signInGoogle } = useAuth()
   const [email, setEmail] = useState('')
   const [senha, setSenha] = useState('')
   const [erro, setErro] = useState<string | null>(null)
@@ -21,7 +21,7 @@ export function Login() {
     setEnviando(true)
     const { error } = await signIn(email.trim(), senha)
     setEnviando(false)
-    if (error) setErro(traduzErro(error))
+    if (error) setErro(error)
     // Em caso de sucesso, o onAuthStateChange redireciona via <Navigate> acima.
   }
 
@@ -30,7 +30,7 @@ export function Login() {
     setEnviando(true)
     const { error } = await signInGoogle()
     setEnviando(false)
-    if (error) setErro(traduzErro(error))
+    if (error) setErro(error)
   }
 
   return (
@@ -41,7 +41,7 @@ export function Login() {
         </div>
         <div className="auth-card__sub">Sistema Visual · KA</div>
 
-        {erro && <div className="auth-error">{erro}</div>}
+        {(erro || erroLogin) && <div className="auth-error">{traduzErro(erro || erroLogin || '')}</div>}
 
         <button
           type="button"
@@ -88,7 +88,25 @@ export function Login() {
 }
 
 function traduzErro(msg: string): string {
-  if (/invalid login credentials/i.test(msg)) return 'E-mail ou senha incorretos.'
+  if (/invalid login credentials|invalid-credential|wrong-password|user-not-found/i.test(msg))
+    return 'E-mail ou senha incorretos.'
   if (/email not confirmed/i.test(msg)) return 'Confirme seu e-mail antes de entrar.'
+  // O caso que trancaria a KA para fora do próprio painel: o endereço do site
+  // não está na lista de domínios autorizados do Firebase. A correção é no
+  // Console do Firebase e só a dona da conta pode fazer — então a tela diz
+  // onde, em vez de mostrar o erro cru em inglês.
+  if (/unauthorized-domain/i.test(msg))
+    return (
+      'O Google não aceitou o login neste endereço. No Console do Firebase: ' +
+      'Authentication → Settings → Authorized domains → Add domain, e adicione ' +
+      `"${typeof window === 'undefined' ? '' : window.location.hostname}". ` +
+      'Depois volte e entre de novo.'
+    )
+  if (/popup-blocked|popup-closed-by-user/i.test(msg))
+    return 'O navegador bloqueou a janela do Google. Libere a janela para este site e tente de novo.'
+  if (/network-request-failed/i.test(msg))
+    return 'Sem conexão com o Google agora. Confira a internet e tente de novo.'
+  if (/too-many-requests/i.test(msg))
+    return 'Muitas tentativas seguidas. Espere um minuto e tente de novo.'
   return msg
 }

@@ -11,8 +11,11 @@ import { acessoEstudioPorSlug } from '../lib/gestao'
 // estúdio da marca ou a data de "acesso até" já passou, mostra "acesso
 // expirado" em vez do estúdio. Marcas sem cliente/registro (shapes/ka) seguem
 // abertas. Se a verificação falhar (rede), NÃO trava — libera (modo aberto).
-export function DemoStudio() {
-  const { slug = 'shapes' } = useParams()
+export function DemoStudio({ slugFixo }: { slugFixo?: string } = {}) {
+  const { slug: slugDaUrl = 'shapes' } = useParams()
+  // `slugFixo` vem do ENDEREÇO da marca (ex.: conecta.kellyalbert.com.br),
+  // onde não há slug no caminho — a raiz já é o estúdio dela.
+  const slug = slugFixo ?? slugDaUrl
   const templates = templatesDoCliente(slug)
 
   const [acesso, setAcesso] = useState<'verificando' | 'ok' | 'bloqueado'>('verificando')

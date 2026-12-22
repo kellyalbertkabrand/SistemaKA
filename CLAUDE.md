@@ -2339,6 +2339,82 @@ salvava um "KA" escrito "Estúdio KA" no celular dele.
 - ⚠️ Atalho JÁ salvo no celular **não muda sozinho** — o aparelho guarda a
   imagem de quando foi salvo. Tem que apagar e salvar de novo.
 
+### ENDEREÇO PRÓPRIO DE CADA MARCA — o cliente não pisa no sistema da KA (dez/2026)
+
+> "Não pode ser o meu sistema" — a KA, ao mandar o estúdio do Conecta para o
+> cliente salvar na tela de início.
+
+O problema era real e maior que o endereço: o painel está em `ACESSO_ABERTO`
+(sem login), então quem recebia `.../conecta` e **apagava o `/conecta`** da
+barra caía na gestão inteira (clientes, cobranças, financeiro, leads). O
+estúdio em si é limpo (o `DemoStudio` não renderiza `SiteHeader` nem link de
+volta), mas a porta ao lado estava destrancada.
+
+**`src/lib/host.ts` — `marcaDoHost(hostname?)`.** A marca sai do PRIMEIRO
+rótulo do endereço, se for o slug de uma marca com layouts. `www.` é pulado;
+`RESERVADOS` (www, estudiodemarca, app, admin, localhost, mail, webmail) e
+rótulos com `--` (prévias do Netlify: `estudiodemarca--estudio-marca-ka`)
+nunca são marca; um só rótulo (`localhost`) ou IP devolve `null`. Recebe o
+hostname por parâmetro para poder ser testada fora do navegador.
+
+**No `App.tsx`**, quando `marcaDoHost()` devolve uma marca, o app monta um
+`<RotasDaMarca>` em vez do `<Routes>` normal: `/` É o estúdio dela
+(`<DemoStudio slugFixo={slug} />`, prop nova — antes o slug só vinha do
+`useParams`) e **`*` redireciona para `/`**. Naquele endereço o painel da KA
+não existe: `/clientes`, `/cobrancas` e até `/forma` (outra marca) voltam para
+o estúdio. Nem as páginas por token entram ali — é só o estúdio, de propósito.
+
+⚠️ **Um rewrite do Netlify NÃO resolveria sozinho.** Servir `/conecta` em
+`conecta.kellyalbert.com.br/` mantém a barra de endereço em `/`, e aí o React
+Router lê o caminho `/` e renderiza o **AdminPanel**. Em SPA a decisão tem que
+ser no app, pelo `hostname`.
+
+**O que a KA faz uma vez por marca:** (1) no Registro.br, um CNAME
+`conecta` → `estudio-marca-ka.netlify.app`; (2) no Netlify, Domain management →
+Add domain alias → `conecta.kellyalbert.com.br`. O certificado HTTPS sai
+sozinho depois que o DNS propaga. **Não migrar o DNS do domínio** (quebraria o
+e-mail em `mail.`/`webmail.`).
+
+O ícone do atalho já acompanha: `useIconeDaMarca` roda no `BrandStudio`, então
+naquele endereço o `<head>` nasce com o C do Conecta e o nome "Conecta"
+(conferido: `apple-touch-icon` = `/icones/conecta/...`, manifest próprio).
+
+### TRANCAR O PAINEL — a tranca está pronta, a chave espera a KA
+
+Na mesma varredura: a raiz e as 15 seções do painel passaram a ser
+`<ProtectedRoute papel="admin">`. **Enquanto `ACESSO_ABERTO` for `true` o
+guarda deixa todo mundo passar** — a tranca de verdade é essa chave em
+`src/lib/config.ts`, e ela NÃO foi virada ainda.
+
+⚠️ **Por que a chave espera:** se o Google recusar o login nesse endereço, a KA
+fica trancada fora do próprio painel, e só ela pode corrigir (é a conta dela).
+Não dá para verificar daqui: `identitytoolkit.../projects?key=` devolve a
+lista de domínios autorizados vazia e os endpoints de config pedem OAuth. Então
+antes de virar a chave, a KA confirma que entra em `/login`.
+
+Correções feitas para que virar a chave não vire um buraco:
+
+- **`signInWithPopup` não serve no celular.** O Safari do iPhone bloqueia a
+  janelinha do Google — e é no iPhone que a KA mais usa o painel. Agora
+  `signInGoogle` usa `signInWithRedirect` quando `ehCelular()`, e no computador
+  cai para o redirecionamento se a popup for barrada
+  (`popup-blocked`/`popup-closed-by-user`/`operation-not-supported`).
+- **`getRedirectResult` na montagem do `AuthContext`** → `erroLogin` no
+  contexto. O `onAuthStateChanged` pega a SESSÃO da volta do redirecionamento,
+  mas só essa chamada entrega o ERRO; sem ela a pessoa voltaria para a tela de
+  login sem explicação nenhuma.
+- **`traduzErro` do `Login.tsx`** passou a cobrir `auth/unauthorized-domain`
+  dizendo o caminho exato (Console do Firebase → Authentication → Settings →
+  Authorized domains → Add domain) **com o hostname atual escrito na frase**,
+  mais popup bloqueada, sem rede e tentativas demais.
+- ⚠️ **Laço de redirecionamento evitado:** o `ProtectedRoute` mandava o não-admin
+  para `/estudio`, que hoje é uma ABA do painel — protegida, daria laço. Passou
+  a mandar para `/area-cliente`.
+
+⚠️ **A tranca é de TELA.** As Regras do Firestore seguem em modo teste, então
+quem souber usar a REST API com a apiKey pública ainda lê os dados. Fechar
+isso de verdade é o modo seguro (regras + papéis), que continua em espera.
+
 ### Baixar o LOGOTIPO (PNG transparente · PDF · SVG)
 
 > **Título por marca + fundo branco (dez/2026):** o cartão e a tela agora dizem

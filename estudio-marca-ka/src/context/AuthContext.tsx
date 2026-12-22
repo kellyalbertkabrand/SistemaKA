@@ -7,14 +7,17 @@ import {
   type ReactNode,
 } from 'react'
 import {
+  getRedirectResult,
   onAuthStateChanged,
   signInWithEmailAndPassword,
   signInWithPopup,
+  signInWithRedirect,
   signOut as fbSignOut,
   type User,
 } from 'firebase/auth'
 import { doc, getDoc, setDoc, updateDoc } from 'firebase/firestore'
 import { auth, db, googleProvider, ehAdmin } from '../lib/firebase'
+import { ehCelular } from '../lib/dispositivo'
 import type { Usuario } from '../lib/database.types'
 
 // Admin(s) "de bootstrap": estes e-mails são tratados como KA/admin mesmo que
@@ -27,6 +30,9 @@ interface AuthState {
   perfil: Usuario | null
   loading: boolean
   isAdmin: boolean
+  /** Erro da VOLTA do login por redirecionamento (celular). Sem ele, uma falha
+   *  ali seria invisível: a pessoa voltaria para a tela de login sem explicação. */
+  erroLogin: string | null
   signIn: (email: string, password: string) => Promise<{ error: string | null }>
   signInGoogle: () => Promise<{ error: string | null }>
   signOut: () => Promise<void>
@@ -82,6 +88,20 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [session, setSession] = useState<User | null>(null)
   const [perfil, setPerfil] = useState<Usuario | null>(null)
   const [loading, setLoading] = useState(true)
+  const [erroLogin, setErroLogin] = useState<string | null>(null)
+
+  // Volta do login por redirecionamento: o onAuthStateChanged abaixo já pega a
+  // sessão, mas só esta chamada entrega o ERRO (ex.: domínio não autorizado no
+  // Firebase), que de outro modo sumiria sem deixar rastro na tela.
+  useEffect(() => {
+    let active = true
+    getRedirectResult(auth).catch((e: unknown) => {
+      if (active) setErroLogin(e instanceof Error ? e.message : String(e))
+    })
+    return () => {
+      active = false
+    }
+  }, [])
 
   useEffect(() => {
     let active = true
@@ -112,6 +132,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       session,
       perfil,
       loading,
+      erroLogin,
       isAdmin: perfil?.papel === 'admin' || ehAdmin(session?.email),
       async signIn(email, password) {
         try {
@@ -122,18 +143,42 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         }
       },
       async signInGoogle() {
+        // NO CELULAR, JANELINHA NÃO SERVE. O Safari do iPhone bloqueia a
+        // popup do Google (e em alguns casos ela abre e volta sem logar), o
+        // que deixaria a KA trancada para fora do próprio painel. Ali o
+        // caminho é o REDIRECIONAMENTO: sai do app, loga no Google, volta.
+        if (ehCelular()) {
+          try {
+            await signInWithRedirect(auth, googleProvider)
+            return { error: null } // a página sai do ar aqui; volta logada
+          } catch (e) {
+            return { error: e instanceof Error ? e.message : String(e) }
+          }
+        }
         try {
           await signInWithPopup(auth, googleProvider)
           return { error: null }
         } catch (e) {
-          return { error: e instanceof Error ? e.message : String(e) }
+          const msg = e instanceof Error ? e.message : String(e)
+          // Popup barrada no computador também acontece (bloqueador, janela
+          // em modo restrito): tenta de novo pelo redirecionamento antes de
+          // mostrar erro.
+          if (/popup-blocked|popup-closed-by-user|operation-not-supported/i.test(msg)) {
+            try {
+              await signInWithRedirect(auth, googleProvider)
+              return { error: null }
+            } catch (e2) {
+              return { error: e2 instanceof Error ? e2.message : String(e2) }
+            }
+          }
+          return { error: msg }
         }
       },
       async signOut() {
         await fbSignOut(auth)
       },
     }),
-    [session, perfil, loading],
+    [session, perfil, loading, erroLogin],
   )
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>
