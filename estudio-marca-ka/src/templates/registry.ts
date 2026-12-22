@@ -23,7 +23,6 @@ import {
 import { FUNDOS_KA } from './ka/cores'
 import {
   ConectaCapaCard,
-  ConectaConteudoCard,
   ConectaListaCard,
   ConectaFotoCard,
   ConectaUmAUmCard,
@@ -32,6 +31,7 @@ import {
   ConectaFraseCard,
   ConectaCtaCard,
   ConectaFeedbackCard,
+  ConectaImagemCard,
 } from './conecta/ConectaCards'
 import { FUNDOS_CONECTA, COLORS_CONECTA } from './conecta/cores'
 import {
@@ -597,6 +597,56 @@ function campoCor(id: string, label: string): Campo {
 }
 
 // Cor do logo: Automático (segue o fundo) ou fixa.
+// A assinatura dos cards de imagem: só o C, a faixa dos três parceiros, ou nada.
+function campoAssinaturaConecta(padrao: string): Campo {
+  return {
+    id: 'assinatura',
+    label: 'Assinatura no rodapé',
+    tipo: 'select',
+    chips: true,
+    padrao,
+    opcoes: [
+      { valor: 'c', rotulo: 'Só o C do Conecta' },
+      { valor: 'parceiros', rotulo: 'Conecta + ACIGRA + Empreender' },
+      { valor: 'nao', rotulo: 'Sem assinatura' },
+    ],
+    ajuda: 'A faixa dos três logos é a oficial dos vídeos do núcleo.',
+  }
+}
+
+function camposAssinaturaConecta(padrao: string): Campo[] {
+  return [
+    campoAssinaturaConecta(padrao),
+    {
+      id: 'assin_cor',
+      label: 'Cor da assinatura',
+      tipo: 'select',
+      chips: true,
+      padrao: 'branco',
+      opcoes: [
+        { valor: 'branco', rotulo: 'Branco' },
+        { valor: 'turquesa', rotulo: 'Turquesa' },
+        { valor: 'navy', rotulo: 'Navy (foto clara)' },
+      ],
+    },
+    {
+      id: 'assin_lado',
+      label: 'Lado da assinatura',
+      tipo: 'select',
+      chips: true,
+      padrao: 'centro',
+      opcoes: [
+        { valor: 'centro', rotulo: 'No centro' },
+        { valor: 'esquerda', rotulo: 'À esquerda' },
+        { valor: 'direita', rotulo: 'À direita' },
+      ],
+    },
+    { id: 'assin_op', label: 'Opacidade da assinatura', tipo: 'range', min: 20, max: 100, passo: 5, padrao: 100 },
+    { id: 'assin_tam', label: 'Tamanho da assinatura', tipo: 'range', min: 60, max: 160, passo: 5, padrao: 100 },
+    { id: 'veu', label: 'Sombra embaixo (segura a assinatura)', tipo: 'range', min: 0, max: 80, passo: 5, padrao: 34 },
+  ]
+}
+
 function campoCorLogoConecta(): Campo {
   return {
     id: 'cor_logo',
@@ -1282,6 +1332,94 @@ export const TEMPLATES: Template[] = [
 
   // ==== Conecta · Núcleo de Negócios ACIGRA (Design System) ================
   {
+    id: 'conecta-1a1',
+    clienteSlug: 'conecta',
+    clienteNome: 'Conecta · Núcleo de Negócios ACIGRA',
+    nome: 'Encontro 1:1',
+    descricao:
+      'Foto em destaque com o selo "CONECTA 1:1" e, acima dele, os dois ' +
+      'participantes (nome em CAIXA ALTA + empresa) à esquerda e à direita. ' +
+      'Navy (full-bleed) ou Warm (emoldurada).',
+    formatos: FORMATOS_CONECTA,
+    campos: [
+      campoFundoConecta('navy'),
+      {
+        id: 'foto',
+        label: 'Foto ou vídeo',
+        tipo: 'imagem',
+        obrigatorio: true,
+        aceitaVideo: true,
+        areaPadrao: 100,
+        ajuda: 'A foto é o protagonista. Use Posição e Zoom para enquadrar.',
+      },
+      { id: 'nome_esq', label: 'Nome — esquerda (CAIXA ALTA)', tipo: 'texto', placeholder: 'Ex.: JOÃO SILVA', padrao: '' },
+      { id: 'empresa_esq', label: 'Empresa — esquerda', tipo: 'texto', placeholder: 'Ex.: Silva Consultoria', padrao: '' },
+      { id: 'nome_dir', label: 'Nome — direita (CAIXA ALTA)', tipo: 'texto', placeholder: 'Ex.: MARIA SOUZA', padrao: '' },
+      { id: 'empresa_dir', label: 'Empresa — direita', tipo: 'texto', placeholder: 'Ex.: Souza & Cia', padrao: '' },
+      { id: 'badge', label: 'Selo', tipo: 'texto', padrao: 'CONECTA 1:1' },
+      { id: 'pos', label: 'Subir nomes e botão', tipo: 'range', min: 0, max: 700, passo: 10, padrao: 0, ajuda: 'Sobe o bloco de nomes + selo. 0 = no rodapé.' },
+      campoTam('pessoaEsq', 'Tamanho — participante esquerda'),
+      campoCor('pessoaEsq', 'Cor — participante esquerda'),
+      campoTam('pessoaDir', 'Tamanho — participante direita'),
+      campoCor('pessoaDir', 'Cor — participante direita'),
+      campoCorLogoConecta(),
+    ],
+    render: ConectaUmAUmCard,
+  },
+  {
+    id: 'conecta-feedback',
+    clienteSlug: 'conecta',
+    clienteNome: 'Conecta · Núcleo de Negócios ACIGRA',
+    nome: 'Card de Feedback',
+    descricao:
+      'Prova social: logo, tag e box branco com avatar, nome, estrelas e o ' +
+      'depoimento real. Navy ou Warm.',
+    formatos: FORMATOS_CONECTA,
+    campos: [
+      campoFundoConecta('navy'),
+      { id: 'rotulo', label: 'Tag do topo', tipo: 'texto', padrao: 'DEPOIMENTO' },
+      {
+        id: 'nome',
+        label: 'Nome do nucleado',
+        tipo: 'texto',
+        obrigatorio: true,
+        placeholder: 'Como a pessoa aparece',
+        padrao: 'Fernanda Pereira',
+      },
+      {
+        id: 'subtitulo',
+        label: 'Subtítulo (opcional)',
+        tipo: 'texto',
+        placeholder: 'Ex.: Empresa · Segmento',
+        padrao: 'Nucleada Conecta',
+      },
+      {
+        id: 'texto',
+        label: 'Depoimento',
+        tipo: 'textarea',
+        obrigatorio: true,
+        placeholder: 'Cole aqui o depoimento real…',
+        ajuda: 'Transcreva o depoimento REAL. Sem data.',
+        padrao:
+          'No Conecta encontrei muito mais que networking: relações de confiança ' +
+          'que fortaleceram o meu negócio. Recomendo demais!',
+      },
+      { id: 'nota', label: 'Nota (estrelas)', tipo: 'estrelas', padrao: 5 },
+      {
+        id: 'inicial',
+        label: 'Letra do avatar (opcional)',
+        tipo: 'texto',
+        maxLen: 2,
+        placeholder: 'Vazio = 1ª letra do nome',
+        padrao: '',
+      },
+      campoTam('rotulo', 'Tamanho — Tag'),
+      campoCor('rotulo', 'Cor — Tag'),
+      campoCorLogoConecta(),
+    ],
+    render: ConectaFeedbackCard,
+  },
+  {
     id: 'conecta-capa',
     clienteSlug: 'conecta',
     clienteNome: 'Conecta · Núcleo de Negócios ACIGRA',
@@ -1323,79 +1461,50 @@ export const TEMPLATES: Template[] = [
     render: ConectaCapaCard,
   },
   {
-    id: 'conecta-conteudo',
+    id: 'conecta-imagem',
     clienteSlug: 'conecta',
     clienteNome: 'Conecta · Núcleo de Negócios ACIGRA',
-    nome: 'Conteúdo (slide interno)',
+    nome: 'Imagem ou vídeo (tela cheia)',
     descricao:
-      'Slide de conteúdo: logo + número decorativo, tag, título light com ' +
-      'keyword turquesa, linha e texto de apoio. MISSÃO, VISÃO, dicas, sinais.',
+      'Só a foto ou o vídeo, ocupando o card inteiro. Sem texto e sem moldura: ' +
+      'embaixo entra apenas o C do Conecta, na cor e na opacidade que você escolher.',
     formatos: FORMATOS_CONECTA,
     campos: [
-      campoFundoConecta('navy'),
-      { id: 'numero', label: 'Número (opcional)', tipo: 'texto', maxLen: 2, placeholder: 'Ex.: 01', padrao: '01' },
-      campoTagConecta('SINAL 01'),
-      {
-        id: 'titulo',
-        label: 'Título',
-        tipo: 'textarea',
-        obrigatorio: true,
-        ajuda: AJUDA_KW,
-        padrao: 'Você decide por\n"impulso", não por\nestratégia',
-      },
-      {
-        id: 'texto',
-        label: 'Texto de apoio',
-        tipo: 'textarea',
-        ajuda: 'Peso leve, cinza. Frase curta de reforço.',
-        padrao:
-          'Sem processos claros, cada decisão vira aposta. O núcleo ajuda a trocar o achismo por método.',
-      },
-      campoTam('tag', 'Tamanho — Tag'),
-      campoCor('tag', 'Cor — Tag'),
-      campoTam('titulo', 'Tamanho — Título'),
-      campoCor('titulo', 'Cor — Título'),
-      campoTam('texto', 'Tamanho — Texto'),
-      campoCor('texto', 'Cor — Texto'),
-      campoCorLogoConecta(),
+    {
+      id: 'foto',
+      label: 'Foto ou vídeo',
+      tipo: 'imagem',
+      obrigatorio: true,
+      aceitaVideo: true,
+      areaPadrao: 100,
+      ajuda: 'A imagem ocupa o card inteiro. Use Posição e Zoom para enquadrar.',
+    },
+      ...camposAssinaturaConecta('c'),
     ],
-    render: ConectaConteudoCard,
+    render: ConectaImagemCard,
   },
   {
-    id: 'conecta-lista',
+    id: 'conecta-parceiros',
     clienteSlug: 'conecta',
     clienteNome: 'Conecta · Núcleo de Negócios ACIGRA',
-    nome: 'Lista (valores / objetivos)',
+    nome: 'Publicação com os parceiros',
     descricao:
-      'Tag + título + lista editorial. Cada linha “Rótulo: descrição” destaca ' +
-      'o rótulo em turquesa. Ex.: VALORES, OBJETIVOS.',
+      'Foto ou vídeo em tela cheia com a faixa oficial dos três logos no rodapé ' +
+      '(Conecta · ACIGRA · Empreender). É o card institucional do núcleo.',
     formatos: FORMATOS_CONECTA,
     campos: [
-      campoFundoConecta('navy'),
-      campoTagConecta('O NÚCLEO'),
-      { id: 'titulo', label: 'Título (opcional)', tipo: 'texto', placeholder: 'Ex.: Nossos valores', padrao: 'Nossos valores' },
-      {
-        id: 'itens',
-        label: 'Itens (um por linha)',
-        tipo: 'textarea',
-        obrigatorio: true,
-        ajuda: 'Um item por linha. Use “Rótulo: descrição” para destacar o rótulo.',
-        padrao:
-          'Conexão: aproximar empresários e fortalecer relações.\n' +
-          'Colaboração: compartilhar conhecimento e oportunidades.\n' +
-          'Desenvolvimento: aprendizado contínuo, no CNPJ e no CPF.\n' +
-          'Confiança: escuta, transparência e respeito.\n' +
-          'Propósito: impacto positivo na comunidade.',
-      },
-      campoTam('tag', 'Tamanho — Tag'),
-      campoCor('tag', 'Cor — Tag'),
-      campoTam('titulo', 'Tamanho — Título'),
-      campoCor('titulo', 'Cor — Título'),
-      campoTam('itens', 'Tamanho — Itens'),
-      campoCor('itens', 'Cor — Itens'),
-      campoCorLogoConecta(),
+    {
+      id: 'foto',
+      label: 'Foto ou vídeo',
+      tipo: 'imagem',
+      obrigatorio: true,
+      aceitaVideo: true,
+      areaPadrao: 100,
+      ajuda: 'A imagem ocupa o card inteiro. Use Posição e Zoom para enquadrar.',
+    },
+      ...camposAssinaturaConecta('parceiros'),
     ],
-    render: ConectaListaCard,
+    render: ConectaImagemCard,
   },
   {
     id: 'conecta-foto',
@@ -1442,41 +1551,6 @@ export const TEMPLATES: Template[] = [
     render: ConectaFotoCard,
   },
   {
-    id: 'conecta-1a1',
-    clienteSlug: 'conecta',
-    clienteNome: 'Conecta · Núcleo de Negócios ACIGRA',
-    nome: 'Encontro 1:1',
-    descricao:
-      'Foto em destaque com o selo "CONECTA 1:1" e, acima dele, os dois ' +
-      'participantes (nome em CAIXA ALTA + empresa) à esquerda e à direita. ' +
-      'Navy (full-bleed) ou Warm (emoldurada).',
-    formatos: FORMATOS_CONECTA,
-    campos: [
-      campoFundoConecta('navy'),
-      {
-        id: 'foto',
-        label: 'Foto ou vídeo',
-        tipo: 'imagem',
-        obrigatorio: true,
-        aceitaVideo: true,
-        areaPadrao: 100,
-        ajuda: 'A foto é o protagonista. Use Posição e Zoom para enquadrar.',
-      },
-      { id: 'nome_esq', label: 'Nome — esquerda (CAIXA ALTA)', tipo: 'texto', placeholder: 'Ex.: JOÃO SILVA', padrao: '' },
-      { id: 'empresa_esq', label: 'Empresa — esquerda', tipo: 'texto', placeholder: 'Ex.: Silva Consultoria', padrao: '' },
-      { id: 'nome_dir', label: 'Nome — direita (CAIXA ALTA)', tipo: 'texto', placeholder: 'Ex.: MARIA SOUZA', padrao: '' },
-      { id: 'empresa_dir', label: 'Empresa — direita', tipo: 'texto', placeholder: 'Ex.: Souza & Cia', padrao: '' },
-      { id: 'badge', label: 'Selo', tipo: 'texto', padrao: 'CONECTA 1:1' },
-      { id: 'pos', label: 'Subir nomes e botão', tipo: 'range', min: 0, max: 700, passo: 10, padrao: 0, ajuda: 'Sobe o bloco de nomes + selo. 0 = no rodapé.' },
-      campoTam('pessoaEsq', 'Tamanho — participante esquerda'),
-      campoCor('pessoaEsq', 'Cor — participante esquerda'),
-      campoTam('pessoaDir', 'Tamanho — participante direita'),
-      campoCor('pessoaDir', 'Cor — participante direita'),
-      campoCorLogoConecta(),
-    ],
-    render: ConectaUmAUmCard,
-  },
-  {
     id: 'conecta-calendario',
     clienteSlug: 'conecta',
     clienteNome: 'Conecta · Núcleo de Negócios ACIGRA',
@@ -1503,6 +1577,42 @@ export const TEMPLATES: Template[] = [
       campoCorLogoConecta(),
     ],
     render: ConectaCalendarioCard,
+  },
+  {
+    id: 'conecta-lista',
+    clienteSlug: 'conecta',
+    clienteNome: 'Conecta · Núcleo de Negócios ACIGRA',
+    nome: 'Lista (valores / objetivos)',
+    descricao:
+      'Tag + título + lista editorial. Cada linha “Rótulo: descrição” destaca ' +
+      'o rótulo em turquesa. Ex.: VALORES, OBJETIVOS.',
+    formatos: FORMATOS_CONECTA,
+    campos: [
+      campoFundoConecta('navy'),
+      campoTagConecta('O NÚCLEO'),
+      { id: 'titulo', label: 'Título (opcional)', tipo: 'texto', placeholder: 'Ex.: Nossos valores', padrao: 'Nossos valores' },
+      {
+        id: 'itens',
+        label: 'Itens (um por linha)',
+        tipo: 'textarea',
+        obrigatorio: true,
+        ajuda: 'Um item por linha. Use “Rótulo: descrição” para destacar o rótulo.',
+        padrao:
+          'Conexão: aproximar empresários e fortalecer relações.\n' +
+          'Colaboração: compartilhar conhecimento e oportunidades.\n' +
+          'Desenvolvimento: aprendizado contínuo, no CNPJ e no CPF.\n' +
+          'Confiança: escuta, transparência e respeito.\n' +
+          'Propósito: impacto positivo na comunidade.',
+      },
+      campoTam('tag', 'Tamanho — Tag'),
+      campoCor('tag', 'Cor — Tag'),
+      campoTam('titulo', 'Tamanho — Título'),
+      campoCor('titulo', 'Cor — Título'),
+      campoTam('itens', 'Tamanho — Itens'),
+      campoCor('itens', 'Cor — Itens'),
+      campoCorLogoConecta(),
+    ],
+    render: ConectaListaCard,
   },
   {
     id: 'conecta-educativo',
@@ -1598,59 +1708,6 @@ export const TEMPLATES: Template[] = [
       campoCorLogoConecta(),
     ],
     render: ConectaCtaCard,
-  },
-  {
-    id: 'conecta-feedback',
-    clienteSlug: 'conecta',
-    clienteNome: 'Conecta · Núcleo de Negócios ACIGRA',
-    nome: 'Card de Feedback',
-    descricao:
-      'Prova social: logo, tag e box branco com avatar, nome, estrelas e o ' +
-      'depoimento real. Navy ou Warm.',
-    formatos: FORMATOS_CONECTA,
-    campos: [
-      campoFundoConecta('navy'),
-      { id: 'rotulo', label: 'Tag do topo', tipo: 'texto', padrao: 'DEPOIMENTO' },
-      {
-        id: 'nome',
-        label: 'Nome do nucleado',
-        tipo: 'texto',
-        obrigatorio: true,
-        placeholder: 'Como a pessoa aparece',
-        padrao: 'Fernanda Pereira',
-      },
-      {
-        id: 'subtitulo',
-        label: 'Subtítulo (opcional)',
-        tipo: 'texto',
-        placeholder: 'Ex.: Empresa · Segmento',
-        padrao: 'Nucleada Conecta',
-      },
-      {
-        id: 'texto',
-        label: 'Depoimento',
-        tipo: 'textarea',
-        obrigatorio: true,
-        placeholder: 'Cole aqui o depoimento real…',
-        ajuda: 'Transcreva o depoimento REAL. Sem data.',
-        padrao:
-          'No Conecta encontrei muito mais que networking: relações de confiança ' +
-          'que fortaleceram o meu negócio. Recomendo demais!',
-      },
-      { id: 'nota', label: 'Nota (estrelas)', tipo: 'estrelas', padrao: 5 },
-      {
-        id: 'inicial',
-        label: 'Letra do avatar (opcional)',
-        tipo: 'texto',
-        maxLen: 2,
-        placeholder: 'Vazio = 1ª letra do nome',
-        padrao: '',
-      },
-      campoTam('rotulo', 'Tamanho — Tag'),
-      campoCor('rotulo', 'Cor — Tag'),
-      campoCorLogoConecta(),
-    ],
-    render: ConectaFeedbackCard,
   },
 
   // ---- Grazi Martini ----

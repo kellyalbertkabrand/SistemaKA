@@ -780,3 +780,9 @@ a.btn {
   text-transform: uppercase;
   color: rgba(21, 37, 53, 0.35);
 }
+
+/* O cartão de baixar o logotipo mostra a marca sobre BRANCO (dez/2026): no
+   creme do painel as versões claras (turquesa, dourado) sumiam. */
+.tpl-card--logo .tpl-card__thumb {
+  background: #ffffff;
+}

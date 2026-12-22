@@ -23,7 +23,8 @@ export function BrandStudio({ slug, admin = false }: { slug: string; admin?: boo
   // Miniatura do cartão: a 1ª versão do logo, como o arquivo está no disco.
   const marcaLogos = logosDaMarca(slug)
   const primeira = marcaLogos?.versoes[0]
-  const capaLogo = primeira?.vetor ?? primeira?.original ?? primeira?.fonte ?? ''
+  const capaLogo = marcaLogos?.capa ?? primeira?.vetor ?? primeira?.original ?? primeira?.fonte ?? ''
+  const rotuloLogo = marcaLogos?.rotulo ?? 'Baixar o logotipo'
   const temLogo = Boolean(capaLogo)
 
   if (templates.length === 0) {
@@ -40,7 +41,7 @@ export function BrandStudio({ slug, admin = false }: { slug: string; admin?: boo
       <>
         <div className="page__head">
           <div className="eyebrow">{templates[0].clienteNome}</div>
-          <h1>Baixar o logotipo</h1>
+          <h1>{rotuloLogo}</h1>
           <p>Escolha a versão, a cor e o tamanho. O PNG sai com fundo transparente.</p>
           <p style={{ marginTop: '0.7rem' }}>
             <button className="btn--voltar" onClick={() => setSel(null)}>
@@ -135,7 +136,7 @@ export function BrandStudio({ slug, admin = false }: { slug: string; admin?: boo
             </div>
           </div>
           <div className="tpl-card__corpo">
-            <h3>Baixar o logotipo</h3>
+            <h3>{rotuloLogo}</h3>
             <p>
               O logotipo da marca em PNG com fundo transparente, PDF e, quando existe, o vetor em
               SVG — nas cores oficiais.

@@ -1921,6 +1921,37 @@ teste; upsert por ID determinístico) está em `BRIEFING-NOTICIAS-NO-SAAS.md`
 ---
 
 
+## 4g. A marca Conecta (assets em `public/clientes/conecta/`, código em `src/templates/conecta/`)
+
+Cliente = **Conecta · Núcleo de Negócios ACIGRA** (Gravataí/RS). A marca tem
+documentação PRÓPRIA e detalhada em **`estudio-marca-ka/docs/conecta/`** (cores,
+tipografia, símbolo/logo, formatos, os cards, capas) — consultar lá antes de
+mexer. Resumo do que vale lembrar:
+
+- **Paleta:** navy `#1B2A4A`, turquesa `#00CEC9` (acento único) e warm `#FAF9F7`.
+  Aspas e `*asteriscos*` no texto viram a palavra-chave em turquesa (`comKw`).
+- **Logo:** o lockup é MONTADO EM REACT (`ConectaLogo`) — símbolo PNG + wordmark
+  PNG + a tagline em TEXTO. Não existe arquivo único do lockup.
+- ⚠️ **O wordmark veio CORTADO** nos arquivos oficiais (os fundos do C, do O e
+  do C de ECTA terminavam em linha reta) e foi restaurado em dez/2026 espelhando
+  o topo intacto de cada letra; o PNG passou de 400 para 420 px de altura, e
+  `FATOR_WORD`/`FOLGA_TAG` em `ConectaLogo.tsx` compensam isso. Peça o arquivo
+  sem corte a quem desenhou o logo antes de mandar algo para gráfica.
+- **11 templates** (dez/2026), na ordem da galeria: Encontro 1:1 · Card de
+  Feedback · Capa · **Imagem ou vídeo (tela cheia)** · **Publicação com os
+  parceiros** · Card com foto · Calendário · Lista · Conteúdo educativo · Frase
+  de virada · CTA. A galeria tem **3 colunas** e dois cartões fixos antes
+  ("Montar carrossel" e "Baixar o logotipo"), então o 2º template é que encabeça
+  a 2ª fila — foi assim que o depoimento foi parar lá, a pedido da KA.
+- ⚠️ O antigo `conecta-conteudo` (tag SINAL 01) **saiu do estúdio** a pedido da
+  KA. O componente continua em `ConectaCards.tsx`; só não está no `registry.ts`.
+- **Os dois cards de imagem** (`conecta-imagem` e `conecta-parceiros`) dividem o
+  mesmo render: a mídia ocupa o card inteiro e no rodapé vai só a assinatura —
+  **o C** ou a **faixa Conecta + ACIGRA + Empreender**, com cor, lado, opacidade
+  e tamanho. Ver `docs/conecta/03-simbolo-logo.md` (a tira é 7,6:1 e tem que ser
+  dimensionada pela LARGURA) e `05-cards.md`.
+- Estúdio em **`/estudio?marca=conecta`**; rota pública **`/conecta`**.
+
 ## 4f. O que vale em TODOS os estúdios (transversal — dez/2026)
 
 Três pedidos da KA que não são de uma marca só: valem em todo estúdio, hoje e
@@ -2036,6 +2067,17 @@ salvava um "KA" escrito "Estúdio KA" no celular dele.
   imagem de quando foi salvo. Tem que apagar e salvar de novo.
 
 ### Baixar o LOGOTIPO (PNG transparente · PDF · SVG)
+
+> **Título por marca + fundo branco (dez/2026):** o cartão e a tela agora dizem
+> **"Baixar o logotipo do Conecta" / "da Forma" / "da KA"**, etc. — o rótulo vem
+> de `LogosMarca.rotulo` em `logos.ts` (escrito à mão por marca, com o artigo
+> certo; marca sem entrada cai em "Baixar o logotipo"). A miniatura do cartão
+> passou a ter **fundo branco** (`.tpl-card--logo .tpl-card__thumb`): no creme do
+> painel as versões claras (turquesa do Conecta, dourado do Martini) sumiam.
+> `LogosMarca.capa` escolhe o arquivo da miniatura quando a 1ª versão do
+> catálogo não serve — **Conecta** usa o símbolo (o lockup é montado em React, a
+> tagline é texto) e **Shapes** usa `capa-logo.svg`, a prancha oficial com o
+> viewBox recortado no 1º lockup (senão a miniatura mostrava os três colados).
 
 > "em todos os estúdios de marca … a pessoa poder baixar o logotipo … em PNG
 > com fundo transparente, nas cores que a marca pode ser exportada, ela também

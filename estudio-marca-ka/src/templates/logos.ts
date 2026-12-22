@@ -69,6 +69,13 @@ export interface CorLogo {
 export interface LogosMarca {
   /** Nome do arquivo baixado: `<prefixo>-<versao>-<cor>.png`. */
   prefixo: string
+  /** Título do cartão e da tela ("Baixar o logotipo do Conecta"). */
+  rotulo: string
+  /**
+   * Arquivo mostrado na miniatura do cartão, sobre o fundo BRANCO. Sem ele,
+   * cai na 1ª versão do catálogo — que nem sempre é a que lê melhor no branco.
+   */
+  capa?: string
   versoes: VersaoLogo[]
   cores: CorLogo[]
 }
@@ -84,6 +91,9 @@ export const LOGOS: Record<string, LogosMarca> = {
   // verdade. Os fills do SVG são quase-pretos (#1d1d1b/#000), de uma cor só —
   // dá para repintar trocando o fill, mantendo o traçado original.
   shapes: {
+    rotulo: 'Baixar o logotipo da Shapes',
+    // O .svg oficial é uma PRANCHA com 3 lockups; a capa mostra só o 1º.
+    capa: `${S}/capa-logo.svg`,
     prefixo: 'shapes',
     versoes: [
       // Lockup horizontal — as 3 marcas da prancha
@@ -114,6 +124,7 @@ export const LOGOS: Record<string, LogosMarca> = {
   },
 
   ka: {
+    rotulo: 'Baixar o logotipo da KA',
     prefixo: 'ka',
     versoes: [
       { id: 'completo', rotulo: 'Logotipo completo', fonte: '/logo-ka.png', proporcao: 1737 / 439 },
@@ -129,6 +140,7 @@ export const LOGOS: Record<string, LogosMarca> = {
   },
 
   martini: {
+    rotulo: 'Baixar o logotipo do Lucas Martini',
     prefixo: 'martini',
     versoes: [
       {
@@ -157,6 +169,7 @@ export const LOGOS: Record<string, LogosMarca> = {
   },
 
   forma: {
+    rotulo: 'Baixar o logotipo da Forma',
     prefixo: 'forma',
     versoes: [
       {
@@ -195,6 +208,8 @@ export const LOGOS: Record<string, LogosMarca> = {
   },
 
   conecta: {
+    rotulo: 'Baixar o logotipo do Conecta',
+    capa: `${C}/conecta-simbolo.png`,
     prefixo: 'conecta',
     versoes: [
       {

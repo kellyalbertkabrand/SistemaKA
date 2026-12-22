@@ -353,3 +353,84 @@ export function ConectaFeedbackCard({ valores, formato }: RenderProps) {
     </div>
   )
 }
+
+// ============================================================================
+// 11 · IMAGEM OU VÍDEO EM TELA CHEIA — a mídia É o card.
+// Sem texto e sem moldura: embaixo entra só a assinatura, que pode ser o C do
+// Conecta ou a faixa dos três parceiros (Conecta · ACIGRA · Empreender).
+// A cor e a opacidade da assinatura são escolhidas (foto clara pede o navy).
+// ============================================================================
+
+const PARCEIROS = {
+  branco: '/clientes/conecta/conecta-parceiros-branco.png',
+  turquesa: '/clientes/conecta/conecta-parceiros-turquesa.png',
+  navy: '/clientes/conecta/conecta-parceiros-navy.png',
+}
+// Tira oficial dos 3 logos (arquivo da KA, dez/2026): 2388 × 314 px.
+const RATIO_PARCEIROS = 2388 / 314
+
+type CorAssin = 'branco' | 'turquesa' | 'navy'
+
+function pct(valor: ValoresPeca[string], padrao: number): number {
+  const v = Number(valor)
+  return Number.isFinite(v) ? Math.min(100, Math.max(0, v)) / 100 : padrao
+}
+
+export function ConectaImagemCard({ valores, formato }: RenderProps) {
+  const assinatura = String(valores.assinatura || 'c')
+  const bruta = String(valores.assin_cor || 'branco')
+  const cor: CorAssin = bruta === 'turquesa' || bruta === 'navy' ? bruta : 'branco'
+  const opacidade = pct(valores.assin_op, 1)
+  const escala = Math.min(formato.largura, formato.altura) / 1080
+  const tamanho = (Number(valores.assin_tam) > 0 ? Number(valores.assin_tam) : 100) / 100
+  const lado = String(valores.assin_lado || 'centro')
+  const veu = pct(valores.veu, 0.34)
+  // A assinatura sai SOBRE foto, então leva sempre um contorno suave — senão
+  // ela some no trecho da imagem que tem a mesma luz que ela. A navy pede um
+  // halo CLARO (é escura); as outras, sombra escura. Mesma regra do Martini.
+  const sombra =
+    cor === 'navy'
+      ? 'drop-shadow(0 1px 10px rgba(255,255,255,0.65))'
+      : 'drop-shadow(0 2px 12px rgba(0,0,0,0.45))'
+  const alturaC = 96 * escala * tamanho
+  // A faixa dos 3 logos é larga (7,6:1): dimensionada pela ALTURA ela sai
+  // ilegível, então é a LARGURA que manda — 70% da largura de projeto (1080).
+  const larguraTira = 1080 * escala * 0.7 * tamanho
+
+  return (
+    <div
+      className={`${classeCard('conecta-imagem', formato, false)} assin-${lado}`}
+      style={{ width: formato.largura, height: formato.altura, background: '#0a1222' }}
+    >
+      <Midia valores={valores} />
+      {assinatura !== 'nao' && veu > 0 && (
+        <div
+          className="img-veu"
+          style={{
+            background: `linear-gradient(to top, rgba(10,18,34,${veu}) 0%, rgba(10,18,34,${veu * 0.55}) 45%, rgba(10,18,34,0) 100%)`,
+          }}
+        />
+      )}
+      {assinatura === 'c' && (
+        <div className="img-assin" style={{ padding: 64 * escala }}>
+          <img
+            src={cor === 'branco' ? '/clientes/conecta/conecta-simbolo-branco.png' : cor === 'navy' ? '/clientes/conecta/conecta-simbolo-marinho.png' : '/clientes/conecta/conecta-simbolo.png'}
+            alt="Conecta"
+            crossOrigin="anonymous"
+            style={{ height: alturaC, width: alturaC, objectFit: 'contain', opacity: opacidade, filter: sombra, display: 'block' }}
+          />
+        </div>
+      )}
+      {assinatura === 'parceiros' && (
+        <div className="img-assin" style={{ padding: 56 * escala }}>
+          <img
+            src={PARCEIROS[cor]}
+            alt="Conecta · ACIGRA · Empreender"
+            crossOrigin="anonymous"
+            style={{ width: larguraTira, height: larguraTira / RATIO_PARCEIROS, objectFit: 'contain', opacity: opacidade, filter: sombra, display: 'block' }}
+          />
+        </div>
+      )}
+    </div>
+  )
+}

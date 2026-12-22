@@ -70,3 +70,24 @@ rodapé de alguns cards (ex.: o selo do card com foto no modo claro).
 - Turquesa como fundo → símbolo **navy** (contraste).
 - Manter o símbolo **centralizado** e com respiro; não distorcer (usa
   `object-fit: contain`).
+
+---
+
+## Faixa dos parceiros (Conecta · ACIGRA · Empreender)
+
+Arquivo oficial da KA (dez/2026), usado nos vídeos do núcleo e agora no card
+`conecta-parceiros`. A tira veio como **um PNG branco de uma cor só**, com os
+três logos já alinhados entre si:
+
+- `conecta-parceiros-branco.png` — a tira como a KA mandou (aparada na bbox),
+  **2388 × 314 px**, proporção **7,605**.
+- `conecta-parceiros-navy.png` e `-turquesa.png` — o mesmo desenho com o **alfa
+  repintado** (a tira é monocromática, então repintar preserva o traçado).
+
+⚠️ **Dimensionar pela LARGURA, nunca pela altura.** Numa proporção de 7,6:1 uma
+altura "normal" (60 px num card de 1080) deixa cada logo com ~150 px de largura
+— ilegível. O card usa `largura = 1080 × escala × 0,70`, o que dá ~99 px de
+altura no Feed. Conferido no PNG exportado a 2160 × 2700.
+
+⚠️ Os três logos vêm **colados num arquivo só** de propósito: o espaçamento
+entre eles é parte da arte. Não separar em três imagens.

@@ -561,3 +561,51 @@
 .conecta-card--wide .c-titulo {
   font-size: calc(58px * var(--t, 1));
 }
+
+/* ---- Imagem ou vídeo em tela cheia (assinatura embaixo) ----------------- */
+.conecta-imagem {
+  position: relative;
+  overflow: hidden;
+}
+.conecta-imagem .foto-full {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+.conecta-imagem .foto-ph {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30px;
+  font-weight: 300;
+  color: rgba(255, 255, 255, 0.55);
+  background: linear-gradient(170deg, #0a1222, #0f1b33 40%, #1b2a4a);
+}
+.conecta-imagem .img-veu {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+.conecta-imagem .img-assin {
+  position: absolute;
+  inset: auto 0 0 0;
+  z-index: 2;
+  display: flex;
+  align-items: flex-end;
+}
+.conecta-imagem.assin-centro .img-assin {
+  justify-content: center;
+}
+.conecta-imagem.assin-esquerda .img-assin {
+  justify-content: flex-start;
+}
+.conecta-imagem.assin-direita .img-assin {
+  justify-content: flex-end;
+}
