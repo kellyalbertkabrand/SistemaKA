@@ -2379,18 +2379,27 @@ O ícone do atalho já acompanha: `useIconeDaMarca` roda no `BrandStudio`, entã
 naquele endereço o `<head>` nasce com o C do Conecta e o nome "Conecta"
 (conferido: `apple-touch-icon` = `/icones/conecta/...`, manifest próprio).
 
-### TRANCAR O PAINEL — a tranca está pronta, a chave espera a KA
+### PAINEL TRANCADO — `ACESSO_ABERTO = false` (dez/2026)
 
-Na mesma varredura: a raiz e as 15 seções do painel passaram a ser
-`<ProtectedRoute papel="admin">`. **Enquanto `ACESSO_ABERTO` for `true` o
-guarda deixa todo mundo passar** — a tranca de verdade é essa chave em
-`src/lib/config.ts`, e ela NÃO foi virada ainda.
+A raiz e as 15 seções do painel são `<ProtectedRoute papel="admin">` e
+**`ACESSO_ABERTO` virou `false`**. Motivo, nas palavras da KA: *"Eu
+simplesmente mandei o meu sistema para um monte de pessoas. Isso é muito
+sério."* O endereço próprio (acima) protege os envios FUTUROS; os links já
+enviados continuam apontando para `estudiodemarca.kellyalbert.com.br/<marca>`,
+e só esta chave fecha a porta para quem já tem o link antigo.
 
-⚠️ **Por que a chave espera:** se o Google recusar o login nesse endereço, a KA
-fica trancada fora do próprio painel, e só ela pode corrigir (é a conta dela).
-Não dá para verificar daqui: `identitytoolkit.../projects?key=` devolve a
-lista de domínios autorizados vazia e os endpoints de config pedem OAuth. Então
-antes de virar a chave, a KA confirma que entra em `/login`.
+**Cliente nenhum precisa de login.** Conferido no navegador, 22 casos: abrem
+sem login os 6 estúdios (`/conecta`, `/forma`, `/shapes`, `/ka`, …), os
+endereços próprios, o portal `/vm-rocks`, os cadastros públicos
+(`/cadastro`, `/cadastro-cuidadora`) e as 4 páginas por token (orçamento,
+contrato, projeto, formulário). Caem em `/login`: `/`, `/admin` e as 15
+seções (clientes, cobranças, financeiro, leads, cuidadoras…).
+
+⚠️ **Se o login do Google falhar, a KA fica de fora do próprio painel** e só ela
+pode corrigir (é a conta dela). Não dá para verificar daqui:
+`identitytoolkit.../projects?key=` devolve a lista de domínios autorizados
+vazia e os endpoints de config pedem OAuth. **O desfazer é uma linha:**
+`ACESSO_ABERTO = true` em `src/lib/config.ts` + push.
 
 Correções feitas para que virar a chave não vire um buraco:
 
