@@ -628,3 +628,17 @@
     line-height: 1;
   }
 }
+
+/* Aviso de vídeo preso num campo que só mostra foto (ver CamposEditor). */
+.video-nao-cabe {
+  margin: 0.45rem 0 0;
+  padding: 0.5rem 0.6rem;
+  border-radius: 10px;
+  background: rgba(190, 70, 50, 0.1);
+  border: 1px solid rgba(190, 70, 50, 0.3);
+  font-size: 0.78rem;
+  line-height: 1.45;
+}
+.video-nao-cabe .btn--mini {
+  margin-top: 0.35rem;
+}

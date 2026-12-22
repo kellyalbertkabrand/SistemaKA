@@ -622,3 +622,20 @@
 .grazi-comp .comp-item > * {
   max-width: 100%;
 }
+
+/* ---- Export de VÍDEO (ver src/lib/exportarVideo.ts) -----------------------
+   Capa: a foto/vídeo sangra no card todo e o título fica por cima, então a
+   moldura não perfura nada (senão o título sumiria do vídeo). Na "frase com
+   foto" a mídia está numa janela e o furo continua normal. */
+.moldura-video--sobreposto,
+.moldura-video--sobreposto .grazi-card,
+.moldura-video--sobreposto .capa-foto {
+  background: transparent !important;
+}
+.moldura-video--sobreposto .capa-foto img,
+.moldura-video--sobreposto .capa-foto video {
+  visibility: hidden !important;
+}
+.moldura-video .foto-janela video {
+  visibility: hidden !important;
+}

@@ -604,9 +604,10 @@ oficiais que a KA mandou pelo Drive. **9 templates** no `registry.ts`.
     branco entre parágrafos), à esquerda; estrelas e **nome em Playfair** (54px)
     à direita, embaixo. **Sem rodapé** — a moldura é que fecha o card.
   - Campos: fundo, foto, depoimento, nome, estrelas, desfoque, véu + tamanhos e
-    cores. A foto NÃO aceita vídeo: o `Fundo` da Forma renderiza `<img>`, então
-    o `aceitaVideo: true` que os outros cards da marca declaram não desenha nada
-    ali (bug antigo, não mexido).
+    cores. A foto é a ÚNICA do sistema que não aceita vídeo — ela é
+    desfocada, e o canvas do export não reproduz o desfoque (os outros 9 cards
+    da Forma passaram a aceitar em dez/2026; ver "VÍDEO NUM CARD QUE SÓ
+    DESENHAVA FOTO").
 - **Chamada: o conteúdo estava ALTO (corrigido, dez/2026).** `.f-conteudo--centro`
   reserva `--f-rodape-folga` embaixo, mas a Chamada **não tem rodapé** (o logo
   dela é o grande, no meio) — então o conteúdo era centralizado numa faixa que
@@ -2113,6 +2114,82 @@ valores padrão, antes × depois → **51 pixel-idênticos**, 3 são o mosaico (
 mudança pretendida) e 2 da Martini são ruído do renderizador no logo do rodapé
 (provado: a MESMA build fotografada duas vezes dá a mesma diferença de 1341px).
 No iPhone 390×844 e no PNG exportado 2160×2700 os dois casos saem certos.
+
+### VÁRIAS FOTOS DE UMA VEZ — e o máximo à vista (dez/2026)
+
+> "Aqui é importante deixar claro que tem como subir várias imagens, e incluir
+> o máximo"
+
+O painel "✨ Criar vários de uma vez" já aceitava várias fotos e já cortava em
+10 (`anexarFotos`), mas só *depois* de a pessoa tentar. O que mudou é o que ela
+lê antes:
+
+- O `input[type=file]` cru some (no celular ele ainda saía cortado, "nenhum
+  arq…elecionado") e quem aparece é um **rótulo-botão** de 44px: "🖼️ Escolher
+  várias fotos" / "Escolher mais fotos" (`.lote__escolher`, mesmo padrão do
+  `.ml-importar` da aba Leads — `<label>` sobre um input escondido, que abre o
+  app Arquivos no iPhone).
+- Os dois lados dizem o teto: "Textos — um por slide (até 10)" e "Fotos — uma
+  por slide (até 10)", e com fotos anexadas aparece "**3 de 10 fotos**".
+- O lote recusa **vídeo** com uma frase ("aqui entram só fotos") em vez do
+  genérico "não consegui ler o arquivo" (ele só sabe fazer foto —
+  `reduzirImagem`).
+
+Conferido no iPhone: botão abre o seletor, `multiple` ligado, 12 fotos → corta
+em 10 com o aviso, e o painel é o MESMO nos 6 estúdios (é um componente só).
+
+### VÍDEO NUM CARD QUE SÓ DESENHAVA FOTO (dez/2026)
+
+> "Neste slide eu coloquei um vídeo aí quando fui salvar todos de uma só vez
+> apareceu esta mensagem" — *Este card não tem vídeo.*
+
+A cadeia inteira, que valia para **Forma e Martini**: os campos de foto das duas
+declaram `aceitaVideo: true` (vem dos helpers `campoFotoForma`/`campoFotoMartini`,
+fora do bloco do template — por isso não aparece numa busca por template), mas
+os componentes só desenhavam `<img>`. Resultado: o vídeo entrava, o card ficava
+**vazio**, o editor via `_kind: 'video'` nos valores e oferecia as saídas de
+vídeo, e o export morria no `node.querySelector('video')` → `exportarVideo.ts`.
+
+O que foi feito:
+
+1. **As duas marcas passaram a desenhar `<video>`** (`Fundo`, `Celula` e a
+   janela da "Foto emoldurada" na Forma; `Fundo` e as duas meias-fotos na
+   Martini), com `autoPlay muted loop playsInline`, como as outras marcas.
+   Varredura: **9 dos 10 modelos da Forma** desenham o vídeo; o 10º é o
+   Depoimento, que é o ÚNICO campo de imagem do sistema inteiro sem
+   `aceitaVideo` (a foto dele é desfocada e o canvas do export não reproduz o
+   desfoque — ficou foto mesmo).
+2. **Porta de entrada** (`handleImagem` em `CamposEditor`): o `accept` do input
+   é só uma DICA — o iPhone e o "Procurar" do app Arquivos deixam escolher
+   vídeo num campo de foto. Agora um vídeo em campo que não o aceita é
+   **recusado** com a frase do porquê, em vez de entrar e quebrar depois.
+3. **Detecção honesta** (`temVideoNoCard` em `types.ts`, usada pelo `EditorPeca`
+   e pelo `Carrossel`): "tem vídeo" passou a perguntar aos campos que ESTE
+   template declara aceitar vídeo, não a varrer todos os valores. Assim um
+   vídeo preso (de antes, ou de uma troca de modelo) não faz o editor prometer
+   um export que não existe. Mais um aviso no campo (`.video-nao-cabe`) com o
+   botão **"Tirar o vídeo"**.
+4. **A moldura saía com a FONTE ERRADA em 4 marcas.** `fontEmbedCss` só
+   conhecia KA e Shapes; nas outras o html-to-image caía no serif do sistema —
+   e, como as medidas mudam, o título ainda quebrava onde não devia (o
+   "PROJETOS" da Forma saía "PROJETO/S" no MP4, mas certo no PNG). Agora há
+   `FONTES_DA_MARCA` com as 6, e `clienteDoNode` reconhece a marca pela
+   classe-raiz do card. ⚠️ **Marca nova com vídeo precisa entrar nessa lista** —
+   faltar não dá erro, sai a letra errada.
+5. **`videoSobreposto` virou regra GEOMÉTRICA.** Era uma lista de classes da
+   Shapes; quem não estava nela tinha a janela perfurada, e nos cards de mídia
+   em tela cheia isso apagava tudo o que estava por cima — o MP4 da **capa da
+   Grazi** saía sem título e o do **Conecta imagem** sem a assinatura. Agora:
+   os casos conhecidos (capa/cta/imagem da Shapes, `.f-fundo`/`.m-fundo` com
+   vídeo) mais **"se a janela cobre ≥92% do card, o vídeo é o fundo"**. A capa
+   da Shapes continua na lista porque o "Tamanho da foto" pode deixar a janela
+   em 92% da largura e ainda assim o título fica por cima. Conecta e Grazi
+   ganharam as regras `.moldura-video--sobreposto` que faltavam.
+
+Conferido exportando de verdade (PNG 2160×2700 + MP4 1080×1350) nas **6
+marcas**: a arte sai inteira e na fonte certa em todas — Shapes, KA, Martini,
+Grazi, Conecta e Forma. ⚠️ No sandbox o MP4 sai VP9/Opus (o Chromium daqui não
+tem H.264); no Chrome da KA sai H.264.
 
 ### ONDE SE TROCA O MODELO DO CARD NO CARROSSEL (dez/2026)
 

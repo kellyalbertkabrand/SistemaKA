@@ -267,7 +267,8 @@
   position: relative;
   overflow: hidden;
 }
-.f-mos__cel img {
+.f-mos__cel img,
+.f-mos__cel video {
   width: 100%;
   height: 100%;
   display: block;
@@ -320,7 +321,8 @@
   aspect-ratio: 1 / 1;
   overflow: hidden;
 }
-.f-moldura__janela img {
+.f-moldura__janela img,
+.f-moldura__janela video {
   width: 100%;
   height: 100%;
   display: block;
@@ -633,4 +635,24 @@
    com margem negativa seriam encolhidos por um teto genérico. */
 .f-depo__corpo > * {
   max-width: 100%;
+}
+
+/* ---- Export de VÍDEO (ver src/lib/exportarVideo.ts) -----------------------
+   A moldura é a arte SEM a mídia: o canvas desenha o vídeo e põe isto por
+   cima. No mosaico a janela é a célula (o furo é feito no canvas); nos cards
+   em que o vídeo é o FUNDO, nada é perfurado — senão o título e o rodapé,
+   que ficam por cima, seriam apagados — então aqui o fundo fica transparente
+   e só o véu e o texto sobrevivem. */
+.moldura-video .f-mos__cel video,
+.moldura-video .f-moldura__janela video {
+  visibility: hidden !important;
+}
+.moldura-video--sobreposto,
+.moldura-video--sobreposto .forma-card,
+.moldura-video--sobreposto .f-fundo {
+  background: transparent !important;
+}
+.moldura-video--sobreposto .f-fundo video,
+.moldura-video--sobreposto .f-fundo img {
+  visibility: hidden !important;
 }

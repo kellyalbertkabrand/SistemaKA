@@ -43,6 +43,27 @@ export function campoVisivel(c: Campo, valores: Record<string, unknown>): boolea
   return aceitos.includes(atual)
 }
 
+/** O valor guardado neste campo é um VÍDEO? (o tipo é gravado em `${id}_kind`;
+ *  o valor em si pode ser `data:video...` ou um `blob:` do createObjectURL). */
+export function valorEhVideo(id: string, valores: Record<string, unknown>): boolean {
+  if (valores[`${id}_kind`] === 'video') return true
+  const v = valores[id]
+  return typeof v === 'string' && v.startsWith('data:video')
+}
+
+/** O card tem um vídeo que ele REALMENTE desenha?
+ *
+ *  ⚠️ Não basta procurar `data:video`/`_kind` em todos os valores, que era o que
+ *  os dois editores faziam: um card que só mostra foto (todos os da Forma, por
+ *  exemplo) pode acabar com um vídeo guardado — o `accept="image/*"` é só uma
+ *  dica e o iPhone deixa passar vídeo assim mesmo. Aí o editor oferecia
+ *  "baixar vídeo" e o export morria em "Este card não tem vídeo", porque não
+ *  há `<video>` nenhum no card. Agora a pergunta é feita aos campos ESTE
+ *  template declara que aceitam vídeo. */
+export function temVideoNoCard(campos: Campo[], valores: Record<string, unknown>): boolean {
+  return campos.some((c) => c.tipo === 'imagem' && c.aceitaVideo && valorEhVideo(c.id, valores))
+}
+
 export interface CampoTexto extends CampoBase {
   tipo: 'texto' | 'textarea'
   placeholder?: string

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { campoVisivel } from '../templates/types'
+import { campoVisivel, valorEhVideo } from '../templates/types'
 import type { Campo, ValoresPeca } from '../templates/types'
 import { FORMAS } from '../templates/formas'
 import { TEXTURAS_KA, estiloTextura } from '../templates/ka/texturas'
@@ -52,9 +52,21 @@ export function CamposEditor({ campos, valores, onSet, idPrefix = '' }: Props) {
   // Vídeos que ainda estão decodificando (mostra "Carregando vídeo…" até o card
   // conseguir exibir). Um vídeo grande leva alguns segundos para o 1º quadro.
   const [carregandoVideo, setCarregandoVideo] = useState<Record<string, boolean>>({})
-  async function handleImagem(id: string, file: File | undefined) {
+  async function handleImagem(id: string, file: File | undefined, aceitaVideo?: boolean) {
     if (!file) return
     const ehVideo = file.type.startsWith('video')
+    // PORTA DE ENTRADA: o `accept` do input é só uma DICA — o iPhone (e o
+    // "Procurar" do app Arquivos) deixa escolher vídeo num campo de foto. Sem
+    // esta recusa, o vídeo entrava num card que desenha `<img>`: a arte ficava
+    // vazia e o botão de baixar vídeo morria em "Este card não tem vídeo".
+    if (ehVideo && !aceitaVideo) {
+      mostrar(
+        'Este modelo mostra só foto — o vídeo não apareceria no card. ' +
+          'Escolha uma imagem, ou troque o modelo do card por um que aceite vídeo.',
+        'erro',
+      )
+      return
+    }
     const limite = ehVideo ? MAX_VIDEO_MB : MAX_IMAGEM_MB
     if (file.size > limite * 1024 * 1024) {
       mostrar(
@@ -221,8 +233,28 @@ export function CamposEditor({ campos, valores, onSet, idPrefix = '' }: Props) {
                   id={inputId}
                   type="file"
                   accept={c.aceitaVideo ? 'image/*,video/*' : 'image/*'}
-                  onChange={(e) => handleImagem(c.id, e.target.files?.[0])}
+                  onChange={(e) => handleImagem(c.id, e.target.files?.[0], c.aceitaVideo)}
                 />
+                {/* Vídeo preso num campo que só mostra foto: acontece com o que
+                    foi escolhido ANTES da recusa acima, ou quando se troca o
+                    modelo do card por um que não faz vídeo. O card fica vazio
+                    sem explicar; aqui explica e dá a saída. */}
+                {!c.aceitaVideo && valorEhVideo(c.id, valores) && (
+                  <p className="video-nao-cabe">
+                    Tem um <strong>vídeo</strong> neste campo, e este modelo mostra só foto — por
+                    isso o espaço aparece vazio.{' '}
+                    <button
+                      type="button"
+                      className="btn btn--ghost btn--mini"
+                      onClick={() => {
+                        onSet(c.id, '')
+                        onSet(`${c.id}_kind`, 'image')
+                      }}
+                    >
+                      Tirar o vídeo
+                    </button>
+                  </p>
+                )}
                 {carregandoVideo[c.id] && (
                   <p className="video-carregando">
                     <span className="spin-mini" /> Carregando vídeo… ele aparece no card em instantes.

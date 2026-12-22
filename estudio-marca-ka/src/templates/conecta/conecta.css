@@ -627,3 +627,16 @@
 .conecta-1a1 .um-selo {
   max-width: calc(100% - 96px);
 }
+
+/* ---- Export de VÍDEO (ver src/lib/exportarVideo.ts) -----------------------
+   Card de imagem/vídeo em tela cheia: a mídia é o FUNDO e a assinatura fica
+   POR CIMA, então a moldura não perfura nada — o fundo do card fica
+   transparente e só a assinatura sobrevive no vídeo exportado. */
+.moldura-video--sobreposto,
+.moldura-video--sobreposto .conecta-card {
+  background: transparent !important;
+}
+.moldura-video--sobreposto .foto-full,
+.moldura-video--sobreposto .foto-ph {
+  visibility: hidden !important;
+}

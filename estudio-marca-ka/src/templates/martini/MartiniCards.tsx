@@ -83,6 +83,14 @@ function classeCard(classe: string, formato: RenderProps['formato'], claro: bool
  * chapada. O véu é um degradê da cor do fundo — mais fechado embaixo, onde
  * ficam o texto e o logo, e mais aberto em cima, onde a foto respira.
  */
+/** A mídia escolhida neste campo é um vídeo? (o tipo fica em `${id}_kind`.) */
+function ehVideo(valores: ValoresPeca, id: string): boolean {
+  return (
+    String(valores[`${id}_kind`] || '') === 'video' ||
+    String(valores[id] || '').startsWith('data:video')
+  )
+}
+
 function Fundo({ valores, id = 'foto' }: { valores: ValoresPeca; id?: string }) {
   const foto = String(valores[id] || '')
   const fundo = fundoDe(String(valores.cor_fundo || 'verde'))
@@ -90,7 +98,22 @@ function Fundo({ valores, id = 'foto' }: { valores: ValoresPeca; id?: string }) 
   if (!foto) return <div className="m-fundo" style={{ background: fundo.hex }} />
   return (
     <div className="m-fundo">
-      <img className="m-fundo__foto" src={foto} alt="" style={estiloImagem(valores, id)} />
+      {/* Pode ser VÍDEO: os campos de foto declaram `aceitaVideo`, mas isto só
+          desenhava <img> — o vídeo entrava, o card ficava vazio e o export
+          morria em "Este card não tem vídeo". */}
+      {ehVideo(valores, id) ? (
+        <video
+          className="m-fundo__foto"
+          src={foto}
+          style={estiloImagem(valores, id)}
+          autoPlay
+          muted
+          loop
+          playsInline
+        />
+      ) : (
+        <img className="m-fundo__foto" src={foto} alt="" style={estiloImagem(valores, id)} />
+      )}
       <div
         className="m-fundo__veu"
         style={{
@@ -232,7 +255,12 @@ export function MartiniFotoTextoCard({ valores, formato }: RenderProps) {
       style={{ width: formato.largura, height: formato.altura, background: fundoDe(fundo).hex }}
     >
       <div className="m-meia-foto" style={{ height: `${altura}%` }}>
-        {foto && <img src={foto} alt="" style={estiloImagem(valores, 'foto')} />}
+        {foto &&
+          (ehVideo(valores, 'foto') ? (
+            <video src={foto} style={estiloImagem(valores, 'foto')} autoPlay muted loop playsInline />
+          ) : (
+            <img src={foto} alt="" style={estiloImagem(valores, 'foto')} />
+          ))}
       </div>
       <div className="m-conteudo m-conteudo--meio" style={{ top: `${altura}%` }}>
         <Citacao valores={valores} id="texto" fundo={fundo} />
@@ -258,7 +286,12 @@ export function MartiniFaixaCard({ valores, formato }: RenderProps) {
       style={{ width: formato.largura, height: formato.altura, background: fundoDe(fundo).hex }}
     >
       <div className="m-meia-foto" style={{ height: `${altura}%` }}>
-        {foto && <img src={foto} alt="" style={estiloImagem(valores, 'foto')} />}
+        {foto &&
+          (ehVideo(valores, 'foto') ? (
+            <video src={foto} style={estiloImagem(valores, 'foto')} autoPlay muted loop playsInline />
+          ) : (
+            <img src={foto} alt="" style={estiloImagem(valores, 'foto')} />
+          ))}
       </div>
       <div className="m-conteudo m-conteudo--meio" style={{ top: `${altura}%` }}>
         {faixa && (

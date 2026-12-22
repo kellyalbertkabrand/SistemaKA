@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { FormatoDef, Template, ValoresPeca } from '../templates/types'
-import { valoresPadrao } from '../templates/types'
+import { temVideoNoCard, valoresPadrao } from '../templates/types'
 import { CamposEditor, reduzirImagem, MAX_IMAGEM_MB } from './CamposEditor'
 import { PreviewCheia } from './PreviewCheia'
 import { BotaoAmpliar, useAmpliarFlutuante } from './BotaoAmpliar'
@@ -189,12 +189,12 @@ export function Carrossel({ templates }: { templates: Template[] }) {
   const slug = templates[0]?.clienteSlug ?? 'peca'
   const clienteNome = templates[0]?.clienteNome
 
-  // O slide selecionado tem vídeo? (libera as saídas de vídeo/moldura)
+  // O slide selecionado tem vídeo que o card DESENHA? (libera as saídas de
+  // vídeo/moldura). Só contam os campos que o template declara aceitar vídeo —
+  // ver `temVideoNoCard`.
   const temVideo = useMemo(
-    () =>
-      Object.entries(slide.valores).some(([k, v]) => k.endsWith('_kind') && v === 'video') ||
-      Object.values(slide.valores).some((v) => typeof v === 'string' && v.startsWith('data:video')),
-    [slide.valores],
+    () => temVideoNoCard(template.campos, slide.valores),
+    [template.campos, slide.valores],
   )
   const meta = () => metaPadrao({ cliente: clienteNome, titulo: 'Carrossel' })
   const nomeSlide = () => `${slug}-carrossel-slide${sel + 1}`
@@ -286,6 +286,12 @@ export function Carrossel({ templates }: { templates: Template[] }) {
     setLendoFotos(true)
     const novas: FotoLote[] = []
     for (const f of arquivos) {
+      // O lote só faz FOTO (reduzirImagem). Um vídeo aqui viraria "não consegui
+      // ler o arquivo"; melhor dizer o que houve.
+      if (f.type.startsWith('video')) {
+        mostrar(`"${f.name}" é vídeo — aqui entram só fotos. Ponha o vídeo depois, no slide.`, 'erro')
+        continue
+      }
       if (f.size > MAX_IMAGEM_MB * 1024 * 1024) {
         mostrar(`"${f.name}" passa de ${MAX_IMAGEM_MB} MB e ficou de fora.`, 'erro')
         continue
@@ -550,14 +556,20 @@ export function Carrossel({ templates }: { templates: Template[] }) {
             <h3>Criar vários slides de uma vez</h3>
             <p>
               Cole o texto de cada slide <strong>separando um do outro por uma linha em
-              branco</strong>, <strong>anexe várias fotos</strong> (uma por slide), ou os dois
-              juntos — nesse caso o 1º texto entra na 1ª foto, e assim por diante. Todos saem no
-              mesmo layout; depois é só trocar o modelo do card e ajustar cada um.
+              branco</strong>, <strong>escolha várias fotos de uma vez</strong> (cada foto vira um
+              slide), ou os dois juntos — nesse caso o 1º texto entra na 1ª foto, e assim por
+              diante. <strong>Até {MAX_SLIDES} slides.</strong> Todos saem no mesmo layout; depois
+              é só trocar o modelo do card e ajustar cada um.
             </p>
           </div>
 
           <div className="lote__grid">
+            <div className="lote__coluna">
+              <label className="lote__label" htmlFor="lote-textos">
+                Textos — um por slide (até {MAX_SLIDES})
+              </label>
             <textarea
+              id="lote-textos"
               className="lote__textarea"
               rows={10}
               value={textoLote}
@@ -566,9 +578,21 @@ export function Carrossel({ templates }: { templates: Template[] }) {
                 'Texto do slide 1\n\nTexto do slide 2\n\nTexto do slide 3\n\n...'
               }
             />
+            </div>
             <div className="lote__lado">
-              <label className="lote__label" htmlFor="lote-fotos">
-                Fotos (uma por slide)
+              <label className="lote__label">
+                Fotos — uma por slide (até {MAX_SLIDES})
+              </label>
+              {/* O controle cru do navegador ("Escolher Arquivos · nenhum arquivo
+                  selecionado") não diz que dá para pegar VÁRIAS, e no celular o
+                  texto dele ainda aparece cortado. Mesmo padrão do ".ml-importar"
+                  da aba Leads: um <label> por cima do input escondido. */}
+              <label
+                className={`lote__escolher ${ocupado || lendoFotos ? 'lote__escolher--off' : ''}`}
+                htmlFor="lote-fotos"
+              >
+                <span aria-hidden>🖼️</span>
+                {fotosLote.length ? 'Escolher mais fotos' : 'Escolher várias fotos'}
               </label>
               <input
                 id="lote-fotos"
@@ -582,9 +606,17 @@ export function Carrossel({ templates }: { templates: Template[] }) {
                   e.target.value = ''
                 }}
               />
+              <p className="lote__dica">
+                Pode selecionar <strong>várias de uma vez</strong> — cada foto vira um slide, na
+                ordem em que você escolher.
+              </p>
               {lendoFotos && <p className="lote__dica">Preparando as fotos…</p>}
               {fotosLote.length > 0 && (
                 <>
+                  <p className="lote__conta">
+                    {fotosLote.length} de {MAX_SLIDES} fotos
+                    {fotosLote.length >= MAX_SLIDES ? ' · cheio' : ''}
+                  </p>
                   <div className="lote__fotos">
                     {fotosLote.map((f, i) => (
                       <div className="lote__foto" key={`${f.nome}-${i}`} title={f.nome}>

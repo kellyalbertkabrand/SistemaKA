@@ -75,20 +75,52 @@ async function embutirFonte(fam: string, weight: string, url: string): Promise<s
 // que gera moldura/vídeo, senão o SVG fica grande e trava o Safari do iPhone:
 //  - KA (card Mídia): Montserrat (cabeçalho, texto, rodapé).
 //  - Shapes (card Capa): Montilla peso 500 (título + logo).
+//
+// ⚠️ Faltar a fonte da marca aqui NÃO dá erro: o html-to-image cai no serif do
+// sistema e a moldura sai com OUTRA letra — e, como as medidas mudam, o título
+// ainda quebra onde não devia (o "PROJETOS" da Forma saía "PROJETO/S"). Marca
+// nova com vídeo precisa entrar nesta lista.
+type MarcaFonte = 'ka' | 'shapes' | 'forma' | 'martini' | 'conecta' | 'grazi'
+const FONTES_DA_MARCA: Record<MarcaFonte, [string, string, string][]> = {
+  ka: [['Montserrat KA', '100 900', '/clientes/ka/fonts/montserrat-var.woff2']],
+  shapes: [['Montilla', '500', '/clientes/shapes/fonts/montilla-500.woff2']],
+  forma: [
+    ['Forma Serif', '100 900', '/clientes/forma/fonts/playfair-var.woff2'],
+    ['Forma Sans', '100 900', '/clientes/forma/fonts/montserrat-var.woff2'],
+  ],
+  martini: [
+    ['Martini Serif', '100 900', '/clientes/martini/fonts/cormorant-var.woff2'],
+    ['Martini Sans', '100 900', '/clientes/martini/fonts/dmsans-var.woff2'],
+  ],
+  conecta: [['Sora Conecta', '100 900', '/clientes/conecta/fonts/sora-var.woff2']],
+  grazi: [
+    ['Poppins Grazi', '400', '/clientes/grazi/fonts/poppins-400.woff2'],
+    ['Poppins Grazi', '600', '/clientes/grazi/fonts/poppins-600.woff2'],
+    ['Outfit Grazi', '100 900', '/clientes/grazi/fonts/outfit-500.woff2'],
+  ],
+}
 const cacheFontCss: Record<string, string> = {}
-async function fontEmbedCss(cliente: 'ka' | 'shapes'): Promise<string> {
+async function fontEmbedCss(cliente: MarcaFonte): Promise<string> {
   if (cacheFontCss[cliente] != null) return cacheFontCss[cliente]
-  const partes =
-    cliente === 'shapes'
-      ? [await embutirFonte('Montilla', '500', '/clientes/shapes/fonts/montilla-500.woff2')]
-      : [await embutirFonte('Montserrat KA', '100 900', '/clientes/ka/fonts/montserrat-var.woff2')]
+  const partes = await Promise.all(
+    FONTES_DA_MARCA[cliente].map(([fam, peso, url]) => embutirFonte(fam, peso, url)),
+  )
   cacheFontCss[cliente] = partes.filter(Boolean).join('\n')
   return cacheFontCss[cliente]
 }
 
-// Descobre o cliente pelo nó do card (para escolher as fontes certas).
-function clienteDoNode(node: HTMLElement): 'ka' | 'shapes' {
-  return /shapes/.test(node.className || '') || node.querySelector('[class*="shapes-"]') ? 'shapes' : 'ka'
+// Descobre o cliente pelo nó do card (para escolher as fontes certas). Cada
+// marca marca a raiz do card com a classe dela ('forma-card', 'conecta-card'…);
+// a Shapes e a KA são as mais antigas e não têm classe-raiz comum, por isso o
+// teste delas é por prefixo.
+function clienteDoNode(node: HTMLElement): MarcaFonte {
+  const tem = (sel: string) => !!(node.matches?.(sel) || node.querySelector(sel))
+  if (/shapes/.test(node.className || '') || node.querySelector('[class*="shapes-"]')) return 'shapes'
+  if (tem('.forma-card')) return 'forma'
+  if (tem('.martini-card')) return 'martini'
+  if (tem('.conecta-card')) return 'conecta'
+  if (tem('[class*="grazi-"]')) return 'grazi'
+  return 'ka'
 }
 
 function carregarImg(src: string): Promise<HTMLImageElement> {
@@ -203,8 +235,19 @@ function caminhoJanela(
 // Cards onde o texto/logo ficam POR CIMA do vídeo (o vídeo é o fundo): a moldura
 // não pode "perfurar" a janela (apagaria o texto), então deixamos o fundo
 // transparente e mantemos só o texto/logo por cima.
-function videoSobreposto(node: HTMLElement): boolean {
-  return !!node.querySelector('.shapes-capa, .shapes-cta, .shapes-imagem')
+function videoSobreposto(node: HTMLElement, janela: Janela, W: number, H: number): boolean {
+  // 1) Cards que se sabe serem de vídeo-FUNDO. A capa da Shapes entra aqui
+  //    porque o "Tamanho da foto" pode deixar a janela MENOR que o card (92%
+  //    no padrão) e mesmo assim o título fica por cima dela. Forma e Martini:
+  //    o vídeo dentro de `.f-fundo`/`.m-fundo` é o fundo do card; no mosaico e
+  //    na meia-foto ele está numa janela e aí o furo é normal.
+  if (node.querySelector('.shapes-capa, .shapes-cta, .shapes-imagem')) return true
+  if (node.querySelector('.f-fundo video, .m-fundo video')) return true
+  // 2) Regra geral, que não é de marca nenhuma: se a janela cobre QUASE O CARD
+  //    TODO, o vídeo é o fundo — perfurar apagaria tudo o que está por cima.
+  //    Era o que acontecia no card de imagem inteira do Conecta e na capa da
+  //    Grazi: saía o vídeo, sem assinatura e sem texto.
+  return janela.w * janela.h >= 0.92 * W * H
 }
 
 /**
@@ -229,8 +272,12 @@ function medirJanela(node: HTMLElement): Janela {
   const cardRect = node.getBoundingClientRect()
   // A "janela" é o elemento que CONTÉM o vídeo (o frame da mídia / a foto).
   const videoEl = node.querySelector('video') as HTMLElement | null
+  let pai = (videoEl?.parentElement as HTMLElement) ?? null
+  // A Forma desfoca o fundo numa caixa MAIOR que o card (inset negativo, ver
+  // `Fundo` em FormaCards): ela não serve de janela — a janela é o `.f-fundo`.
+  if (pai?.classList.contains('f-fundo__borrao')) pai = pai.parentElement as HTMLElement
   const frameEl =
-    (videoEl?.parentElement as HTMLElement) ??
+    pai ??
     (node.querySelector('.midia-frame') as HTMLElement) ??
     (node.querySelector('.foto-blob') as HTMLElement) ??
     (node.querySelector('.foto-frame') as HTMLElement) ??
@@ -267,7 +314,7 @@ async function molduraComJanela(
   const W = node.offsetWidth
   const H = node.offsetHeight
   const rect = medirJanela(node)
-  const sobreposto = videoSobreposto(node)
+  const sobreposto = videoSobreposto(node, rect, W, H)
 
   await garantirFontesKA()
   const fontEmbedCSS = await fontEmbedCss(clienteDoNode(node))

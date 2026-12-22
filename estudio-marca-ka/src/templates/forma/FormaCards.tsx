@@ -92,6 +92,15 @@ function comAlfa(hex: string, alfa: number): string {
  * degradê da marca. O véu é um degradê que fecha embaixo, onde ficam o texto
  * e o rodapé, e abre em cima, onde a foto respira.
  */
+/** A mídia escolhida neste campo é um vídeo? (o tipo é gravado em `${id}_kind`;
+ *  o valor pode ser um `blob:` do createObjectURL ou um `data:video...`). */
+function ehVideo(valores: ValoresPeca, id: string): boolean {
+  return (
+    String(valores[`${id}_kind`] || '') === 'video' ||
+    String(valores[id] || '').startsWith('data:video')
+  )
+}
+
 function Fundo({
   valores,
   id = 'foto',
@@ -108,7 +117,24 @@ function Fundo({
      come as beiradas da imagem, e sem essa folga apareceria uma moldura clara
      de meio centímetro em volta da foto. */
   const borrao = desfocavel ? Math.max(0, Number(valores.desfoque ?? 0)) : 0
-  const img = <img className="f-fundo__foto" src={foto} alt="" style={estiloImagem(valores, id)} />
+  /* A mídia pode ser VÍDEO: os campos de foto da Forma declaram `aceitaVideo`,
+     mas isto aqui só desenhava <img> — o vídeo entrava e o card ficava vazio,
+     e o export morria em "Este card não tem vídeo" (não havia <video> nenhum
+     para gravar). Mesmo padrão das outras marcas: autoPlay/muted/loop para o
+     preview rodar, e o `exportarVideo` mede a janela pelo próprio elemento. */
+  const img = ehVideo(valores, id) ? (
+    <video
+      className="f-fundo__foto"
+      src={foto}
+      style={estiloImagem(valores, id)}
+      autoPlay
+      muted
+      loop
+      playsInline
+    />
+  ) : (
+    <img className="f-fundo__foto" src={foto} alt="" style={estiloImagem(valores, id)} />
+  )
   if (!foto) return <div className="f-fundo" style={{ background: fundo.css }} />
   return (
     <div className="f-fundo" style={{ background: fundo.css }}>
@@ -185,7 +211,11 @@ function Celula({ valores, id, classe }: { valores: ValoresPeca; id: string; cla
   return (
     <div className={`f-mos__cel ${classe}`}>
       {foto ? (
-        <img src={foto} alt="" style={estiloImagem(valores, id)} />
+        ehVideo(valores, id) ? (
+          <video src={foto} style={estiloImagem(valores, id)} autoPlay muted loop playsInline />
+        ) : (
+          <img src={foto} alt="" style={estiloImagem(valores, id)} />
+        )
       ) : (
         <div className="f-mos__vazia">Foto</div>
       )}
@@ -384,7 +414,11 @@ export function FormaMolduraCard({ valores, formato }: RenderProps) {
         <div className="f-moldura" style={{ color: corRegua(fundo) }}>
           <div className="f-moldura__janela">
             {foto ? (
-              <img src={foto} alt="" style={estiloImagem(valores, 'foto')} />
+              ehVideo(valores, 'foto') ? (
+                <video src={foto} style={estiloImagem(valores, 'foto')} autoPlay muted loop playsInline />
+              ) : (
+                <img src={foto} alt="" style={estiloImagem(valores, 'foto')} />
+              )
             ) : (
               <div className="f-mos__vazia" style={{ color: corApoio(fundo) }}>
                 Foto

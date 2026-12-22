@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { Template, ValoresPeca, FormatoDef } from '../templates/types'
-import { campoVisivel, valoresPadrao } from '../templates/types'
+import { campoVisivel, temVideoNoCard, valoresPadrao } from '../templates/types'
 import { baixarPng, entregarArquivo } from '../lib/exportar'
 import { dicaDeSalvar, ehCelular, rotuloSalvarImagem } from '../lib/dispositivo'
 import { baixarMolduraPng, gerarVideoBlob, suportaGravacaoVideo, CANCELADO } from '../lib/exportarVideo'
@@ -78,12 +78,11 @@ export function EditorPeca({ template }: { template: Template }) {
 
   const Render = template.render
 
-  // O card tem vídeo? (alguma mídia carregada é um arquivo de vídeo)
+  // O card tem vídeo que ele DESENHA? Só os campos que este template declara
+  // aceitar vídeo contam — ver `temVideoNoCard`.
   const temVideo = useMemo(
-    () =>
-      Object.entries(valores).some(([k, v]) => k.endsWith('_kind') && v === 'video') ||
-      Object.values(valores).some((v) => typeof v === 'string' && v.startsWith('data:video')),
-    [valores],
+    () => temVideoNoCard(template.campos, valores),
+    [template.campos, valores],
   )
 
   const nomeBase = () => `${template.clienteSlug}-${template.id}-${formato.formato}`
