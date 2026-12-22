@@ -1,8 +1,21 @@
 import { useEffect, useMemo, useState } from 'react'
 import { logosDaMarca, TAMANHOS_LOGO, type VersaoLogo } from '../templates/logos'
 import { canvasDoLogo, canvasParaPng, pdfDoCanvas, svgDoLogo } from '../lib/exportarLogo'
+import {
+  baixarUrl,
+  compartilhar,
+  dicaDeSalvar,
+  ehCelular,
+  rotuloSalvarArquivo,
+  rotuloSalvarImagem,
+} from '../lib/dispositivo'
 
-type Arquivos = { png: string; pdf: string | null; svg: string | null }
+/* Guardamos o Blob além do link: no celular quem salva é a folha de
+   compartilhar (`navigator.share`), que precisa do arquivo em mãos. Como ele
+   já está pronto ANTES do clique, o share sai dentro do gesto e o Safari não
+   recusa — a mesma regra do download que já valia aqui. */
+type Saida = { url: string; blob: Blob }
+type Arquivos = { png: Saida; pdf: Saida | null; svg: Saida | null }
 
 /** Qual arquivo serve de origem para a cor escolhida. */
 function origemDe(
@@ -20,8 +33,50 @@ function temCores(v: VersaoLogo): boolean {
   return Boolean(v.vetor || v.fonte)
 }
 
+/**
+ * O botão de salvar. No COMPUTADOR é um link de verdade (download direto para
+ * a pasta Downloads). No CELULAR é um botão que abre a folha de compartilhar:
+ * é o único caminho até o rolo da câmera, porque nenhum navegador escreve lá
+ * sozinho. O arquivo já está pronto, então o share sai dentro do toque.
+ */
+function Baixar({
+  saida,
+  nome,
+  tipo,
+  classe,
+  rotulo,
+}: {
+  saida: Saida
+  nome: string
+  tipo: string
+  classe: string
+  rotulo: string
+}) {
+  if (!ehCelular())
+    return (
+      <a className={classe} href={saida.url} download={nome}>
+        ⤓ {rotulo}
+      </a>
+    )
+  return (
+    <button
+      type="button"
+      className={classe}
+      onClick={() => {
+        const file = new File([saida.blob], nome, { type: tipo })
+        void compartilhar([file], nome).then((ok) => {
+          if (!ok) baixarUrl(saida.url, nome) // sem folha de compartilhar: download
+        })
+      }}
+    >
+      ⤓ {rotulo}
+    </button>
+  )
+}
+
 export function BaixarLogo({ slug }: { slug: string }) {
   const marca = logosDaMarca(slug)
+  const celular = ehCelular()
   const versoes = useMemo(() => marca?.versoes ?? [], [marca])
 
   const [versaoId, setVersaoId] = useState(versoes[0]?.id ?? '')
@@ -62,23 +117,25 @@ export function BaixarLogo({ slug }: { slug: string }) {
     ;(async () => {
       const origem = origemDe(versao, corAtual)
       if (!origem.arquivo && !origem.vetor) throw new Error('Esta versão não tem arquivo.')
-      const canvas = await canvasDoLogo(origem, { cor: corAtual, largura: tamanho })
-      const png = URL.createObjectURL(await canvasParaPng(canvas))
-      urls.push(png)
+      const guardar = (blob: Blob): Saida => {
+        const url = URL.createObjectURL(blob)
+        urls.push(url)
+        return { url, blob }
+      }
 
-      let pdf: string | null = null
+      const canvas = await canvasDoLogo(origem, { cor: corAtual, largura: tamanho })
+      const png = guardar(await canvasParaPng(canvas))
+
+      let pdf: Saida | null = null
       try {
-        pdf = URL.createObjectURL(await pdfDoCanvas(canvas))
-        urls.push(pdf)
+        pdf = guardar(await pdfDoCanvas(canvas))
       } catch {
         pdf = null // navegador sem CompressionStream: o PNG continua valendo
       }
 
-      let svg: string | null = null
-      if (versao.vetor) {
-        svg = URL.createObjectURL(await svgDoLogo(versao.vetor, corAtual, versao.recorte))
-        urls.push(svg)
-      }
+      const svg: Saida | null = versao.vetor
+        ? guardar(await svgDoLogo(versao.vetor, corAtual, versao.recorte))
+        : null
 
       if (!vivo) return
       setArquivos({ png, pdf, svg })
@@ -111,7 +168,7 @@ export function BaixarLogo({ slug }: { slug: string }) {
       <div className="logo-baixar__palco">
         <div className="logo-baixar__xadrez">
           {arquivos ? (
-            <img src={arquivos.png} alt={`Logotipo ${versao.rotulo}`} />
+            <img src={arquivos.png.url} alt={`Logotipo ${versao.rotulo}`} />
           ) : (
             <span className="logo-baixar__esperando">{erro ? '—' : 'Preparando…'}</span>
           )}
@@ -188,24 +245,38 @@ export function BaixarLogo({ slug }: { slug: string }) {
         <div className="logo-baixar__botoes">
           {arquivos ? (
             <>
-              <a className="btn" href={arquivos.png} download={`${nomeBase}.png`}>
-                ⤓ PNG transparente
-              </a>
+              <Baixar
+                saida={arquivos.png}
+                nome={`${nomeBase}.png`}
+                tipo="image/png"
+                classe="btn"
+                rotulo={celular ? rotuloSalvarImagem() : 'PNG transparente'}
+              />
               {arquivos.pdf && (
-                <a className="btn--voltar" href={arquivos.pdf} download={`${nomeBase}.pdf`}>
-                  ⤓ PDF
-                </a>
+                <Baixar
+                  saida={arquivos.pdf}
+                  nome={`${nomeBase}.pdf`}
+                  tipo="application/pdf"
+                  classe="btn--voltar"
+                  rotulo={celular ? rotuloSalvarArquivo('o PDF') : 'PDF'}
+                />
               )}
               {arquivos.svg && (
-                <a className="btn--voltar" href={arquivos.svg} download={`${nomeBase}.svg`}>
-                  ⤓ SVG (vetor)
-                </a>
+                <Baixar
+                  saida={arquivos.svg}
+                  nome={`${nomeBase}.svg`}
+                  tipo="image/svg+xml"
+                  classe="btn--voltar"
+                  rotulo={celular ? rotuloSalvarArquivo('o SVG') : 'SVG (vetor)'}
+                />
               )}
             </>
           ) : (
             !erro && <span className="btn--esperando">Preparando os arquivos…</span>
           )}
         </div>
+
+        <p className="logo-baixar__nota">{dicaDeSalvar()}</p>
 
         <p className="logo-baixar__nota">
           {versao.vetor

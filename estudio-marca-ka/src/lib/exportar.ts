@@ -1,6 +1,13 @@
 import { toPng } from 'html-to-image'
 import JSZip from 'jszip'
 import { assinarPngDataUrl, metaPadrao, type MetaAssinatura } from './assinatura'
+import {
+  baixarUrl,
+  compartilhar,
+  compartilharDetalhado,
+  ehCelular,
+  podeCompartilhar,
+} from './dispositivo'
 
 const OPCOES_PNG = {
   pixelRatio: 2,
@@ -57,32 +64,26 @@ export async function rasterizarPng(
  * Vídeo" e vai direto para o rolo/Fotos (o download por link não funciona no
  * Safari). No computador, faz o download normal na pasta Downloads.
  */
-export async function entregarArquivo(blob: Blob, nomeArquivo: string, titulo: string): Promise<void> {
-  const nav = navigator as Navigator & {
-    canShare?: (data?: unknown) => boolean
-    share?: (data?: unknown) => Promise<void>
-  }
-  const mobile = typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches
-  if (mobile && nav.canShare && nav.share) {
-    const file = new File([blob], nomeArquivo, { type: blob.type || 'application/octet-stream' })
-    if (nav.canShare({ files: [file] })) {
-      try {
-        await nav.share({ files: [file], title: titulo })
-        return
-      } catch (e) {
-        if ((e as Error).name === 'AbortError') return // usuário cancelou
-        // qualquer outro erro: cai no download por link abaixo
-      }
-    }
+export type Entrega = 'compartilhado' | 'baixado' | 'precisa-toque'
+
+export async function entregarArquivo(
+  blob: Blob,
+  nomeArquivo: string,
+  titulo: string,
+): Promise<Entrega> {
+  const file = new File([blob], nomeArquivo, { type: blob.type || 'application/octet-stream' })
+  if (ehCelular() && podeCompartilhar([file])) {
+    const r = await compartilharDetalhado([file], titulo)
+    if (r === 'ok') return 'compartilhado'
+    /* O toque venceu enquanto o arquivo era gerado. Baixar aqui mandaria a
+       imagem para os Arquivos em vez das Fotos, calado — e foi o rolo que a
+       pessoa pediu. Melhor devolver e deixar a tela pedir UM toque. */
+    if (r === 'sem-gesto') return 'precisa-toque'
   }
   const url = URL.createObjectURL(blob)
-  const a = document.createElement('a')
-  a.download = nomeArquivo
-  a.href = url
-  document.body.appendChild(a)
-  a.click()
-  a.remove()
+  baixarUrl(url, nomeArquivo)
   setTimeout(() => URL.revokeObjectURL(url), 4000)
+  return 'baixado'
 }
 
 /** Converte um data URL (ex.: PNG assinado) em Blob. */
@@ -95,7 +96,7 @@ export async function baixarPng(
   nome: string,
   escala = 2,
   meta?: MetaAssinatura,
-): Promise<void> {
+): Promise<{ entrega: Entrega; arquivo: { nome: string; blob: Blob } }> {
   const dataUrl = await rasterizarPng(node, {
     ...OPCOES_PNG,
     pixelRatio: escala,
@@ -105,7 +106,8 @@ export async function baixarPng(
   })
 
   const assinado = assinarPngDataUrl(dataUrl, meta ?? metaPadrao())
-  await entregarArquivo(await dataUrlParaBlob(assinado), `${nome}.png`, nome)
+  const arquivo = { nome: `${nome}.png`, blob: await dataUrlParaBlob(assinado) }
+  return { entrega: await entregarArquivo(arquivo.blob, arquivo.nome, nome), arquivo }
 }
 
 /**
@@ -168,36 +170,26 @@ export async function entregarArquivos(
   nomeBaseZip: string,
   titulo: string,
 ): Promise<'compartilhado' | 'zip'> {
-  const nav = navigator as Navigator & {
-    canShare?: (data?: unknown) => boolean
-    share?: (data?: unknown) => Promise<void>
-  }
-  const mobile = typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches
-  if (mobile && nav.canShare && nav.share) {
-    const files = arquivos.map(
-      (a) => new File([a.blob], a.nome, { type: a.blob.type || 'application/octet-stream' }),
-    )
-    if (nav.canShare({ files })) {
-      try {
-        await nav.share({ files, title: titulo })
-        return 'compartilhado'
-      } catch (e) {
-        if ((e as Error).name === 'AbortError') return 'compartilhado'
-      }
-    }
-  }
+  const files = arquivos.map(
+    (a) => new File([a.blob], a.nome, { type: a.blob.type || 'application/octet-stream' }),
+  )
+  if (ehCelular() && podeCompartilhar(files) && (await compartilhar(files, titulo)))
+    return 'compartilhado'
+  await baixarComoZip(arquivos, nomeBaseZip)
+  return 'zip'
+}
+
+/** Junta tudo num .zip e baixa — o caminho do computador. */
+async function baixarComoZip(
+  arquivos: { nome: string; blob: Blob }[],
+  nomeBaseZip: string,
+): Promise<void> {
   const zip = new JSZip()
   arquivos.forEach((a) => zip.file(a.nome, a.blob))
   const blob = await zip.generateAsync({ type: 'blob' })
   const url = URL.createObjectURL(blob)
-  const a = document.createElement('a')
-  a.download = `${nomeBaseZip}.zip`
-  a.href = url
-  document.body.appendChild(a)
-  a.click()
-  a.remove()
+  baixarUrl(url, `${nomeBaseZip}.zip`)
   setTimeout(() => URL.revokeObjectURL(url), 4000)
-  return 'zip'
 }
 
 /**
@@ -227,34 +219,11 @@ export async function salvarTodasImagens(
     arquivos.push({ nome: `${nome}.png`, blob: await dataUrlParaBlob(assinado) })
   }
 
-  const nav = navigator as Navigator & {
-    canShare?: (data?: unknown) => boolean
-    share?: (data?: unknown) => Promise<void>
-  }
-  const mobile = typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches
-  if (mobile && nav.canShare && nav.share) {
-    const files = arquivos.map((a) => new File([a.blob], a.nome, { type: 'image/png' }))
-    if (nav.canShare({ files })) {
-      try {
-        await nav.share({ files, title: nomeBase })
-        return 'compartilhado'
-      } catch (e) {
-        if ((e as Error).name === 'AbortError') return 'compartilhado'
-      }
-    }
-  }
+  const files = arquivos.map((a) => new File([a.blob], a.nome, { type: 'image/png' }))
+  if (ehCelular() && podeCompartilhar(files) && (await compartilhar(files, nomeBase)))
+    return 'compartilhado'
 
   // Computador (ou sem compartilhar): um único ZIP.
-  const zip = new JSZip()
-  arquivos.forEach((a) => zip.file(a.nome, a.blob))
-  const blob = await zip.generateAsync({ type: 'blob' })
-  const url = URL.createObjectURL(blob)
-  const a = document.createElement('a')
-  a.download = `${nomeBase}.zip`
-  a.href = url
-  document.body.appendChild(a)
-  a.click()
-  a.remove()
-  setTimeout(() => URL.revokeObjectURL(url), 4000)
+  await baixarComoZip(arquivos, nomeBase)
   return 'zip'
 }

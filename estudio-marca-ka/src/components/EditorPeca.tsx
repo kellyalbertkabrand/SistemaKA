@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import type { Template, ValoresPeca, FormatoDef } from '../templates/types'
 import { campoVisivel, valoresPadrao } from '../templates/types'
 import { baixarPng, entregarArquivo } from '../lib/exportar'
+import { dicaDeSalvar, ehCelular, rotuloSalvarImagem } from '../lib/dispositivo'
 import { baixarMolduraPng, gerarVideoBlob, suportaGravacaoVideo, CANCELADO } from '../lib/exportarVideo'
 import { metaPadrao } from '../lib/assinatura'
 import { CamposEditor } from './CamposEditor'
@@ -63,8 +64,10 @@ export function EditorPeca({ template }: { template: Template }) {
   const [feito, setFeito] = useState<'imagem' | 'video' | null>(null)
   // Vídeo pronto aguardando o TOQUE para salvar no rolo (iPhone: o Web Share só
   // funciona num toque novo; a gravação demora e o toque original expira).
-  const [pronto, setPronto] = useState<{ nome: string; blob: Blob } | null>(null)
-  const ehMobile = typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches
+  const [pronto, setPronto] = useState<
+    { nome: string; blob: Blob; tipo: 'imagem' | 'video' } | null
+  >(null)
+  const ehMobile = ehCelular()
   const ocupado = acao !== null
   const artRef = useRef<HTMLDivElement>(null)
   // Permite CANCELAR uma exportação travada sem perder o trabalho.
@@ -163,8 +166,15 @@ export function EditorPeca({ template }: { template: Template }) {
     abortRef.current?.abort()
   }
 
+  /* No celular a rasterização demora, e aí o Safari pode recusar a folha de
+     compartilhar ("o toque venceu"). Quando isso acontece, a imagem JÁ está
+     pronta: a tela pede um toque, e aí ela vai para as Fotos. */
   const handleDownload = () =>
-    rodar('png', () => baixarPng(artRef.current!, nomeBase(), 2, meta()), 'imagem')
+    rodar('png', async () => {
+      const { entrega, arquivo } = await baixarPng(artRef.current!, nomeBase(), 2, meta())
+      if (entrega === 'precisa-toque') setPronto({ ...arquivo, tipo: 'imagem' })
+      else setFeito('imagem')
+    })
   const handleMoldura = () =>
     rodar(
       'moldura',
@@ -179,7 +189,7 @@ export function EditorPeca({ template }: { template: Template }) {
         const arquivo = { nome: `${nomeBase()}.${ext}`, blob }
         // iPhone: guarda o vídeo e espera um toque novo para salvar no rolo.
         // Computador: baixa direto.
-        if (ehMobile) setPronto(arquivo)
+        if (ehMobile) setPronto({ ...arquivo, tipo: 'video' })
         else await entregarArquivo(blob, arquivo.nome, nomeBase())
       },
       ehMobile ? undefined : 'video',
@@ -237,8 +247,17 @@ export function EditorPeca({ template }: { template: Template }) {
 
           <button className="btn" disabled={!podeBaixar || ocupado} onClick={handleDownload}>
             {acao === 'png' && <span className="spin-mini" />}
-            {acao === 'png' ? 'Baixando…' : temVideo ? 'Baixar imagem (PNG)' : 'Baixar PNG'}
+            {acao === 'png'
+              ? ehCelular()
+                ? 'Salvando…'
+                : 'Baixando…'
+              : ehCelular()
+                ? rotuloSalvarImagem()
+                : temVideo
+                  ? 'Baixar imagem (PNG)'
+                  : 'Baixar PNG'}
           </button>
+          <p className="editor__hint">{dicaDeSalvar()}</p>
 
           {temVideo && (
             <>
@@ -263,22 +282,28 @@ export function EditorPeca({ template }: { template: Template }) {
 
           {pronto && (
             <div className="pronto-salvar">
-              <strong>✓ Vídeo pronto!</strong>
-              <p>Toque no botão para salvar no <strong>rolo de câmera</strong>.</p>
+              <strong>✓ {pronto.tipo === 'video' ? 'Vídeo pronto!' : 'Imagem pronta!'}</strong>
+              <p>
+                Toque no botão para salvar no <strong>rolo de câmera</strong>.
+              </p>
               <button
                 type="button"
                 className="btn btn--salvar-rolo"
                 onClick={async () => {
                   try {
-                    await entregarArquivo(pronto.blob, pronto.nome, 'Vídeo')
-                    setFeito('video')
+                    await entregarArquivo(
+                      pronto.blob,
+                      pronto.nome,
+                      pronto.tipo === 'video' ? 'Vídeo' : 'Imagem',
+                    )
+                    setFeito(pronto.tipo)
                   } catch (e) {
                     mostrar((e as Error).message, 'erro')
                   }
                   setPronto(null)
                 }}
               >
-                📲 Salvar vídeo no rolo de câmera
+                📲 Salvar {pronto.tipo === 'video' ? 'vídeo' : 'imagem'} no rolo de câmera
               </button>
             </div>
           )}

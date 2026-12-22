@@ -67,6 +67,7 @@ import {
   FormaMosaicoBCard,
   FormaMolduraCard,
   FormaCitacaoCard,
+  FormaDepoimentoCard,
   FormaTopicosCard,
   FormaChamadaCard,
 } from './forma/FormaCards'
@@ -2694,6 +2695,36 @@ export const TEMPLATES: Template[] = [
     render: FormaCitacaoCard,
   },
   {
+    id: 'forma-depoimento',
+    clienteSlug: 'forma',
+    clienteNome: CLIENTE_FORMA,
+    nome: 'Depoimento do cliente',
+    descricao:
+      'A prova social sem foto: a fala do cliente em serifada, a aspa como ' +
+      'ornamento e o nome dele embaixo da régua. Para o elogio que chega por ' +
+      'escrito, quando não há imagem do ambiente pronto.',
+    formatos: FORMATOS_FORMA,
+    campos: [
+      campoFundoForma('papel'),
+      {
+        id: 'depoimento',
+        label: 'Depoimento',
+        tipo: 'textarea',
+        obrigatorio: true,
+        ajuda: AJUDA_DESTAQUE_F,
+        padrao:
+          'Entregaram exatamente o que a gente imaginou,\ncom um acabamento que a gente nem sabia pedir.',
+      },
+      { id: 'nome', label: 'Nome do cliente', tipo: 'texto', obrigatorio: true, padrao: 'Ana Beatriz' },
+      campoTamF('depoimento', 'Tamanho — Depoimento'),
+      campoCorF('depoimento', 'Cor — Depoimento'),
+      campoTamF('nome', 'Tamanho — Nome'),
+      campoCorF('nome', 'Cor — Nome'),
+      ...camposMarcaForma(),
+    ],
+    render: FormaDepoimentoCard,
+  },
+  {
     id: 'forma-topicos',
     clienteSlug: 'forma',
     clienteNome: CLIENTE_FORMA,
@@ -2756,6 +2787,18 @@ export const TEMPLATES: Template[] = [
       campoVeuForma(),
       campoTamF('frase', 'Tamanho — Frase'),
       campoCorF('frase', 'Cor — Frase'),
+      {
+        id: 'lockup',
+        label: 'Logotipo grande',
+        tipo: 'select',
+        padrao: 'auto',
+        opcoes: [
+          { valor: 'auto', rotulo: 'Automático (segue o formato)' },
+          { valor: 'empilhado', rotulo: 'Em pé — o F em cima do nome' },
+          { valor: 'horizontal', rotulo: 'Deitado — o F na frente do nome' },
+        ],
+        ajuda: 'Os dois desenhos são oficiais. Em pé ocupa menos largura; deitado, menos altura.',
+      },
       campoMarcaCorForma(),
     ],
     render: FormaChamadaCard,

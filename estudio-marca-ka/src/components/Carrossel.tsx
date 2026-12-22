@@ -7,6 +7,7 @@ import { salvarRascunho, lerRascunho, limparRascunho } from '../lib/persistencia
 import { useHistorico } from '../lib/historico'
 import { migrarConteudo } from '../templates/migrar'
 import { baixarPng, gerarPngBlob, entregarArquivo, entregarArquivos } from '../lib/exportar'
+import { ehCelular } from '../lib/dispositivo'
 import {
   baixarMolduraPng,
   gerarVideoBlob,
@@ -129,7 +130,11 @@ export function Carrossel({ templates }: { templates: Template[] }) {
   // navigator.share só funciona dentro de um toque "fresco"; como gravar o vídeo
   // leva vários segundos, o toque original expira. Então guardamos os arquivos e
   // mostramos um botão "Salvar no rolo" — esse novo toque compartilha na hora.
-  const [pronto, setPronto] = useState<{ arquivos: { nome: string; blob: Blob }[]; titulo: string } | null>(null)
+  const [pronto, setPronto] = useState<{
+    arquivos: { nome: string; blob: Blob }[]
+    titulo: string
+    rotulo: string
+  } | null>(null)
   // true enquanto grava algum vídeo (mostra o aviso de atenção também no "salvar tudo").
   const [gravandoVideo, setGravandoVideo] = useState(false)
   const ocupado = acao !== null
@@ -349,7 +354,15 @@ export function Carrossel({ templates }: { templates: Template[] }) {
 
   const baixarSlide = () => {
     const node = nodeRefs.current[sel]
-    if (node) void rodar('png', () => baixarPng(node, nomeSlide(), 2, meta()), 'imagem')
+    if (!node) return
+    // Mesma história do editor de peça: se o toque venceu durante a geração,
+    // a imagem já está pronta e a tela pede um toque para ir às Fotos.
+    void rodar('png', async () => {
+      const { entrega, arquivo } = await baixarPng(node, nomeSlide(), 2, meta())
+      if (entrega === 'precisa-toque')
+        setPronto({ arquivos: [arquivo], titulo: nomeSlide(), rotulo: 'imagem' })
+      else setFeito('imagem')
+    })
   }
 
   const baixarMoldura = () => {
@@ -365,7 +378,7 @@ export function Carrossel({ templates }: { templates: Template[] }) {
   // No iPhone, salvar no rolo exige um toque "fresco" (Web Share). Como gravar o
   // vídeo demora, guardamos o arquivo pronto e o botão "Salvar no rolo" (toque
   // novo) faz o compartilhamento. No computador, baixa direto.
-  const ehMobile = typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches
+  const ehMobile = ehCelular()
 
   const baixarVideo = () => {
     const node = stageRef.current
@@ -375,7 +388,7 @@ export function Carrossel({ templates }: { templates: Template[] }) {
       async (sinal) => {
         const { blob, ext } = await gerarVideoBlob(node, (f) => setStatusVideo(f), sinal)
         const arquivos = [{ nome: `${nomeSlide()}.${ext}`, blob }]
-        if (ehMobile) setPronto({ arquivos, titulo: nomeSlide() })
+        if (ehMobile) setPronto({ arquivos, titulo: nomeSlide(), rotulo: 'vídeo' })
         else await entregarArquivo(blob, `${nomeSlide()}.${ext}`, nomeSlide())
       },
       ehMobile ? undefined : 'video',
@@ -419,7 +432,8 @@ export function Carrossel({ templates }: { templates: Template[] }) {
           }
         }
         if (arquivos.length) {
-          if (ehMobile) setPronto({ arquivos, titulo: `${slug}-carrossel` })
+          if (ehMobile)
+            setPronto({ arquivos, titulo: `${slug}-carrossel`, rotulo: `${arquivos.length} itens` })
           else await entregarArquivos(arquivos, `${slug}-carrossel`, 'Carrossel')
         }
       },
@@ -664,15 +678,14 @@ export function Carrossel({ templates }: { templates: Template[] }) {
                     onClick={async () => {
                       try {
                         await entregarArquivos(pronto.arquivos, pronto.titulo, 'Carrossel')
-                        setFeito('video')
+                        setFeito(pronto.rotulo === 'imagem' ? 'imagem' : 'video')
                       } catch (e) {
                         mostrar((e as Error).message, 'erro')
                       }
                       setPronto(null)
                     }}
                   >
-                    📲 Salvar {pronto.arquivos.length > 1 ? `${pronto.arquivos.length} itens` : 'vídeo'} no rolo
-                    de câmera
+                    📲 Salvar {pronto.rotulo} no rolo de câmera
                   </button>
                 </div>
               )}

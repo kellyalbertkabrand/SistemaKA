@@ -568,11 +568,29 @@ oficiais que a KA mandou pelo Drive. **9 templates** no `registry.ts`.
 - **Véu sobre a foto** (`campoVeuForma`, padrão **70**): a cor do card cobre a
   foto em degradê. ⚠️ O padrão nasceu em 55 e o texto dos cards Tópicos e Citação
   ficava ilegível sobre foto clara — 70 é o mínimo que segura o texto.
-- **Os 9 templates:** Capa · Manifesto · Ambiente (foto grande + título embaixo)
-  · Mosaico A e Mosaico B (3 fotos em grade, proporções diferentes) · Moldura ·
-  Citação · Tópicos · Chamada (último card). Todos nos 4 formatos.
-  ⚠️ São **8 componentes para 9 cards** — os dois mosaicos compartilham o
-  `Mosaico`, mudando só a classe da grade.
+- **Os 10 templates:** Capa · Manifesto · Ambiente (foto grande + título
+  embaixo) · Mosaico A e Mosaico B (3 fotos em grade, proporções diferentes) ·
+  Moldura · Citação · **Depoimento** · Tópicos · Chamada (último card). Todos
+  nos 4 formatos. ⚠️ Os dois mosaicos compartilham o componente `Mosaico`,
+  mudando só a classe da grade.
+- **Depoimento do cliente (`forma-depoimento`, dez/2026):** a prova social SEM
+  foto — a KA pediu "só o texto e o nome do cliente", porque marcenaria recebe
+  elogio por escrito e nem todo cliente manda imagem do ambiente pronto. Papel
+  creme, a fala em Playfair, a **aspa** (`.f-depo__aspa`, `line-height: .52`
+  para não abrir buraco) como único ornamento além da régua, e o nome em
+  `.f-assinatura` sob a régua. Campos: fundo, depoimento, nome + os tamanhos/
+  cores e a assinatura. No 16:9 a aspa encolhe (`.forma-card--deitado`).
+- **Chamada: o conteúdo estava ALTO (corrigido, dez/2026).** `.f-conteudo--centro`
+  reserva `--f-rodape-folga` embaixo, mas a Chamada **não tem rodapé** (o logo
+  dela é o grande, no meio) — então o conteúdo era centralizado numa faixa que
+  acabava 230px antes do fim e ficava a 0,415 da altura, não a 0,5 ("parece que
+  tá mais pro cabeçalho", KA). O modificador `.f-conteudo--centro-total`
+  (`bottom: 0`) centraliza na altura INTEIRA. Medido: 0,415 → 0,500.
+- **Chamada: lockup escolhível (dez/2026).** O campo **`lockup`** troca o
+  logotipo grande entre `auto` (segue o formato, como era), `empilhado` (o F em
+  cima do nome) e `horizontal` (o F na frente). Os dois desenhos são oficiais;
+  antes o formato decidia sozinho. `auto` é o padrão, então card já montado não
+  muda de cara.
 - ⚠️ **Toda raiz de card leva `style={medida(formato)}`** (largura+altura do
   formato). Sem isso o card renderiza com **altura 0** e a miniatura do painel
   sai em branco — foi exatamente o bug desta implementação.
@@ -1916,6 +1934,46 @@ só a foto** — é o card de abertura de carrossel.
   todo)"). O valor é o mesmo, então **trocar de modo não perde a foto** já
   escolhida. O véu (`campoVeuForma`) só aparece no modo inteiro.
 
+### SALVAR NO ROLO DA CÂMERA — o estúdio conhece o aparelho (dez/2026)
+
+> "o estúdio tem que identificar se a pessoa está no iOS, no Android, num
+> Windows ou num MacBook … quando é celular tem que salvar no rolo da câmera o
+> card. O logotipo também."
+
+**`src/lib/dispositivo.ts`** (novo) é a fonte única: `aparelho()` devolve
+`iphone | ipad | android | mac | windows | outro`, `ehCelular()` decide o
+caminho, e `rotuloSalvarImagem()`/`rotuloSalvarArquivo()`/`dicaDeSalvar()` dão
+os textos na língua do aparelho ("Salvar a imagem nas Fotos" no iPhone,
+"…na galeria" no Android, "Baixar PNG" + "Vai para a pasta Downloads do seu
+Mac" no computador).
+
+- ⚠️ **Nenhum navegador escreve no rolo da câmera sozinho** — não existe API,
+  em sistema nenhum. O caminho que existe é a **folha de compartilhar**
+  (`navigator.share` com arquivo): no iPhone ela mostra "Salvar Imagem" e a
+  foto vai para o rolo; no Android, "Fotos"/"Galeria". É **um toque** da
+  pessoa, não zero, e vale para qualquer site.
+- ⚠️ **O iPad se apresenta como "Macintosh"** — o que o entrega é
+  `maxTouchPoints > 1`. Sem isso ele cairia no caminho do computador.
+- ⚠️ **O Safari recusa o share se o arquivo demorar** (`NotAllowedError`: o
+  toque "venceu" durante a rasterização). Antes isso virava um download calado
+  para os *Arquivos* — justo o oposto do que foi pedido. Agora
+  `entregarArquivo` devolve **`'precisa-toque'`** e NÃO baixa; a tela mostra
+  "✓ Imagem pronta! · 📲 Salvar imagem no rolo de câmera" (`.pronto-salvar`, o
+  mesmo padrão que o vídeo já usava) e o segundo toque, com o arquivo pronto,
+  sempre passa. Vale no `EditorPeca` e no `Carrossel`.
+- O **painel do logotipo** (`BaixarLogo`) guarda o **Blob** além do link: no
+  computador continua `<a download>`, no celular vira um `<button>` que chama
+  `navigator.share` com o arquivo já pronto (dentro do gesto). Mesma família da
+  regra antiga do projeto: nada de `a.click()` depois de `await`.
+- `exportar.ts` perdeu as três cópias de "detecta mobile e compartilha" —
+  `entregarArquivo`, `entregarArquivos` e `salvarTodasImagens` passam pelos
+  helpers, e o `ehMobile` do `matchMedia('(pointer: coarse)')` dos editores
+  virou `ehCelular()` (pega iPad com trackpad, que o coarse pointer não pegava).
+- Conferido nos quatro aparelhos (UA + toque simulados): iPhone e Android
+  mostram botão + compartilham o PNG; Mac e Windows mostram link + baixam. E os
+  dois caminhos do iPhone: folha abrindo de primeira, e Safari recusando →
+  caixa de um toque, **sem download silencioso** no meio.
+
 ### Baixar o LOGOTIPO (PNG transparente · PDF · SVG)
 
 > "em todos os estúdios de marca … a pessoa poder baixar o logotipo … em PNG
@@ -2144,6 +2202,7 @@ estudio-marca-ka/
     ├── context/AuthContext.tsx     # sessão + admin por e-mail
     ├── lib/
     │   ├── exportar.ts             # baixarPng / baixarZip (assinado)
+    │   ├── dispositivo.ts          # iPhone/Android/Mac/Windows + salvar no rolo
     │   ├── exportarLogo.ts         # logo em PNG/PDF/SVG (recolorir + aparar + recortar)
     │   ├── assinatura.ts           # metadados iTXt no PNG
     │   ├── firebase.ts, api.ts, database.types.ts

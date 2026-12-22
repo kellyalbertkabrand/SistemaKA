@@ -407,6 +407,40 @@ export function FormaCitacaoCard({ valores, formato }: RenderProps) {
 }
 
 // ---------------------------------------------------------------------------
+// 8b. DEPOIMENTO — só a fala do cliente e o nome dele. A KA pediu um card de
+// prova social que NÃO dependa de foto: marcenaria recebe elogio por texto,
+// e nem todo cliente manda imagem do ambiente pronto. Vive no papel creme,
+// com a aspa em Playfair como único ornamento além da régua.
+// ---------------------------------------------------------------------------
+export function FormaDepoimentoCard({ valores, formato }: RenderProps) {
+  const fundo = String(valores.cor_fundo || 'papel')
+  const escuro = ehFundoEscuro(fundo)
+  const nome = String(valores.nome || '')
+  return (
+    <div className={classeCard('forma-depoimento', formato, escuro)} style={medida(formato)}>
+      <Fundo valores={valores} />
+      <div className="f-conteudo f-conteudo--cheio f-depo">
+        <span className="f-depo__aspa" style={{ color: corRegua(fundo) }}>
+          &rdquo;
+        </span>
+        <p className="f-depo__texto" style={est(valores, 'depoimento', corTitulo(fundo))}>
+          {comDestaque(String(valores.depoimento || ''))}
+        </p>
+        {nome && (
+          <div className="f-depo__quem">
+            <Regua fundo={fundo} />
+            <p className="f-assinatura" style={est(valores, 'nome', corApoio(fundo))}>
+              {nome}
+            </p>
+          </div>
+        )}
+      </div>
+      <Rodape valores={valores} fundoEscuro={escuro} />
+    </div>
+  )
+}
+
+// ---------------------------------------------------------------------------
 // 8. TÓPICOS — lista numerada (etapas do processo, o que está incluso…).
 // ---------------------------------------------------------------------------
 export function FormaTopicosCard({ valores, formato }: RenderProps) {
@@ -450,10 +484,15 @@ export function FormaChamadaCard({ valores, formato }: RenderProps) {
   const botao = String(valores.botao || '')
   const fita = String(valores.fita || '')
   const deitado = formato.largura > formato.altura
+  /* O lockup grande: 'auto' segue o formato (o que já valia), mas a KA pode
+     fixar o F EM CIMA do nome (empilhado) ou NA FRENTE dele (horizontal) —
+     os dois desenhos são oficiais. */
+  const lockup = String(valores.lockup || 'auto')
+  const lockupDeitado = lockup === 'auto' ? deitado : lockup === 'horizontal'
   return (
     <div className={classeCard('forma-chamada', formato, escuro)} style={medida(formato)}>
       <Fundo valores={valores} />
-      <div className="f-conteudo f-conteudo--centro">
+      <div className="f-conteudo f-conteudo--centro f-conteudo--centro-total">
         <p className="f-texto f-texto--grande" style={est(valores, 'frase', corTitulo(fundo))}>
           {comDestaque(String(valores.frase || ''))}
         </p>
@@ -465,7 +504,7 @@ export function FormaChamadaCard({ valores, formato }: RenderProps) {
             {fita}
           </span>
         )}
-        <img className="f-cta__lockup" src={arquivoLockup(cor, escuro, deitado)} alt="Forma" />
+        <img className="f-cta__lockup" src={arquivoLockup(cor, escuro, lockupDeitado)} alt="Forma" />
         {botao && (
           <span className="f-cta__botao" style={{ color: corTitulo(fundo) }}>
             {botao}
