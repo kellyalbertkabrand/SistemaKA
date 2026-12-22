@@ -455,3 +455,31 @@ textarea:focus-visible {
     transform: rotate(360deg);
   }
 }
+
+/* A volta para o estúdio, na tela de login (dez/2026).
+   Só aparece no aparelho que já abriu um estúdio — ver Login.tsx. */
+.auth-cliente {
+  margin-top: 1.6rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid rgba(15, 25, 35, 0.08);
+  text-align: center;
+}
+.auth-cliente p {
+  margin: 0 0 0.7rem;
+  font-size: 0.85rem;
+  color: var(--texto-2, #5b6670);
+}
+/* Contornado de propósito: o botão cheio é o "Entrar", que é o da Kelly.
+   Este aqui precisa ser achado por quem se perdeu, não disputar o primeiro
+   lugar do olho dela, que entra no painel todo dia. */
+.auth-cliente .btn--voltar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: 0 1.1rem;
+  background: #fff;
+  color: var(--marinho, #152535);
+  border: 1px solid rgba(15, 25, 35, 0.25);
+  box-shadow: none;
+}

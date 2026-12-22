@@ -3,6 +3,7 @@ import { useParams, Link } from 'react-router-dom'
 import { templatesDoCliente, clientesComTemplates } from '../templates/registry'
 import { BrandStudio } from '../components/BrandStudio'
 import { acessoEstudioPorSlug } from '../lib/gestao'
+import { gravarPref } from '../lib/ui'
 
 // Estúdio público por marca (sem login) — ex.: /shapes.
 // Reaproveita o BrandStudio (mesma experiência do painel logado).
@@ -20,6 +21,16 @@ export function DemoStudio({ slugFixo }: { slugFixo?: string } = {}) {
 
   const [acesso, setAcesso] = useState<'verificando' | 'ok' | 'bloqueado'>('verificando')
   const [nomeMarca, setNomeMarca] = useState('')
+
+  // ESTE APARELHO USA O ESTÚDIO DESTA MARCA.
+  //
+  // Serve para a tela de login: um atalho salvo ANTES (que aponta para a raiz)
+  // leva o cliente para o login da KA, que para ele é um beco sem saída. Com
+  // esta marca guardada, o login oferece a volta para o estúdio certo — e só
+  // para a marca que ESTE aparelho abriu, sem listar os outros clientes.
+  useEffect(() => {
+    if (templates.length > 0) gravarPref('ka.ultimoEstudio', slug)
+  }, [slug, templates.length])
 
   useEffect(() => {
     let vivo = true

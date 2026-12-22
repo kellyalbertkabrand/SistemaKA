@@ -2432,6 +2432,27 @@ Correções feitas para que virar a chave não vire um buraco:
   para `/estudio`, que hoje é uma ABA do painel — protegida, daria laço. Passou
   a mandar para `/area-cliente`.
 
+**A VOLTA PARA O ESTÚDIO, NA TELA DE LOGIN (dez/2026).** Primeiro efeito
+colateral real da tranca: uma pessoa do Conecta "foi entrar e apareceu a tela
+de login". Ela não tinha apagado o `/conecta` à mão — o **atalho salvo antes**
+aponta para a RAIZ (`public/site.webmanifest` tem `start_url: "/"`, e era ele
+que todas as páginas carregavam antes dos manifests por marca), e a raiz agora
+pede login. Para o cliente, beco sem saída.
+
+- `DemoStudio` grava `ka.ultimoEstudio` (`gravarPref`) com o slug da marca que
+  ESTE aparelho abriu.
+- `Login.tsx` lê a chave (`estudioDesteAparelho()`): havendo marca, o fim do
+  cartão ganha "É cliente e caiu aqui? Esta tela é só da Kelly." + **← Abrir o
+  Estúdio <Marca>** (`.auth-cliente`, botão CONTORNADO — o cheio é o
+  "Entrar", que é o da KA).
+- ⚠️ **Só a marca deste aparelho**, nunca a lista: as outras marcas da KA não
+  aparecem na tela de login de um cliente.
+- Aparelho que nunca abriu estúdio não vê nada (conferido), e a KA continua
+  caindo no login normalmente a partir de qualquer seção.
+- ⚠️ Isto é o curativo. O conserto de verdade é o **endereço próprio da marca**
+  (acima): lá a raiz JÁ é o estúdio, então atalho antigo, link cortado ou
+  endereço digitado à mão caem todos no lugar certo.
+
 ⚠️ **A tranca é de TELA.** As Regras do Firestore seguem em modo teste, então
 quem souber usar a REST API com a apiKey pública ainda lê os dados. Fechar
 isso de verdade é o modo seguro (regras + papéis), que continua em espera.
