@@ -277,3 +277,86 @@
   color: var(--t-400, #837b6c);
   line-height: 1.4;
 }
+
+/* ---------------------------------------------------------------------------
+   Lote: FOTOS anexadas (uma por slide) — dez/2026.
+   Miniaturas numeradas na ordem em que virarão slides, cada uma com o ✕ para
+   tirar. A ordem final pode ser mudada depois, arrastando os slides da tira.
+--------------------------------------------------------------------------- */
+.lote__file {
+  width: 100%;
+  font-size: 0.82rem;
+}
+.lote__fotos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 8px 0 4px;
+}
+.lote__foto {
+  position: relative;
+  width: 54px;
+  height: 54px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid rgba(0, 0, 0, 0.14);
+  background: rgba(0, 0, 0, 0.05);
+  flex: none;
+}
+.lote__foto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.lote__foto-n {
+  position: absolute;
+  left: 3px;
+  bottom: 3px;
+  min-width: 15px;
+  padding: 0 3px;
+  border-radius: 5px;
+  background: rgba(0, 0, 0, 0.62);
+  color: #fff;
+  font-size: 0.62rem;
+  line-height: 15px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.lote__foto-x {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 18px;
+  height: 18px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.62);
+  color: #fff;
+  font-size: 0.66rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0;
+}
+.lote__foto-x:hover {
+  background: #b3261e;
+}
+/* No toque os alvos precisam ser maiores (regra do app: ≥40px no celular). */
+@media (pointer: coarse) {
+  .lote__foto {
+    width: 64px;
+    height: 64px;
+  }
+  .lote__foto-x {
+    width: 24px;
+    height: 24px;
+    font-size: 0.78rem;
+  }
+}
+/* Botão pequeno dentro do painel de lote ("Tirar todas"). */
+.lote .btn--mini {
+  align-self: flex-start;
+  padding: 5px 11px;
+  font-size: 0.76rem;
+  min-height: 0;
+}

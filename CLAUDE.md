@@ -162,10 +162,16 @@ continua a mesma.
 `CamposEditor.tsx` renderiza os controles a partir de `campos`; `EditorPeca.tsx`
 monta o editor de peça única; `Carrossel.tsx` monta o construtor de carrossel
 (até 10 slides, cada um escolhe template + preenche, com reordenar e export .zip).
-Tem **criação em lote** ("Colar textos e criar vários"): cola o texto de cada
-slide separado por linha em branco, escolhe UM layout e o sistema gera todos os
-slides de uma vez (`quebrarEmSlides`/`campoTextoPrincipal` em `Carrossel.tsx`);
-depois ajusta cada um. Também tem Desfazer/Refazer, rascunho automático
+Tem **criação em lote** ("✨ Criar vários de uma vez"): cola o texto de cada
+slide separado por linha em branco **e/ou anexa várias fotos** (uma por slide),
+escolhe UM layout e o sistema gera todos os slides de uma vez
+(`quebrarEmSlides`/`campoTextoPrincipal`/`campoImagemPrincipal` em
+`Carrossel.tsx`); depois ajusta cada um. Texto e foto de mesma posição caem no
+MESMO slide, e a conta de slides é `max(textos, fotos)` — só fotos ou só textos
+também vale. As fotos passam pelo mesmo `reduzirImagem(file, 2600, 0.9)` do
+editor (foto de celular crua some do PNG no Safari) e aparecem numeradas, com
+✕ para tirar; se o layout escolhido não tiver campo de imagem, o sistema avisa
+em vez de criar slide sem foto. Também tem Desfazer/Refazer, rascunho automático
 (localStorage), duplicar slide e tela cheia (ver seções de componentes).
 
 ---
@@ -1994,6 +2000,40 @@ Mac" no computador).
   mostram botão + compartilham o PNG; Mac e Windows mostram link + baixam. E os
   dois caminhos do iPhone: folha abrindo de primeira, e Safari recusando →
   caixa de um toque, **sem download silencioso** no meio.
+
+### ÍCONE DO ATALHO POR MARCA (dez/2026)
+
+> "quando a pessoa colocar o link, o atalho, tem que ter o logotipo daquele
+> estúdio… do Conecta, o C; da forma, o F."
+
+Ao salvar o link na tela de início, o aparelho lê o que está no `<head>`
+**naquele momento**: o iPhone usa `apple-touch-icon` + `apple-mobile-web-app-
+title`; o Android, o `manifest`. Como o app é uma SPA (um `index.html` só), o
+`<head>` nascia com o monograma da KA para TODO mundo — um cliente da Forma
+salvava um "KA" escrito "Estúdio KA" no celular dele.
+
+- **`src/lib/iconeMarca.ts`** reescreve o `<head>` conforme o estúdio aberto, e
+  **`src/hooks/useIconeDaMarca.ts`** o liga ao `BrandStudio` (que serve tanto a
+  rota pública `/<slug>` quanto a aba Estúdio do painel). Sair do estúdio volta
+  tudo ao da KA — é o `return` do `useEffect`.
+- ⚠️ O `<link>` é **removido e inserido de novo**, não é o `href` que muda:
+  trocar o href de um `apple-touch-icon` que já existe nem sempre é respeitado.
+  E cada href leva `?v=<slug>`, senão o navegador reaproveita o ícone da marca
+  anterior.
+- **Ícones em `public/icones/<slug>/`** (180 · 192 · 512 · 512-maskable · 32) +
+  `manifest.webmanifest` próprio (nome da marca, `start_url` `/<slug>`). O
+  maskable traz o desenho menor (o Android corta as bordas). Gerados a partir
+  do monograma oficial de cada marca: Conecta = o símbolo espiral (C), Forma =
+  o monograma sólido (F), KA = o KA, Martini = o escudo, Shapes = a concha
+  (rasterizada do `simbolos-concha.svg`, que é prancha — usa o `recorte`).
+- **Grazi fica de fora** de propósito: não existe arquivo de logo dela no repo,
+  então cai no ícone da KA (é o fallback de `ICONES_MARCA`).
+- ⚠️ **Não dá para testar iPhone/Android de verdade aqui.** O que foi conferido
+  no navegador é que as tags do `<head>` trocam por marca e voltam ao da KA
+  fora do estúdio. O comportamento de "Adicionar à Tela de Início" é do
+  aparelho.
+- ⚠️ Atalho JÁ salvo no celular **não muda sozinho** — o aparelho guarda a
+  imagem de quando foi salvo. Tem que apagar e salvar de novo.
 
 ### Baixar o LOGOTIPO (PNG transparente · PDF · SVG)
 

@@ -22,7 +22,7 @@ export const MAX_IMAGEM_MB = 25
 // Reduz a imagem para no máximo `maxDim` px (maior lado) e devolve um data URL
 // JPEG. Fotos de celular são grandes demais para o export do Safari (a foto
 // sumia do PNG); reduzidas, cabem e exportam sempre, sem perda visível.
-function reduzirImagem(file: File, maxDim: number, qualidade: number): Promise<string> {
+export function reduzirImagem(file: File, maxDim: number, qualidade: number): Promise<string> {
   return new Promise((resolve, reject) => {
     const url = URL.createObjectURL(file)
     const img = new Image()

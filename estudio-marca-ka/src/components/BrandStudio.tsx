@@ -7,6 +7,7 @@ import { MiniPreview } from './MiniPreview'
 import { Novidades } from './Novidades'
 import { BaixarLogo } from './BaixarLogo'
 import { logosDaMarca } from '../templates/logos'
+import { useIconeDaMarca } from '../hooks/useIconeDaMarca'
 import '../styles/painel.css'
 
 type Selecao = Template | 'carrossel' | 'logo' | null
@@ -16,6 +17,9 @@ type Selecao = Template | 'carrossel' | 'logo' | null
 export function BrandStudio({ slug, admin = false }: { slug: string; admin?: boolean }) {
   const templates = templatesDoCliente(slug)
   const [sel, setSel] = useState<Selecao>(null)
+  // O atalho salvo na tela do celular leva o monograma e o nome DESTA marca.
+  useIconeDaMarca(slug)
+
   // Miniatura do cartão: a 1ª versão do logo, como o arquivo está no disco.
   const marcaLogos = logosDaMarca(slug)
   const primeira = marcaLogos?.versoes[0]

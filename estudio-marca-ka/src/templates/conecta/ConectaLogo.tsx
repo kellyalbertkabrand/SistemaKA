@@ -16,7 +16,14 @@ const WORDMARK = {
   branco: '/clientes/conecta/conecta-wordmark-branco.png',
   navy: '/clientes/conecta/conecta-wordmark-marinho.png',
 }
-const RATIO_WORDMARK = 2517 / 400 // largura/altura do PNG do wordmark
+// ⚠️ O PNG do wordmark passou de 400 para 420 px de altura (dez/2026): os
+// fundos arredondados do C, do O e do C de ECTA vinham CORTADOS em linha reta
+// no arquivo oficial e foram restaurados espelhando o topo intacto de cada
+// letra (ver docs/conecta/03-simbolo-logo.md). Os fatores abaixo compensam a
+// altura nova para a letra sair do MESMO tamanho e na MESMA linha de base.
+const RATIO_WORDMARK = 2517 / 420 // largura/altura do PNG do wordmark
+const FATOR_WORD = 0.462 // era 0.44 com o PNG de 400 px (0.44 × 420/400)
+const FOLGA_TAG = 0.058 // era 0.08; a altura nova ja traz a sobra embaixo
 
 /** Só o ícone (assinatura no rodapé dos slides internos). */
 export function ConectaIconeAssinatura({
@@ -55,7 +62,7 @@ export function ConectaLogo({
   const corSimbolo = variante
   const corWord = variante
   const corTag = variante === 'branco' ? '#FFFFFF' : variante === 'turquesa' ? '#00CEC9' : '#1B2A4A'
-  const hWord = altura * 0.44
+  const hWord = altura * FATOR_WORD
   const sombra = variante === 'branco' && escuro ? 'drop-shadow(0 2px 10px rgba(0,0,0,0.5))' : 'none'
   return (
     <div style={{ display: 'flex', alignItems: 'center', gap: altura * 0.16, filter: sombra }}>
@@ -65,7 +72,7 @@ export function ConectaLogo({
         crossOrigin="anonymous"
         style={{ height: altura, width: altura, objectFit: 'contain', display: 'block', flex: 'none' }}
       />
-      <div style={{ display: 'flex', flexDirection: 'column', gap: altura * 0.08 }}>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: altura * FOLGA_TAG }}>
         <img
           src={WORDMARK[corWord]}
           alt="CONECTA"

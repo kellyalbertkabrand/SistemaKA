@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { FormatoDef, Template, ValoresPeca } from '../templates/types'
 import { valoresPadrao } from '../templates/types'
-import { CamposEditor } from './CamposEditor'
+import { CamposEditor, reduzirImagem, MAX_IMAGEM_MB } from './CamposEditor'
 import { PreviewCheia } from './PreviewCheia'
 import { salvarRascunho, lerRascunho, limparRascunho } from '../lib/persistencia'
 import { useHistorico } from '../lib/historico'
@@ -77,6 +77,19 @@ function campoTextoPrincipal(t: Template): string | null {
   return tx ? tx.id : null
 }
 
+// Campo de FOTO principal de um template (para receber as imagens anexadas em
+// lote): o primeiro campo de imagem. Nos cards com mosaico é a foto grande.
+function campoImagemPrincipal(t: Template): string | null {
+  const im = t.campos.find((c) => c.tipo === 'imagem')
+  return im ? im.id : null
+}
+
+// Uma foto anexada no lote, já reduzida e pronta para virar slide.
+interface FotoLote {
+  nome: string
+  url: string
+}
+
 // Construtor de carrossel: até 10 slides; em cada slide a pessoa escolhe o
 // template e preenche os campos. Baixa slide a slide ou tudo num .zip.
 export function Carrossel({ templates }: { templates: Template[] }) {
@@ -123,6 +136,12 @@ export function Carrossel({ templates }: { templates: Template[] }) {
   const [modoLote, setModoLote] = useState(false)
   const [textoLote, setTextoLote] = useState('')
   const [tplLote, setTplLote] = useState(templates[0].id)
+  // Fotos anexadas para criar vários slides de uma vez (um slide por foto).
+  const [fotosLote, setFotosLote] = useState<FotoLote[]>([])
+  const [lendoFotos, setLendoFotos] = useState(false)
+  // Quantos slides o lote vai criar: o maior entre os textos colados e as fotos
+  // anexadas (texto e foto de mesma posição caem no mesmo slide).
+  const qtdLote = Math.max(quebrarEmSlides(textoLote, MAX_SLIDES).length, fotosLote.length)
   const [acao, setAcao] = useState<'png' | 'moldura' | 'video' | 'tudo' | null>(null)
   const [statusVideo, setStatusVideo] = useState<string | null>(null)
   const [feito, setFeito] = useState<'imagem' | 'video' | null>(null)
@@ -246,32 +265,74 @@ export function Carrossel({ templates }: { templates: Template[] }) {
     )
   }
 
-  // Cria vários slides de uma vez a partir dos textos colados, todos no mesmo
-  // layout escolhido. Depois é só ajustar cada um (cor, foto, texto).
+  // Anexa várias FOTOS de uma vez (uma por slide). Cada foto é reduzida como
+  // no editor normal — foto de celular crua é grande demais e some do PNG no
+  // Safari. O input é limpo no fim para dar para escolher os mesmos arquivos
+  // outra vez.
+  async function anexarFotos(lista: FileList | null) {
+    if (!lista || !lista.length || ocupado) return
+    const cabe = Math.max(0, MAX_SLIDES - fotosLote.length)
+    if (!cabe) {
+      mostrar(`O carrossel tem no máximo ${MAX_SLIDES} slides.`, 'erro')
+      return
+    }
+    const arquivos = Array.from(lista).slice(0, cabe)
+    if (arquivos.length < lista.length) {
+      mostrar(`O carrossel tem no máximo ${MAX_SLIDES} slides — peguei as ${arquivos.length} primeiras.`, 'info')
+    }
+    setLendoFotos(true)
+    const novas: FotoLote[] = []
+    for (const f of arquivos) {
+      if (f.size > MAX_IMAGEM_MB * 1024 * 1024) {
+        mostrar(`"${f.name}" passa de ${MAX_IMAGEM_MB} MB e ficou de fora.`, 'erro')
+        continue
+      }
+      try {
+        novas.push({ nome: f.name, url: await reduzirImagem(f, 2600, 0.9) })
+      } catch {
+        mostrar(`Não consegui ler "${f.name}".`, 'erro')
+      }
+    }
+    setFotosLote((v) => [...v, ...novas])
+    setLendoFotos(false)
+  }
+
+  // Cria vários slides de uma vez a partir dos textos colados E/OU das fotos
+  // anexadas, todos no mesmo layout escolhido. Texto e foto de mesma posição
+  // caem no MESMO slide; só fotos (ou só textos) também vale. Depois é só
+  // ajustar cada um (modelo do card, cor, enquadramento).
   async function gerarEmLote() {
     if (ocupado) return
     const textos = quebrarEmSlides(textoLote, MAX_SLIDES)
-    if (!textos.length) {
-      mostrar('Cole os textos primeiro. Separe cada slide com uma linha em branco.', 'erro')
+    const quantos = Math.max(textos.length, fotosLote.length)
+    if (!quantos) {
+      mostrar('Cole os textos ou anexe as fotos primeiro.', 'erro')
+      return
+    }
+    const t = porId(tplLote)
+    const campoTxt = campoTextoPrincipal(t)
+    const campoImg = campoImagemPrincipal(t)
+    if (fotosLote.length && !campoImg) {
+      mostrar(`O layout "${t.nome}" não tem espaço para foto. Escolha um layout com foto.`, 'erro')
       return
     }
     if (
       slides.some(slideComConteudo) &&
-      !(await confirmar(`Isto vai substituir o carrossel atual por ${textos.length} slide(s) novo(s). Continuar?`, { perigo: true, confirmar: 'Substituir' }))
+      !(await confirmar(`Isto vai substituir o carrossel atual por ${quantos} slide(s) novo(s). Continuar?`, { perigo: true, confirmar: 'Substituir' }))
     ) {
       return
     }
-    const t = porId(tplLote)
-    const campo = campoTextoPrincipal(t)
-    const novos: Slide[] = textos.map((txt) => {
+    const novos: Slide[] = Array.from({ length: quantos }, (_, i) => {
       const valores = valoresPadrao(t.campos)
-      if (campo) valores[campo] = txt
+      if (campoTxt && textos[i]) valores[campoTxt] = textos[i]
+      if (campoImg && fotosLote[i]) valores[campoImg] = fotosLote[i].url
       return { key: ++seqRef.current, templateId: t.id, valores }
     })
     setSlides(novos)
     setSel(0)
     setModoLote(false)
     setTextoLote('')
+    setFotosLote([])
     setRecuperado(false)
   }
 
@@ -472,7 +533,7 @@ export function Carrossel({ templates }: { templates: Template[] }) {
             onClick={() => setModoLote((v) => !v)}
             disabled={ocupado}
           >
-            ✨ Colar textos e criar vários
+            ✨ Criar vários de uma vez
           </button>
           <button className="btn btn--ghost" onClick={addSlide} disabled={slides.length >= MAX_SLIDES || ocupado}>
             + Slide ({slides.length}/{MAX_SLIDES})
@@ -485,9 +546,10 @@ export function Carrossel({ templates }: { templates: Template[] }) {
           <div className="lote__head">
             <h3>Criar vários slides de uma vez</h3>
             <p>
-              Cole aqui o texto de cada slide, <strong>separando um do outro por uma linha em
-              branco</strong>. O sistema cria um slide para cada bloco, todos no mesmo layout. Depois
-              é só ajustar cor, foto e texto em cada um.
+              Cole o texto de cada slide <strong>separando um do outro por uma linha em
+              branco</strong>, <strong>anexe várias fotos</strong> (uma por slide), ou os dois
+              juntos — nesse caso o 1º texto entra na 1ª foto, e assim por diante. Todos saem no
+              mesmo layout; depois é só trocar o modelo do card e ajustar cada um.
             </p>
           </div>
 
@@ -502,6 +564,50 @@ export function Carrossel({ templates }: { templates: Template[] }) {
               }
             />
             <div className="lote__lado">
+              <label className="lote__label" htmlFor="lote-fotos">
+                Fotos (uma por slide)
+              </label>
+              <input
+                id="lote-fotos"
+                className="lote__file"
+                type="file"
+                accept="image/*"
+                multiple
+                disabled={ocupado || lendoFotos}
+                onChange={(e) => {
+                  void anexarFotos(e.target.files)
+                  e.target.value = ''
+                }}
+              />
+              {lendoFotos && <p className="lote__dica">Preparando as fotos…</p>}
+              {fotosLote.length > 0 && (
+                <>
+                  <div className="lote__fotos">
+                    {fotosLote.map((f, i) => (
+                      <div className="lote__foto" key={`${f.nome}-${i}`} title={f.nome}>
+                        <img src={f.url} alt="" />
+                        <span className="lote__foto-n">{i + 1}</span>
+                        <button
+                          type="button"
+                          className="lote__foto-x"
+                          aria-label={`Tirar ${f.nome}`}
+                          onClick={() => setFotosLote((v) => v.filter((_, k) => k !== i))}
+                        >
+                          ✕
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+                  <button
+                    className="btn btn--ghost btn--mini"
+                    onClick={() => setFotosLote([])}
+                    disabled={ocupado}
+                  >
+                    Tirar todas
+                  </button>
+                </>
+              )}
+
               <label className="lote__label">Layout para todos os slides</label>
               <select value={tplLote} onChange={(e) => setTplLote(e.target.value)}>
                 {templates.map((t) => (
@@ -511,12 +617,11 @@ export function Carrossel({ templates }: { templates: Template[] }) {
                 ))}
               </select>
               <p className="lote__dica">
-                Escolha um modelo com foto ou sem foto — os que têm foto ficam com o espaço pronto
-                para você anexar depois.
+                Anexou fotos? Escolha um modelo <strong>com foto</strong> — a foto entra no espaço
+                principal do card. Sem fotos, qualquer modelo serve.
               </p>
-              <button className="btn" onClick={gerarEmLote} disabled={ocupado}>
-                Criar {quebrarEmSlides(textoLote, MAX_SLIDES).length || ''} slide
-                {quebrarEmSlides(textoLote, MAX_SLIDES).length === 1 ? '' : 's'}
+              <button className="btn" onClick={gerarEmLote} disabled={ocupado || lendoFotos}>
+                Criar {qtdLote || ''} slide{qtdLote === 1 ? '' : 's'}
               </button>
               <button className="btn btn--ghost" onClick={() => setModoLote(false)} disabled={ocupado}>
                 Cancelar

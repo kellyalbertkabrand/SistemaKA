@@ -20,7 +20,33 @@ funciona sozinho (avatar, capa de destaque, assinatura).
 | `conecta-wordmark-branco.png` | palavra "CONECTA" | Branco |
 | `conecta-wordmark-marinho.png` | palavra "CONECTA" | Navy |
 
-Proporção do wordmark: `2517 / 400` (largura/altura).
+Proporção do wordmark: `2517 / 420` (largura/altura).
+
+### ⚠️ O wordmark veio CORTADO — restaurado em dez/2026
+
+Os arquivos oficiais do wordmark traziam os fundos arredondados do **C**, do
+**O** e do **C de ECTA** **cortados em linha reta**, nas três cores. Não era
+desenho da marca nem bug do código: a prova é o alfa. Nas letras de base reta
+(N, E, T) a borda termina com antialias (`78 → 58 → 37 → 24 → 15 → 0`); nas
+redondas ia de `244` para `0` de uma linha para a outra — corte duro. O arquivo
+foi rasterizado numa moldura que comeu a sobra das curvas e depois recebeu
+margem transparente por baixo, escondendo a origem do problema.
+
+**Como foi restaurado:** espelhando o TOPO intacto de cada letra redonda sobre o
+centro dela (interpolação subpixel). O método se valida sozinho — espelhando a
+parte de baixo que SOBROU, o encaixe deu **0,9896 (C)**, **0,9943 (O)** e
+**0,9890 (C de ECTA)**, e as três letras concordaram no centro (y ≈ 213) e no
+que faltava (~17 px). Controle: as letras de base reta pontuam 0,57–0,82 no
+mesmo teste, ou seja, ele discrimina de verdade e os 0,99 não são sorte.
+
+O PNG passou de **400 → 420 px** de altura para caber a curva. Quem depende
+dessa proporção foi ajustado junto, de modo que a letra sai do MESMO tamanho e
+na MESMA linha de base de antes: `RATIO_WORDMARK`, `FATOR_WORD` (0,44 → 0,462)
+e `FOLGA_TAG` (0,08 → 0,058) em `ConectaLogo.tsx`, e `proporcao` em
+`src/templates/logos.ts`.
+
+> O ideal continua sendo o arquivo ORIGINAL sem corte, com quem desenhou o
+> logo. Isto é restauro de arte danificada, não a arte original.
 
 ## 3. Lockup (símbolo + palavra + tagline)
 

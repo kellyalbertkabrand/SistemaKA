@@ -202,7 +202,7 @@ export const LOGOS: Record<string, LogosMarca> = {
         rotulo: 'Wordmark',
         fonte: `${C}/conecta-wordmark-marinho.png`,
         original: `${C}/conecta-wordmark.png`,
-        proporcao: 2517 / 400,
+        proporcao: 2517 / 420,
       },
       {
         id: 'simbolo',

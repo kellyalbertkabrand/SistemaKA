@@ -1,0 +1,29 @@
+{
+  "name": "Forma · Ambientes Personalizados",
+  "short_name": "Forma",
+  "description": "Estúdio de marca: gere as peças da sua marca e baixe prontas.",
+  "lang": "pt-BR",
+  "start_url": "/forma",
+  "scope": "/",
+  "display": "browser",
+  "background_color": "#EFEBDE",
+  "theme_color": "#5E4433",
+  "icons": [
+    {
+      "src": "/icones/forma/icone-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icones/forma/icone-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/icones/forma/icone-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
