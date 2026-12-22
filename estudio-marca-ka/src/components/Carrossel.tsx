@@ -733,6 +733,33 @@ export function Carrossel({ templates }: { templates: Template[] }) {
         )}
         </div>
 
+        {/* MODELO DO CARD — fica aqui, FORA do painel, de propósito: no celular o
+            painel vem depois do card grande (que é sticky), então lá dentro o
+            seletor caía a ~1100px da página e não aparecia na primeira tela.
+            Logo abaixo da tira é onde a pessoa está olhando quando escolhe o
+            slide, e o rótulo usa a palavra dela ("modelo do card"). */}
+        <div className="modelo-troca">
+          <label htmlFor="modelo-do-slide">
+            Modelo deste card
+            <span className="modelo-troca__n">slide {sel + 1} de {slides.length}</span>
+          </label>
+          <select
+            id="modelo-do-slide"
+            value={slide.templateId}
+            disabled={ocupado}
+            onChange={(e) => trocarTemplate(e.target.value)}
+          >
+            {templates.map((t) => (
+              <option key={t.id} value={t.id}>
+                {t.nome}
+              </option>
+            ))}
+          </select>
+          <p className="modelo-troca__dica">
+            Trocar o modelo mantém o texto e a foto que você já colocou.
+          </p>
+        </div>
+
         {/* Editor do slide selecionado */}
         <div className="carrossel__editor">
           <div className="editor__panel">
@@ -746,20 +773,6 @@ export function Carrossel({ templates }: { templates: Template[] }) {
               <button type="button" onClick={() => setTelaCheia(true)} title="Ver em tela cheia">
                 ⛶ Tela cheia
               </button>
-            </div>
-
-            <div className="field">
-              <label>Template deste slide (nº {sel + 1})</label>
-              <select value={slide.templateId} disabled={ocupado} onChange={(e) => trocarTemplate(e.target.value)}>
-                {templates.map((t) => (
-                  <option key={t.id} value={t.id}>
-                    {t.nome}
-                  </option>
-                ))}
-              </select>
-              <p className="editor__hint">
-                Trocar o modelo mantém o texto e a foto que você já colocou.
-              </p>
             </div>
 
             <CamposEditor
@@ -884,7 +897,7 @@ export function Carrossel({ templates }: { templates: Template[] }) {
               </div>
             </div>
             <span className="editor__label">
-              Slide {sel + 1} · {formato.rotulo}
+              Slide {sel + 1} · {template.nome} · {formato.rotulo}
             </span>
             <BotaoAmpliar mostrar={mostrarAmpliar && !telaCheia} onAmpliar={() => setTelaCheia(true)} />
           </div>

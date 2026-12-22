@@ -2114,6 +2114,35 @@ mudança pretendida) e 2 da Martini são ruído do renderizador no logo do rodap
 (provado: a MESMA build fotografada duas vezes dá a mesma diferença de 1341px).
 No iPhone 390×844 e no PNG exportado 2160×2700 os dois casos saem certos.
 
+### ONDE SE TROCA O MODELO DO CARD NO CARROSSEL (dez/2026)
+
+> "No carrossel eu não estou encontrando onde eu consigo mudar o modelo do card"
+
+O seletor existia — era o campo **"Template deste slide (nº 1)"**, o primeiro do
+`.editor__panel`. Dois motivos para ela não o achar:
+
+1. **Ficava fora da primeira tela.** No celular o palco do card é `order: 1` e o
+   painel `order: 2`, então o campo caía a **1102px** da página (janela de 844).
+   Ele saiu do painel e virou um bloco próprio **logo abaixo da tira de slides**
+   (`.modelo-troca`, destacado em dourado) — medido: **594px**, visível sem
+   rolar, e com 10 slides continua em 617px.
+2. **O rótulo usava jargão.** "Template" virou **"Modelo deste card"** +
+   "slide N de M". Os outros textos da tela também ("escolha o modelo do card",
+   "← Trocar o modelo", "Nenhum modelo de card para esta marca ainda").
+
+Mais: o rótulo embaixo do card passou a **nomear o modelo** —
+"Slide 3 · Encontro 1:1 · Feed 4:5" —, então dá para ver qual está em uso.
+
+⚠️ O `.carrossel__body` é um **grid de 2 colunas** (tira | editor); como um 3º
+item, o bloco abria um vão ao lado da tira no computador. Por isso o
+`@media (min-width: 821px)` o fixa em `grid-column: 2; grid-row: 1`, com a tira
+em `grid-row: 1 / span 2`. No celular o grid vira 1 coluna e a ordem natural
+(tira → modelo → editor) já é a certa.
+
+Conferido: troca de modelo funciona e **mantém o conteúdo** (`migrarConteudo`),
+a miniatura e o rótulo acompanham, e o bloco aparece sem rolar no iPhone (1 e 10
+slides), no iPad e no computador, com nada cobrindo o seletor.
+
 ### SALVAR NO ROLO DA CÂMERA — o estúdio conhece o aparelho (dez/2026)
 
 > "o estúdio tem que identificar se a pessoa está no iOS, no Android, num

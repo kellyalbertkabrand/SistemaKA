@@ -360,3 +360,75 @@
   font-size: 0.76rem;
   min-height: 0;
 }
+
+/* ---- Modelo do card (troca de template do slide) --------------------------
+   Mora ABAIXO DA TIRA, fora do painel de campos: no celular o painel vem
+   depois do card grande, e lá dentro este seletor ficava fora da primeira
+   tela — a KA não o encontrava. Destacado para não se perder entre os
+   campos comuns. */
+/* No computador o corpo é um grid de 2 colunas (tira | editor) e este bloco
+   entrava como um 3º item, abrindo um vão ao lado da tira. Aqui ele é posto
+   explicitamente no topo da coluna do editor. No celular o grid vira 1 coluna
+   e a ordem natural (tira → modelo → editor) já é a certa. */
+@media (min-width: 821px) {
+  .carrossel__tira {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+  }
+  .modelo-troca {
+    grid-column: 2;
+    grid-row: 1;
+    margin-top: 0;
+  }
+  .carrossel__editor {
+    grid-column: 2;
+    grid-row: 2;
+  }
+}
+
+.modelo-troca {
+  margin: 0.9rem 0 0;
+  padding: 0.75rem 0.85rem 0.6rem;
+  border: 1px solid var(--dourado-c, #d4c49e);
+  border-radius: 14px;
+  background: var(--dourado-soft, rgba(184, 155, 106, 0.12));
+}
+.modelo-troca label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin: 0 0 0.4rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--t-700, #2d2d2d);
+}
+.modelo-troca__n {
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: none;
+  color: var(--t-400, #8c8a82);
+}
+.modelo-troca select {
+  width: 100%;
+  /* 44px: alvo de toque do celular, como o resto do app. */
+  min-height: 44px;
+  padding: 0 0.7rem;
+  border: 1px solid var(--bg-3, #e8e4db);
+  border-radius: 10px;
+  background: #fff;
+  font-family: inherit;
+  font-size: 0.95rem;
+  color: var(--t-900, #0f1923);
+}
+.modelo-troca select:disabled {
+  opacity: 0.55;
+}
+.modelo-troca__dica {
+  margin: 0.4rem 0 0;
+  font-size: 0.7rem;
+  line-height: 1.4;
+  color: var(--t-400, #8c8a82);
+}

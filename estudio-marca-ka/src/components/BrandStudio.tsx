@@ -30,7 +30,7 @@ export function BrandStudio({ slug, admin = false }: { slug: string; admin?: boo
   if (templates.length === 0) {
     return (
       <div className="card">
-        <h3>Nenhum template para esta marca ainda.</h3>
+        <h3>Nenhum modelo de card para esta marca ainda.</h3>
         <p>Os layouts desta marca serão adicionados em breve.</p>
       </div>
     )
@@ -60,7 +60,7 @@ export function BrandStudio({ slug, admin = false }: { slug: string; admin?: boo
         <div className="page__head">
           <div className="eyebrow">{templates[0].clienteNome}</div>
           <h1>Montar carrossel</h1>
-          <p>Até 10 slides. Em cada slide, escolha o template e preencha.</p>
+          <p>Até 10 slides. Em cada slide, escolha o modelo do card e preencha.</p>
           <p style={{ marginTop: '0.7rem' }}>
             <button className="btn--voltar" onClick={() => setSel(null)}>
               ← Voltar
@@ -81,7 +81,7 @@ export function BrandStudio({ slug, admin = false }: { slug: string; admin?: boo
           <p>{sel.descricao}</p>
           <p style={{ marginTop: '0.7rem' }}>
             <button className="btn--voltar" onClick={() => setSel(null)}>
-              ← Trocar template
+              ← Trocar o modelo
             </button>
           </p>
         </div>
@@ -117,7 +117,7 @@ export function BrandStudio({ slug, admin = false }: { slug: string; admin?: boo
           </div>
           <div className="tpl-card__corpo">
             <h3>Montar carrossel</h3>
-            <p>Sequência de até 10 slides, cada um com o template que você escolher.</p>
+            <p>Sequência de até 10 slides, cada um com o modelo de card que você escolher.</p>
             <div className="tpl-card__meta">
               <span>Feed 4:5</span>
               <span>Export .zip</span>
