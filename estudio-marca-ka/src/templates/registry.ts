@@ -2700,12 +2700,18 @@ export const TEMPLATES: Template[] = [
     clienteNome: CLIENTE_FORMA,
     nome: 'Depoimento do cliente',
     descricao:
-      'A prova social sem foto: a fala do cliente em serifada, a aspa como ' +
-      'ornamento e o nome dele embaixo da régua. Para o elogio que chega por ' +
-      'escrito, quando não há imagem do ambiente pronto.',
+      'A prova social: a foto do ambiente desfocada ao fundo, a moldura aberta ' +
+      'com as aspas nas pontas, a fala do cliente e, embaixo, as estrelas e o ' +
+      'nome de quem falou.',
     formatos: FORMATOS_FORMA,
     campos: [
-      campoFundoForma('papel'),
+      campoFundoForma('cafe'),
+      {
+        id: 'foto',
+        label: 'Foto de fundo (opcional)',
+        tipo: 'imagem',
+        ajuda: 'Ela sai desfocada atrás do texto. Sem foto, fica a cor do card.',
+      },
       {
         id: 'depoimento',
         label: 'Depoimento',
@@ -2713,14 +2719,25 @@ export const TEMPLATES: Template[] = [
         obrigatorio: true,
         ajuda: AJUDA_DESTAQUE_F,
         padrao:
-          'Entregaram exatamente o que a gente imaginou,\ncom um acabamento que a gente nem sabia pedir.',
+          'Vocês foram impecáveis em cada detalhe,\nestamos encantados!!\n\nParabéns a toda equipe!',
       },
-      { id: 'nome', label: 'Nome do cliente', tipo: 'texto', obrigatorio: true, padrao: 'Ana Beatriz' },
+      { id: 'nome', label: 'Nome do cliente', tipo: 'texto', obrigatorio: true, padrao: 'nome da cliente' },
+      { id: 'estrelas', label: 'Estrelas', tipo: 'estrelas', padrao: 5 },
+      {
+        id: 'desfoque',
+        label: 'Desfoque da foto',
+        tipo: 'range',
+        min: 0,
+        max: 40,
+        passo: 2,
+        padrao: 30,
+        ajuda: 'Quanto a foto fica borrada. Em 0 ela aparece nítida.',
+      },
+      campoVeuForma(),
       campoTamF('depoimento', 'Tamanho — Depoimento'),
       campoCorF('depoimento', 'Cor — Depoimento'),
       campoTamF('nome', 'Tamanho — Nome'),
       campoCorF('nome', 'Cor — Nome'),
-      ...camposMarcaForma(),
     ],
     render: FormaDepoimentoCard,
   },

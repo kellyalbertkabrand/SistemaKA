@@ -573,13 +573,34 @@ oficiais que a KA mandou pelo Drive. **9 templates** no `registry.ts`.
   Moldura · Citação · **Depoimento** · Tópicos · Chamada (último card). Todos
   nos 4 formatos. ⚠️ Os dois mosaicos compartilham o componente `Mosaico`,
   mudando só a classe da grade.
-- **Depoimento do cliente (`forma-depoimento`, dez/2026):** a prova social SEM
-  foto — a KA pediu "só o texto e o nome do cliente", porque marcenaria recebe
-  elogio por escrito e nem todo cliente manda imagem do ambiente pronto. Papel
-  creme, a fala em Playfair, a **aspa** (`.f-depo__aspa`, `line-height: .52`
-  para não abrir buraco) como único ornamento além da régua, e o nome em
-  `.f-assinatura` sob a régua. Campos: fundo, depoimento, nome + os tamanhos/
-  cores e a assinatura. No 16:9 a aspa encolhe (`.forma-card--deitado`).
+- **Depoimento do cliente (`forma-depoimento`, dez/2026) — DESENHADO EM CIMA DO
+  MODELO DA KA.** ⚠️ A 1ª versão foi entregue "dentro do padrão da Forma" (papel
+  creme, fala em Playfair, uma aspa e a régua) e estava ERRADA: a KA tinha um
+  card pronto. O que vale é o print que ela mandou, e TUDO abaixo foi medido
+  pixel a pixel nele (print de 1179×1448 → feed 1080×1350):
+  - **foto desfocada** ao fundo (campo `desfoque`, 0–40, padrão 30) + o véu. O
+    borrão sai numa caixa MAIOR que o card (`.f-fundo__borrao`, inset negativo
+    de 2,5× o raio): sem essa folga aparece uma moldura clara em volta da foto,
+    porque o blur come as beiradas. `Fundo` ganhou o parâmetro `desfocavel`.
+  - **moldura aberta** em x 150..930 e y 126..1224, canto de raio 158, traço 5,
+    **abertura de 102** em cada ponta. São DUAS metades em L (`.f-depo__canto--a`
+    = alto+direita, `--b` = esquerda+baixo), cada uma com dois `border-*-width`
+    e um `border-radius` — sem SVG, então escala por `--f-escala` e exporta
+    junto. A ponta que falta é onde a aspa entra.
+  - **aspas e estrelas em VETOR** (`Aspas`, `Estrela` em `FormaCards.tsx`).
+    ⚠️ As aspas do modelo são quase quadradas (44×46 cada marca, par 2:1) e
+    **nenhuma fonte da marca chega perto**: medido no canvas, a Playfair mais
+    pesada dá 1,43 de proporção e a Montserrat 1,34. Desenhadas, batem com o
+    modelo e não dependem de fonte. As estrelas idem — `★` cairia na fonte do
+    sistema (desenho diferente em cada computador) e o export embute só as
+    fontes da marca. Dourado `#fad132`, medido no print.
+  - fala em **Montserrat 600** (44px, entrelinha 1,3, `pre-line` para a linha em
+    branco entre parágrafos), à esquerda; estrelas e **nome em Playfair** (54px)
+    à direita, embaixo. **Sem rodapé** — a moldura é que fecha o card.
+  - Campos: fundo, foto, depoimento, nome, estrelas, desfoque, véu + tamanhos e
+    cores. A foto NÃO aceita vídeo: o `Fundo` da Forma renderiza `<img>`, então
+    o `aceitaVideo: true` que os outros cards da marca declaram não desenha nada
+    ali (bug antigo, não mexido).
 - **Chamada: o conteúdo estava ALTO (corrigido, dez/2026).** `.f-conteudo--centro`
   reserva `--f-rodape-folga` embaixo, mas a Chamada **não tem rodapé** (o logo
   dela é o grande, no meio) — então o conteúdo era centralizado numa faixa que

@@ -92,14 +92,36 @@ function comAlfa(hex: string, alfa: number): string {
  * degradê da marca. O véu é um degradê que fecha embaixo, onde ficam o texto
  * e o rodapé, e abre em cima, onde a foto respira.
  */
-function Fundo({ valores, id = 'foto' }: { valores: ValoresPeca; id?: string }) {
+function Fundo({
+  valores,
+  id = 'foto',
+  desfocavel = false,
+}: {
+  valores: ValoresPeca
+  id?: string
+  desfocavel?: boolean
+}) {
   const foto = String(valores[id] || '')
   const fundo = fundoDe(String(valores.cor_fundo || 'papel'))
   const veu = Math.min(100, Math.max(0, Number(valores.veu ?? 70))) / 100
+  /* O desfoque sai numa CAIXA MAIOR que o card (inset negativo): o borrão
+     come as beiradas da imagem, e sem essa folga apareceria uma moldura clara
+     de meio centímetro em volta da foto. */
+  const borrao = desfocavel ? Math.max(0, Number(valores.desfoque ?? 0)) : 0
+  const img = <img className="f-fundo__foto" src={foto} alt="" style={estiloImagem(valores, id)} />
   if (!foto) return <div className="f-fundo" style={{ background: fundo.css }} />
   return (
-    <div className="f-fundo">
-      <img className="f-fundo__foto" src={foto} alt="" style={estiloImagem(valores, id)} />
+    <div className="f-fundo" style={{ background: fundo.css }}>
+      {borrao > 0 ? (
+        <div
+          className="f-fundo__borrao"
+          style={{ filter: `blur(${borrao}px)`, inset: `-${Math.round(borrao * 2.5)}px` }}
+        >
+          {img}
+        </div>
+      ) : (
+        img
+      )}
       <div
         className="f-fundo__veu"
         style={{
@@ -407,35 +429,87 @@ export function FormaCitacaoCard({ valores, formato }: RenderProps) {
 }
 
 // ---------------------------------------------------------------------------
-// 8b. DEPOIMENTO — só a fala do cliente e o nome dele. A KA pediu um card de
-// prova social que NÃO dependa de foto: marcenaria recebe elogio por texto,
-// e nem todo cliente manda imagem do ambiente pronto. Vive no papel creme,
-// com a aspa em Playfair como único ornamento além da régua.
+// 8b. DEPOIMENTO — desenhado em cima do card real que a KA mandou: a foto bem
+// desfocada ao fundo, uma MOLDURA de cantos arredondados ABERTA em duas
+// pontas (alto-esquerda e baixo-direita), as aspas ocupando essas aberturas,
+// a fala à esquerda e, embaixo à direita, as estrelas e o nome de quem falou.
+// As medidas saíram pixel a pixel do modelo — estão anotadas no forma.css.
 // ---------------------------------------------------------------------------
+
+/* As aspas também em VETOR. Medi as do modelo: cada marca é quase quadrada
+   (44x46), e NENHUMA das fontes da marca chega perto disso — a Playfair mais
+   pesada dá 1,43 de proporção e o modelo pede 2,0 no par. Desenhadas, ficam
+   iguais ao modelo e não dependem de fonte nenhuma. A de abrir é a de fechar
+   girada meia-volta, como na tipografia. */
+function Aspas({ abrindo = false }: { abrindo?: boolean }) {
+  const marca = (
+    <>
+      <circle cx="62" cy="31" r="31" />
+      <path d="M33 40 L92 40 C86 68 56 90 8 100 C26 84 33 62 33 40 Z" />
+    </>
+  )
+  return (
+    <svg className="f-depo__aspas" viewBox="0 0 210 100" aria-hidden>
+      <g fill="currentColor" transform={abrindo ? 'rotate(180 105 50)' : undefined}>
+        {marca}
+        <g transform="translate(110 0)">{marca}</g>
+      </g>
+    </svg>
+  )
+}
+
+/* Estrela em VETOR, não o caractere "★": as fontes da marca não têm esse
+   glifo, então ele cairia na fonte do sistema e sairia com desenho diferente
+   em cada computador (e o export embute só as fontes da marca). */
+function Estrela() {
+  return (
+    <svg className="f-depo__estrela" viewBox="0 0 24 24" aria-hidden>
+      <path
+        fill="currentColor"
+        d="M12 1.6l3.09 6.26 6.91 1-5 4.87 1.18 6.88L12 17.36l-6.18 3.25L7 13.73l-5-4.87 6.91-1L12 1.6z"
+      />
+    </svg>
+  )
+}
+
 export function FormaDepoimentoCard({ valores, formato }: RenderProps) {
-  const fundo = String(valores.cor_fundo || 'papel')
+  const fundo = String(valores.cor_fundo || 'cafe')
   const escuro = ehFundoEscuro(fundo)
   const nome = String(valores.nome || '')
+  const estrelas = Math.max(0, Math.min(5, Math.round(Number(valores.estrelas ?? 5))))
+  const tinta = corTitulo(fundo)
   return (
     <div className={classeCard('forma-depoimento', formato, escuro)} style={medida(formato)}>
-      <Fundo valores={valores} />
-      <div className="f-conteudo f-conteudo--cheio f-depo">
-        <span className="f-depo__aspa" style={{ color: corRegua(fundo) }}>
-          &rdquo;
+      <Fundo valores={valores} desfocavel />
+      <div className="f-depo" style={{ color: tinta }}>
+        <span className="f-depo__canto f-depo__canto--a" />
+        <span className="f-depo__canto f-depo__canto--b" />
+        <span className="f-depo__aspa f-depo__aspa--ini">
+          <Aspas abrindo />
         </span>
-        <p className="f-depo__texto" style={est(valores, 'depoimento', corTitulo(fundo))}>
-          {comDestaque(String(valores.depoimento || ''))}
-        </p>
-        {nome && (
-          <div className="f-depo__quem">
-            <Regua fundo={fundo} />
-            <p className="f-assinatura" style={est(valores, 'nome', corApoio(fundo))}>
+        <span className="f-depo__aspa f-depo__aspa--fim">
+          <Aspas />
+        </span>
+        <div className="f-depo__corpo">
+          <p className="f-depo__texto" style={est(valores, 'depoimento', tinta)}>
+            {comDestaque(String(valores.depoimento || ''))}
+          </p>
+        </div>
+        <div className="f-depo__quem">
+          {estrelas > 0 && (
+            <div className="f-depo__estrelas" aria-label={`${estrelas} de 5 estrelas`}>
+              {Array.from({ length: estrelas }, (_, i) => (
+                <Estrela key={i} />
+              ))}
+            </div>
+          )}
+          {nome && (
+            <p className="f-depo__nome" style={est(valores, 'nome', tinta)}>
               {nome}
             </p>
-          </div>
-        )}
+          )}
+        </div>
       </div>
-      <Rodape valores={valores} fundoEscuro={escuro} />
     </div>
   )
 }
