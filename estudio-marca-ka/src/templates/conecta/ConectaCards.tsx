@@ -47,12 +47,31 @@ function logoCor(valores: ValoresPeca): 'auto' | 'branco' | 'turquesa' | 'navy' 
   return v === 'branco' || v === 'turquesa' || v === 'navy' ? v : 'auto'
 }
 
-function RodapeIcone({ escuro }: { escuro: boolean }) {
+function RodapeIcone({ escuro, valores }: { escuro: boolean; valores: ValoresPeca }) {
+  // "Ocultar" no campo `logo` vale aqui também: neste card a marca é o C do
+  // rodapé, não o lockup inteiro.
+  if (String(valores.logo || 'sim') === 'nao') return <div className="c-rodape" />
   return (
     <div className="c-rodape">
       <ConectaIconeAssinatura escuro={escuro} tamanho={54} />
     </div>
   )
+}
+
+/** O lockup do Conecta, que some quando a pessoa escolhe "Ocultar" no campo
+ *  `logo`. A pedido da KA (dez/2026): nem toda publicação quer a marca
+ *  aplicada — às vezes a arte já a traz, às vezes ela atrapalha. */
+function LogoCard({
+  valores,
+  escuro = true,
+  altura,
+}: {
+  valores: ValoresPeca
+  escuro?: boolean
+  altura: number
+}) {
+  if (String(valores.logo || 'sim') === 'nao') return null
+  return <ConectaLogo escuro={escuro} cor={logoCor(valores)} altura={altura} />
 }
 
 // 1 · CAPA
@@ -67,7 +86,7 @@ export function ConectaCapaCard({ valores, formato }: RenderProps) {
     <div className={classeCard('conecta-capa', formato, !escuro)} style={{ width: formato.largura, height: formato.altura, background: fundoCss(fundo), color: corTitulo(fundo) }}>
       {!escuro && <div className="c-barra-topo" />}
       <div className="c-topo c-topo--centro">
-        <ConectaLogo escuro={escuro} cor={logoCor(valores)} altura={escuro ? 104 : 108} />
+        <LogoCard valores={valores} escuro={escuro} altura={escuro ? 104 : 108} />
       </div>
       <div className="c-miolo">
         {tag && <div className="c-tag" style={est(valores, 'tag', COR_TURQUESA)}>{tag}</div>}
@@ -94,7 +113,7 @@ export function ConectaConteudoCard({ valores, formato }: RenderProps) {
     <div className={classeCard('conecta-conteudo', formato, !escuro)} style={{ width: formato.largura, height: formato.altura, background: fundoCss(fundo), color: corTitulo(fundo) }}>
       {!escuro && <div className="c-barra-topo" />}
       <div className="c-topo">
-        <ConectaLogo escuro={escuro} cor={logoCor(valores)} altura={escuro ? 88 : 92} />
+        <LogoCard valores={valores} escuro={escuro} altura={escuro ? 88 : 92} />
         {numero && <div className="c-num">{numero}</div>}
       </div>
       <div className="c-miolo">
@@ -103,7 +122,7 @@ export function ConectaConteudoCard({ valores, formato }: RenderProps) {
         <div className="c-linha" />
         {texto && <div className="c-apoio" style={est(valores, 'texto', corApoio(fundo))}>{comKw(texto)}</div>}
       </div>
-      <RodapeIcone escuro={escuro} />
+      <RodapeIcone escuro={escuro} valores={valores} />
     </div>
   )
 }
@@ -126,7 +145,7 @@ export function ConectaListaCard({ valores, formato }: RenderProps) {
     <div className={classeCard('conecta-lista', formato, !escuro)} style={{ width: formato.largura, height: formato.altura, background: fundoCss(fundo), color: corTitulo(fundo) }}>
       {!escuro && <div className="c-barra-topo" />}
       <div className="c-topo">
-        <ConectaLogo escuro={escuro} cor={logoCor(valores)} altura={escuro ? 88 : 92} />
+        <LogoCard valores={valores} escuro={escuro} altura={escuro ? 88 : 92} />
       </div>
       <div className="c-miolo">
         {tag && <div className="c-tag" style={est(valores, 'tag', COR_TURQUESA)}>{tag}</div>}
@@ -141,7 +160,7 @@ export function ConectaListaCard({ valores, formato }: RenderProps) {
           ))}
         </div>
       </div>
-      <RodapeIcone escuro={escuro} />
+      <RodapeIcone escuro={escuro} valores={valores} />
     </div>
   )
 }
@@ -171,7 +190,7 @@ export function ConectaFotoCard({ valores, formato }: RenderProps) {
       {claro && <div className="c-barra-topo" />}
       {claro ? <div className="foto-moldura"><Midia valores={valores} /></div> : (<><Midia valores={valores} /><div className="veu" /><div className="veu-base" /></>)}
       <div className="foto-topo" style={claro ? { position: 'absolute', top: 52, left: 52, right: 52 } : undefined}>
-        <ConectaLogo escuro cor={logoCor(valores)} altura={92} />
+        <LogoCard valores={valores} escuro altura={92} />
       </div>
       <div className="foto-conteudo">
         {tag && <div className="c-tag" style={est(valores, 'tag', COR_TURQUESA)}>{tag}</div>}
@@ -232,7 +251,7 @@ export function ConectaCalendarioCard({ valores, formato }: RenderProps) {
     <div className={classeCard('conecta-cal', formato, !escuro)} style={{ width: formato.largura, height: formato.altura, background: fundoCss(fundo), color: corTitulo(fundo) }}>
       {!escuro && <div className="c-barra-topo" />}
       <div className="c-topo c-topo--centro">
-        <ConectaLogo escuro={escuro} cor={logoCor(valores)} altura={escuro ? 96 : 100} />
+        <LogoCard valores={valores} escuro={escuro} altura={escuro ? 96 : 100} />
       </div>
       <div className="c-miolo">
         {numero && <div className="cal-num" style={{ color: corNum, opacity: opNum }}>{numero}</div>}
@@ -262,7 +281,7 @@ export function ConectaEducativoCard({ valores, formato }: RenderProps) {
       {!escuro && <div className="c-barra-topo" />}
       <div className="edu-quote" style={{ color: corAspas, opacity: opAspas }}>“</div>
       <div className="c-topo c-topo--centro">
-        <ConectaLogo escuro={escuro} cor={logoCor(valores)} altura={escuro ? 84 : 88} />
+        <LogoCard valores={valores} escuro={escuro} altura={escuro ? 84 : 88} />
       </div>
       <div className="c-miolo">
         {tag && <div className="c-tag" style={est(valores, 'tag', COR_TURQUESA)}>{tag}</div>}
@@ -290,7 +309,7 @@ export function ConectaFraseCard({ valores, formato }: RenderProps) {
       <div className="c-miolo">
         {frase && <div className="frase" style={est(valores, 'frase', corTitulo(fundo))}>{comKw(frase)}</div>}
       </div>
-      <RodapeIcone escuro={escuro} />
+      <RodapeIcone escuro={escuro} valores={valores} />
     </div>
   )
 }
@@ -306,7 +325,7 @@ export function ConectaCtaCard({ valores, formato }: RenderProps) {
     <div className={classeCard('conecta-cta', formato, !escuro)} style={{ width: formato.largura, height: formato.altura, background: fundoCss(fundo), color: corTitulo(fundo) }}>
       {!escuro && <div className="c-barra-topo" />}
       <div className="c-topo c-topo--centro">
-        <ConectaLogo escuro={escuro} cor={logoCor(valores)} altura={escuro ? 116 : 120} />
+        <LogoCard valores={valores} escuro={escuro} altura={escuro ? 116 : 120} />
       </div>
       <div className="c-miolo">
         {tag && <div className="c-tag" style={{ ...est(valores, 'tag', COR_TURQUESA), marginBottom: 26 }}>{tag}</div>}
@@ -333,7 +352,7 @@ export function ConectaFeedbackCard({ valores, formato }: RenderProps) {
     <div className={classeCard('conecta-fb', formato, !escuro)} style={{ width: formato.largura, height: formato.altura, background: fundoCss(fundo), color: corTitulo(fundo) }}>
       {!escuro && <div className="c-barra-topo" />}
       <div className="c-topo c-topo--centro">
-        <ConectaLogo escuro={escuro} cor={logoCor(valores)} altura={escuro ? 88 : 92} />
+        <LogoCard valores={valores} escuro={escuro} altura={escuro ? 88 : 92} />
       </div>
       <div className="c-miolo">
         {tag && <div className="c-tag" style={est(valores, 'rotulo', COR_TURQUESA)}>{tag}</div>}

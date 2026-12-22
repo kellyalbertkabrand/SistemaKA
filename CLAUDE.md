@@ -1953,6 +1953,51 @@ mexer. Resumo do que vale lembrar:
   dimensionada pela LARGURA) e `05-cards.md`.
 - Estúdio em **`/estudio?marca=conecta`**; rota pública **`/conecta`**.
 
+### Conecta: nova ordem da galeria + OCULTAR O LOGO (dez/2026)
+
+Ordem pedida pela KA, do 1º ao 11º: **Encontro 1:1 · Card de Feedback ·
+Imagem ou vídeo (tela cheia) · Publicação com os parceiros · Frase de virada ·
+Calendário do mês · Card com foto (evento) · Capa · Lista · Conteúdo educativo ·
+CTA**. A ordem do `registry.ts` É a ordem da galeria; com os 2 cartões fixos
+antes (Montar carrossel, Baixar o logotipo) a grade de 3 colunas fica: fila 1
+termina no 1:1, fila 2 = Feedback · Imagem · Parceiros, fila 3 = Frase ·
+Calendário · Card com foto.
+
+**`camposLogoConecta()`** (mostrar/ocultar + a cor, que some via `mostrarSe`
+quando está oculto) substituiu o `campoCorLogoConecta()` solto nos 9 cards com
+lockup; os 2 cards de imagem já tinham o equivalente em
+`camposAssinaturaConecta` ("nenhuma"). No render, `LogoCard` e `RodapeIcone`
+devolvem nada quando `logo === 'nao'` — o segundo cobre os cards cuja marca é
+só o C do rodapé (Frase, entre outros).
+
+⚠️ O **Encontro 1:1 não tem campo de logo**, e não é esquecimento: aquele card
+não desenha marca nenhuma — o que faz as vezes dela é o selo **"CONECTA 1:1"**,
+que é um campo de texto (apagar o texto some com o selo). Ele tinha o "Cor do
+logo" desde sempre, sem nada para colorir; o controle morto saiu.
+
+### HEIC (a foto do iPhone) FALHAVA EM SILÊNCIO (dez/2026)
+
+> "o formato .heic não é aceito no carrossel?"
+
+Era pior que não aceitar: **não acontecia nada**, sem aviso. A cadeia:
+`reduzirImagem` falha (o Chrome não decodifica HEIC), e o `catch` do
+`handleImagem` **guardava o arquivo original** por `FileReader` — então o valor
+era gravado, o `<img>` não desenhava nada e nenhuma mensagem aparecia. O card
+ficava com uma foto invisível.
+
+- `reduzirImagem` agora rejeita com a mensagem **`'decode'`** quando é o
+  NAVEGADOR que não abre o arquivo — diferente de a redução falhar com a
+  imagem já aberta. Só no segundo caso se guarda o original.
+- `ehHeic(file)` e `avisoFormato(file)` (exportados do `CamposEditor`, usados
+  também pelo lote do `Carrossel`) dão a frase certa: que é HEIC, que **no
+  iPhone basta escolher pelo app Fotos** (o iOS converte para JPG sozinho ao
+  enviar; é o "Procurar"/Arquivos que manda o .heic cru) e que no computador é
+  preciso salvar como JPG antes.
+
+⚠️ Dá para converter HEIC no navegador, mas só com biblioteca pesada (libheif
+em wasm, mais de 1 MB) — não entrou. O Safari do macOS abre HEIC nativamente;
+Chrome, Edge e Firefox não.
+
 ## 4f. O que vale em TODOS os estúdios (transversal — dez/2026)
 
 Três pedidos da KA que não são de uma marca só: valem em todo estúdio, hoje e

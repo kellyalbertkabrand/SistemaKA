@@ -41,10 +41,28 @@ export function reduzirImagem(file: File, maxDim: number, qualidade: number): Pr
     }
     img.onerror = () => {
       URL.revokeObjectURL(url)
-      reject(new Error('imagem inválida'))
+      // 'decode' = o NAVEGADOR não sabe abrir este arquivo (HEIC do iPhone no
+      // Chrome, por exemplo). É diferente de a redução falhar com a imagem já
+      // aberta — e quem chama precisa saber a diferença: guardar o original de
+      // um arquivo que não abre deixa o card com uma foto INVISÍVEL.
+      reject(new Error('decode'))
     }
     img.src = url
   })
+}
+
+/** O arquivo é HEIC/HEIF? (o formato que o iPhone usa por padrão). */
+export function ehHeic(file: File): boolean {
+  return /heic|heif/i.test(file.type) || /\.hei[cf]$/i.test(file.name)
+}
+
+/** A frase para quando o navegador não consegue abrir a foto escolhida. */
+export function avisoFormato(file: File): string {
+  return ehHeic(file)
+    ? `"${file.name}" está em HEIC, o formato que o iPhone usa — e este ` +
+        'navegador não abre. No iPhone, escolha a foto pelo app Fotos (não pelo Arquivos): ' +
+        'ele manda em JPG. No computador, salve como JPG antes.'
+    : `Não consegui abrir "${file.name}". Tente salvar como JPG ou PNG.`
 }
 
 export function CamposEditor({ campos, valores, onSet, idPrefix = '' }: Props) {
@@ -93,7 +111,15 @@ export function CamposEditor({ campos, valores, onSet, idPrefix = '' }: Props) {
       // (limite de imagem embutida do Safari). Reduzida, exporta sempre.
       try {
         onSet(id, await reduzirImagem(file, 2600, 0.9))
-      } catch {
+      } catch (e) {
+        // Se foi o NAVEGADOR que não abriu o arquivo, guardar o original
+        // deixaria o card com uma foto invisível e nenhum aviso — era o que
+        // acontecia com HEIC. Só caímos no original quando a imagem ABRE e foi
+        // a redução que falhou.
+        if (e instanceof Error && e.message === 'decode') {
+          mostrar(avisoFormato(file), 'erro')
+          return
+        }
         const reader = new FileReader()
         reader.onload = () => onSet(id, reader.result as string)
         reader.readAsDataURL(file)

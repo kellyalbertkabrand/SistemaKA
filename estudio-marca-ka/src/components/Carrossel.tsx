@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { FormatoDef, Template, ValoresPeca } from '../templates/types'
 import { temVideoNoCard, valoresPadrao } from '../templates/types'
-import { CamposEditor, reduzirImagem, MAX_IMAGEM_MB } from './CamposEditor'
+import { CamposEditor, avisoFormato, reduzirImagem, MAX_IMAGEM_MB } from './CamposEditor'
 import { PreviewCheia } from './PreviewCheia'
 import { BotaoAmpliar, useAmpliarFlutuante } from './BotaoAmpliar'
 import { salvarRascunho, lerRascunho, limparRascunho } from '../lib/persistencia'
@@ -299,7 +299,7 @@ export function Carrossel({ templates }: { templates: Template[] }) {
       try {
         novas.push({ nome: f.name, url: await reduzirImagem(f, 2600, 0.9) })
       } catch {
-        mostrar(`Não consegui ler "${f.name}".`, 'erro')
+        mostrar(avisoFormato(f), 'erro')
       }
     }
     setFotosLote((v) => [...v, ...novas])

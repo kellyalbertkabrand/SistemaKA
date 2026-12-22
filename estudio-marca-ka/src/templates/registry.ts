@@ -647,6 +647,28 @@ function camposAssinaturaConecta(padrao: string): Campo[] {
   ]
 }
 
+/** Mostrar ou esconder o logotipo, mais a cor dele. A pedido da KA (dez/2026)
+ *  TODO card do Conecta tem essas duas escolhas: às vezes a publicação já traz
+ *  a marca na arte, ou vai num lugar em que o logo atrapalha. A cor some da
+ *  tela quando o logo está oculto (`mostrarSe`), para não sobrar botão sem
+ *  efeito. */
+function camposLogoConecta(): Campo[] {
+  return [
+    {
+      id: 'logo',
+      label: 'Logotipo do Conecta',
+      tipo: 'select',
+      chips: true,
+      padrao: 'sim',
+      opcoes: [
+        { valor: 'sim', rotulo: 'Mostrar' },
+        { valor: 'nao', rotulo: 'Ocultar' },
+      ],
+    },
+    { ...campoCorLogoConecta(), mostrarSe: { campo: 'logo', valor: 'sim' } },
+  ]
+}
+
 function campoCorLogoConecta(): Campo {
   return {
     id: 'cor_logo',
@@ -1367,7 +1389,6 @@ export const TEMPLATES: Template[] = [
       campoCor('pessoaEsq', 'Cor — participante esquerda'),
       campoTam('pessoaDir', 'Tamanho — participante direita'),
       campoCor('pessoaDir', 'Cor — participante direita'),
-      campoCorLogoConecta(),
     ],
     render: ConectaUmAUmCard,
   },
@@ -1420,50 +1441,9 @@ export const TEMPLATES: Template[] = [
       },
       campoTam('rotulo', 'Tamanho — Tag'),
       campoCor('rotulo', 'Cor — Tag'),
-      campoCorLogoConecta(),
+      ...camposLogoConecta(),
     ],
     render: ConectaFeedbackCard,
-  },
-  {
-    id: 'conecta-capa',
-    clienteSlug: 'conecta',
-    clienteNome: 'Conecta · Núcleo de Negócios ACIGRA',
-    nome: 'Capa',
-    descricao:
-      'Abertura editorial: logo centralizado, tag, título light com palavra-' +
-      'chave em turquesa, linha e subtítulo. Navy ou Warm.',
-    formatos: FORMATOS_CONECTA,
-    campos: [
-      campoFundoConecta('navy'),
-      campoTagConecta('CONECTA'),
-      {
-        id: 'titulo',
-        label: 'Título',
-        tipo: 'textarea',
-        obrigatorio: true,
-        placeholder: 'Ex.: Conexões com "propósito"',
-        ajuda: AJUDA_KW,
-        padrao: 'Conexões com\n"propósito"',
-      },
-      {
-        id: 'subtitulo',
-        label: 'Subtítulo (opcional)',
-        tipo: 'textarea',
-        placeholder: 'Uma linha de apoio…',
-        padrao: 'O núcleo de negócios da ACIGRA em Gravataí.',
-      },
-      { id: 'deslize', label: 'Rodapé (ex.: Deslize →)', tipo: 'texto', padrao: 'Deslize →' },
-      campoTam('tag', 'Tamanho — Tag'),
-      campoCor('tag', 'Cor — Tag'),
-      campoTam('titulo', 'Tamanho — Título'),
-      campoCor('titulo', 'Cor — Título'),
-      campoTam('subtitulo', 'Tamanho — Subtítulo'),
-      campoCor('subtitulo', 'Cor — Subtítulo'),
-      campoTam('deslize', 'Tamanho — Rodapé'),
-      campoCor('deslize', 'Cor — Rodapé'),
-      campoCorLogoConecta(),
-    ],
-    render: ConectaCapaCard,
   },
   {
     id: 'conecta-imagem',
@@ -1512,6 +1492,59 @@ export const TEMPLATES: Template[] = [
     render: ConectaImagemCard,
   },
   {
+    id: 'conecta-frase',
+    clienteSlug: 'conecta',
+    clienteNome: 'Conecta · Núcleo de Negócios ACIGRA',
+    nome: 'Frase de virada',
+    descricao:
+      'Slide de impacto: aspas decorativas e uma frase centralizada em peso ' +
+      'leve, com a palavra-chave em turquesa.',
+    formatos: FORMATOS_CONECTA,
+    campos: [
+      campoFundoConecta('navy'),
+      {
+        id: 'frase',
+        label: 'Frase',
+        tipo: 'textarea',
+        obrigatorio: true,
+        ajuda: AJUDA_KW,
+        padrao: 'Empresas crescem quando\nas pessoas por trás delas\ncrescem "juntas".',
+      },
+      campoTam('frase', 'Tamanho — Frase'),
+      campoCor('frase', 'Cor — Frase'),
+      ...camposLogoConecta(),
+    ],
+    render: ConectaFraseCard,
+  },
+  {
+    id: 'conecta-calendario',
+    clienteSlug: 'conecta',
+    clienteNome: 'Conecta · Núcleo de Negócios ACIGRA',
+    nome: 'Calendário do mês',
+    descricao:
+      'Mês em destaque (peso ultrafino) + ano em turquesa, com o número do ' +
+      'mês gigante ao fundo. Para anunciar os eventos do mês.',
+    formatos: FORMATOS_CONECTA,
+    campos: [
+      campoFundoConecta('navy'),
+      campoTagConecta('CALENDÁRIO'),
+      { id: 'mes', label: 'Mês', tipo: 'texto', obrigatorio: true, padrao: 'Abril' },
+      { id: 'ano', label: 'Ano', tipo: 'texto', padrao: '2025' },
+      { id: 'rodape', label: 'Rodapé', tipo: 'texto', padrao: 'Eventos do mês →' },
+      { id: 'numero', label: 'Número do mês (fundo)', tipo: 'texto', maxLen: 2, padrao: '04' },
+      campoTam('tag', 'Tamanho — Tag'),
+      campoCor('tag', 'Cor — Tag'),
+      campoTam('mes', 'Tamanho — Mês'),
+      campoCor('mes', 'Cor — Mês'),
+      campoTam('ano', 'Tamanho — Ano'),
+      campoCor('ano', 'Cor — Ano'),
+      campoTam('rodape', 'Tamanho — Rodapé'),
+      campoCor('rodape', 'Cor — Rodapé'),
+      ...camposLogoConecta(),
+    ],
+    render: ConectaCalendarioCard,
+  },
+  {
     id: 'conecta-foto',
     clienteSlug: 'conecta',
     clienteNome: 'Conecta · Núcleo de Negócios ACIGRA',
@@ -1551,37 +1584,50 @@ export const TEMPLATES: Template[] = [
       campoCor('titulo', 'Cor — Título'),
       campoTam('apoio', 'Tamanho — Data/local'),
       campoCor('apoio', 'Cor — Data/local'),
-      campoCorLogoConecta(),
+      ...camposLogoConecta(),
     ],
     render: ConectaFotoCard,
   },
   {
-    id: 'conecta-calendario',
+    id: 'conecta-capa',
     clienteSlug: 'conecta',
     clienteNome: 'Conecta · Núcleo de Negócios ACIGRA',
-    nome: 'Calendário do mês',
+    nome: 'Capa',
     descricao:
-      'Mês em destaque (peso ultrafino) + ano em turquesa, com o número do ' +
-      'mês gigante ao fundo. Para anunciar os eventos do mês.',
+      'Abertura editorial: logo centralizado, tag, título light com palavra-' +
+      'chave em turquesa, linha e subtítulo. Navy ou Warm.',
     formatos: FORMATOS_CONECTA,
     campos: [
       campoFundoConecta('navy'),
-      campoTagConecta('CALENDÁRIO'),
-      { id: 'mes', label: 'Mês', tipo: 'texto', obrigatorio: true, padrao: 'Abril' },
-      { id: 'ano', label: 'Ano', tipo: 'texto', padrao: '2025' },
-      { id: 'rodape', label: 'Rodapé', tipo: 'texto', padrao: 'Eventos do mês →' },
-      { id: 'numero', label: 'Número do mês (fundo)', tipo: 'texto', maxLen: 2, padrao: '04' },
+      campoTagConecta('CONECTA'),
+      {
+        id: 'titulo',
+        label: 'Título',
+        tipo: 'textarea',
+        obrigatorio: true,
+        placeholder: 'Ex.: Conexões com "propósito"',
+        ajuda: AJUDA_KW,
+        padrao: 'Conexões com\n"propósito"',
+      },
+      {
+        id: 'subtitulo',
+        label: 'Subtítulo (opcional)',
+        tipo: 'textarea',
+        placeholder: 'Uma linha de apoio…',
+        padrao: 'O núcleo de negócios da ACIGRA em Gravataí.',
+      },
+      { id: 'deslize', label: 'Rodapé (ex.: Deslize →)', tipo: 'texto', padrao: 'Deslize →' },
       campoTam('tag', 'Tamanho — Tag'),
       campoCor('tag', 'Cor — Tag'),
-      campoTam('mes', 'Tamanho — Mês'),
-      campoCor('mes', 'Cor — Mês'),
-      campoTam('ano', 'Tamanho — Ano'),
-      campoCor('ano', 'Cor — Ano'),
-      campoTam('rodape', 'Tamanho — Rodapé'),
-      campoCor('rodape', 'Cor — Rodapé'),
-      campoCorLogoConecta(),
+      campoTam('titulo', 'Tamanho — Título'),
+      campoCor('titulo', 'Cor — Título'),
+      campoTam('subtitulo', 'Tamanho — Subtítulo'),
+      campoCor('subtitulo', 'Cor — Subtítulo'),
+      campoTam('deslize', 'Tamanho — Rodapé'),
+      campoCor('deslize', 'Cor — Rodapé'),
+      ...camposLogoConecta(),
     ],
-    render: ConectaCalendarioCard,
+    render: ConectaCapaCard,
   },
   {
     id: 'conecta-lista',
@@ -1615,7 +1661,7 @@ export const TEMPLATES: Template[] = [
       campoCor('titulo', 'Cor — Título'),
       campoTam('itens', 'Tamanho — Itens'),
       campoCor('itens', 'Cor — Itens'),
-      campoCorLogoConecta(),
+      ...camposLogoConecta(),
     ],
     render: ConectaListaCard,
   },
@@ -1654,34 +1700,9 @@ export const TEMPLATES: Template[] = [
       campoCor('texto', 'Cor — Texto'),
       campoTam('deslize', 'Tamanho — Rodapé'),
       campoCor('deslize', 'Cor — Rodapé'),
-      campoCorLogoConecta(),
+      ...camposLogoConecta(),
     ],
     render: ConectaEducativoCard,
-  },
-  {
-    id: 'conecta-frase',
-    clienteSlug: 'conecta',
-    clienteNome: 'Conecta · Núcleo de Negócios ACIGRA',
-    nome: 'Frase de virada',
-    descricao:
-      'Slide de impacto: aspas decorativas e uma frase centralizada em peso ' +
-      'leve, com a palavra-chave em turquesa.',
-    formatos: FORMATOS_CONECTA,
-    campos: [
-      campoFundoConecta('navy'),
-      {
-        id: 'frase',
-        label: 'Frase',
-        tipo: 'textarea',
-        obrigatorio: true,
-        ajuda: AJUDA_KW,
-        padrao: 'Empresas crescem quando\nas pessoas por trás delas\ncrescem "juntas".',
-      },
-      campoTam('frase', 'Tamanho — Frase'),
-      campoCor('frase', 'Cor — Frase'),
-      campoCorLogoConecta(),
-    ],
-    render: ConectaFraseCard,
   },
   {
     id: 'conecta-cta',
@@ -1710,7 +1731,7 @@ export const TEMPLATES: Template[] = [
       campoCor('frase', 'Cor — Frase'),
       campoTam('exclusivo', 'Tamanho — Exclusividade'),
       campoCor('exclusivo', 'Cor — Exclusividade'),
-      campoCorLogoConecta(),
+      ...camposLogoConecta(),
     ],
     render: ConectaCtaCard,
   },
