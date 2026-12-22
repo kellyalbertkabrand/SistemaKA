@@ -538,3 +538,24 @@
   letter-spacing: 0.14em;
   color: var(--t-400);
 }
+
+/* Bloco de enquadramento da foto (posição + zoom). Ganhou título e dica em
+   dez/2026: sem o "Tamanho da foto" ao lado (que só existe nos cards com área),
+   o Zoom passou a ser O controle de recorte, e precisava se explicar. */
+.ajuste-foto__titulo {
+  display: block;
+  font-family: var(--body);
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--marinho, #152535);
+  opacity: 0.75;
+  margin-bottom: 0.55rem;
+}
+.ajuste-foto__dica {
+  margin: 0.5rem 0 0;
+  font-family: var(--body);
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: rgba(21, 37, 53, 0.6);
+}

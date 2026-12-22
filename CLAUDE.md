@@ -1992,6 +1992,39 @@ só a foto** — é o card de abertura de carrossel.
   todo)"). O valor é o mesmo, então **trocar de modo não perde a foto** já
   escolhida. O véu (`campoVeuForma`) só aparece no modo inteiro.
 
+### ENQUADRAR A FOTO — o slider morto que parecia "zoom quebrado" (dez/2026)
+
+> "esse zoom não está funcionando bem… tem umas bordas ali, eu não quero que
+> apareça… mas quando eu vou dar um zoom, não aparece pra mim."
+
+O zoom **sempre funcionou** — varri os 33 cards com foto, movendo o slider e
+comparando o desenho: nenhum deixou de aplicar, nem na tela nem no PNG. O que
+estava errado era o controle de cima.
+
+- **O bug:** o `CamposEditor` desenhava **"Tamanho da foto"** (`${id}_area`) em
+  TODO campo de imagem, mas só **9 cards** leem esse valor. Nos outros **24** —
+  toda foto sangrada: Martini e Forma inteiras, 1:1 e imagem do Conecta,
+  `shapes-imagem`, `grazi-capa` — o slider aparecia e **não fazia nada**. É
+  justamente o controle que a pessoa procura para "deixar a foto maior ou
+  menor", então ela arrastava, nada mudava, e a conclusão era "o zoom quebrou".
+- **A correção:** `CampoImagem.area?: boolean` (`types.ts`). O editor só mostra
+  "Tamanho da foto" quando o card declara `area: true`. Marcados os 8 que usam
+  (`shapes-produto/capa/frase/grafismo/cores/forma/cta` e `grazi-frase-foto`);
+  o `ka-midia` segue no `redimensionavel2d`, que é outro controle.
+  ⚠️ **Card novo com foto de fundo NÃO declara `area`** — quem recorta ali é o
+  Zoom. Declarar sem o render usar faz o bug voltar.
+- **O bloco de enquadramento ganhou nome e dica:** título "Enquadrar a foto",
+  o zoom virou **"Aproximar (zoom) — 135%"** (com o valor à mostra, que num
+  slider sem número ninguém sabe onde está) e uma linha dizendo para que serve
+  ("aproxime para cortar bordas ou tarjas"). Teto do zoom 250% → **300%**.
+- ⚠️ `areaPadrao` continua declarado em cards que o ignoram — é inofensivo
+  (`valoresPadrao` semeia um valor que ninguém lê), mas **não serve de sinal**:
+  quem manda é `area`.
+- Conferido: 0 sliders mortos na varredura depois da correção, os 9 que
+  funcionavam intactos, e o zoom saindo no PNG exportado (2160×2700) em três
+  caminhos de render diferentes (`Midia` do Conecta, `Fundo` da Forma e do
+  Martini).
+
 ### SALVAR NO ROLO DA CÂMERA — o estúdio conhece o aparelho (dez/2026)
 
 > "o estúdio tem que identificar se a pessoa está no iOS, no Android, num

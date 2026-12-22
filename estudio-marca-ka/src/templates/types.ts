@@ -52,6 +52,17 @@ export interface CampoTexto extends CampoBase {
 
 export interface CampoImagem extends CampoBase {
   tipo: 'imagem'
+  /**
+   * O card desenha a foto DENTRO de uma área cujo tamanho o cliente muda
+   * (o render lê `${id}_area`). Só então o editor mostra "Tamanho da foto".
+   *
+   * ⚠️ Nasceu de um bug (dez/2026): o slider aparecia em TODO campo de imagem,
+   * inclusive nos 24 cards de foto sangrada, que o ignoram — a KA arrastava
+   * "Tamanho da foto", nada acontecia, e parecia que o zoom estava quebrado.
+   * Card novo com foto de fundo NÃO deve declarar `area`; quem recorta ali é o
+   * Zoom. Conferido card a card, no navegador, comparando o desenho.
+   */
+  area?: boolean
   /** Tamanho inicial da foto (%) no slider "Tamanho da foto". Padrão 92. */
   areaPadrao?: number
   /** Aceita também vídeo (mp4/mov/webm) além de imagem. */

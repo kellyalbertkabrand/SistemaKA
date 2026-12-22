@@ -247,7 +247,7 @@ export function CamposEditor({ campos, valores, onSet, idPrefix = '' }: Props) {
                       onChange={(e) => onSet(`${c.id}_alt`, Number(e.target.value))}
                     />
                   </div>
-                ) : (
+                ) : c.area ? (
                   <div className="ajuste-foto tamanho-foto">
                     <label>Tamanho da foto</label>
                     <input
@@ -258,7 +258,7 @@ export function CamposEditor({ campos, valores, onSet, idPrefix = '' }: Props) {
                       onChange={(e) => onSet(`${c.id}_area`, Number(e.target.value))}
                     />
                   </div>
-                )}
+                ) : null}
                 {valores[c.id] && (
                   <>
                     {String(valores[`${c.id}_kind`]) === 'video' ||
@@ -280,6 +280,7 @@ export function CamposEditor({ campos, valores, onSet, idPrefix = '' }: Props) {
                       <img className="img-preview" src={String(valores[c.id])} alt="pré-visualização" />
                     )}
                     <div className="ajuste-foto">
+                      <strong className="ajuste-foto__titulo">Enquadrar a foto</strong>
                       <label>Posição horizontal</label>
                       <input
                         type="range"
@@ -296,14 +297,18 @@ export function CamposEditor({ campos, valores, onSet, idPrefix = '' }: Props) {
                         value={Number(valores[`${c.id}_y`] ?? 50)}
                         onChange={(e) => onSet(`${c.id}_y`, Number(e.target.value))}
                       />
-                      <label>Zoom</label>
+                      <label>Aproximar (zoom) — {Number(valores[`${c.id}_zoom`] ?? 100)}%</label>
                       <input
                         type="range"
                         min={100}
-                        max={250}
+                        max={300}
                         value={Number(valores[`${c.id}_zoom`] ?? 100)}
                         onChange={(e) => onSet(`${c.id}_zoom`, Number(e.target.value))}
                       />
+                      <p className="ajuste-foto__dica">
+                        Aproxime para cortar bordas ou tarjas da imagem, e use as posições para
+                        escolher que parte fica à mostra.
+                      </p>
                     </div>
                   </>
                 )}
