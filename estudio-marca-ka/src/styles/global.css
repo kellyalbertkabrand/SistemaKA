@@ -36,6 +36,18 @@ body,
   min-height: 100%;
   max-width: 100%;
 }
+/* QUEBRA DE PALAVRA (dez/2026) — vale para TODO o app, estúdios inclusive.
+   `overflow-wrap` é herdado, então uma regra aqui alcança a arte de qualquer
+   marca sem precisar listar card por card (a Shapes, por exemplo, não tem uma
+   classe-raiz comum). Sem isso, uma palavra mais larga que a coluna corre por
+   baixo da margem e some na borda do card — a célula do título do mosaico tem
+   `overflow: hidden`, então ela era CORTADA no meio em vez de quebrar.
+   ⚠️ `break-word`, NÃO `anywhere`: o primeiro não mexe no tamanho min-content,
+   então nenhum grid/flex muda de medida por causa dele. */
+html {
+  overflow-wrap: break-word;
+}
+
 /* Trava o deslize horizontal no celular sem quebrar o menu fixo (sticky).
    overflow-x: clip não cria um container de rolagem como o 'hidden'.
    Aplicado em html + body + #root para conter também iOS antigo. */

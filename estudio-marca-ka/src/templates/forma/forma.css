@@ -201,10 +201,14 @@
   display: grid;
   gap: calc(var(--f-gap) * var(--f-escala));
 }
-/* A: título no alto à direita, foto grande à esquerda, duas à direita. */
+/* A: título no alto à direita, foto grande à esquerda, duas à direita.
+   A faixa do título CRESCE conforme o texto (mínimo 25%) e as duas fotos
+   cedem a altura — com piso de 20% cada, que é o limite: daí em diante o
+   texto é cortado em vez de comer as fotos. Os fatores 37/38 mantêm a
+   proporção exata que as linhas tinham quando eram fixas. */
 .f-mosaico--a {
   grid-template-columns: 52% auto;
-  grid-template-rows: 25% 37% 38%;
+  grid-template-rows: minmax(25%, auto) minmax(20%, 37fr) minmax(20%, 38fr);
 }
 .f-mosaico--a .f-mos__foto1 {
   grid-column: 1;
@@ -222,10 +226,11 @@
   grid-column: 2;
   grid-row: 3;
 }
-/* B: foto grande à esquerda, duas à direita, título embaixo à esquerda. */
+/* B: foto grande à esquerda, duas à direita, título embaixo à esquerda.
+   Mesma ideia do A, mas aqui o título é a ÚLTIMA linha (o "rodapé" do card). */
 .f-mosaico--b {
   grid-template-columns: 52% auto;
-  grid-template-rows: 40% 30% 30%;
+  grid-template-rows: minmax(20%, 40fr) minmax(20%, 30fr) minmax(30%, auto);
 }
 .f-mosaico--b .f-mos__foto1 {
   grid-column: 1;
@@ -243,10 +248,11 @@
   grid-column: 1;
   grid-row: 3;
 }
-/* Uma foto só, com a faixa do título embaixo (card Ambiente). */
+/* Uma foto só, com a faixa do título embaixo (card Ambiente). A foto cede
+   até 45% da altura; abaixo disso ela deixaria de ser a imagem do card. */
 .f-mosaico--solo {
   grid-template-columns: 100%;
-  grid-template-rows: 74% 26%;
+  grid-template-rows: minmax(45%, 74fr) minmax(26%, auto);
 }
 .f-mosaico--solo .f-mos__foto1 {
   grid-column: 1;
@@ -393,6 +399,14 @@
   margin: 0;
   white-space: pre-line;
 }
+/* Nenhum texto mais largo que o card. ⚠️ `.f-conteudo` é um flex em coluna
+   com os itens centralizados, então um título vira um item do tamanho da
+   MAIOR PALAVRA (medido: 861px num card de 360) e a quebra de linha não tem
+   onde agir — a palavra sai pela lateral. Com o teto, ela quebra. */
+.f-conteudo > * {
+  max-width: 100%;
+}
+
 .f-assinatura {
   font-family: var(--f-sans);
   font-size: calc(26px * var(--f-escala) * var(--t, 1));
@@ -607,4 +621,16 @@
   font-weight: 500;
   line-height: 1.1;
   margin: 0;
+}
+
+/* ---- Teto de largura dos textos (dez/2026) -------------------------------
+   ⚠️ A causa: num flex com os itens centralizados, a largura do item é
+   fit-content, cujo PISO é o min-content — e o min-content de uma palavra sem
+   espaço é a palavra inteira. Resultado: a caixa ficava mais larga que o card
+   (medido: 334px num card de 360) e o texto saía pela lateral. Com o teto, a quebra de linha
+   (`overflow-wrap: break-word`, global) tem onde agir.
+   ⚠️ Teto PONTUAL, não `.container > *`: elementos que sangram de propósito
+   com margem negativa seriam encolhidos por um teto genérico. */
+.f-depo__corpo > * {
+  max-width: 100%;
 }

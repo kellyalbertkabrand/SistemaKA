@@ -609,3 +609,21 @@
 .conecta-imagem.assin-direita .img-assin {
   justify-content: flex-end;
 }
+
+/* ---- Teto de largura dos textos (dez/2026) -------------------------------
+   ⚠️ A causa: num flex com os itens centralizados, a largura do item é
+   fit-content, cujo PISO é o min-content — e o min-content de uma palavra sem
+   espaço é a palavra inteira. Resultado: a caixa ficava mais larga que o card
+   (medido: 479px num card de 360) e o texto saía pela lateral. Com o teto, a quebra de linha
+   (`overflow-wrap: break-word`, global) tem onde agir.
+   ⚠️ Teto PONTUAL, não `.container > *`: elementos que sangram de propósito
+   com margem negativa seriam encolhidos por um teto genérico. */
+.conecta-fb .head > * {
+  max-width: 100%;
+}
+/* O selo é `absolute` a 48px da esquerda, então um teto de 100% ainda o
+   deixaria passar 48px da borda direita: o desconto devolve a mesma folga
+   dos dois lados. */
+.conecta-1a1 .um-selo {
+  max-width: calc(100% - 96px);
+}

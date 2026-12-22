@@ -2068,6 +2068,52 @@ Eram DUAS coisas, e a primeira era um bug de verdade.
   **0 px escondidos** em todos, botão ausente no computador, pop-up abrindo
   72% maior no iPhone e fechando no ×.
 
+### O TEXTO QUE VAZAVA PELA LATERAL E A FOTO QUE NÃO CEDIA (dez/2026)
+
+> "quando eu digitar o texto menor tem que ter a quebra do texto assim que
+> chegar nas laterais da imagem… conforme for escrevendo os textos é importante
+> ir descendo as imagens… Mas com um limite"
+
+Dois defeitos diferentes no mesmo card (Forma, Mosaico), os dois reais.
+
+**1 · A palavra não quebrava — vale em TODOS os estúdios.** `html` passou a ter
+`overflow-wrap: break-word` em `global.css` (é herdado, então alcança a arte de
+qualquer marca sem listar card por card — a Shapes nem tem classe-raiz comum).
+⚠️ `break-word` e **não** `anywhere`: o primeiro não mexe no tamanho min-content,
+então nenhum grid/flex muda de medida por causa dele.
+
+Só isso não bastou em 10 dos 56 modelos: num flex com `align-items: center` a
+largura do item é fit-content, cujo **piso é o min-content** — e o min-content de
+uma palavra sem espaço é a palavra inteira. A caixa ficava mais larga que o card
+(medido: `.numero` do ka-passo com **1353px num card de 360**) e a quebra não
+tinha onde agir. Entrou um **teto pontual** `max-width: 100%` em cada um:
+`.f-conteudo > *` e `.f-depo__corpo > *` (Forma), `.conecta-fb .head > *` e
+`.conecta-1a1 .um-selo` (Conecta, este com `calc(100% - 96px)` porque é
+`absolute` a 48px da esquerda), `.m-numero` (Martini), `.shapes-capa .titulo > *`
+e `.shapes-cta .botao`, `.ka-passo .numero` e `.ka-cta .botao`,
+`.grazi-cta .produto` e `.grazi-comp .comp-item > *`.
+⚠️ **Teto PONTUAL, nunca `.container > *` genérico:** `.m-faixa` da Martini
+sangra de propósito com `margin: 0 -86px`, e um teto de 100% a encolheria,
+matando a sangria. Antes de pôr um teto novo, procurar margem negativa /
+`calc(100% + …)` no CSS daquela marca.
+
+**2 · O mosaico não cedia altura.** `.f-mosaico--a/--b/--solo` tinham linhas
+FIXAS (`25% 37% 38%`), então o texto maior sumia atrás da foto. Agora a faixa do
+título é `minmax(<mínimo>, auto)` e as fotos são tracks flexíveis com **piso de
+20%** — é o "limite" que a KA pediu: o título cresce de 25% para até ~55% da
+altura e daí em diante o texto é cortado em vez de comer as fotos. Os fatores
+`37fr/38fr` preservam a proporção exata que as linhas fixas tinham.
+⚠️ **Bug antigo consertado junto:** `25% + 37% + 38%` = 100% **mais** as calhas,
+então a foto grande media **104,6%** da altura do grid e invadia ~51px (em
+pixels de card) a faixa do rodapé. Com tracks `fr` ela fecha em 100%.
+
+Conferido: varredura dos **56 modelos** das 6 marcas com uma palavra sem espaço
+→ 0 textos fora do card (eram 10). Regressão por imagem: os 56 cards com os
+valores padrão, antes × depois → **51 pixel-idênticos**, 3 são o mosaico (a
+mudança pretendida) e 2 da Martini são ruído do renderizador no logo do rodapé
+(provado: a MESMA build fotografada duas vezes dá a mesma diferença de 1341px).
+No iPhone 390×844 e no PNG exportado 2160×2700 os dois casos saem certos.
+
 ### SALVAR NO ROLO DA CÂMERA — o estúdio conhece o aparelho (dez/2026)
 
 > "o estúdio tem que identificar se a pessoa está no iOS, no Android, num

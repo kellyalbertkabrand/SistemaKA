@@ -109,7 +109,12 @@
   letter-spacing: 0;
   text-transform: none;
   margin-left: 14px;
-  white-space: nowrap;
+  /* Sem `nowrap`: ele segurava a palavra em uma linha só e, quando ela não
+     cabia, o texto saía pela lateral do card (medido: 747px num card de 360).
+     Com o teto + quebra normal, uma palavra curta continua numa linha só
+     (nada muda nos cards já montados) e a comprida quebra na borda. */
+  max-width: 100%;
+  white-space: normal;
 }
 .grazi-card .grazi-btn {
   margin-top: calc(56px * var(--e));
@@ -603,4 +608,17 @@
   font-size: calc(42px * var(--e));
   line-height: 1.5;
   white-space: pre-line;
+}
+
+/* ---- Teto de largura dos textos (dez/2026) -------------------------------
+   ⚠️ A causa: num flex com os itens centralizados, a largura do item é
+   fit-content, cujo PISO é o min-content — e o min-content de uma palavra sem
+   espaço é a palavra inteira. Resultado: a caixa ficava mais larga que o card
+   (medido: 657px num card de 360) e o texto saía pela lateral. Com o teto, a quebra de linha
+   (`overflow-wrap: break-word`, global) tem onde agir.
+   ⚠️ Teto PONTUAL, não `.container > *`: elementos que sangram de propósito
+   com margem negativa seriam encolhidos por um teto genérico. */
+.grazi-cta .produto,
+.grazi-comp .comp-item > * {
+  max-width: 100%;
 }

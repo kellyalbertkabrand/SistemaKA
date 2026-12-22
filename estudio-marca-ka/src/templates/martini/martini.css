@@ -403,3 +403,15 @@
 .martini-card.claro .m-credencial {
   border-color: rgba(33, 27, 19, 0.3);
 }
+
+/* ---- Teto de largura dos textos (dez/2026) -------------------------------
+   ⚠️ A causa: num flex com os itens centralizados, a largura do item é
+   fit-content, cujo PISO é o min-content — e o min-content de uma palavra sem
+   espaço é a palavra inteira. Resultado: a caixa ficava mais larga que o card
+   (medido: 1145px num card de 360) e o texto saía pela lateral. Com o teto, a quebra de linha
+   (`overflow-wrap: break-word`, global) tem onde agir.
+   ⚠️ Teto PONTUAL, não `.container > *`: elementos que sangram de propósito
+   com margem negativa seriam encolhidos por um teto genérico. */
+.m-numero {
+  max-width: 100%;
+}

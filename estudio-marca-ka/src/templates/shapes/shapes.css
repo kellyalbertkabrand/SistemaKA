@@ -741,3 +741,16 @@
   margin-top: 4px;
   white-space: pre-line;
 }
+
+/* ---- Teto de largura dos textos (dez/2026) -------------------------------
+   ⚠️ A causa: num flex com os itens centralizados, a largura do item é
+   fit-content, cujo PISO é o min-content — e o min-content de uma palavra sem
+   espaço é a palavra inteira. Resultado: a caixa ficava mais larga que o card
+   (medido: 897px num card de 360) e o texto saía pela lateral. Com o teto, a quebra de linha
+   (`overflow-wrap: break-word`, global) tem onde agir.
+   ⚠️ Teto PONTUAL, não `.container > *`: elementos que sangram de propósito
+   com margem negativa seriam encolhidos por um teto genérico. */
+.shapes-capa .titulo > *,
+.shapes-cta .botao {
+  max-width: 100%;
+}
