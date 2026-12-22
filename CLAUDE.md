@@ -2330,6 +2330,18 @@ salvava um "KA" escrito "Estúdio KA" no celular dele.
   do monograma oficial de cada marca: Conecta = o símbolo espiral (C), Forma =
   o monograma sólido (F), KA = o KA, Martini = o escudo, Shapes = a concha
   (rasterizada do `simbolos-concha.svg`, que é prancha — usa o `recorte`).
+- **O NOME é "Estúdio <Marca>" (dez/2026):** Estúdio Conecta · Estúdio Forma ·
+  Estúdio Shapes · Estúdio Martini · Estúdio KA. Está em DOIS lugares, porque
+  cada sistema lê o seu: `ICONES_MARCA.nome` em `iconeMarca.ts` (o iPhone, via
+  `apple-mobile-web-app-title`) e o `short_name` de cada
+  `public/icones/<slug>/manifest.webmanifest` (o Android). Mudar um só deixa os
+  dois aparelhos com nomes diferentes.
+  ⚠️ O iPhone corta o rótulo embaixo do ícone por volta de 12 letras, então
+  "Estúdio Conecta" (15) pode sair "Estúdio Con…". Foi pedido assim mesmo, e a
+  pessoa pode reescrever na hora de salvar.
+  ⚠️ O `start_url` do manifest continua `/<slug>`: no endereço próprio da marca
+  ele cai no `*` do `RotasDaMarca` e volta para `/`, que já é o estúdio — certo
+  nos dois endereços, sem precisar de manifest condicional.
 - **Grazi fica de fora** de propósito: não existe arquivo de logo dela no repo,
   então cai no ícone da KA (é o fallback de `ICONES_MARCA`).
 - ⚠️ **Não dá para testar iPhone/Android de verdade aqui.** O que foi conferido

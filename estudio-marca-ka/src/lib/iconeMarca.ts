@@ -25,11 +25,11 @@ export interface IconeMarca {
 
 /** Marcas que têm monograma próprio em `public/icones/<slug>/`. */
 export const ICONES_MARCA: Record<string, IconeMarca> = {
-  conecta: { nome: 'Conecta', tema: '#1B2A4A' },
-  forma: { nome: 'Forma', tema: '#5E4433' },
+  conecta: { nome: 'Estúdio Conecta', tema: '#1B2A4A' },
+  forma: { nome: 'Estúdio Forma', tema: '#5E4433' },
   ka: { nome: 'Estúdio KA', tema: '#152535' },
-  martini: { nome: 'Martini', tema: '#37433B' },
-  shapes: { nome: 'Shapes', tema: '#FF7829' },
+  martini: { nome: 'Estúdio Martini', tema: '#37433B' },
+  shapes: { nome: 'Estúdio Shapes', tema: '#FF7829' },
 }
 
 // O estado original do index.html, para conseguir voltar atrás.
