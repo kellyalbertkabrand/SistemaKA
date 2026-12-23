@@ -2,24 +2,7 @@ import { useState, type FormEvent } from 'react'
 import { Link, Navigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import { Loading } from '../components/Loading'
-import { lerPref } from '../lib/ui'
-import { clientesComTemplates } from '../templates/registry'
-import { ICONES_MARCA } from '../lib/iconeMarca'
-
-// A VOLTA PARA O ESTÚDIO (dez/2026).
-//
-// Um atalho que o cliente salvou ANTES aponta para a raiz do site, e a raiz
-// agora pede login — para ele, um beco sem saída ("fui entrar e apareceu esta
-// tela"). Se ESTE aparelho já abriu um estúdio, o login oferece a volta.
-//
-// Só a marca que este aparelho usou: a lista de clientes da KA não aparece.
-function estudioDesteAparelho(): { slug: string; rotulo: string } | null {
-  const slug = lerPref<string>('ka.ultimoEstudio', '')
-  if (!slug) return null
-  const marca = clientesComTemplates().find((c) => c.slug === slug)
-  if (!marca) return null
-  return { slug, rotulo: ICONES_MARCA[slug]?.nome ?? `estúdio da ${marca.nome}` }
-}
+import { estudioDesteAparelho } from '../lib/ultimoEstudio'
 
 export function Login() {
   const { session, loading, isAdmin, erroLogin, signIn, signInGoogle } = useAuth()

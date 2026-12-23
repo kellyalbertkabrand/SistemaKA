@@ -182,8 +182,8 @@ em vez de criar slide sem foto. Também tem Desfazer/Refazer, rascunho automáti
 > Agora `/ka` é o **estúdio da marca KA** (gerar layouts), igual a `/shapes`.
 > O painel administrativo completo fica em **`/admin`** (e na raiz `/`).
 
-- `/` → **AdminPanel** (painel da KA, público hoje — lista clientes)
-- `/admin` → **AdminPanel** completo/protegido (admin) — é o hub de gestão
+- `/` → **Raiz** (página neutra; ver "A RAIZ NÃO É MAIS O PAINEL")
+- `/admin` → **AdminPanel** — o painel da KA, o hub de gestão
 - `/ka` → **DemoStudio** da marca KA (cai na rota dinâmica `/:slug`)
 - `/login` → Login (Supabase)
 - `/estudio` → Studio do cliente (protegido)
@@ -2416,6 +2416,47 @@ e-mail em `mail.`/`webmail.`).
 O ícone do atalho já acompanha: `useIconeDaMarca` roda no `BrandStudio`, então
 naquele endereço o `<head>` nasce com o C do Conecta e o nome "Conecta"
 (conferido: `apple-touch-icon` = `/icones/conecta/...`, manifest próprio).
+
+### A RAIZ NÃO É MAIS O PAINEL (dez/2026) — `pages/Raiz.tsx`
+
+> "Eu simplesmente mandei o meu sistema para um monte de pessoas." … "Não tem
+> um jeito mais fácil da gente fazer?"
+
+O endereço próprio por marca (seção acima) é o acabamento, mas depende de DNS
+e de uma configuração por marca — e os links JÁ enviados apontam para
+`estudiodemarca.kellyalbert.com.br/<marca>`. O remédio que não depende de nada
+disso e vale para todas as marcas de uma vez: **tirar o painel da raiz**.
+
+- **`/`** → `Raiz.tsx`, uma página neutra: o cartão do login (reaproveita
+  `.auth-wrap`/`.auth-card` + `.raiz-*`), a marca da KA e **nada do negócio**.
+  Se ESTE aparelho já abriu um estúdio (`ka.ultimoEstudio`), mostra
+  **"Abrir o Estúdio <Marca>"** — é o caso do cliente que apagou o caminho sem
+  querer. Aparelho novo vê só a frase ("o endereço do seu estúdio termina com o
+  nome da sua marca").
+- **`/admin`** → o painel. A rota já existia; agora é O endereço dele. O
+  `start_url` de `public/site.webmanifest` passou a `/admin` (o atalho da KA),
+  o logotipo do `SiteHeader` aponta para `/admin` (antes `/`, que agora sairia
+  do painel) e `irPara('inicio')` no `AdminPanel` também.
+- **`/<marca>`, `/vm-rocks`, cadastros e links por token**: inalterados.
+- **Link antigo `/?aba=clientes&id=…`** continua valendo: a `Raiz` redireciona
+  para o caminho limpo (mesma lógica que estava no `AdminPanel`, que não é mais
+  alcançado pela raiz).
+
+⚠️ **A raiz NÃO traz link para o painel, de propósito.** Com `ACESSO_ABERTO =
+true` qualquer link dali seria a porta que esta página existe para fechar. Quem
+souber `/admin` entra — a proteção aqui é a mesma do endereço próprio: não
+estar à vista. Trancar de verdade continua sendo o modo seguro (regras + papéis).
+
+⚠️ `estudioDesteAparelho()` saiu do `Login.tsx` para **`src/lib/ultimoEstudio.ts`**
+(usado pelas duas telas). Continua devolvendo **só a marca deste aparelho** —
+a lista de clientes da KA nunca aparece para o cliente de uma delas.
+
+Conferido no navegador, 14 casos, 0 erro de página: `/` neutra nos dois estados
+(aparelho novo e aparelho do Conecta, com o botão levando a `/conecta`);
+`/admin`, `/clientes` e `/cobrancas` abrindo o painel; `/conecta` e `/forma`
+com os cartões; `/?aba=clientes` → `/clientes`; `/vm-rocks` e `/cadastro`
+públicos; `conecta.localhost/` e `conecta.localhost/clientes` no estúdio do
+Conecta; e o clique no logotipo dentro do painel voltando para `/admin`.
 
 ### PAINEL DESTRANCADO DE NOVO — `ACESSO_ABERTO = true` (dez/2026)
 

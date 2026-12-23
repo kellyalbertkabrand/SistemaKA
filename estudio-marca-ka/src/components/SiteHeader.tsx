@@ -74,9 +74,12 @@ export function SiteHeader({ itens = [], ativo, onSelecionar }: Props) {
 
   return (
     <header className="ka-top" ref={topRef}>
+      {/* /admin e não "/": a raiz virou página neutra (ver pages/Raiz.tsx), e
+          clicar no logotipo tem que voltar para a HOME DO PAINEL, não sair
+          dele. */}
       <Link
         className="ka-logo"
-        to="/"
+        to="/admin"
         aria-label="KA, Inteligência para Marcas — voltar ao início"
         onClick={() => setAberto(false)}
       >

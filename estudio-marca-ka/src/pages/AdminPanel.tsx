@@ -295,7 +295,9 @@ export function AdminPanel() {
 
   function irPara(id: Aba) {
     if (id !== 'inicio' && !ABAS_VALIDAS.includes(id)) return
-    navigate(id === 'inicio' ? '/' : `/${id}`)
+    // 'inicio' = a home do painel, que vive em /admin (a raiz virou página
+    // neutra — ver pages/Raiz.tsx).
+    navigate(id === 'inicio' ? '/admin' : `/${id}`)
   }
   function abrirMarca(s: string) {
     navigate(`/estudio?marca=${encodeURIComponent(s)}`)

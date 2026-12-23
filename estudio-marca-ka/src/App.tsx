@@ -5,6 +5,7 @@ import { ProtectedRoute } from './components/ProtectedRoute'
 import { Login } from './pages/Login'
 import { DemoStudio } from './pages/DemoStudio'
 import { AdminPanel } from './pages/AdminPanel'
+import { Raiz } from './pages/Raiz'
 import { Studio } from './pages/Studio'
 import { NotFound } from './pages/NotFound'
 import { OrcamentoPublico } from './pages/publico/OrcamentoPublico'
@@ -68,24 +69,14 @@ export default function App() {
       <ToastProvider>
         <BrowserRouter>
           <Routes>
-          {/* Painel administrativo da KA (gestão). Fica na raiz e em /admin.
-              O /ka agora é o ESTÚDIO da marca KA (cai na rota dinâmica /:slug
-              lá embaixo), igual ao /shapes.
+          {/* A RAIZ NÃO É O PAINEL (dez/2026). Quem recebe o link de um estúdio
+              (".../conecta") e apaga o trecho depois da barra cai AQUI, numa
+              página sem nada do negócio da KA — antes caía na gestão. O painel
+              mora em /admin (lá embaixo). Ver pages/Raiz.tsx.
 
-              PROTEGIDO: a raiz e as seções exigem o login de admin da KA — do
-              contrário, quem recebesse o link de um estúdio podia apagar o
-              trecho depois da barra e cair no painel (clientes, cobranças,
-              financeiro). Enquanto ACESSO_ABERTO for `true` o guarda deixa
-              todo mundo passar, então a tranca de verdade é aquela chave
-              (ver lib/config.ts). */}
-          <Route
-            path="/"
-            element={
-              <ProtectedRoute papel="admin">
-                <AdminPanel />
-              </ProtectedRoute>
-            }
-          />
+              O /ka é o ESTÚDIO da marca KA (rota dinâmica /:slug), igual ao
+              /shapes. */}
+          <Route path="/" element={<Raiz />} />
 
           {/* URLs LIMPAS de cada seção do painel (ex.: /clientes, /financeiro).
               O AdminPanel lê a seção do caminho. Ficam ANTES da rota dinâmica
@@ -143,6 +134,11 @@ export default function App() {
 
           {/* Fluxo autenticado (para o futuro: logins de cliente) */}
           <Route path="/login" element={<Login />} />
+          {/* O PAINEL DA KA (gestão). Este é o endereço dele desde que a raiz
+              virou página neutra — é o que o atalho da KA abre
+              (public/site.webmanifest). Enquanto ACESSO_ABERTO for `true` o
+              guarda deixa todo mundo passar: quem souber /admin entra, e é
+              por isso que a raiz não traz link nenhum para cá. */}
           <Route
             path="/admin"
             element={

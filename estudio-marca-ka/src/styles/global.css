@@ -483,3 +483,19 @@ textarea:focus-visible {
   border: 1px solid rgba(15, 25, 35, 0.25);
   box-shadow: none;
 }
+
+/* A RAIZ NEUTRA (dez/2026) — pages/Raiz.tsx.
+   Reaproveita o cartão do login (.auth-wrap/.auth-card). Só o texto e a folga
+   do botão são próprios: aqui não há formulário. */
+.raiz-card {
+  text-align: center;
+}
+.raiz-texto {
+  margin: 0 0 1.2rem;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--texto-2, #5b6670);
+}
+.raiz-card .btn {
+  min-height: 44px;
+}
