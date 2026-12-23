@@ -2417,7 +2417,27 @@ O ícone do atalho já acompanha: `useIconeDaMarca` roda no `BrandStudio`, entã
 naquele endereço o `<head>` nasce com o C do Conecta e o nome "Conecta"
 (conferido: `apple-touch-icon` = `/icones/conecta/...`, manifest próprio).
 
-### PAINEL TRANCADO — `ACESSO_ABERTO = false` (dez/2026)
+### PAINEL DESTRANCADO DE NOVO — `ACESSO_ABERTO = true` (dez/2026)
+
+> "o meu estúdio quero sem senha" — a KA, um dia depois da tranca.
+
+A chave voltou para `true`. A decisão dela: a proteção NÃO é a senha, é o
+**endereço próprio de cada marca** (seção acima) — lá o painel não existe, e
+apagar o caminho devolve o estúdio do cliente. O que a tranca resolvia (link
+antigo + raiz aberta) passa a ser resolvido quando cada marca tiver o domínio
+dela e `estudiodemarca.kellyalbert.com.br/<marca>` for REDIRECIONADO para
+esse domínio — aí o link já enviado deixa de ser uma porta.
+
+⚠️ **Entre uma coisa e outra a gestão fica aberta** para quem tem os links já
+enviados. A KA foi avisada e decidiu assim. Trancar de novo é uma linha
+(`false` em `src/lib/config.ts` + push); a tela de login e a volta para o
+estúdio do cliente continuam prontas e testadas.
+
+Conferido no navegador, 11 casos: `/`, `/clientes`, `/cobrancas` e
+`/financeiro` abrem sem login; em `conecta.localhost` os três caminhos da
+gestão e até `/forma` caem no estúdio do Conecta.
+
+### A TRANCA (histórico) — `ACESSO_ABERTO = false` (dez/2026)
 
 A raiz e as 15 seções do painel são `<ProtectedRoute papel="admin">` e
 **`ACESSO_ABERTO` virou `false`**. Motivo, nas palavras da KA: *"Eu
