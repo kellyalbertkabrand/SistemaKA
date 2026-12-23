@@ -2377,6 +2377,50 @@ salvava um "KA" escrito "Estúdio KA" no celular dele.
 - ⚠️ Atalho JÁ salvo no celular **não muda sozinho** — o aparelho guarda a
   imagem de quando foi salvo. Tem que apagar e salvar de novo.
 
+### O ATALHO DA MARCA ABRIA O PAINEL DA KA (dez/2026) — corrigido
+
+> "quando ela baixa no celular dela e adiciona na tela de início, aí abre o meu
+> estúdio de marca barra admin"
+
+Bug que a mudança da raiz (seção "A RAIZ NÃO É MAIS O PAINEL") introduziu: o
+`public/site.webmanifest` passou a ter **`start_url: "/admin"`**, pensando no
+atalho da KA. Mas o manifest é lido pelo APARELHO ao salvar na tela de início,
+e o `<head>` que ele lê é o que o **servidor** entregou — o
+`src/lib/iconeMarca.ts` só troca o manifest depois, com JavaScript. Então o
+atalho salvo em `/conecta` nascia com o manifest da KA e abria **a gestão
+inteira**. No Safari o link funcionava (é a URL), só o atalho é que não.
+
+Dois consertos, os dois necessários:
+
+- **`site.webmanifest`: `start_url` voltou a ser `/`.** A raiz é a página
+  neutra, e no aparelho da KA ela redireciona sozinha para `/admin`
+  (`ka.usaPainel`) — ou seja, ela continua caindo no painel e ninguém mais cai.
+- **O `<head>` de cada marca passou a nascer pronto.** `scripts/gen-og.mjs`
+  ganhou `comIconesDaMarca(html, slug)`: no HTML servido de cada estúdio
+  (`estudio-<slug>.html`, o mesmo que já carrega a prévia do WhatsApp) troca
+  `<link rel="manifest">`, os três ícones, `apple-mobile-web-app-title`,
+  `application-name` e `theme-color`. O nome e a cor saem do **manifest da
+  própria marca** (fonte única, sem repetir valores). O JS continua valendo
+  para a aba Estúdio do painel, que não tem HTML próprio.
+- **A Grazi ganhou manifest** (`public/icones/grazi/`) só para o atalho dela
+  abrir `/grazi`: os `icons` apontam para os da KA, porque não existe arquivo
+  de logotipo dela. Daí `IconeMarca.temIcones?: boolean` — `false` separa "a
+  pasta do manifest" da "pasta dos ícones", e o `gen-og.mjs` só troca o
+  `<link>` de ícone cujo arquivo existe.
+
+⚠️ **Atalho JÁ salvo não se conserta sozinho** — o aparelho guardou o
+`start_url` de quando foi salvo. Quem salvou antes precisa apagar e salvar de
+novo (mesma regra do ícone).
+
+⚠️ **Marca nova: o manifest é obrigatório**, mesmo sem logotipo. Sem ele o
+atalho cai na raiz em vez do estúdio.
+
+Conferido no navegador servindo o `dist` com as regras do `_redirects`, lendo o
+manifest que o aparelho leria: as 6 marcas abrem o próprio estúdio
+(`/conecta`, `/forma`, `/martini`, `/shapes`, `/ka`, `/grazi`), `/ver/conecta`
+idem, e raiz / `/admin` / formulário seguem em `/` — com a raiz levando ao
+painel no aparelho da KA e à página neutra num aparelho novo. 11 casos, 0 erro.
+
 ### A PRÉVIA DO LINK NO WHATSAPP, POR MARCA (dez/2026)
 
 > "quando eu mandar por WhatsApp o estúdio … vá o símbolo, o logo da marca, e

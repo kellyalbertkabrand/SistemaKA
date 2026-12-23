@@ -21,12 +21,20 @@ export interface IconeMarca {
   nome: string
   /** Cor da barra do navegador. */
   tema: string
+  /**
+   * `false` quando a marca NÃO tem monograma próprio em `public/icones/<slug>/`
+   * e segue com o da KA. É o caso da Grazi (não há arquivo de logotipo dela no
+   * projeto). O manifest dela existe mesmo assim, porque é ele que faz o
+   * ATALHO abrir o estúdio dela em vez da raiz.
+   */
+  temIcones?: boolean
 }
 
-/** Marcas que têm monograma próprio em `public/icones/<slug>/`. */
+/** Marcas com pasta própria em `public/icones/<slug>/`. */
 export const ICONES_MARCA: Record<string, IconeMarca> = {
   conecta: { nome: 'Estúdio Conecta', tema: '#1B2A4A' },
   forma: { nome: 'Estúdio Forma', tema: '#5E4433' },
+  grazi: { nome: 'Estúdio Grazi', tema: '#AF7632', temIcones: false },
   ka: { nome: 'Estúdio KA', tema: '#152535' },
   martini: { nome: 'Estúdio Martini', tema: '#37433B' },
   shapes: { nome: 'Estúdio Shapes', tema: '#FF7829' },
@@ -62,8 +70,9 @@ function trocarMeta(name: string, conteudo: string) {
 /** Põe no <head> o ícone e o nome da marca. `null` volta ao da KA. */
 export function aplicarIconeDaMarca(slug: string | null) {
   const marca = slug ? ICONES_MARCA[slug] : undefined
-  const pasta = marca ? `${PADRAO.pasta}/${slug}` : PADRAO.pasta
-  const manifest = marca ? `${pasta}/manifest.webmanifest` : PADRAO.manifest
+  // A pasta do MANIFEST e a pasta dos ÍCONES podem ser diferentes: ver temIcones.
+  const manifest = marca ? `${PADRAO.pasta}/${slug}/manifest.webmanifest` : PADRAO.manifest
+  const pasta = marca && marca.temIcones !== false ? `${PADRAO.pasta}/${slug}` : PADRAO.pasta
   // `?v=` força o navegador a reler o arquivo em vez de usar o da marca anterior.
   const v = `?v=${slug ?? 'ka'}`
 

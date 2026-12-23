@@ -1,0 +1,21 @@
+{
+  "name": "Grazi Martini",
+  "short_name": "Estúdio Grazi",
+  "description": "Estúdio de marca: gere as peças da sua marca e baixe prontas.",
+  "lang": "pt-BR",
+  "start_url": "/grazi",
+  "scope": "/",
+  "display": "browser",
+  "background_color": "#F3EEE8",
+  "theme_color": "#AF7632",
+  "icons": [
+    { "src": "/icones/icone-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icones/icone-512.png", "sizes": "512x512", "type": "image/png" },
+    {
+      "src": "/icones/icone-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

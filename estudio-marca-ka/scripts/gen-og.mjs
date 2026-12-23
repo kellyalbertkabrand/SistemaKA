@@ -11,7 +11,7 @@
 // por scripts/gerar-og-marcas.py, e ficam versionadas. Marca nova = rodar
 // aquele script e acrescentar uma linha em MARCAS aqui e em _redirects.
 
-import { readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 
 const dist = resolve('dist')
@@ -30,8 +30,50 @@ function trocarMeta(html, attr, nome, valor) {
   return html.replace(re, `$1${valor}$2`)
 }
 
+/** Troca um <link rel="..."> pelo href novo. */
+function trocarLink(html, marcador, valor) {
+  const re = new RegExp(`(<link ${marcador} href=")[^"]*(")`, 'i')
+  if (!re.test(html)) throw new Error(`não achei o <link ${marcador}> no index.html`)
+  return html.replace(re, `$1${valor}$2`)
+}
+
+/**
+ * Põe no <head> SERVIDO o ícone, o manifest e o nome da marca.
+ *
+ * ⚠️ Isto não é repetição do src/lib/iconeMarca.ts — é o conserto do bug que
+ * ele não consegue cobrir. Ao salvar o link na tela de início, o aparelho lê o
+ * <head> que o SERVIDOR entregou; o iconeMarca.ts só reescreve depois, com
+ * JavaScript. Resultado: o atalho salvo em /conecta nascia com o
+ * `/site.webmanifest` da KA e abria o PAINEL dela (quando o start_url era
+ * "/admin"). Agora o HTML de cada marca já nasce certo, e o JS só reaplica o
+ * mesmo — vale também para a aba Estúdio do painel, que não tem HTML próprio.
+ *
+ * O nome e a cor saem do manifest da própria marca (fonte única). Marca sem
+ * pasta de ícones (Grazi) fica com o da KA, como já ficava.
+ */
+function comIconesDaMarca(html, slug) {
+  const manifest = `public/icones/${slug}/manifest.webmanifest`
+  if (!existsSync(resolve(manifest))) return html
+  const marca = JSON.parse(readFileSync(resolve(manifest), 'utf8'))
+  let saida = trocarLink(html, 'rel="manifest"', `/icones/${slug}/manifest.webmanifest`)
+  // ⚠️ Só troca o ícone que EXISTE: a Grazi tem manifest (para o atalho abrir
+  // o estúdio dela) mas não tem arquivo de logotipo, então segue com o da KA.
+  const icone = (marcador, arquivo) => {
+    if (existsSync(resolve(`public/icones/${slug}/${arquivo}`))) {
+      saida = trocarLink(saida, marcador, `/icones/${slug}/${arquivo}`)
+    }
+  }
+  icone('rel="apple-touch-icon" sizes="180x180"', 'apple-touch-icon.png')
+  icone('rel="icon" type="image/png" sizes="32x32"', 'favicon-32.png')
+  icone('rel="icon" type="image/png" sizes="192x192"', 'icone-192.png')
+  saida = trocarMeta(saida, 'name', 'apple-mobile-web-app-title', marca.short_name)
+  saida = trocarMeta(saida, 'name', 'application-name', marca.short_name)
+  saida = trocarMeta(saida, 'name', 'theme-color', marca.theme_color)
+  return saida
+}
+
 /** Troca os metadados de preview do HTML por novos valores. */
-function comMeta(html, { titulo, descricao, imagem, imagemAlt, url, site }) {
+function comMeta(html, { titulo, descricao, imagem, imagemAlt, url, site, marca }) {
   let saida = html.replace(/<title>[\s\S]*?<\/title>/, `<title>${titulo}</title>`)
   saida = trocarMeta(saida, 'name', 'description', descricao)
   saida = trocarMeta(saida, 'property', 'og:title', titulo)
@@ -48,6 +90,7 @@ function comMeta(html, { titulo, descricao, imagem, imagemAlt, url, site }) {
     saida = trocarMeta(saida, 'property', 'og:url', url)
     saida = saida.replace(/(<link rel="canonical" href=")[^"]*(")/, `$1${url}$2`)
   }
+  if (marca) saida = comIconesDaMarca(saida, marca)
   return saida
 }
 
@@ -83,6 +126,7 @@ const paginas = [
     imagemAlt: alt,
     url: `${SITE}/${slug}`,
     site: `Estúdio de Marca · ${nome}`,
+    marca: slug,
   })),
 ]
 

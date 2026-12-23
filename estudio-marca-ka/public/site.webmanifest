@@ -3,7 +3,7 @@
   "short_name": "Estúdio KA",
   "description": "Painel da KA | Inteligência para Marcas: estúdio de peças e gestão do negócio.",
   "lang": "pt-BR",
-  "start_url": "/admin",
+  "start_url": "/",
   "scope": "/",
   "display": "browser",
   "background_color": "#f4f1ea",
