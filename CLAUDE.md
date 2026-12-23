@@ -2442,6 +2442,17 @@ disso e vale para todas as marcas de uma vez: **tirar o painel da raiz**.
   para o caminho limpo (mesma lógica que estava no `AdminPanel`, que não é mais
   alcançado pela raiz).
 
+**O APARELHO DA KA ENTRA PELO ENDEREÇO CURTO (dez/2026).** No computador dela
+a raiz oferecia **"Abrir o Estúdio Shapes"** (o último estúdio que ela abriu) —
+errado: na máquina dela o endereço curto é o painel, como sempre foi. O sinal é
+`ka.usaPainel` (`marcarPainelUsado()` no `useEffect` do `AdminPanel`,
+`painelDesteAparelho()` lido pela `Raiz`): **quem já abriu o painel neste
+aparelho é a KA**, e a raiz redireciona para `/admin`. O aparelho de um cliente
+nunca passa pelo painel, então nunca recebe a marca e continua caindo na página
+neutra com o estúdio dele. ⚠️ É conveniência, não segurança — quem digitar
+`/admin` ganha a marca, mas essa pessoa JÁ achou o painel. Aparelho novo da KA
+(celular trocado) precisa abrir `/admin` uma vez.
+
 ⚠️ **A raiz NÃO traz link para o painel, de propósito.** Com `ACESSO_ABERTO =
 true` qualquer link dali seria a porta que esta página existe para fechar. Quem
 souber `/admin` entra — a proteção aqui é a mesma do endereço próprio: não

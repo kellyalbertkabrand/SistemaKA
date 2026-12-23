@@ -1,4 +1,4 @@
-import { lerPref } from './ui'
+import { gravarPref, lerPref } from './ui'
 import { clientesComTemplates } from '../templates/registry'
 import { ICONES_MARCA } from './iconeMarca'
 
@@ -17,4 +17,26 @@ export function estudioDesteAparelho(): { slug: string; rotulo: string } | null 
   const marca = clientesComTemplates().find((c) => c.slug === slug)
   if (!marca) return null
   return { slug, rotulo: ICONES_MARCA[slug]?.nome ?? `estúdio da ${marca.nome}` }
+}
+
+// ESTE APARELHO É O DA KA? (dez/2026)
+//
+// A raiz virou página neutra, e no computador da KA ela oferecia "Abrir o
+// Estúdio Shapes" — o último estúdio que ELA tinha aberto. Errado: na máquina
+// dela, o endereço curto tem que ser o painel, como sempre foi.
+//
+// O sinal é simples e honesto: quem já ABRIU O PAINEL neste aparelho é a KA.
+// O aparelho de um cliente nunca passa pelo painel, então nunca recebe a
+// marca — e continua caindo na página neutra com o estúdio dele.
+//
+// ⚠️ Não é segurança, é conveniência: quem digitar /admin ganha a marca, mas
+// essa pessoa JÁ achou o painel. Trancar de verdade é o modo seguro.
+const CHAVE_PAINEL = 'ka.usaPainel'
+
+export function marcarPainelUsado() {
+  gravarPref(CHAVE_PAINEL, true)
+}
+
+export function painelDesteAparelho(): boolean {
+  return lerPref<boolean>(CHAVE_PAINEL, false) === true
 }

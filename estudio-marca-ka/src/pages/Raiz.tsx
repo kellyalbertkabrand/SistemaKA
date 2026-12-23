@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
-import { Link, useNavigate, useSearchParams } from 'react-router-dom'
-import { estudioDesteAparelho } from '../lib/ultimoEstudio'
+import { Link, Navigate, useNavigate, useSearchParams } from 'react-router-dom'
+import { estudioDesteAparelho, painelDesteAparelho } from '../lib/ultimoEstudio'
 
 // A RAIZ NÃO É MAIS O PAINEL (dez/2026).
 //
@@ -24,6 +24,11 @@ export function Raiz() {
   const navigate = useNavigate()
   const [params] = useSearchParams()
   const [estudio] = useState(estudioDesteAparelho)
+  // O APARELHO DA KA VOLTA A ENTRAR PELO ENDEREÇO CURTO (dez/2026).
+  // No computador dela a página oferecia "Abrir o Estúdio Shapes" (o último
+  // estúdio que ela tinha aberto) — na máquina dela, a raiz tem que ser o
+  // painel, como sempre foi. Quem já abriu o painel neste aparelho é ela.
+  const [ehDaKA] = useState(painelDesteAparelho)
 
   // Link ANTIGO do painel (/?aba=clientes&id=…) ainda funciona: manda para a
   // URL limpa. Sem isso, um favorito antigo da KA morreria nesta página.
@@ -40,6 +45,7 @@ export function Raiz() {
   }, [aba, params, navigate])
 
   if (aba) return null
+  if (ehDaKA) return <Navigate to="/admin" replace />
 
   return (
     <div className="auth-wrap">

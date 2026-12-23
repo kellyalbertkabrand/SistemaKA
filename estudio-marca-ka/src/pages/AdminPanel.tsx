@@ -4,6 +4,7 @@ import { SiteHeader, type ItemMenu } from '../components/SiteHeader'
 import { clientesComTemplates } from '../templates/registry'
 import { marcaVisual } from '../templates/marcas'
 import { BrandStudio } from '../components/BrandStudio'
+import { marcarPainelUsado } from '../lib/ultimoEstudio'
 import { BackupBotao } from '../components/BackupBotao'
 import { GateAdmin } from './gestao/GateAdmin'
 import { GestaoClientes } from './gestao/GestaoClientes'
@@ -272,6 +273,12 @@ export function AdminPanel() {
   // Compatibilidade com links antigos (?aba=): usados como fallback + redirect.
   const paramAba = params.get('aba') as Aba | null
   const aba: Aba = abaPath ?? (paramAba && ABAS_VALIDAS.includes(paramAba) ? paramAba : 'inicio')
+
+  // Este aparelho é o da KA (ver lib/ultimoEstudio.ts): a raiz passa a abrir o
+  // painel direto, em vez de oferecer o estúdio de um cliente.
+  useEffect(() => {
+    marcarPainelUsado()
+  }, [])
 
   // Link antigo /?aba=clientes → redireciona para a URL limpa /clientes,
   // preservando marca/id, sem poluir o histórico (replace).
