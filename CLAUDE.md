@@ -2377,6 +2377,59 @@ salvava um "KA" escrito "Estúdio KA" no celular dele.
 - ⚠️ Atalho JÁ salvo no celular **não muda sozinho** — o aparelho guarda a
   imagem de quando foi salvo. Tem que apagar e salvar de novo.
 
+### A PRÉVIA DO LINK NO WHATSAPP, POR MARCA (dez/2026)
+
+> "quando eu mandar por WhatsApp o estúdio … vá o símbolo, o logo da marca, e
+> … em destaque, estúdio de marca Conecta"
+
+O cartão que o WhatsApp desenha sob o link sai do HTML que o SERVIDOR entrega —
+o WhatsApp não roda JavaScript, então numa SPA todo link mostrava o mesmo
+cartão. Pior: o `index.html` **não tinha `og:image` nenhuma**, então o link do
+Conecta saía com o endereço do sistema em negrito e sem imagem (foi o print que
+a KA mandou). Agora:
+
+- **Título:** "Estúdio de Marca · Conecta" (· Forma, · Lucas Martini, …).
+- **Imagem:** `public/og/estudio-<slug>.png`, 1200×630, o **logotipo oficial**
+  da marca sobre a cor dela. Gerada por **`scripts/gerar-og-marcas.py`** (PIL +
+  fonttools + cairosvg) e versionada. O texto NÃO entra na imagem: ele é o
+  título do cartão, que o WhatsApp já põe em negrito — assim a arte não depende
+  de fonte nem de quebra de linha.
+- **HTML por marca:** `scripts/gen-og.mjs` (que roda no `build`) passou a gerar
+  `dist/estudio-<slug>.html` — cópia do index com os `<meta>` trocados, mais
+  `og:url` e `canonical` da marca. `public/_redirects` manda `/<slug>`,
+  `/<slug>/*` e `/ver/<slug>` para ele com **200** (a URL não muda, o React
+  Router abre o estúdio normalmente), sempre ANTES do catch-all do SPA.
+- O `index.html` ganhou a `og:image` padrão (a da KA), `og:image:width/height`
+  e `twitter:card = summary_large_image`.
+
+⚠️ **URL ABSOLUTA na `og:image`** — caminho relativo não funciona em SPA
+compartilhada. Por isso o `SITE` fixo em `gen-og.mjs`.
+
+⚠️ **Marca nova = três lugares:** rodar `python3 -I scripts/gerar-og-marcas.py`
+(uma linha em `MARCAS`, com o fundo e o lockup), uma linha em `MARCAS` no
+`gen-og.mjs` (com o **artigo** certo — "do Conecta", "da Forma", "do Lucas
+Martini") e três linhas em `_redirects`. Faltar a imagem não dá erro: o cartão
+cai no da KA.
+
+⚠️ Os lockups: Conecta é **montado** (símbolo + wordmark + tagline em Sora, como
+o `ConectaLogo.tsx` — não existe arquivo único); Shapes sai do **vetor** com o
+`recorte` da prancha (`logos.ts`); Martini entra como o designer entregou (o
+dourado é metálico, não se repinta); Grazi não tem arquivo de logotipo, então a
+arte é a assinatura dela nos cards, `@sougrazimartini` em Poppins.
+
+⚠️ O conteúdo cabe no **quadrado central** (630×630): quando o aplicativo mostra
+a miniatura pequena ele corta no centro, e o que está nas pontas some. Conferido
+recortando as 6 artes.
+
+⚠️ **Falta o caso do endereço próprio:** em `conecta.kellyalbert.com.br/` o
+caminho é `/`, que não casa com nenhuma regra e cai no index (prévia da KA).
+Enquanto esses endereços não existem, não muda nada; quando existirem, é uma
+regra de host (Edge Function, como a do `/projeto/*`).
+
+Conferido servindo o `dist` com as MESMAS regras do `_redirects`: 10 rotas, 0
+erro de página — os 6 estúdios abrem com os cartões e o título da marca, `/ver/
+conecta` idem, e raiz, `/admin` e `/clientes` seguem no HTML padrão.
+
 ### ENDEREÇO PRÓPRIO DE CADA MARCA — o cliente não pisa no sistema da KA (dez/2026)
 
 > "Não pode ser o meu sistema" — a KA, ao mandar o estúdio do Conecta para o

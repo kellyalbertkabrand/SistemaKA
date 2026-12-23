@@ -2,6 +2,30 @@
 # (título/descrição). Precisa vir ANTES da regra geral do SPA.
 /formulario/*   /formulario.html   200
 
+# Prévia dos ESTÚDIOS DE MARCA (dez/2026). O WhatsApp não roda JavaScript: o
+# cartão do link sai do HTML que o servidor entrega. Sem estas linhas, o link
+# de qualquer estúdio mostrava o título genérico do sistema e nenhuma imagem.
+# Cada marca cai no HTML dela (gerado por scripts/gen-og.mjs), que é uma cópia
+# do index.html — a URL não muda e o React Router abre o estúdio normalmente.
+/conecta        /estudio-conecta.html   200
+/conecta/*      /estudio-conecta.html   200
+/ver/conecta    /estudio-conecta.html   200
+/forma          /estudio-forma.html     200
+/forma/*        /estudio-forma.html     200
+/ver/forma      /estudio-forma.html     200
+/martini        /estudio-martini.html   200
+/martini/*      /estudio-martini.html   200
+/ver/martini    /estudio-martini.html   200
+/shapes         /estudio-shapes.html    200
+/shapes/*       /estudio-shapes.html    200
+/ver/shapes     /estudio-shapes.html    200
+/grazi          /estudio-grazi.html     200
+/grazi/*        /estudio-grazi.html     200
+/ver/grazi      /estudio-grazi.html     200
+/ka             /estudio-ka.html        200
+/ka/*           /estudio-ka.html        200
+/ver/ka         /estudio-ka.html        200
+
 # O calendário estático saiu do sistema (ago/2026). Quem abrir o link antigo vai
 # para a home, em vez de cair na rota dinâmica de marca e ficar em "Carregando…".
 /calendario     /   301

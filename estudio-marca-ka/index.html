@@ -25,7 +25,15 @@
     />
     <meta property="og:url" content="https://estudiodemarca.kellyalbert.com.br/" />
     <meta property="og:locale" content="pt_BR" />
-    <meta name="twitter:card" content="summary" />
+    <!-- Imagem da prévia (WhatsApp/redes). Precisa de URL ABSOLUTA: o WhatsApp
+         não roda JavaScript nem resolve caminho relativo de SPA. Cada estúdio
+         troca esta imagem pela da marca dele — ver scripts/gen-og.mjs. -->
+    <meta property="og:image" content="https://estudiodemarca.kellyalbert.com.br/og/estudio-ka.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="KA | Inteligência para Marcas" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://estudiodemarca.kellyalbert.com.br/og/estudio-ka.png" />
     <meta name="twitter:title" content="Sistema Visual de Publicações da Marca · KA" />
     <meta
       name="twitter:description"
