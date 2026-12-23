@@ -83,9 +83,14 @@ export function BaixarLogo({ slug }: { slug: string }) {
   const versao = versoes.find((v) => v.id === versaoId) ?? versoes[0]
 
   const cores = marca?.cores ?? []
-  // 'original' = o arquivo como o designer entregou (sem repintar).
+  // 'original' = o arquivo como o designer entregou (sem repintar). Quando a
+  // versão TEM um original, é ele que abre — é o logo oficial da marca, com o
+  // degradê e tudo. Antes abria na 1ª cor da paleta: no Martini a tela nascia
+  // mostrando um dourado chapado no lugar do dourado metálico do designer.
   const [corValor, setCorValor] = useState<string>(() =>
-    versoes[0] && temCores(versoes[0]) ? (cores[0]?.valor ?? 'original') : 'original',
+    !versoes[0] || versoes[0].original || !temCores(versoes[0])
+      ? 'original'
+      : (cores[0]?.valor ?? 'original'),
   )
   const [tamanho, setTamanho] = useState(TAMANHOS_LOGO[1].valor)
 

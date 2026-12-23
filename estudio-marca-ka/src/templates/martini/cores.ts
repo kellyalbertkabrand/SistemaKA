@@ -100,31 +100,36 @@ export function corEscolhida(valor: unknown): string | undefined {
 export const LOGO_HORIZONTAL = '/clientes/martini/martini-horizontal.png'
 export const LOGO_EMPILHADO = '/clientes/martini/martini-empilhado.png'
 
-/* Versões MONOCROMÁTICAS do lockup (branca e preta).
-   ⚠️ Não são do manual — o manual do Lucas só traz o dourado (e o dourado com
-   o nome em branco). Estas foram derivadas do próprio lockup oficial: o miolo
-   do escudo já é vago, então pintar os traços de uma cor só preserva o
-   desenho. Servem para a foto em que o dourado some: foto clara pede o PRETO,
-   foto escura pede o BRANCO. Se o designer do Lucas mandar as oficiais, é só
-   trocar o arquivo. */
+/* PRATA — a versão metálica clara, do próprio designer. É a oficial para
+   fundo escuro (o manual chama de "versão clara"). */
+export const LOGO_HORIZONTAL_PRATA = '/clientes/martini/martini-horizontal-prata.png'
+export const LOGO_EMPILHADO_PRATA = '/clientes/martini/martini-empilhado-prata.png'
+
+/* Versões CHAPADAS, branca e preta. A preta e a branca do deitado saem
+   repintando o ALFA do arquivo dourado — o desenho mora no canal alfa, então
+   o traçado, os acentos e as bordas são os do original. Foi preciso: os
+   arquivos monocromáticos que o designer entregou vieram com uma PLACA
+   BRANCA OPACA atrás de "PROTEÇÃO & SUCESSÃO" (ver o cabeçalho do script em
+   docs/). O empilhado preto (11) veio limpo e é o arquivo oficial. */
 export const LOGO_HORIZONTAL_BRANCO = '/clientes/martini/martini-horizontal-branco.png'
 export const LOGO_HORIZONTAL_PRETO = '/clientes/martini/martini-horizontal-preto.png'
 export const LOGO_EMPILHADO_BRANCO = '/clientes/martini/martini-empilhado-branco.png'
 export const LOGO_EMPILHADO_PRETO = '/clientes/martini/martini-empilhado-preto.png'
 
 /** Cores em que o logo pode sair. 'dourado' é a versão oficial da marca. */
-export type CorLogoMartini = 'dourado' | 'branco' | 'preto'
+export type CorLogoMartini = 'dourado' | 'prata' | 'branco' | 'preto'
 
 /** O arquivo do lockup na cor escolhida (deitado = rodapé, empilhado = CTA). */
 export function arquivoLogo(cor: string, empilhado = false): string {
   if (empilhado) {
+    if (cor === 'prata') return LOGO_EMPILHADO_PRATA
     if (cor === 'branco') return LOGO_EMPILHADO_BRANCO
     if (cor === 'preto') return LOGO_EMPILHADO_PRETO
     return LOGO_EMPILHADO
   }
+  if (cor === 'prata') return LOGO_HORIZONTAL_PRATA
   if (cor === 'branco') return LOGO_HORIZONTAL_BRANCO
   if (cor === 'preto') return LOGO_HORIZONTAL_PRETO
   return LOGO_HORIZONTAL
 }
-export const LOGO_EMPILHADO_CLARO = '/clientes/martini/martini-empilhado-claro.png'
 export const LOGO_ESCUDO = '/clientes/martini/martini-escudo.png'

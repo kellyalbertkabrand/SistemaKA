@@ -355,6 +355,7 @@ function campoLogoCorMartini(): Campo {
     padrao: 'dourado',
     opcoes: [
       { valor: 'dourado', rotulo: 'Dourado (oficial)' },
+      { valor: 'prata', rotulo: 'Prata (oficial) · p/ fundo escuro' },
       { valor: 'branco', rotulo: 'Branco · p/ foto escura' },
       { valor: 'preto', rotulo: 'Preto · p/ foto clara' },
     ],

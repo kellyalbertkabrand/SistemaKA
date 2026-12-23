@@ -454,13 +454,34 @@ Canva: o manual de logotipo (`DAHX5uimpHY`) e o carrossel oficial
   `#E6D9BC`, branco quente `#F4EEE7`. O **dourado `#C9A86A`** é o único acento
   de cor — vem do logo. `ehFundoEscuro`/`corTitulo`/`corApoio` derivam o texto
   por contraste; `FUNDOS_MARTINI` e `CORES_MARTINI` alimentam os campos.
-- **Logos** (keyados do PDF do manual, fundo transparente):
-  `martini-horizontal.png` (escudo + MARTINI + tagline — é o do rodapé),
-  `martini-empilhado.png`, `martini-empilhado-claro.png` (p/ fundo claro) e
-  `martini-escudo.png` (só o símbolo). ⚠️ Keyar por **saturação**
-  (`sat < 14 && min > 232`), NÃO por flood fill a partir da borda: o
-  preenchimento branco DENTRO do escudo é fechado e o flood fill o deixava
-  opaco (o escudo saía com um miolo branco sobre o verde).
+- **Logos: os OFICIAIS do designer (dez/2026).** A KA mandou os 12 arquivos
+  do Lucas, já com fundo transparente, e eles substituíram tudo o que havia
+  antes (os keyados do PDF do manual e as monocromáticas derivadas). São
+  **3 lockups × 4 acabamentos** em `public/clientes/martini/`:
+  `martini-{horizontal,empilhado,escudo}` (dourado metálico, o oficial),
+  `-escuro` (o mesmo com o escudo preenchido de verde-escuro), `-prata`
+  (a versão clara metálica, p/ fundo escuro) e `-preto`/`-branco` (chapadas).
+  - ⚠️ **Dois arquivos vieram com uma PLACA BRANCA OPACA** atrás de
+    "PROTEÇÃO & SUCESSÃO" — o preto deitado (uma tarja branca sobre qualquer
+    fundo colorido) e o prata deitado (texto branco sobre branco: some).
+    Por isso o **preto e o branco deitados saem REPINTANDO O ALFA do arquivo
+    dourado**: o desenho mora no canal alfa, então o traçado, os acentos e o
+    antisserrilhado são os do original, sem placa. O **prata** é metálico
+    (degradê, não dá para repintar): fica o arquivo oficial com a placa
+    apagada e a linha da tagline (traço · texto · traço) colada do dourado,
+    no deslocamento medido por sobreposição (dx 6, dy 31; IoU do wordmark
+    0,80 — é o MESMO desenho em escalas quase iguais).
+    Vale pedir ao designer um export limpo desses dois: aí é só trocar o PNG.
+  - ⚠️ A janela da colagem no prata para em **x ±85** da placa: em 150 ela
+    alcançava a PONTA DO ESCUDO (que desce até x≈720 naquela altura) e a
+    ponta prateada saía repintada de branco.
+  - O empilhado preto (11), o empilhado prata (1) e o escudo prata (2) vieram
+    limpos e entram como estão. O escudo preto/branco sai repintando o escudo
+    dourado (ele é vazado, então o repinte é exato).
+  - O script que monta tudo está no scratchpad da sessão; a regra que importa
+    está aqui. Todos são **recortados na bbox do alfa** (4px de folga) e
+    **limitados a 1200px**: o CSS dimensiona o logo pela LARGURA do arquivo,
+    então margem sobrando vira logo menor no rodapé.
 - **Fontes** (`public/clientes/martini/fonts/`, auto-hospedadas, variáveis):
   **DM Sans** (`dmsans-var.woff2`) é a fonte de corpo REAL da marca, conforme o
   manual. ⚠️ A display oficial é a **Allrounder**, que é **comercial e não está
@@ -491,19 +512,18 @@ Canva: o manual de logotipo (`DAHX5uimpHY`) e o carrossel oficial
     continua valendo como esquerda (`ladoDoLogo()` em `MartiniCards.tsx`), senão
     card já montado mudaria de lugar sozinho. No **16:9** o conteúdo ocupa a
     esquerda, então `centro` é tratado como direita (senão cairia sobre o texto).
-  - **`logo_cor`** = `dourado` (oficial) · `branco` (p/ foto escura) · `preto`
-    (p/ foto clara). `arquivoLogo(cor, empilhado?)` em `cores.ts` devolve o
-    arquivo. As versões branca e preta levam uma **sombra leve**
+  - **`logo_cor`** = `dourado` (oficial) · **`prata`** (oficial, p/ fundo
+    escuro — entrou em dez/2026 com os arquivos do designer) · `branco`
+    (p/ foto escura) · `preto` (p/ foto clara). `arquivoLogo(cor,
+    empilhado?)` em `cores.ts` devolve o arquivo. As versões branca e preta levam uma **sombra leve**
     (`.m-rodape__logo--mono` / `.m-cta__logo--mono`, `drop-shadow` escalado por
     `--m-escala`) para não sumirem no trecho da foto que tem a mesma luz que
     elas; o dourado fica limpo. **Conferido que o `drop-shadow` sobrevive ao
     export em PNG** (o `html-to-image` rasteriza o filtro).
-  - ⚠️ **As monocromáticas NÃO são do manual** — ele traz só o dourado (e o
-    dourado com o nome em branco, p. 12). Foram derivadas do próprio lockup
-    oficial: o miolo do escudo já é vago no PNG keyado, então pintar os traços
-    de uma cor só preserva o desenho (conferido sobre claro, verde e escuro).
-    Se o designer do Lucas mandar as oficiais, é trocar os 4 arquivos
-    `martini-{horizontal,empilhado}-{branco,preto}.png`.
+  - ✅ **As monocromáticas agora são oficiais** (dez/2026): o designer mandou
+    a preta e a prata, e elas substituíram as derivadas. Ver a nota da placa
+    branca acima — a preta e a branca DEITADAS continuam saindo do repinte do
+    dourado, porque o arquivo preto que ele entregou tem a tarja.
   - O **card de Chamada não tem rodapé** (o logo dele é o grande, no meio), então
     ali entra só `logo_cor` — o empilhado também troca de cor. Sem campo de lado,
     que não faria nada.
@@ -518,6 +538,12 @@ Canva: o manual de logotipo (`DAHX5uimpHY`) e o carrossel oficial
   gradiente, p/ o texto ficar legível. Foto clara pede véu mais forte. ⚠️ Com o
   véu no padrão (~50%) TODA foto fica esverdeada escura — a foto só aparece
   clara de verdade com o véu baixo, e é aí que o logo preto faz sentido.
+- **Baixar o logotipo (dez/2026):** o catálogo do Martini em `logos.ts` passou
+  a ter **9 versões** — os 3 lockups × (dourado · escudo preenchido · prata) —
+  e o dourado/preto/branco se repintam a partir da fonte chapada. Mais: a tela
+  **abre no "Original"** quando a versão tem um (`BaixarLogo.tsx`); antes abria
+  na 1ª cor da paleta e o Martini nascia mostrando um dourado CHAPADO no lugar
+  do metálico do designer. Só Martini e Conecta mudam de comportamento.
 - **Os 9 templates:** Capa · Citação sobre foto · Foto em cima, texto embaixo ·
   Faixa de destaque · Chamada (último card) · Frase (sem foto) · Número / dado ·
   Tópicos · Apresentação. Todos nos 4 formatos (feed/story/quadrado/16:9).

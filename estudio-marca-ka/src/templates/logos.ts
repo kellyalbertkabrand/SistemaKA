@@ -139,6 +139,9 @@ export const LOGOS: Record<string, LogosMarca> = {
     ],
   },
 
+  // --- Martini: os 12 arquivos oficiais que o designer entregou (dez/2026).
+  // São 3 lockups × 3 acabamentos. O DOURADO e o PRATA são metálicos (degradê),
+  // então saem como vieram; a cor só se troca a partir da versão chapada.
   martini: {
     rotulo: 'Baixar o logotipo do Lucas Martini',
     prefixo: 'martini',
@@ -148,16 +151,58 @@ export const LOGOS: Record<string, LogosMarca> = {
         rotulo: 'Horizontal (escudo + nome)',
         fonte: `${M}/martini-horizontal-preto.png`,
         original: `${M}/martini-horizontal.png`,
-        proporcao: 1200 / 415,
+        proporcao: 1200 / 412,
+      },
+      {
+        id: 'horizontal-escudo-cheio',
+        rotulo: 'Horizontal · escudo preenchido',
+        original: `${M}/martini-horizontal-escuro.png`,
+        proporcao: 1200 / 412,
+      },
+      {
+        id: 'horizontal-prata',
+        rotulo: 'Horizontal · prata',
+        original: `${M}/martini-horizontal-prata.png`,
+        proporcao: 1200 / 401,
       },
       {
         id: 'empilhado',
-        rotulo: 'Empilhado',
+        rotulo: 'Empilhado (escudo sobre o nome)',
         fonte: `${M}/martini-empilhado-preto.png`,
         original: `${M}/martini-empilhado.png`,
-        proporcao: 1100 / 447,
+        proporcao: 1200 / 484,
       },
-      { id: 'escudo', rotulo: 'Escudo (símbolo)', original: `${M}/martini-escudo.png`, proporcao: 600 / 712 },
+      {
+        id: 'empilhado-escudo-cheio',
+        rotulo: 'Empilhado · escudo preenchido',
+        original: `${M}/martini-empilhado-escuro.png`,
+        proporcao: 1200 / 483,
+      },
+      {
+        id: 'empilhado-prata',
+        rotulo: 'Empilhado · prata',
+        original: `${M}/martini-empilhado-prata.png`,
+        proporcao: 1200 / 446,
+      },
+      {
+        id: 'escudo',
+        rotulo: 'Escudo (símbolo)',
+        fonte: `${M}/martini-escudo-preto.png`,
+        original: `${M}/martini-escudo.png`,
+        proporcao: 809 / 824,
+      },
+      {
+        id: 'escudo-cheio',
+        rotulo: 'Escudo preenchido',
+        original: `${M}/martini-escudo-escuro.png`,
+        proporcao: 944 / 961,
+      },
+      {
+        id: 'escudo-prata',
+        rotulo: 'Escudo · prata',
+        original: `${M}/martini-escudo-prata.png`,
+        proporcao: 719 / 749,
+      },
     ],
     cores: [
       { valor: 'dourado', rotulo: 'Dourado', hex: COR_DOURADO },
