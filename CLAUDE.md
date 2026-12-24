@@ -2700,10 +2700,20 @@ preenchidos. `src/lib/iaEstudio.ts` + `src/components/BarraIa.tsx` +
   de carrossel, capa primeiro e `ka-cta` por último). **Marca nova com voz
   própria entra em `VOZ`.** O caminho natural daqui é alimentar a IA com a
   **Identidade Verbal** daquele cliente, que a KA já produz em todo projeto.
-- **A chave da Anthropic fica SÓ na função** (`ANTHROPIC_API_KEY`, com reserva
-  `ANTHROPIC_API_KEY_CONTRATO`, que é o nome que a KA usou). Modelo
-  `ANTHROPIC_MODEL` (padrão `claude-sonnet-5-6`, cai em `claude-sonnet-5` se a
-  conta não tiver o primeiro).
+- **A chave da Anthropic fica SÓ na função.** Modelo `ANTHROPIC_MODEL` (padrão
+  `claude-sonnet-5-6`, cai em `claude-sonnet-5` se a conta não tiver o
+  primeiro).
+  ⚠️ **TODAS as chaves cadastradas são tentadas**, não só a primeira
+  (`chavesCandidatas()`: `ANTHROPIC_API_KEY` · `ANTHROPIC_API_KEY_CONTRATO` ·
+  `ANTHROPIC_API_KEY_ESTUDIO`). Era `A || B`, e aí uma `ANTHROPIC_API_KEY`
+  velha ou colada pela metade fazia a função parar nela sem nunca chegar na
+  outra, que podia estar boa. Só o **401** passa para a próxima; sem crédito
+  (400) ou limite (429) é o mesmo em todas e para na hora. Quando todas são
+  recusadas, `recusouTodas()` diz os NOMES tentados e o tamanho de cada um
+  (chave real passa de 100 caracteres, então "só 16" denuncia cópia pela
+  metade) — **nunca o valor** — e avisa que o assistente de contratos usa a
+  mesma chave e deve estar fora do ar junto. 11 casos testados com a rede
+  simulada.
 - 🔒 **Só aparece quando o estúdio é aberto PELO PAINEL** (`admin` do
   `BrandStudio`, que só o `AdminPanel` passa). Decisão da KA, dez/2026: os
   estúdios dos clientes são públicos e sem login, então uma barra de IA ali

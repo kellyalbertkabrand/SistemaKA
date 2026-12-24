@@ -112,14 +112,20 @@ export const handler = async (event) => {
     return resposta(405, { erro: 'Método não permitido.' })
   }
 
-  // Aceita os dois nomes (a KA cadastrou a dela como ANTHROPIC_API_KEY_CONTRATO)
-  // e remove espaços/quebras coladas junto com a chave.
-  const chave = (process.env.ANTHROPIC_API_KEY || process.env.ANTHROPIC_API_KEY_CONTRATO || '').trim()
-  if (!chave) {
+  // ⚠️ TENTA TODAS as chaves cadastradas, não só a primeira.
+  //
+  // Antes isto era `A || B`: com uma ANTHROPIC_API_KEY velha ou colada pela
+  // metade, a função parava nela e nunca chegava na
+  // ANTHROPIC_API_KEY_CONTRATO, que podia estar boa. Agora cada uma é tentada
+  // na ordem e a recusa (401) só é reportada quando TODAS falharam — e a
+  // mensagem diz QUAIS nomes foram tentados e o tamanho de cada um, que é o
+  // que denuncia chave cortada. Nunca o valor: ele é segredo.
+  const chaves = chavesCandidatas()
+  if (!chaves.length) {
     return resposta(200, {
       erro:
-        'A IA ainda não está configurada. Confira a variável ANTHROPIC_API_KEY no Netlify ' +
-        '(nome exato, escopo incluindo Functions) e publique de novo.',
+        'A IA ainda não está configurada. Crie a variável ANTHROPIC_API_KEY no Netlify ' +
+        '(Site settings → Environment variables), com escopo incluindo Functions, e publique de novo.',
     })
   }
 
@@ -172,13 +178,23 @@ export const handler = async (event) => {
     .join('\n')
 
   try {
-    let r = await chamar(chave, MODELO, pergunta)
-    // Modelo inexistente na conta: tenta o de reserva uma vez.
-    if (!r.ok && ehErroDeModelo(r.status, r.detalhe) && MODELO !== MODELO_RESERVA) {
-      r = await chamar(chave, MODELO_RESERVA, pergunta)
+    let r = null
+    for (const c of chaves) {
+      r = await chamar(c.valor, MODELO, pergunta)
+      // Modelo inexistente na conta: tenta o de reserva uma vez.
+      if (!r.ok && ehErroDeModelo(r.status, r.detalhe) && MODELO !== MODELO_RESERVA) {
+        r = await chamar(c.valor, MODELO_RESERVA, pergunta)
+      }
+      // Só a recusa de chave (401) faz passar para a próxima: sem crédito,
+      // limite de uso ou erro do modelo é o mesmo em todas.
+      if (r.ok || r.status !== 401) break
     }
 
-    if (!r.ok) return resposta(200, { erro: amigavel(r.status, r.detalhe) })
+    if (!r.ok) {
+      return resposta(200, {
+        erro: r.status === 401 ? recusouTodas(chaves) : amigavel(r.status, r.detalhe),
+      })
+    }
 
     const texto = (r.json?.content || []).map((c) => c?.text || '').join('').trim()
 
@@ -226,6 +242,41 @@ async function chamar(chave, modelo, pergunta) {
     return { ok: false, status: r.status, detalhe: await r.text().catch(() => '') }
   }
   return { ok: true, status: 200, json: await r.json() }
+}
+
+/** As chaves cadastradas, na ordem de tentativa, sem repetir valor. */
+function chavesCandidatas() {
+  const nomes = ['ANTHROPIC_API_KEY', 'ANTHROPIC_API_KEY_CONTRATO', 'ANTHROPIC_API_KEY_ESTUDIO']
+  const vistos = new Set()
+  const out = []
+  for (const nome of nomes) {
+    const valor = (process.env[nome] || '').trim()
+    if (!valor || vistos.has(valor)) continue
+    vistos.add(valor)
+    out.push({ nome, valor, tam: valor.length, formato: valor.startsWith('sk-ant-') })
+  }
+  return out
+}
+
+/** Todas as chaves foram recusadas: diz quais, e o que há de errado em cada
+ *  uma (tamanho e formato). NUNCA o valor. */
+function recusouTodas(chaves) {
+  const partes = chaves.map((c) => {
+    const pistas = []
+    if (!c.formato) pistas.push('não começa com sk-ant-')
+    // Uma chave de verdade passa de 100 caracteres; bem menos que isso é
+    // quase sempre cópia pela metade.
+    if (c.tam < 80) pistas.push(`só ${c.tam} caracteres`)
+    return `${c.nome}${pistas.length ? ` (${pistas.join(', ')})` : ` (${c.tam} caracteres)`}`
+  })
+  const quantas = chaves.length === 1 ? 'A chave' : `Nenhuma das ${chaves.length} chaves`
+  return (
+    `${quantas} da IA foi aceita pela Anthropic. Tentei: ${partes.join(' · ')}. ` +
+    'Gere uma chave NOVA em console.anthropic.com → API Keys → Create Key, copie ela INTEIRA ' +
+    '(começa com sk-ant- e passa de 100 caracteres) e cole no Netlify em ANTHROPIC_API_KEY ' +
+    '(Site settings → Environment variables, escopo incluindo Functions). Depois publique de novo. ' +
+    'O assistente de IA dos contratos usa a mesma chave, então ele deve estar fora do ar também.'
+  )
 }
 
 function ehErroDeModelo(status, detalhe) {
