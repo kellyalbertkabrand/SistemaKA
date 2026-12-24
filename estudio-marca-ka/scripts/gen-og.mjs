@@ -73,7 +73,7 @@ function comIconesDaMarca(html, slug) {
 }
 
 /** Troca os metadados de preview do HTML por novos valores. */
-function comMeta(html, { titulo, descricao, imagem, imagemAlt, url, site, marca }) {
+function comMeta(html, { titulo, descricao, imagem, imagemAlt, url, site, marca, manifest }) {
   let saida = html.replace(/<title>[\s\S]*?<\/title>/, `<title>${titulo}</title>`)
   saida = trocarMeta(saida, 'name', 'description', descricao)
   saida = trocarMeta(saida, 'property', 'og:title', titulo)
@@ -91,6 +91,7 @@ function comMeta(html, { titulo, descricao, imagem, imagemAlt, url, site, marca 
     saida = saida.replace(/(<link rel="canonical" href=")[^"]*(")/, `$1${url}$2`)
   }
   if (marca) saida = comIconesDaMarca(saida, marca)
+  if (manifest) saida = trocarLink(saida, 'rel="manifest"', manifest)
   return saida
 }
 
@@ -109,6 +110,18 @@ const MARCAS = [
 ]
 
 const paginas = [
+  {
+    // O PAINEL DA KA. Existe por causa do atalho na tela de início: o aparelho
+    // lê o manifest do <head> SERVIDO, e o padrão (/site.webmanifest) tem
+    // start_url "/" — a página neutra. Salvando de /admin, o atalho abria a
+    // raiz. Este HTML entrega /painel.webmanifest, com start_url "/admin".
+    // Vale para as seções também (/clientes, /cobrancas…), ver _redirects.
+    arquivo: 'admin.html',
+    titulo: 'Painel · Estúdio de Marca KA',
+    descricao:
+      'Painel da KA | Inteligência para Marcas: estúdio de peças e gestão do negócio.',
+    manifest: '/painel.webmanifest',
+  },
   {
     arquivo: 'formulario.html',
     titulo: 'IKIGAI Empresarial | Projeto Marca com Essência© · Etapa 01',

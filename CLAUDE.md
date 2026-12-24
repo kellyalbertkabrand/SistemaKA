@@ -2408,6 +2408,15 @@ Dois consertos, os dois necessários:
   pasta do manifest" da "pasta dos ícones", e o `gen-og.mjs` só troca o
   `<link>` de ícone cujo arquivo existe.
 
+**O ATALHO DO PAINEL (dez/2026).** O conserto acima criou o caso simétrico: com
+o `site.webmanifest` em `start_url: "/"`, a KA salvando de `/admin` ganhava um
+atalho que abria a RAIZ (a página neutra). Mesma causa, mesma solução: o painel
+ganhou **`public/painel.webmanifest`** (`start_url: "/admin"`) e um HTML próprio
+`dist/admin.html` (gerado pelo `gen-og.mjs` com o campo novo `manifest`), que
+`_redirects` serve em `/admin` **e nas 15 seções** — salvar de `/cobrancas`
+também abre o painel. A raiz, o formulário, `/vm-rocks`, os cadastros e as
+páginas por token seguem no `site.webmanifest`, com `start_url: "/"`.
+
 ⚠️ **Atalho JÁ salvo não se conserta sozinho** — o aparelho guardou o
 `start_url` de quando foi salvo. Quem salvou antes precisa apagar e salvar de
 novo (mesma regra do ícone).

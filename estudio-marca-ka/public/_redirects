@@ -26,6 +26,28 @@
 /ka/*           /estudio-ka.html        200
 /ver/ka         /estudio-ka.html        200
 
+# O PAINEL DA KA (dez/2026). Ao salvar o link na tela de início, o aparelho lê
+# o manifest do <head> que o SERVIDOR entregou. O padrão (/site.webmanifest)
+# tem start_url "/" — a página neutra —, então o atalho salvo em /admin abria a
+# raiz. admin.html entrega /painel.webmanifest, com start_url "/admin". Vale
+# para as seções também: salvar de /cobrancas abre o painel, não a raiz.
+/admin          /admin.html   200
+/estudio        /admin.html   200
+/clientes       /admin.html   200
+/projetos       /admin.html   200
+/orcamentos     /admin.html   200
+/contratos      /admin.html   200
+/cobrancas      /admin.html   200
+/financeiro     /admin.html   200
+/relatorios     /admin.html   200
+/atividades     /admin.html   200
+/cuidadoras     /admin.html   200
+/formularios    /admin.html   200
+/leads          /admin.html   200
+/prospeccao     /admin.html   200
+/funil          /admin.html   200
+/lixeira        /admin.html   200
+
 # O calendário estático saiu do sistema (ago/2026). Quem abrir o link antigo vai
 # para a home, em vez de cair na rota dinâmica de marca e ficar em "Carregando…".
 /calendario     /   301
