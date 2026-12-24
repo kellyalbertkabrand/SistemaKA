@@ -2665,6 +2665,13 @@ isso de verdade é o modo seguro (regras + papéis), que continua em espera.
 > tagline é texto) e **Shapes** usa `capa-logo.svg`, a prancha oficial com o
 > viewBox recortado no 1º lockup (senão a miniatura mostrava os três colados).
 
+> **Selo "Novo" na capa do cartão (dez/2026):** o cartão do logotipo leva um
+> selo `.tpl-selo` no canto da miniatura, para quem já usa o estúdio reparar
+> que ele apareceu. É marinho com texto creme — a miniatura é branca, então o
+> dourado da marca sumiria. Vale nos 6 estúdios (é um componente só) e só
+> nesse cartão. Quando deixar de ser novidade, apagar o `<span>` no
+> `BrandStudio.tsx`.
+
 > "em todos os estúdios de marca … a pessoa poder baixar o logotipo … em PNG
 > com fundo transparente, nas cores que a marca pode ser exportada, ela também
 > pode exportar em PDF"

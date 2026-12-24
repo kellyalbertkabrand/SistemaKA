@@ -127,6 +127,9 @@ export function BrandStudio({ slug, admin = false }: { slug: string; admin?: boo
 
         <button className="tpl-card tpl-card--logo" onClick={() => setSel('logo')}>
           <div className="tpl-card__thumb">
+            {/* Selo de novidade: é para a pessoa reparar que o cartão apareceu.
+                Quando deixar de ser novo (uns meses), apagar esta linha. */}
+            <span className="tpl-selo">Novo</span>
             <div className="tpl-logo" aria-hidden="true">
               {temLogo ? (
                 <img src={capaLogo} alt="" />

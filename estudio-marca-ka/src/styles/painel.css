@@ -786,3 +786,22 @@ a.btn {
 .tpl-card--logo .tpl-card__thumb {
   background: #ffffff;
 }
+
+/* Selo "Novo" no cartão do logotipo (a novidade de dez/2026). O thumb dele é
+   branco, então o dourado da marca sumiria: o selo é marinho com texto creme.
+   Para tirar quando não for mais novidade, apagar o <span> no BrandStudio. */
+.tpl-selo {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.6rem;
+  z-index: 2;
+  padding: 0.22rem 0.55rem;
+  border-radius: 999px;
+  background: var(--marinho);
+  color: var(--t-inv);
+  font-size: 0.58rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  box-shadow: 0 2px 8px rgba(21, 37, 53, 0.25);
+}
