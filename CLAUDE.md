@@ -2676,9 +2676,12 @@ isso de verdade é o modo seguro (regras + papéis), que continua em espera.
 
 > **Selo "Novo" na capa do cartão (dez/2026):** o cartão do logotipo leva um
 > selo `.tpl-selo` no canto da miniatura, para quem já usa o estúdio reparar
-> que ele apareceu. É marinho com texto creme — a miniatura é branca, então o
-> dourado da marca sumiria. Vale nos 6 estúdios (é um componente só) e só
-> nesse cartão. Quando deixar de ser novidade, apagar o `<span>` no
+> que ele apareceu. **Verde do WhatsApp (`#25D366`)**, a pedido da KA — é o
+> verde que se lê como "novidade" (nasceu marinho, que não dizia nada).
+> ⚠️ O texto branco sobre esse verde dá contraste de 1,8:1, que some num texto
+> de 0,58rem: o selo leva um `text-shadow` escuro leve e peso 800, que o
+> seguram sem trocar a cor pedida. Vale nos 6 estúdios (é um componente só) e
+> só nesse cartão. Quando deixar de ser novidade, apagar o `<span>` no
 > `BrandStudio.tsx`.
 
 > "em todos os estúdios de marca … a pessoa poder baixar o logotipo … em PNG

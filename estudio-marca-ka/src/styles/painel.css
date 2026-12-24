@@ -787,8 +787,11 @@ a.btn {
   background: #ffffff;
 }
 
-/* Selo "Novo" no cartão do logotipo (a novidade de dez/2026). O thumb dele é
-   branco, então o dourado da marca sumiria: o selo é marinho com texto creme.
+/* Selo "Novo" no cartão do logotipo (a novidade de dez/2026). Verde do
+   WhatsApp (#25D366, o do ícone do app) a pedido da KA — é o verde que todo
+   mundo reconhece como "aviso novo". O texto é BRANCO com uma sombra escura
+   bem leve: branco puro sobre esse verde dá contraste de 1,8:1, que some num
+   texto deste tamanho; a sombra o segura sem mudar a cor pedida.
    Para tirar quando não for mais novidade, apagar o <span> no BrandStudio. */
 .tpl-selo {
   position: absolute;
@@ -797,11 +800,12 @@ a.btn {
   z-index: 2;
   padding: 0.22rem 0.55rem;
   border-radius: 999px;
-  background: var(--marinho);
-  color: var(--t-inv);
+  background: #25d366;
+  color: #ffffff;
+  text-shadow: 0 1px 2px rgba(6, 60, 30, 0.45);
   font-size: 0.58rem;
-  font-weight: 700;
+  font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.14em;
-  box-shadow: 0 2px 8px rgba(21, 37, 53, 0.25);
+  box-shadow: 0 2px 8px rgba(13, 90, 48, 0.3);
 }
