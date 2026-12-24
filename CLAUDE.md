@@ -2661,6 +2661,65 @@ pede login. Para o cliente, beco sem saída.
 quem souber usar a REST API com a apiKey pública ainda lê os dados. Fechar
 isso de verdade é o modo seguro (regras + papéis), que continua em espera.
 
+### PEDIR À IA dentro do estúdio (dez/2026) — hoje SÓ no painel da KA
+
+> "colocar ali uma barra para solicitar layouts, como eu faço aqui com você,
+> só que aí seria lá dentro do estúdio"
+
+Barra **🤖 Pedir à IA** no estúdio: a KA escreve em português e os cards voltam
+preenchidos. `src/lib/iaEstudio.ts` + `src/components/BarraIa.tsx` +
+`netlify/functions/estudio-ia.mjs` (estilos `.ia-estudio*` no fim de
+`editor.css`).
+
+- **A IA NÃO DESENHA — ela PREENCHE.** Escolhe um modelo do `registry.ts` e
+  escreve os valores dos CAMPOS daquele modelo. Fonte, paleta, moldura,
+  cabeçalho, rodapé e proporção não estão no alcance dela; quem desenha é o
+  mesmo componente React de sempre. É por isso que a identidade não quebra: é
+  o mesmo travamento que a KA vende ao cliente, só que o preenchimento vem
+  pronto. Vale a pena dizer isso a quem pedir "IA que gera o card".
+- **Nos dois lugares, mesmo componente:** no `EditorPeca` o modelo é FIXO (ela
+  já escolheu) e a IA só preenche — entra no histórico, então **↶ Desfazer
+  volta ao card anterior**. No `Carrossel` a IA escolhe os modelos e monta
+  todos os slides de uma vez (é o uso que vale a pena), com seletor "Quantos
+  cards" (padrão: a IA decide).
+- ⚠️ **TUDO o que volta é peneirado** (`validarCards`/`validarValores`) antes
+  de encostar no card: id de modelo que não existe, campo que não existe,
+  opção de paleta/select/textura inventada, número fora da faixa — tudo é
+  descartado, e o que sobra entra por cima de `valoresPadrao`. Alucinação vira,
+  no pior caso, um campo em branco; nunca um card quebrado. 21 casos testados.
+- ⚠️ **A foto é da pessoa.** Campo `imagem` a IA não preenche (e um valor ali é
+  descartado). No editor, `preservarMidia` guarda toda chave que começa com o
+  id de um campo de foto (`_area`, `_kind`, `_x`, `_y`, `_zoom`, `_larg`,
+  `_alt`) — sem isso ela perderia a foto já subida ao pedir um texto novo.
+- ⚠️ **O travessão sai no código, não só no prompt.** "Sem travessões" é padrão
+  da casa e a instrução sozinha não segura: `texto()` troca " — " por " · " e
+  o resto por hífen.
+- **A voz da marca** viaja em dois lugares: o `ajuda` de cada campo (que já
+  explica a sintaxe de destaque daquela marca) vai no catálogo, e `VOZ` na
+  função guarda o que não dá para ler do catálogo (na KA: os cards são blocos
+  de carrossel, capa primeiro e `ka-cta` por último). **Marca nova com voz
+  própria entra em `VOZ`.** O caminho natural daqui é alimentar a IA com a
+  **Identidade Verbal** daquele cliente, que a KA já produz em todo projeto.
+- **A chave da Anthropic fica SÓ na função** (`ANTHROPIC_API_KEY`, com reserva
+  `ANTHROPIC_API_KEY_CONTRATO`, que é o nome que a KA usou). Modelo
+  `ANTHROPIC_MODEL` (padrão `claude-sonnet-5-6`, cai em `claude-sonnet-5` se a
+  conta não tiver o primeiro).
+- 🔒 **Só aparece quando o estúdio é aberto PELO PAINEL** (`admin` do
+  `BrandStudio`, que só o `AdminPanel` passa). Decisão da KA, dez/2026: os
+  estúdios dos clientes são públicos e sem login, então uma barra de IA ali
+  seria um botão que qualquer pessoa com o link aperta na conta dela. Liberar
+  para cliente depende de pôr um teto por aparelho antes.
+- ⚠️ **O portão é de TELA; o teto é de servidor.** O endereço da função está no
+  JavaScript público. Por isso há **teto diário** (`ia_uso/<AAAA-MM-DD>` no
+  Firestore, `IA_ESTUDIO_TETO_DIA`, padrão 60), conferido e somado na própria
+  função. Falha do Firestore **não derruba o pedido** (o teto é pulado): é
+  teto de custo, não cofre. O cofre é o modo seguro, ainda em espera.
+- **Bug antigo consertado junto:** `slideComConteudo` (no Carrossel) comparava
+  com vazio, mas quase todo card nasce com texto de exemplo — então o aviso
+  vermelho "isto vai substituir o carrossel atual" aparecia já no primeiro uso,
+  falando de um trabalho que não existia. Agora compara com `valoresPadrao`.
+  Vale também para o "criar vários de uma vez".
+
 ### Baixar o LOGOTIPO (PNG transparente · PDF · SVG)
 
 > **Título por marca + fundo branco (dez/2026):** o cartão e a tela agora dizem

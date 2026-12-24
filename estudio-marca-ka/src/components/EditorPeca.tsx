@@ -12,6 +12,8 @@ import { salvarRascunho, lerRascunho, limparRascunho } from '../lib/persistencia
 import { useHistorico } from '../lib/historico'
 import { confirmar } from '../lib/confirmar'
 import { useToast } from './Toast'
+import { BarraIa } from './BarraIa'
+import { preservarMidia } from '../lib/iaEstudio'
 import './editor.css'
 
 // Editor de peça: formulário (à esquerda) + pré-visualização ao vivo (à direita),
@@ -32,7 +34,14 @@ function sanearValores(v: ValoresPeca): ValoresPeca {
   return out
 }
 
-export function EditorPeca({ template }: { template: Template }) {
+export function EditorPeca({
+  template,
+  ia = false,
+}: {
+  template: Template
+  /** Mostra a barra de IA (só quando o estúdio é aberto pelo painel da KA). */
+  ia?: boolean
+}) {
   const { mostrar } = useToast()
   // Rascunho por template: se travar/recarregar, a peça volta preenchida.
   const CHAVE = `rascunho-peca-${template.id}`
@@ -58,6 +67,7 @@ export function EditorPeca({ template }: { template: Template }) {
   const [recuperado, setRecuperado] = useState(inicial.current.recuperado)
   const [formato, setFormato] = useState<FormatoDef>(template.formatos[0])
   const [telaCheia, setTelaCheia] = useState(false)
+  const [modoIa, setModoIa] = useState(false)
   // Botão flutuante que entra quando o "Tela cheia" da barra sai da tela.
   const { barraRef, mostrar: mostrarAmpliar } = useAmpliarFlutuante()
   // Qual ação está rodando (null = nenhuma) e o texto de progresso do vídeo.
@@ -220,7 +230,33 @@ export function EditorPeca({ template }: { template: Template }) {
           <button type="button" onClick={() => setTelaCheia(true)} title="Ver em tela cheia">
             ⛶ Tela cheia
           </button>
+          {ia && (
+            <button
+              type="button"
+              className={modoIa ? 'on' : ''}
+              onClick={() => setModoIa((v) => !v)}
+              title="Pedir o conteúdo à IA"
+            >
+              🤖 Pedir à IA
+            </button>
+          )}
         </div>
+
+        {ia && modoIa && (
+          <BarraIa
+            marca={template.clienteSlug}
+            marcaNome={template.clienteNome}
+            templates={[template]}
+            fixo={template}
+            ocupado={ocupado}
+            aoReceber={(cards) => {
+              const card = cards[0]
+              if (!card) return
+              // Entra no histórico: um ↶ Desfazer volta ao que ela tinha.
+              setValores(preservarMidia(valores, card.valores, template))
+            }}
+          />
+        )}
 
         <div className="field">
           <label>Formato</label>

@@ -19,6 +19,8 @@ import { metaPadrao } from '../lib/assinatura'
 import { confirmar } from '../lib/confirmar'
 import { useToast } from './Toast'
 import { useArrastarCartoes } from '../hooks/useArrastarCartoes'
+import { BarraIa } from './BarraIa'
+import type { CardIa } from '../lib/iaEstudio'
 import './carrossel.css'
 import './editor.css'
 
@@ -93,7 +95,14 @@ interface FotoLote {
 
 // Construtor de carrossel: até 10 slides; em cada slide a pessoa escolhe o
 // template e preenche os campos. Baixa slide a slide ou tudo num .zip.
-export function Carrossel({ templates }: { templates: Template[] }) {
+export function Carrossel({
+  templates,
+  ia = false,
+}: {
+  templates: Template[]
+  /** Mostra a barra de IA (só quando o estúdio é aberto pelo painel da KA). */
+  ia?: boolean
+}) {
   const { mostrar } = useToast()
   const porId = (id: string) => templates.find((t) => t.id === id) ?? templates[0]
 
@@ -137,6 +146,7 @@ export function Carrossel({ templates }: { templates: Template[] }) {
   const { barraRef, mostrar: mostrarAmpliar } = useAmpliarFlutuante()
   // Criar vários slides de uma vez, colando os textos.
   const [modoLote, setModoLote] = useState(false)
+  const [modoIa, setModoIa] = useState(false)
   const [textoLote, setTextoLote] = useState('')
   const [tplLote, setTplLote] = useState(templates[0].id)
   // Fotos anexadas para criar vários slides de uma vez (um slide por foto).
@@ -259,13 +269,22 @@ export function Carrossel({ templates }: { templates: Template[] }) {
   }
 
   // Um slide tem conteúdo (texto ou foto) que a pessoa preencheu?
+  // O slide tem trabalho DA PESSOA dentro? (É o que decide se "criar vários de
+  // uma vez" e "pedir à IA" param para confirmar antes de substituir.)
+  //
+  // ⚠️ Compara com os valores PADRÃO do modelo, não com vazio: quase todo card
+  // nasce com um texto de exemplo (a KA escreveu os padrões), então "tem texto"
+  // dava sempre true e o aviso vermelho de substituir aparecia já no primeiro
+  // uso, falando de um trabalho que não existia.
   function slideComConteudo(s: Slide): boolean {
     const t = porId(s.templateId)
-    return t.campos.some(
-      (c) =>
-        (c.tipo === 'texto' || c.tipo === 'textarea' || c.tipo === 'imagem') &&
-        String(s.valores[c.id] ?? '').trim() !== '',
-    )
+    const padrao = valoresPadrao(t.campos)
+    return t.campos.some((c) => {
+      if (c.tipo !== 'texto' && c.tipo !== 'textarea' && c.tipo !== 'imagem') return false
+      const agora = String(s.valores[c.id] ?? '').trim()
+      if (!agora) return false
+      return agora !== String(padrao[c.id] ?? '').trim()
+    })
   }
 
   // Anexa várias FOTOS de uma vez (uma por slide). Cada foto é reduzida como
@@ -342,6 +361,26 @@ export function Carrossel({ templates }: { templates: Template[] }) {
     setModoLote(false)
     setTextoLote('')
     setFotosLote([])
+    setRecuperado(false)
+  }
+
+  // Os cards que a IA montou viram os slides do carrossel. Substitui o atual —
+  // mesmo comportamento (e mesma confirmação) do "criar vários de uma vez".
+  async function usarCardsDaIa(cards: CardIa[]) {
+    if (!cards.length) return
+    if (
+      slides.some(slideComConteudo) &&
+      !(await confirmar(
+        `Isto vai substituir o carrossel atual pelos ${cards.length} card(s) que a IA montou. Continuar?`,
+        { perigo: true, confirmar: 'Substituir' },
+      ))
+    ) {
+      return
+    }
+    setSlides(
+      cards.map((c) => ({ key: ++seqRef.current, templateId: c.templateId, valores: c.valores })),
+    )
+    setSel(0)
     setRecuperado(false)
   }
 
@@ -537,6 +576,15 @@ export function Carrossel({ templates }: { templates: Template[] }) {
           ))}
         </div>
         <div className="carrossel__bar-actions">
+          {ia && (
+            <button
+              className={`btn ${modoIa ? '' : 'btn--ghost'}`}
+              onClick={() => setModoIa((v) => !v)}
+              disabled={ocupado}
+            >
+              🤖 Pedir à IA
+            </button>
+          )}
           <button
             className="btn btn--ghost"
             onClick={() => setModoLote((v) => !v)}
@@ -549,6 +597,16 @@ export function Carrossel({ templates }: { templates: Template[] }) {
           </button>
         </div>
       </div>
+
+      {ia && modoIa && (
+        <BarraIa
+          marca={templates[0]?.clienteSlug ?? ''}
+          marcaNome={templates[0]?.clienteNome ?? ''}
+          templates={templates}
+          ocupado={ocupado}
+          aoReceber={usarCardsDaIa}
+        />
+      )}
 
       {modoLote && (
         <div className="lote">

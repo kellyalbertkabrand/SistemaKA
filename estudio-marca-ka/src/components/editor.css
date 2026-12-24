@@ -642,3 +642,75 @@
 .video-nao-cabe .btn--mini {
   margin-top: 0.35rem;
 }
+
+/* ===========================================================================
+   BARRA DE IA DO ESTÚDIO (dez/2026)
+   Mesmo desenho do painel "criar vários de uma vez" (.lote), com um filete
+   dourado à esquerda para a pessoa reparar que é outra coisa. Vale no editor
+   de peça única e no carrossel — os dois carregam este arquivo.
+   =========================================================================== */
+.ia-estudio {
+  border: 1px solid var(--linha, rgba(15, 25, 35, 0.16));
+  border-left: 3px solid var(--dourado, #b89b6a);
+  background: var(--card, #fbf9f3);
+  border-radius: 14px;
+  padding: 1rem 1.1rem;
+  margin-bottom: 1.1rem;
+}
+.ia-estudio__head h3 {
+  margin: 0 0 0.3rem;
+  font-size: 1.02rem;
+}
+.ia-estudio__head p {
+  margin: 0 0 0.8rem;
+  font-size: 0.85rem;
+  color: var(--t-600, #5a5346);
+  line-height: 1.5;
+  max-width: 62ch;
+}
+.ia-estudio__pedido {
+  width: 100%;
+  resize: vertical;
+  /* 16px: abaixo disso o Safari do iPhone dá zoom sozinho no campo. */
+  font-size: 16px;
+  line-height: 1.5;
+  padding: 0.7rem 0.8rem;
+}
+.ia-estudio__acoes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.7rem;
+  margin-top: 0.7rem;
+}
+.ia-estudio__quantos {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+.ia-estudio__quantos select {
+  min-height: 40px;
+}
+.ia-estudio__acoes .btn {
+  min-height: 40px;
+}
+.ia-estudio__nota,
+.ia-estudio__erro,
+.ia-estudio__ok {
+  margin: 0.7rem 0 0;
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+.ia-estudio__nota {
+  color: var(--t-600, #5a5346);
+}
+.ia-estudio__erro {
+  color: #a3301f;
+  font-weight: 600;
+}
+.ia-estudio__ok {
+  color: #1f6b3a;
+  font-weight: 600;
+}

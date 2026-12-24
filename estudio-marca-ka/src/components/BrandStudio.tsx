@@ -67,7 +67,7 @@ export function BrandStudio({ slug, admin = false }: { slug: string; admin?: boo
             </button>
           </p>
         </div>
-        <Carrossel templates={templates} />
+        <Carrossel templates={templates} ia={admin} />
       </>
     )
   }
@@ -85,7 +85,7 @@ export function BrandStudio({ slug, admin = false }: { slug: string; admin?: boo
             </button>
           </p>
         </div>
-        <EditorPeca template={sel} />
+        <EditorPeca template={sel} ia={admin} />
       </>
     )
   }
