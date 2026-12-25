@@ -1,6 +1,6 @@
 {
   "date": "2026-11-03",
-  "generated_at": "2026-11-05T13:49:58.850743+00:00",
+  "generated_at": "2026-12-25T12:55:59.755188+00:00",
   "count": 40,
   "items": [
     {
@@ -676,6 +676,27 @@
       "id": "db2a29f0e50fbcd5"
     },
     {
+      "title": "Jornal Midiamax. . O influenciador Felca gerou uma grande polêmica nas redes sociais após publicar e depois apagar stories no Instagram mostrando o roteiro na tela de seu vídeo sobre fobia social. O que mais chamou atenção dos internautas foram as marcações teatrais e milimetricamente planejadas de sentimentos — em especial, a frase “Chorar aqui”. Ao mostrar o texto estruturado no computador, os seguidores deram zoom e encontraram as instruções no roteiro. “Chorar aqui” estava indicado logo antes de um trecho em que ele desabafava sobre seu sofrimento pessoal e a importância de continuar vivendo. Reprodução | X ✅ Siga o @midiamax para ficar sabendo de tudo que acontece na sua região #midiamax #campograndems #noticias #matogrossodosul #ms - Facebook",
+      "link": "https://www.facebook.com/midiamax/videos/o-influenciador-felca-gerou-uma-grande-pol%C3%AAmica-nas-redes-sociais-ap%C3%B3s-publicar/1670392858049214/",
+      "source": "Facebook",
+      "lang": "pt",
+      "region": "BR",
+      "category": "influencer",
+      "kind": "noticia",
+      "published": "2026-11-03",
+      "raw_summary": "O influenciador Felca gerou uma grande polêmica nas redes sociais após publicar e depois apagar stories no Instagram mostrando o roteiro na tela de seu vídeo sobre fobia social. O que mais chamou...",
+      "title_pt": "",
+      "summary_pt": "Influenciador é criticado por expor roteiro teatral estruturado em vídeo que pretendia ser autêntico sobre sofrimento pessoal.",
+      "angle_pt": "",
+      "pme_pt": "Alerta o pequeno criador/marca pessoal sobre a importância da autenticidade no posicionamento — falta de essência real destrói credibilidade e confiança do mercado.",
+      "roteiro_pt": "",
+      "link_kelly": "Livro",
+      "authors": "",
+      "score": 11,
+      "fetched_at": "2026-12-25T12:52:02.225929+00:00",
+      "id": "f0290fc0584711d6"
+    },
+    {
       "title": "Livro apresenta estratégias práticas para construir e fortalecer marcas - ND Mais",
       "link": "https://ndmais.com.br/video/livro-apresenta-estrategias-praticas-para-construir-e-fortalecer-marcas/",
       "source": "ND Mais",
@@ -821,27 +842,6 @@
       "score": 10,
       "fetched_at": "2026-11-05T13:45:04.338821+00:00",
       "id": "e4936b28bef802d1"
-    },
-    {
-      "title": "Anhanguera Piracicaba realiza XV Semana de Publicidade - SB Notícias",
-      "link": "https://sbnoticias.com.br/noticia/Anhanguera-Piracicaba-realiza-XV-Semana-de-Publicidade/232759",
-      "source": "SB Notícias",
-      "lang": "pt",
-      "region": "BR",
-      "category": "campanha",
-      "kind": "noticia",
-      "published": "2026-11-03",
-      "raw_summary": "A Faculdade Anhanguera de Piracicaba promove entre 10 a 12 de novembro a XV Semana de Publicidade e Propaganda. O evento acontece sempre às 19h30 com entrada gr",
-      "title_pt": "",
-      "summary_pt": "Evento acadêmico de publicidade com foco em discussões da área criativa e profissional.",
-      "angle_pt": "",
-      "pme_pt": "",
-      "roteiro_pt": "",
-      "link_kelly": "",
-      "authors": "",
-      "score": 10,
-      "fetched_at": "2026-11-05T13:45:05.340606+00:00",
-      "id": "80a40236f754d384"
     }
   ]
 }
