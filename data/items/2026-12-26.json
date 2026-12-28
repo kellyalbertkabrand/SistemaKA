@@ -1,7 +1,7 @@
 {
   "date": "2026-12-26",
-  "generated_at": "2026-12-27T12:26:16.999868+00:00",
-  "count": 29,
+  "generated_at": "2026-12-28T15:15:05.868340+00:00",
+  "count": 30,
   "items": [
     {
       "title": "Wally Kennedy: Hotels on Range Line rebranding, changing up the competition - The Joplin Globe",
@@ -306,16 +306,16 @@
       "category": "polemica",
       "kind": "noticia",
       "published": "2026-12-26",
-      "raw_summary": "Torcida Verde apela ao boicote a camisolas com publicidade: «Os adeptos pagam a empresas milionárias» Record",
+      "raw_summary": "Entrar Assine já Assine {{nameInitials}} Olá, {{name}} {{#subscriber}} Assinatura válida até {{subscriptionExpirationDate}} {{/subscriber}} Noticias guardadas Gerir conta Subscrever Newsletters Logout Acesso ao Epaper _",
       "title_pt": "",
-      "summary_pt": "Protesto de torcida contra publicidade em uniformes — crítica ao posicionamento de marca.",
+      "summary_pt": "Movimento de torcida critica publicidade em uniformes desportivos como exploração de fãs.",
       "angle_pt": "",
       "pme_pt": "",
       "roteiro_pt": "",
       "link_kelly": "",
       "authors": "",
       "score": 11,
-      "fetched_at": "2026-12-27T12:23:19.679527+00:00",
+      "fetched_at": "2026-12-28T15:10:41.894792+00:00",
       "id": "37b656e47d62685e"
     },
     {
@@ -338,6 +338,27 @@
       "score": 10,
       "fetched_at": "2026-12-27T12:23:46.678267+00:00",
       "id": "6f20544bbd3eaf2b"
+    },
+    {
+      "title": "AR New York - Luxury brand advertising agency - yespress.io",
+      "link": "https://yespress.io/ar-new-york",
+      "source": "yespress.io",
+      "lang": "en",
+      "region": "world",
+      "category": "branding",
+      "kind": "noticia",
+      "published": "2026-12-26",
+      "raw_summary": "This quick check keeps bots off YesPress. It usually finishes on its own in a few seconds.",
+      "title_pt": "AR New York - Luxury brand advertising agency - yespress.io",
+      "summary_pt": "Agência de publicidade de luxo com foco em branding de alto padrão.",
+      "angle_pt": "",
+      "pme_pt": "",
+      "roteiro_pt": "",
+      "link_kelly": "",
+      "authors": "",
+      "score": 9,
+      "fetched_at": "2026-12-28T15:11:18.252231+00:00",
+      "id": "e45efa1597bc593d"
     },
     {
       "title": "Aos 29 anos, ele fatura R$ 88 milhões vendendo lençóis e vai abrir 40 lojas pelo Brasil - Exame",
